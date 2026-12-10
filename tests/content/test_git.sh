@@ -45,8 +45,8 @@ eq "$(kawa-git --list | sed "s|^$HOME|~|" | tr '\n' ' ')" "~/dojo/new ~/dojo/gro
 case_ "the picker: a §7 screen — the branch icon, repositories, a row each with its branch — Enter opens lazygit in the one chosen"
 echo "$HOME/dojo/new" >"$TMP/fzf.pick"
 out=$(run); eq "$(cat "$TMP/lazygit.pwd" 2>/dev/null)" "$HOME/dojo/new"
-[[ $out == *$'\e[6 q'* ]] && _ok || _no "the caret not a thin bar: foot's block stands on the ghost's first letter (design-system's search line)"
 args=$(cat "$TMP/fzf.args.1")
+lacks "$args" "--ghost" "no ghost words in the search line (S233 canon 7)"
 heading_ok "$(hdr list)" 76
 lacks "$args" "enter open"; lacks "$args" "esc close"; lacks "$args" "--footer" "nothing obvious on its last line (§7)"
 has "$(hdr list)" "$ICON_BRANCH"; lacks "$(hdr list)" "庫" "no kanji (§13)"; has "$args" "--with-nth=2"
@@ -94,8 +94,11 @@ setup
 "$GIT" init -q --bare "$TMP/src/proj.git"
 case_ "c: a clone from its address into ~/dojo/NAME — and lazygit opens in it"
 echo clone >"$TMP/fzf.pick"
-run --send 1 "file://$TMP/src/proj.git\\r" >/dev/null
+out=$(run --send 1 "file://$TMP/src/proj.git\\r")
 [[ -d $HOME/dojo/proj/.git ]] && _ok || _no "no ~/dojo/proj"
+has "$out" $'\e[?25l' "the field hides foot's cursor (screen_read)"
+has "$out" $'\e[38;5;16m\U000FF012\e[0m' "the field's caret: U+FF012 in the accent, after what is typed (S233 canon 7)"
+has "$out" $'\e[?25h' "foot's cursor back once the line is taken"
 eq "$(cat "$TMP/lazygit.pwd" 2>/dev/null)" "$HOME/dojo/proj"
 case_ "c with an address git cannot clone: said, nothing opened"
 setup; echo clone >"$TMP/fzf.pick"

@@ -1,11 +1,10 @@
 src/mako/mako.patch — the desktop's mako (setup.sh: build_mako), against MAKO_TAG/MAKO_COMMIT
-(fedokawaii.conf). Six style options, each off until the config sets it:
-  shadow-color=#RRGGBBAA #RRGGBBAA   the frame of everything that floats (docs/design-system.md
-                                     §4): the border's corner pixels left out, and the shadow —
-                                     two rows under the notice (the first from a pixel in to under
-                                     the right border, the second a pixel further right) and a
-                                     column at its right from its second row down, in the margin
-                                     (the surface keeps two rows under the last notice for it)
+(fedokawaii.conf). Five style options, each off until the config sets it:
+  stair-color=#RRGGBB                the frame of everything (docs/design-system.md §4: the bar's,
+                                     every window's, dwl's applyframe): the border round the notice,
+                                     its corner pixels too, no shadow, and in each corner the stair,
+                                     from a pixel inside the hairline rows of 4, 3, 2 and 1 px (dwl's
+                                     stair_art), mirrored per corner (a notice 8 px tall or more)
   summary-icon-color=#RRGGBB[AA]     a summary that opens with one of the desktop's pixel icons
                                      (U+FE000–U+FEFFF): the icon in that ink, its words 10 px on (the
                                      spaces after it one: a panel heading's column); any other summary (another
@@ -14,16 +13,13 @@ src/mako/mako.patch — the desktop's mako (setup.sh: build_mako), against MAKO_
                                      body one paragraph: their line breaks become U+2028), and no
                                      "…" — whole lines, what does not fit cut at a line's end
   left-edge=SIZE #RRGGBB             what needs you (§9): a bar SIZE px wide inside the left hairline
+                                     (with the stair: between the two, a pixel of ground clear of each)
   summary-icon-seal=#RRGGBB[AA]      … and the summary's icon stands in a filled seal, 18 px square on
                                      the title's row, its corners left out
-  kanagu-color=#RRGGBB x4 [#RRGGBB]  kanagu (docs/design-system.md §4): a 12 px brass chest fitting in each corner on the
-                                     hairline (lit edge, body, shade, rivet), the art of kawa-panel's KANAGU; a fifth
-                                     colour, the desk's, for the corner pixel the frame leaves out (else it shows what
-                                     lies under it: a window's line, where a notice lies on its corner)
 git apply reads past these lines to the first diff.
 
 diff --git a/config.c b/config.c
-index 817f7e9..833fefa 100644
+index 817f7e9..d364daa 100644
 --- a/config.c
 +++ b/config.c
 @@ -253,6 +253,11 @@ bool apply_style(struct mako_style *target, const struct mako_style *style) {
@@ -38,13 +34,13 @@ index 817f7e9..833fefa 100644
  	if (style->spec.icons) {
  		target->icons = style->icons;
  		target->spec.icons = true;
-@@ -321,6 +326,33 @@ bool apply_style(struct mako_style *target, const struct mako_style *style) {
+@@ -321,6 +326,27 @@ bool apply_style(struct mako_style *target, const struct mako_style *style) {
  		target->spec.colors.text = true;
  	}
  
-+	if (style->spec.kanagu) {
-+		memcpy(target->colors.kanagu, style->colors.kanagu, sizeof(target->colors.kanagu));
-+		target->spec.kanagu = true;
++	if (style->spec.colors.stair) {
++		target->colors.stair = style->colors.stair;
++		target->spec.colors.stair = true;
 +	}
 +
 +	if (style->spec.left_edge) {
@@ -63,16 +59,10 @@ index 817f7e9..833fefa 100644
 +		target->spec.colors.summary_icon = true;
 +	}
 +
-+	if (style->spec.colors.shadow) {
-+		target->colors.shadow[0] = style->colors.shadow[0];
-+		target->colors.shadow[1] = style->colors.shadow[1];
-+		target->spec.colors.shadow = true;
-+	}
-+
  	if (style->spec.colors.border) {
  		target->colors.border = style->colors.border;
  		target->spec.colors.border = true;
-@@ -583,8 +615,53 @@ static bool apply_style_option(struct mako_style *style, const char *name,
+@@ -583,8 +609,28 @@ static bool apply_style_option(struct mako_style *style, const char *name,
  		return spec->padding;
  	} else if (strcmp(name, "border-size") == 0) {
  		return spec->border_size = parse_int_ge(value, &style->border_size, 0);
@@ -95,43 +85,17 @@ index 817f7e9..833fefa 100644
 +		}
 +		free(copy);
 +		return spec->left_edge = ok;
-+	} else if (strcmp(name, "kanagu-color") == 0) {
-+		// fedokawaii: "#RRGGBB" x 4, the corner fittings' lit edge, body, shade and rivet, and a
-+		// fifth: the ground the corner pixel they leave out takes (else it shows what is under it)
-+		char *copy = strdup(value), *save = NULL, *tok = copy ? strtok_r(copy, " ", &save) : NULL;
-+		int n = 0;
-+		style->colors.kanagu[4] = 0;
-+		while (tok != NULL && n < 5 && parse_color(tok, &style->colors.kanagu[n])) {
-+			n++;
-+			tok = strtok_r(NULL, " ", &save);
-+		}
-+		n = tok == NULL ? n : -1;
-+		free(copy);
-+		return spec->kanagu = (n == 4 || n == 5);
-+	} else if (strcmp(name, "shadow-color") == 0) {
-+		// fedokawaii: "#RRGGBBAA #RRGGBBAA", the shadow's first row and its second row and
-+		// column; set, the frame's four corner pixels are left out too
-+		char *copy = strdup(value), *second = copy ? strchr(copy, ' ') : NULL;
-+		bool ok = false;
-+		if (second) {
-+			*second++ = '\0';
-+			while (*second == ' ') {
-+				second++;
-+			}
-+			ok = parse_color(copy, &style->colors.shadow[0]) &&
-+				parse_color(second, &style->colors.shadow[1]);
-+		}
-+		free(copy);
-+		return spec->colors.shadow = ok;
++	} else if (strcmp(name, "stair-color") == 0) {
++		// fedokawaii: the stair in each corner of the frame, the bar's and every window's (dwl's)
++		return spec->colors.stair = parse_color(value, &style->colors.stair);
  	} else if (strcmp(name, "progress-color") == 0) {
  		return spec->colors.progress = parse_mako_color(value, &style->colors.progress);
  	} else if (strcmp(name, "icons") == 0) {
-@@ -906,6 +983,12 @@ int parse_config_arguments(struct mako_config *config, int argc, char **argv) {
+@@ -906,6 +952,11 @@ int parse_config_arguments(struct mako_config *config, int argc, char **argv) {
  		{"padding", required_argument, 0, 0},
  		{"border-size", required_argument, 0, 0},
  		{"border-color", required_argument, 0, 0},
-+		{"shadow-color", required_argument, 0, 0},
-+		{"kanagu-color", required_argument, 0, 0},
++		{"stair-color", required_argument, 0, 0},
 +		{"summary-icon-seal", required_argument, 0, 0},
 +		{"left-edge", required_argument, 0, 0},
 +		{"summary-icon-color", required_argument, 0, 0},
@@ -140,7 +104,7 @@ index 817f7e9..833fefa 100644
  		{"progress-color", required_argument, 0, 0},
  		{"icons", required_argument, 0, 0},
 diff --git a/include/config.h b/include/config.h
-index 4876989..7e5d4d6 100644
+index 4876989..41bab00 100644
 --- a/include/config.h
 +++ b/include/config.h
 @@ -39,12 +39,12 @@ enum mako_icon_location {
@@ -148,13 +112,13 @@ index 4876989..7e5d4d6 100644
  // structs are also mirrored.
  struct mako_style_spec {
 -	bool width, height, outer_margin, margin, padding, border_size, border_radius, font,
-+	bool width, height, outer_margin, margin, padding, border_size, border_radius, font, hanging_indent, left_edge, kanagu,
++	bool width, height, outer_margin, margin, padding, border_size, border_radius, font, hanging_indent, left_edge,
  		markup, format, text_alignment, actions, default_timeout, ignore_timeout,
  		icons, max_icon_size, icon_path, icon_border_radius, group_criteria_spec, invisible, history,
  		icon_location, max_visible, layer, output, anchor;
  	struct {
 -		bool background, text, border, progress;
-+		bool background, text, border, progress, shadow, summary_icon, summary_seal;
++		bool background, text, border, progress, stair, summary_icon, summary_seal;
  	} colors;
  	struct {
  		bool left, right, middle;
@@ -167,15 +131,14 @@ index 4876989..7e5d4d6 100644
  
  	bool icons;
  	int32_t max_icon_size;
-@@ -83,6 +85,11 @@ struct mako_style {
+@@ -83,6 +85,10 @@ struct mako_style {
  		uint32_t text;
  		uint32_t border;
  		struct mako_color progress;
-+		uint32_t shadow[2]; // fedokawaii: the frame's shadow, two rows (shadow-color)
++		uint32_t stair; // fedokawaii: the stair in the frame's corners (stair-color)
 +		uint32_t summary_icon; // fedokawaii: a summary's leading pixel icon (summary-icon-color)
 +		uint32_t summary_seal; // fedokawaii: the seal it stands in (summary-icon-seal)
 +		uint32_t left_edge; // fedokawaii: the bar's ink (left-edge)
-+		uint32_t kanagu[5]; // fedokawaii: the corner fittings' lit edge, body, shade, rivet; the corner pixel's ground (kanagu-color)
  	} colors;
  
  	struct mako_criteria_spec group_criteria_spec;
@@ -218,10 +181,19 @@ index b556c1d..1332892 100644
  	case 'b':
  		*markup = notif->style.markup;
 diff --git a/render.c b/render.c
-index 8fed6d8..14e6818 100644
+index 8fed6d8..dce95ca 100644
 --- a/render.c
 +++ b/render.c
-@@ -161,6 +161,34 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
+@@ -11,6 +11,8 @@
+ #include "wlr-layer-shell-unstable-v1-client-protocol.h"
+ #include "icon.h"
+ 
++#define STAIR_N 6 // fedokawaii: the stair, a corner of the frame (dwl.patch's STAIR_N)
++
+ #define M_PI 3.14159265358979323846
+ 
+ // HiDPI conventions: local variables are in surface-local coordinates, unless
+@@ -161,6 +163,34 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
  	pango_layout_set_font_description(layout, desc);
  	pango_font_description_free(desc);
  
@@ -256,44 +228,22 @@ index 8fed6d8..14e6818 100644
  	PangoAttrList *attrs = NULL;
  	GError *error = NULL;
  	char *buf = NULL;
-@@ -271,6 +299,76 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
+@@ -271,6 +301,48 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
  
  	cairo_path_destroy(border_path);
  
-+	// fedokawaii (docs/design-system.md §4): with a shadow set, the frame of everything that
-+	// floats — its four corner pixels left out, and the shadow, light from the top left, two
-+	// rows under it (the first from a pixel in to under the right hairline, the second a pixel
-+	// further right) and a column at its right from its second row down: drawn into the
-+	// margin beside it (render() keeps two rows under the last one)
-+	if (style->spec.colors.shadow) {
-+		double x = offset_x, y = offset_y, w = notif_width, h = notif_height, b = style->border_size;
-+		cairo_save(cairo);
-+		cairo_set_operator(cairo, CAIRO_OPERATOR_SOURCE);
-+		cairo_set_source_rgba(cairo, 0, 0, 0, 0);
-+		cairo_rectangle(cairo, x * scale, y * scale, b * scale, b * scale);
-+		cairo_rectangle(cairo, (x + w - b) * scale, y * scale, b * scale, b * scale);
-+		cairo_rectangle(cairo, x * scale, (y + h - b) * scale, b * scale, b * scale);
-+		cairo_rectangle(cairo, (x + w - b) * scale, (y + h - b) * scale, b * scale, b * scale);
-+		cairo_fill(cairo);
-+		set_source_u32(cairo, style->colors.shadow[0]);
-+		cairo_rectangle(cairo, (x + 1) * scale, (y + h) * scale, (w - 1) * scale, scale);
-+		cairo_fill(cairo);
-+		set_source_u32(cairo, style->colors.shadow[1]);
-+		cairo_rectangle(cairo, (x + 2) * scale, (y + h + 1) * scale, (w - 1) * scale, scale);
-+		cairo_rectangle(cairo, (x + w) * scale, (y + 2) * scale, scale, (h - 2) * scale);
-+		cairo_fill(cairo);
-+		cairo_restore(cairo);
-+	}
-+
-+	// fedokawaii (docs/design-system.md §9): what needs you — a bar inside the left hairline, and the
++	// fedokawaii (docs/design-system.md §9): what needs you — a bar inside the left hairline (with the
++	// stair set, between the two stairs, a pixel of ground clear of each: rows 7 to h − 8), and the
 +	// title's icon in a filled seal: 18 px square on the title's row, its corners left out, 3 px of it
 +	// either side of the icon's 12 (the words after it where they are)
 +	if (style->spec.left_edge && style->left_edge > 0) {
-+		double b = style->border_size;
-+		set_source_u32(cairo, style->colors.left_edge);
-+		cairo_rectangle(cairo, (offset_x + b) * scale, (offset_y + b) * scale,
-+			style->left_edge * scale, (notif_height - 2 * b) * scale);
-+		cairo_fill(cairo);
++		double b = style->border_size, in = style->spec.colors.stair ? STAIR_N + 1 : b;
++		if (notif_height > 2 * in) {
++			set_source_u32(cairo, style->colors.left_edge);
++			cairo_rectangle(cairo, (offset_x + b) * scale, (offset_y + in) * scale,
++				style->left_edge * scale, (notif_height - 2 * in) * scale);
++			cairo_fill(cairo);
++		}
 +	}
 +	if (style->spec.colors.summary_seal) {
 +		double sx = offset_x + style->border_size + text_x - 2, sy = offset_y + style->border_size + text_y + 1;
@@ -303,37 +253,31 @@ index 8fed6d8..14e6818 100644
 +		cairo_fill(cairo);
 +	}
 +
-+	// fedokawaii (docs/design-system.md §4): kanagu, a brass chest fitting in each corner on the
-+	// hairline — 12 px square, one arm along each edge, a 2 px rivet in the crook (the art of
-+	// kawa-panel's KANAGU: h lit, o brass, s shade, # rivet); the corner pixel the frame leaves out takes
-+	// kanagu-color's fifth, the desk's ground: a notice lying on a window's corner shows no pixel of its line
-+	if (style->spec.kanagu && notif_width >= 24 && notif_height >= 24) {
-+		static const char *const art[12] = {
-+			".hhhhhhhhhh.", "hoooooooooos", "hoooooooos..", "hoo##osss...", "hoo##os.....", "hooooos.....",
-+			"hoosss......", "hoos........", "hoos........", "hos.........", "ho..........", ".s..........",
-+		};
++	// fedokawaii (docs/design-system.md §4): the frame of everything — the bar's, every window's (dwl's
++	// applyframe): the hairline round it, its corner pixels too, and in each corner the stair, from a
++	// pixel inside the hairline (2,2 of the corner) rows of 4, 3, 2 and 1 px, mirrored per corner
++	if (style->spec.colors.stair && notif_width >= 8 && notif_height >= 8) {
++		static const char *const stair[STAIR_N] = { "......", "......", "..yyyy", "..yyy.", "..yy..", "..y..." };
++		set_source_u32(cairo, style->colors.stair);
 +		for (int k = 0; k < 4; k++) {
-+			for (int j = 0; j < 12; j++) {
-+				for (int i = 0; i < 12; i++) {
-+					const char *at = strchr("hos#", art[j][i]);
-+					bool corner = i == 0 && j == 0 && style->colors.kanagu[4] != 0;
-+					if (!corner && (art[j][i] == '.' || at == NULL)) {
++			for (int j = 0; j < STAIR_N; j++) {
++				for (int i = 0; i < STAIR_N; i++) {
++					if (stair[j][i] != 'y') {
 +						continue;
 +					}
 +					double px = k & 1 ? offset_x + notif_width - 1 - i : offset_x + i;
 +					double py = k & 2 ? offset_y + notif_height - 1 - j : offset_y + j;
-+					set_source_u32(cairo, style->colors.kanagu[corner ? 4 : at - "hos#"]);
 +					cairo_rectangle(cairo, px * scale, py * scale, scale, scale);
-+					cairo_fill(cairo);
 +				}
 +			}
 +		}
++		cairo_fill(cairo);
 +	}
 +
  	if (icon != NULL) {
  		// Render icon
  		double xpos = -1;
-@@ -316,6 +414,13 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
+@@ -316,6 +388,13 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
  	}
  
  	// Render text
@@ -347,7 +291,7 @@ index 8fed6d8..14e6818 100644
  	set_source_u32(cairo, style->colors.text);
  	move_to(cairo,
  		offset_x + style->border_size + text_x,
-@@ -323,6 +428,8 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
+@@ -323,6 +402,8 @@ static int render_notification(cairo_t *cairo, struct mako_state *state, struct
  		scale);
  	pango_cairo_update_layout(cairo, layout);
  	pango_cairo_show_layout(cairo, layout);
@@ -356,11 +300,3 @@ index 8fed6d8..14e6818 100644
  
  	// Update hotspot with calculated location
  	if (hotspot != NULL) {
-@@ -480,5 +587,6 @@ void render(struct mako_surface *surface, struct pool_buffer *buffer, int scale,
- 	}
- 
- 	*rendered_width = max_width;
--	*rendered_height = total_height;
-+	// fedokawaii: the last notice's shadow, two rows under it, inside the surface
-+	*rendered_height = total_height + (total_height > 0 ? 2 : 0);
- }

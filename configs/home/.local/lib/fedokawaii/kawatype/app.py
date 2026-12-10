@@ -23,6 +23,9 @@ TEXT_LINES = 5          # (the text in view at most: the line just typed, the on
 FEED_RATE, FEED_SECONDS = 42.0, 0.16   # (the paper feeding a line: a spring with no overshoot)
 CALENDAR_WEEKS, CALENDAR_PITCH = 34, 9      # (× the multiple: a seal 7, 2 of air, the keyboard's 304 from edge to edge)
 SEAL_ON, SEAL_OFF = '●', '○'
+POINTER = '\U000FF011'                      # the one pointer (§7 Cursor): in the row's first cell, the accent
+BEAD = '\U000FF00E'                         # a heading's rule (§7): a bead every other column, the last on the last
+PIP_ON, PIP_OFF = '\U000FF00F', '\U000FF010'   # a level (§4 Meter): the panels' pips, two a cell
 TABS = ('course', 'practice', 'progress')
 TAB_ICONS = {'course': 'MORTARBOARD', 'practice': 'BRUSH', 'progress': 'USAGE'}
 STAGE_ICONS = ('KEYBOARD', 'KEYBOARD', 'KEYBOARD', 'NOTE', 'PEN', 'CALC', 'EQUALS', 'CODE', 'LANTERN')
@@ -89,12 +92,23 @@ def width(s):
 
 
 def meter(app, done, total):
-    """a quantity in a row (§7): ten segments, done solid, to do hollow; complete: muted; nothing yet: nothing"""
+    """a quantity in a row (§4 Meter): ten cells of pips, those done lit in the words' ink, the rest faint; nothing
+    yet: nothing"""
     if not done:
         return ''
-    on, off = app.icon('READ'), app.icon('READ_OFF')
     n = max(1, done * 10 // total) if done < total else 10
-    return fg(MUTED if done >= total else ACCENT_TEXT) + on * n + fg(EDGE2) + off * (10 - n) + OFF
+    return OFF + PIP_ON * n + fg(FAINT) + PIP_OFF * (10 - n) + OFF
+
+
+def beads(n):
+    """a rule n columns long (§7, screen.sh screen_rule): a bead every other column, the last on its last column"""
+    return ''.join(BEAD if (n - 1 - i) % 2 == 0 else ' ' for i in range(n))
+
+
+def tile(key):
+    """a key (§7 Keys, screen.sh screen_tile): whole cells of Sumi Icons Term, U+FF001, U+FF000 + each letter's ASCII
+    code, U+FF002 — its frame, lip and letters one ink, muted, no fill"""
+    return fg(MUTED) + '\U000FF001' + ''.join(chr(0xFF000 + ord(c)) for c in key) + '\U000FF002' + OFF
 
 
 def fit_power(tests):
@@ -369,8 +383,8 @@ class Screen:
             self.t.write(f'\x1b[{row + 1};{col + 1}H{s}')
 
     def heading(self, row, icon, name, x0, w, tail='', done=None):
-        """a heading (§7): the icon, two columns, the name, the rule to the last column; done: how much of
-        the rule is burnt, 0–1 (a lesson's progress); tail: words at the rule's right end"""
+        """a heading (§7): the icon muted, two columns, the name strong, the beads to the last column; done: how far
+        the beads are lit in the accent, 0–1 (a lesson's progress, as the lessons' heading); tail: words at the rule's right end"""
         if len(name) > w - 4:        # (never an ellipsis: cut at a word, or the name's end goes)
             name = name[:max(w - 3, 0)].rsplit(' ', 1)[0][:max(w - 4, 0)]
         s = fg(MUTED) + icon + OFF + '  ' + fg(STRONG) + name + OFF + ' '
@@ -383,7 +397,8 @@ class Screen:
             tail = ''
         room = max(room, 0)
         burnt = 0 if done is None else round(room * max(min(done, 1), 0))
-        s += fg(ACCENT_TEXT) + '─' * burnt + fg(EDGE2) + '─' * (room - burnt) + OFF
+        b = beads(room)        # (the beads, the accent as far as done: the lessons' heading, §7)
+        s += fg(ACCENT) + b[:burnt] + fg(EDGE2) + b[burnt:] + OFF
         if tail:
             s += ' ' + tail + OFF
         self.at(row, x0, s)
@@ -402,7 +417,7 @@ class Stage:
         extra: the pixels under the board (the finger line; the progress page's calendar wants more)"""
         self.app = app
         cols, rows, self.cw, self.ch = app.size
-        room = max(cols - 4, 1)
+        room = max(cols - 2, 1)       # (no margin of its own: foot's paper is it, §7)
         self.scale, self.with_line, self.pic_rows = 0, False, 0
         for k, hands in ((3, True), (2, True), (1, True), (1, False)):
             n = math.ceil((art.KEY_H + (extra if hands else 0)) * k / self.ch)
@@ -583,9 +598,9 @@ class Home(Screen):
         value, vw = r.value, width(r.value)
         name = at_word(r.name, max(w - 4 - (vw + 2 if vw else 0), 0))
         pad = ' ' * max(w - 4 - len(name) - vw, 0)
-        if i == self.cursor:        # (§7 Cursor: its edge in the accent, its name and picture text_on_select, every other ink its own, all on the tint: B4 G3-07)
+        if i == self.cursor:        # (§7 Cursor: the pointer in the accent, its name and picture text_on_select, every other ink its own, all on the band: B4 G3-07)
             on = OFF + bg(SELECT)
-            s = on + fg(ACCENT) + self.app.icon('BAND_EDGE') + fg(ON_SELECT) + ' ' + r.icon + '  ' + name + on + pad + value.replace(OFF, on) + on + ' ' + OFF
+            s = on + fg(ACCENT) + POINTER + fg(ON_SELECT) + ' ' + r.icon + '  ' + name + on + pad + value.replace(OFF, on) + on + ' ' + OFF
         else:
             s = '  ' + fg(MUTED) + r.icon + OFF + '  ' + name + pad + value + OFF + ' '
         self.at(row, self.x0 - 1, s)
@@ -1721,8 +1736,8 @@ class Result(Screen):
             self.t.write(self.place.send(self.pic))
         if rows >= 8:
             go = 'next' if self.passed else 'again'
-            again = '    r  ' + fg(MUTED) + 'again' + OFF if self.index is not None and self.passed else ''
-            self.at(rows - 1, self.x0, 'enter  ' + fg(MUTED) + go + OFF + again)
+            again = '   ' + tile('r') + ' ' + fg(MUTED) + 'again' + OFF if self.index is not None and self.passed else ''
+            self.at(rows - 1, self.x0, tile('enter') + ' ' + fg(MUTED) + go + OFF + again)
 
     def key(self, ev):
         if ev.kind != 'press':

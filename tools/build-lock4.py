@@ -2,7 +2,7 @@
 """build-lock4.py — the lock's pictures, design LOCK4 (inbox S185, design/lock/LOCK4-*.png).
 
 The ground is the desk's one solid colour (S206.1: DESK in tools/build-themes.py, the wallpaper's default too;
-the weave it replaced went into the wallpaper pack, tools/kanji.py); the box 360 x 40 at y 520 is a window's, as the bar's: the theme's ground, rule and the stair in `yellow` (S221); a typed key's
+the weave it replaced went into the wallpaper pack, tools/kanji.py); the box 360 x 40 at y 520 is a window's, as the bar's: the theme's ground, the focused hairline (the accent) and the stair in `yellow` (S221); a typed key's
 mark is a 10 x 10 square in the ink, the newest in the accent (S188). Writes lock-ground.png (the ground alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
 (the box alone, 360 x 40), lock-flower.png (the ink square), lock-flower-new.png (the accent one), lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
 """
@@ -24,10 +24,11 @@ THEMES = pathlib.Path(__file__).resolve().parent.parent / "configs/home/.config/
 
 
 def inks(mood):
-    """the theme's own tokens (waybar.css, what the bar's box is drawn with), never a number of its own"""
+    """the theme's own tokens (waybar.css, what the bar's box is drawn with), never a number of its own; the box's hairline
+    the accent: it holds the keys, as a focused window's (S232, 10 Dec 2026: one frame, one set of colours per state)"""
     css = (THEMES / mood / "waybar.css").read_text()
     tok = {k: tuple(bytes.fromhex(v)) for k, v in re.findall(r"@define-color (\w+) +#([0-9a-f]{6});", css)}
-    return {"fill": tok["ground"], "border": tok["rule"], "stair": tok["yellow"], "accent": tok["accent"], "ink": tok["text"]}
+    return {"fill": tok["ground"], "border": tok["accent"], "stair": tok["yellow"], "accent": tok["accent"], "ink": tok["text"]}
 
 
 def solid(mood):

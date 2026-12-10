@@ -156,18 +156,16 @@ def panel_pairs(m):
             ("the panels", "the item under the cursor: its picture", c["text_on_select"], c["band"], ICON),
             ("the panels", "an item held down by the pointer: its words", c["strong"], c["band"], WORDS),
             ("the panels", "the item under the cursor: its value", c["text"], c["band"], WORDS),
-            ("the panels", "the item under the cursor: its key's label on its cap", c["muted"], c["key"], ICON),
+            ("the panels", "the item under the cursor: its key's label in its cap (no fill: the band)", c["muted"], c["band"], ICON),
             ("the panels", "the item under the cursor: the pointer", c["select_edge"], c["band"], SHAPE),
-            ("the panels", "the item under the cursor: a seal inked, a chosen dot", c["accent"], c["band"], SHAPE),
-            ("the panels", "a meter under the cursor: a lit segment on the band", c["asagi"], c["band"], LARGE),
-            ("the panels", "a meter: lit against unlit (the level)", c["asagi"], c["edge"], LARGE),
-            ("the panels", "a seal inked: its paper's ring", c["ground"], c["accent"], SHAPE),
+            ("the panels", "the item under the cursor: a chosen dot", c["accent"], c["band"], SHAPE),
+            ("the panels", "a meter under the cursor: a lit pip on the band", c["text"], c["band"], LARGE),
+            ("the panels", "a meter: a lit pip on the ground", c["text"], c["ground"], LARGE),
+            ("the panels", "a switch off: its outline and knob", c["faint"], c["ground"], SHAPE),
             ("the panels", "a seal tile inked: its carved picture", c["text_on_accent"], c["accent"], SHAPE),
             ("the panels", "a seal tile blank: its picture", c["muted"], c["key"], ICON),
             ("the panels", "the calendar's today: its digit on the seal (the workspace seal's own pair)", c["text_on_accent"], c["accent"], ICON),
-            ("the panels", "the calendar's Saturday", c["ai"], c["ground"], ICON),
-            ("the panels", "the calendar's Sunday", c["accent_text"], c["ground"], ICON),
-            ("the panels", "a timer's sand on the ground", c["sand"], c["ground"], SHAPE)]
+            ("the panels", "the frame's hairline, a panel holding the keys", c["hair_focus"], c["ground"], SHAPE)]
 
 
 def css_pairs(m):

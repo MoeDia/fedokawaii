@@ -260,7 +260,7 @@ class Home(Screen):
     def _head_today(self, w):
         pr = self.pr
         wk = self.course.week(pr.day)
-        out = [heading(f"day {pr.day} of 365", w, right=f"week {wk.no}"), ""]
+        out = [heading("KNIGHT", f"day {pr.day} of 365", w, right=f"week {wk.no}"), ""]
         out += [[" ", (s, None)] for s in wrap(wk.title, w - 2)]
         out.append("")
         if pr.day >= 365 and self.next_open(self.day_items()) is None:
@@ -269,21 +269,21 @@ class Home(Screen):
 
     def _head_lessons(self, w):
         done = sum(1 for lid in self.lib.index if self.pr.lessons.get(lid) == "done")
-        return [heading("lessons", w, right=f"{done} of {len(self.lib.index)}"), ""]
+        return [heading("BOOK", "lessons", w, right=f"{done} of {len(self.lib.index)}"), ""]
 
     def _head_puzzles(self, w):
-        return [heading("puzzles", w, right=f"{self.pr.puzzle['r']:.0f}"), ""]
+        return [heading("STORM", "puzzles", w, right=f"{self.pr.puzzle['r']:.0f}"), ""]
 
     def _head_games(self, w):
         n = len(self.pr.played)
-        return [heading("your games", w, right=f"{n} of 730"), ""]
+        return [heading("SHEET", "your games", w, right=f"{n} of 730"), ""]
 
     def _head_progress(self, w):
         pr = self.pr
         wins = sum(1 for r in pr.played.values() if r.get("score") == "win")
         draws = sum(1 for r in pr.played.values() if r.get("score") == "draw")
         losses = sum(1 for r in pr.played.values() if r.get("score") == "loss")
-        out = [heading("progress", w, right=f"day {pr.day}"), ""]
+        out = [heading("USAGE", "progress", w, right=f"day {pr.day}"), ""]
         # (the two ratings strong, the numbers that count; no colour of their own: v9 rule 3, F10)
         out += [Row("KNIGHT", "your level", f"{pr.game['r']:.0f}", value_ink=STRONG),
                 Row("STORM", "puzzle rating", f"{pr.puzzle['r']:.0f}", value_ink=STRONG),
@@ -572,7 +572,7 @@ class FreeSetup(Screen):
         self._rows = rows
         level = self.LEVELS[self.level]
         who = opponent(level)
-        out = [heading("a free game", w), "", [" ", (who, STRONG)], [" ", (f"level {level}", MUTED)], ""] + rows
+        out = [heading("PIECES", "a free game", w), "", [" ", (who, STRONG)], [" ", (f"level {level}", MUTED)], ""] + rows
         self.cursor = 5 + self.i
         return footed(out, h, keys_line(w, ("< >", "change"), ("esc", "back"), lead=1))
 
@@ -629,7 +629,7 @@ class Report(Screen):
         draws = sum(1 for r in recs if r.get("score") == "draw")
         losses = sum(1 for r in recs if r.get("score") == "loss")
         acc = [r["accuracy"] for r in recs if r.get("accuracy") is not None]
-        out = [heading(f"week {self.week.no}", w), ""]
+        out = [heading("CALENDAR", f"week {self.week.no}", w), ""]
         out += [Row("SHEET", "won, drawn, lost", f"{wins} {draws} {losses}"),
                 Row("CROSS", "blunders per 100 moves", self._blunder_rate(recs)),
                 Row("USAGE", "accuracy", f"{sum(acc) / len(acc):.0f} %" if acc else ""),
@@ -640,7 +640,7 @@ class Report(Screen):
             out += [[" ", (s, None)] for s in wrap(m, w - 2)] + [""]
         notes = [t for lb, t in pr.takeaways if lb.isdigit() and first <= int(lb) < first + 14]
         if notes:
-            out.append(heading("what you wrote down", w))
+            out.append(heading("NOTE", "what you wrote down", w))
             out.append("")
             for t in notes:
                 out += [[" ", (s, MUTED)] for s in wrap(t, w - 2)]

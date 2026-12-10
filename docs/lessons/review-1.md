@@ -49,7 +49,7 @@ Read the indents too. pages = pages + n sits inside the loop, so it runs once a 
 ## exercise
 Warm-up: Predict first, without running it. If pages = 0 moved inside the loop, as its first line, what would the last line print? Write your guess down.
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim review.py and press [[Enter]], then i: INSERT shows at the bottom. Make a dictionary desks: code 3, web 1, games 2. Press [[Esc]], type :w and press [[Enter]]. Press [[Super+Return]] again for a second terminal. Type cd ~/dojo/py, [[Enter]], then python3 review.py, [[Enter]]: no output, no error. Back in Neovim, press i. Add a loop over desks.items(). Each turn prints, on one line, the name, its windows, and busy if more than 2, else quiet. Save, then run it in the second terminal: three lines? Last, add a running total. At the left edge, print the word total and the sum: total 6.
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim review.py and press [[Enter]], then i: insert shows at the bottom. Make a dictionary desks: code 3, web 1, games 2. Press [[Esc]], type :w and press [[Enter]]. Press [[Super+Return]] again for a second terminal. Type cd ~/dojo/py, [[Enter]], then python3 review.py, [[Enter]]: no output, no error. Back in Neovim, press i. Add a loop over desks.items(). Each turn prints, on one line, the name, its windows, and busy if more than 2, else quiet. Save, then run it in the second terminal: three lines? Last, add a running total. At the left edge, print the word total and the sum: total 6.
 
 Stretch: Find the bug. This prints total 2, not 6. Why?
 

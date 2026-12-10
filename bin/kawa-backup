@@ -259,7 +259,8 @@ pick_target() {   # → 0 saved (and read again) · 4 nothing to pick, or none p
   # backup window, or yours): the heading — the drive, back up to, the stitch — what the choice is
   # for, the drives (each its glyph and name, its size and file system right-aligned), the
   # keys. Heading and rows are drawn as fzf starts, at the terminal's width (fzf has not said
-  # its own yet), and again at every resize (--drive-rows: from KAWA_BACKUP_DRIVES, the rows here)
+  # its own yet), and again at every resize (--drive-rows: from KAWA_BACKUP_DRIVES, the rows here). A short list: no
+  # search line (§7), so no field and no caret — ↑/↓ and Enter
   if ((${#rows[@]} == 0)); then
     say "no drive plugged in" "plug in the drive to keep your backup on, then back up again"
     return 4
@@ -267,7 +268,7 @@ pick_target() {   # → 0 saved (and read again) · 4 nothing to pick, or none p
   export FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts; unset FZF_DEFAULT_OPTS   # (every list alike)
   local self; self=$(printf '%q' "$0")
   pick=$(printf '%s\n' "${rows[@]}" | KAWA_BACKUP_DRIVES=$(printf '%s\n' "${rows[@]}") \
-         fzf --ansi --delimiter=$'\t' --with-nth=3 --no-sort --height=100% --with-shell='bash -c' \
+         fzf --ansi --delimiter=$'\t' --with-nth=3 --no-sort --no-input --height=100% --with-shell='bash -c' \
            --bind="start,resize:reload-sync[$self --drive-rows]+transform-header[$self --drive-heading]") \
     || { printf '  no drive picked — nothing backed up\n' >&2; return 4; }
   label=${pick%%$'\t'*}
@@ -354,15 +355,15 @@ case ${1:-} in
   "")        backup ;;
   --window)  exec kawa-term --float --once backup --dialog backup 80x25 -- "$0" --wait ;;   # (a dialog: nothing but its own key ends a backup)
   --wait)    backup; wait_key ;;
-  --drive-rows)      # [W] — the drive picker's rows, W columns wide (the terminal's, less two columns
-                     # each side): LABEL<TAB>VALUE<TAB>ROW
+  --drive-rows)      # [W] — the drive picker's rows, W columns wide (the terminal's, less the cursor's
+                     # column each side: screen_width): LABEL<TAB>VALUE<TAB>ROW
              w=${2:-}; [[ -n $w ]] || w=$(screen_width) || exit 1
              while IFS=$'\t' read -r l v; do
                [[ -n $l ]] && printf '%s\t%s\t%s\n' "$l" "$v" "$(screen_row "$ICON_DRIVE" "$l" "$v" "$w")"
              done <<<"${KAWA_BACKUP_DRIVES:-}" ;;
   --drive-heading)   # [W] — its heading, and what the choice is for
              w=${2:-}; [[ -n $w ]] || w=$(screen_width) || exit 1
-             printf '%s\n \n  %swhich drive keeps your backup? it is remembered%s\n ' \
+             printf '%s\n \n%swhich drive keeps your backup? it is remembered%s\n ' \
                "$(screen_heading "$ICON_DRIVE" "back up to" "$w")" "$INK_MUTED" "$INK_OFF" ;;
   status)    (($# == 1)) || exit 2; status ;;
   target)    (($# == 1)) || exit 2; [[ -n $CONF_WHY ]] || printf '%s\n' "$BACKUP_TARGET" ;;   # (one that breaks its rule: none)

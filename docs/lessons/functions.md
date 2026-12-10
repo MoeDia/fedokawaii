@@ -60,7 +60,7 @@ print("two")
 a()
 ```
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim welcome.py and press [[Enter]], then i: INSERT shows at the bottom. Define a function greet. Its block prints Welcome, then Have a good day. Press [[Enter]] twice, then [[Backspace]] until the cursor is at the left edge. Type greet() on three lines. Press [[Esc]], type :wq and press [[Enter]]: you are back at the prompt. Type python3 welcome.py and press [[Enter]]. Count the lines: six?
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim welcome.py and press [[Enter]], then i: insert shows at the bottom. Define a function greet. Its block prints Welcome, then Have a good day. Press [[Enter]] twice, then [[Backspace]] until the cursor is at the left edge. Type greet() on three lines. Press [[Esc]], type :wq and press [[Enter]]: you are back at the prompt. Type python3 welcome.py and press [[Enter]]. Count the lines: six?
 
 Stretch: Find the bug. Type nvim welcome.py and press [[Enter]]. Type gg: the cursor goes to the top. Press j until the cursor is on the first greet(). Type dd: the line is cut. Type gg, then P: it is now the top line. Type :wq, [[Enter]], then python3 welcome.py, [[Enter]]. What does the last line of the error say? Why does Python not know greet yet? To put it back: nvim welcome.py, [[Enter]], gg, dd, then G, p, and :wq: the line lands at the bottom.
 

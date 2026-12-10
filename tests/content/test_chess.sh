@@ -461,7 +461,7 @@ t.close()
 PY
 )" "True True True True True True ''"
 
-case_ "the grammar: the cursor's row tinted, its name in the ink on it, a value its own; a key a tile; the footer on the last line, what does not fit left out"
+case_ "the grammar: the cursor's row tinted, its name in the ink on it, a value its own; a key a tile, three columns between two; the footer on the last line, what does not fit left out; a heading its sign muted, its name strong, the beads (U+FF00E) to a column in from the last; a level pips (U+FF00F lit, U+FF010 faint)"
 eq "$(py <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
@@ -476,11 +476,16 @@ words = "".join(s[0] for s in row)
 inks = {s[0].strip(): s[1] for s in row if s[0].strip()}
 own = inks["5 min"] == T.MUTED and inks["the rook"] == T.ON_SELECT and inks["b"] == T.ON_SELECT
 keys = U.keys_line(16, ("enter", "open"), ("tab", "next"))
-tile = keys[0] == ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", T.MUTED) and U.span_len(keys) <= 16 and U.span_len(U.keys_line(40, ("enter", "open"), ("tab", "next"))) == 24
+tile = keys[0] == ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", T.MUTED) and U.span_len(keys) <= 16 and U.span_len(U.keys_line(40, ("enter", "open"), ("tab", "next"))) == 25
 foot = U.footed(["a", "b", "c", "d", "e"], 5, keys)
 last = foot[-1] is keys and foot[:3] == ["a", "b", "c"] and foot[3] == "" and len(foot) == 5
-head = U.heading("the rook", 30, right="week 1")
-stack = U.span_len(head) == 30 and head[-1] == " " and head[-2] == ("week 1", T.MUTED)
+head = U.heading("BOOK", "the rook", 30, right="week 1")
+stack = U.span_len(head) == 30 and head[-1] == " " and head[-2] == ("week 1", T.MUTED) and head[0] == ("b", T.MUTED) \
+    and head[2] == ("the rook", T.STRONG) and head[4][1] == T.EDGE2 and set(head[4][0]) == {" ", "\U000ff00e"} and head[4][0][-1] == "\U000ff00e"
+bare = U.heading("BOOK", "the rook", 30)
+stack = stack and U.span_len(bare) == 30 and bare[-1] == " " and bare[-2][0][-1] == "\U000ff00e" and "\u2500" not in str(bare)
+m = U.meter(0.5, 16)
+stack = stack and m[1] == ("\U000ff00f" * 8, None) and m[2] == ("\U000ff010" * 8, T.FAINT)
 print(tinted, repr(words), own, tile, last, stack)
 PY
 )" "True ' b  the rook  5 min ' True True True True"

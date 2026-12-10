@@ -2,11 +2,11 @@
 # tests/session/test_dwl_anim.sh — dwl's motion (src/dwl/dwl.patch, config.h; docs/design-system.md §11,
 # S225.18, the owner, 8 Dec 2026: "only windows opening and closing (unroll and roll back). Every other animation
 # is removed: the workspace slide, the lock roll, the theme circle, menu and notice unrolls. Those all appear and
-# disappear at once. Nothing fades"): a window shown unrolls from its top edge (a popup between its rods), closed
-# or put away it rolls back up into it, on one curve, de 1 − (1 − p)³, stepped by the screen's own refreshes (the
+# disappear at once. Nothing fades"; S232, 10 Dec: one frame everywhere, the rods gone): an app's window shown
+# unrolls from its top edge (a popup is a menu: at once), closed or put away it rolls back up into it, on one curve, de 1 − (1 − p)³, stepped by the screen's own refreshes (the
 # k-th frame at p = k·r/D, a missed refresh skipped), every edge a whole pixel; only scene nodes moved and cut.
-# The rest — a workspace, a layout change, the lock, the saver, a theme switch, a menu, a notice, the login's
-# picture — at once; the code of those moves is gone, and dwl no longer links GLES.
+# The rest — a workspace, a layout change, the lock, the saver, a theme switch, a menu, a popup, a notice, the
+# login's picture — at once, dwl drawing nothing round a menu (no rods); the code of those moves is gone, and dwl no longer links GLES.
 . "$(dirname "$0")/../lib/harness.sh"
 
 P=$REPO/src/dwl/dwl.patch CH=$REPO/src/dwl/config.h
@@ -33,36 +33,36 @@ grep -q '^+			animframe(m, at, held);' "$P" && grep -q 'm->shown_ms + m->refresh
   && grep -q '^+	if (left)$' <(added animframe) && ! grep -q 'animtick\|animtimer' "$P" \
   && _ok || _no "animations not frame-driven"
 grep -qF 'c->animt0 = c->animlast = 0;' "$P" && _ok || _no "a move's clock set at its first frame"
-case_ "a new window unrolls only once it has drawn itself at its size (showclient from the commit that acks it): an app's window its own frame the edge (hairline and stair, tiled or floating: S222), its foot travelling down from closed (its two edges one on the other: the stairs' 12 px); a popup (a warm or float window) between its two rods; the picture uncovered, never scaled"
+case_ "a new window unrolls only once it has drawn itself at its size (showclient from the commit that acks it): an app's window its own frame the edge (hairline and stair, tiled or floating: S222), its foot travelling down from closed (its two edges one on the other: the stairs' 12 px); the picture uncovered, never scaled; a popup (a \"float\" window: a menu) shown at once (S225.18, S232)"
 grep -q '^+		showclient(c, 1);' "$P" && grep -q '^+	showclient(data, 0);' "$P" && _ok || _no "the unroll not tied to the acked first frame"
 s=$(added showclient)
-has "$s" 'animstart(c, AnimUnroll);   /* (a popup: it unrolls between its rods) */'
+has "$s" 'if (animate && VISIBLEON(c, c->mon) && !ispopup(c) && animok(c))' "a popup unrolls"
+[[ $(grep -c 'animstart(c, AnimUnroll)' <<<"$s") == 1 ]] && _ok || _no "showclient starts an unroll other than an app window's"
 has "$s" 'animstart(c, AnimUnroll);   /* (an app'"'"'s window: its frame the edge; its first step set'
-has "$(added rolledheight)" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * STAIR_N);' "closed: a window's two stairs (12), floating too (S222)"
-has "$(added drawnheight)" 'lo = rolledheight(ispopup(c), h);'
+has "$(added rolledheight)" 'return MIN(h, 2 * STAIR_N);' "closed: a window's two stairs (12), floating too (S222)"
+has "$(added drawnheight)" 'lo = rolledheight(h);'
 has "$(added drawnheight)" 'return lo + (int)lround((h - lo) * unrollopen(c));'
 has "$(added unrollopen)" 'return c->rollfrom + (1.0 - c->rollfrom) * de(c->animp);'
 f=$(added applyframe)
 has "$f" 'int w = c->geom.width, h = drawnheight(c), o = c->bw ? 1 : 0, j;'
 has "$f" 'framelayout(w, h, o, r);'
-has "$f" 'if (c->anim == AnimUnroll && ispopup(c))   /* (a popup is a scroll: its rods) */'
-has "$f" 'scrollrods(&c->rods, c->scene, 0, 0, w, c->geom.height, unrollopen(c), 1.0);'
+! grep -q 'AnimUnroll && ispopup\|ispopup(c) && popupanimok' "$P" && _ok || _no "a popup still unrolls"
 has "$f" 'wlr_scene_node_set_enabled(&c->scene_surface->node, 0);' "an empty cut: the picture off"
 grep -q '^+	applyframe(c);$' <(sed -n '/^ resize(Client \*c/,/^ }/p;/^+resize(/,/^+}/p' "$P"; grep -A2 'the scene: the window at its place' "$P") && _ok || _no "a relayout mid-move is followed"
-has "$(added popupanimok)" 'return animations && !locked && c && c->mon;'
+[[ -z $(added popupanimok) ]] && _ok || _no "popupanimok() is still in the patch (a popup is at once: S232)"
 
-case_ "closed or put away: a ghost of its last pictures rolls up into its top edge (de), from as far as it was open, in that share of anim_close_ms — the same buffers kept by the scene, cut each frame (partcut: their own part of the buffer, never scaled), its frame and stair laid out where it ends (a popup between its rods); the window itself gone at once"
+case_ "closed or put away: a ghost of its last pictures rolls up into its top edge (de), from as far as it was open, in that share of anim_close_ms — the same buffers kept by the scene, cut each frame (partcut: their own part of the buffer, never scaled), its frame and stair laid out where it ends; the window itself gone at once; a popup (a menu) gone at once, no ghost (S232)"
 g=$(added ghostscroll)
 has "$g" 'g->ms = anim_close_ms * g->from;'
-has "$g" 'g->popup = ispopup(c), g->w = c->geom.width, g->h = c->geom.height, g->o = c->bw ? 1 : 0;'
+has "$g" 'g->w = c->geom.width, g->h = c->geom.height, g->o = c->bw ? 1 : 0;'
+lacks "$(cat "$P")" 'g->popup' "a ghost told apart as a popup's"
 has "$g" 'wlr_scene_node_for_each_buffer(&c->scene_surface->node, ghostbuffer, g);'
 has "$g" 'g->stair[i] = wlr_scene_buffer_create(g->tree, c->stair[i]->buffer)'
 a=$(added ghostapply)
 has "$a" 'double open = g->from * (1.0 - de(t));'
-has "$a" 'int n = STAIR_N, lo = rolledheight(g->popup, g->h);'
+has "$a" 'int n = STAIR_N, lo = rolledheight(g->h);'
 has "$a" 'framelayout(g->w, hv, g->o, r);' "a closing window's frame the one it wore"
 has "$a" 'ghostcut(g, &(struct wlr_box){ g->o, g->o, g->w - 2 * g->o, MAX(hv - 2 * g->o, 0) });'
-has "$a" 'scrollrods(&g->rods, g->tree, 0, 0, g->w, g->h, open, 1.0);'
 p=$(added partcut)
 has "$p" 'wlr_fbox_transform(&t, &n, wlr_output_transform_invert(b->transform), 1, 1);'
 has "$p" 'wlr_scene_buffer_set_dest_size(b, v.width, v.height);'
@@ -70,12 +70,13 @@ has "$(added ghostbuffer)" 'wlr_scene_buffer_create(g->tree, b->buffer)'
 has "$(added ghostbuffer)" 'n->point_accepts_input = ghostinput;'
 u=$(cat "$P")   # (upstream functions: their lines in the hunks)
 has "$u" 'if (c->scene->node.enabled && !c->awaitmap && VISIBLEON(c, c->mon)'
+has "$u" '+			&& !ispopup(c) && animok(c))' "a popup rolls up (S232: a menu goes at once)"
 has "$u" 'ghostscroll(c, c->anim == AnimUnroll ? unrollopen(c) : 1.0);'
 has "$(added ghostfree)" 'g->of->rolling = NULL;'
 for gone in warm warmshow warmhide warmclient warmhook warmage warmcmd warmfifo iswarm warmanimok animrollfrom ghostopen animnow; do
   [[ -z $(added "$gone") ]] && _ok || _no "$gone() is still in the patch (S225.13: no warm windows)"
 done
-case_ "cheap (§11): the unroll and the roll-up only move and cut scene nodes and size the rods' rects — no buffer of their own, no shader; dwl linked without GLES (the circle and its shader gone)"
+case_ "cheap (§11): the unroll and the roll-up only move and cut scene nodes — no buffer of their own, no shader; dwl linked without GLES (the circle and its shader gone)"
 for fn in applyframe ghostapply ghostscroll; do
   lacks "$(added $fn)" 'wlr_renderer_begin_buffer_pass' "$fn composes a picture"
 done
@@ -108,31 +109,23 @@ v=$(sed -n '/^[ +]view(const Arg \*arg)$/,/^[ +]}$/p' "$P")
 lacks "$v" 'animstart' "a workspace move animates"
 has "$(cat "$P")" '/* the workspace shown at once (S225.18: no slide) */'
 has "$(cat "$P")" '/* a tiled window the layout moves or sizes is at its new place and size at once (S225.18) */'
-case_ "layer surfaces — menus, dialogs, notices, the saver, the level display: shown and gone at once (S225.18); a menu (config.h mounts: kawa-panel) framed as a scroll while shown, its rods gone with it"
+case_ "layer surfaces — menus, dialogs, notices, the saver, the level display: shown and gone at once (S225.18); S232 (10 Dec 2026, \"one frame everywhere\"): dwl hangs nothing round a menu or a popup — no mounts, no rods, no silk, no shade rows; a menu's frame is its own"
 for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//')"; do
-  grep -q '^static const Mount mounts\[\] = {' <<<"$c" && grep -Eq '^	\{ "kawa-panel" \},' <<<"$c" && _ok || _no "mounts"
+  ! grep -q 'Mount\|mounts\|SHADOW1\|SHADOW2' <<<"$c" && _ok || _no "config: mounts or the rods' shade inks left"
 done
-has "$(added ismount)" 'if (!strcmp(mounts[i].namespace, namespace))'
-has "$(added layermount)" 'scrollrods(&l->mount, l->scene->node.parent, box.x, box.y, box.width - 1, box.height - 2, 1.0, 1.0);'
-has "$(cat "$P")" 'rodsend(&l->mount);               /* (gone at once, its frame with it) */'
-case_ "a scroll's two rods and silk edges lead every unroll and roll-up at full strength from the first frame to the last (no fade, S162), gone with it"
-! grep -q 'smooth(.*/ 0\.22)' "$P" && _ok || _no "a fade term (/ 0.22) is back"
-has "$(added scrollrods)" 'rodbar(d, parent, 11, 0, x, foot, w, -1, room, a);'
-has "$(added rodsend)" 'wlr_scene_node_destroy(&d->rod[i]->node);'
-case_ "x02: the silk runs between the rods, never over the top rod's ends (border-check --rods: the top rod's lacquer 779..1140 against the bottom one's 777..1142, its knob 6 px against 4)"
-has "$(added scrollrods)" 'rodpart(d, parent, 22, 1, y + ROD_T, x - 2, foot - y - ROD_T, 2, silk, a);'
-has "$(added scrollrods)" 'rodpart(d, parent, 23, 1, y + ROD_T, x + w, foot - y - ROD_T, 2, silk, a);'
-case_ "x02: a scroll's open height runs from its rods closed (2 x ROD_T) to whole, the cut and the rods on one count — no stall at the end of a roll-up (a 268 px menu: the rods lay closed and still for its last 50 ms of 140, recorded 24 Nov), no shade row without paper under it (closed, the lower rod's shade lay on the upper rod)"
-has "$(added scrollrods)" 'int lo = MIN(h, 2 * ROD_T), hv = lo + (int)lround((h - lo) * f), foot = y + MAX(hv - ROD_T, ROD_T),'
-has "$(added scrollrods)" 'room = foot - y - ROD_T;'
-has "$(sed -n '/^+rolledheight(/,/^+}/p' "$P")" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * STAIR_N);'
-has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, room > 1 ? len : 0, bordercolor[1], a);'
-has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 9, vert, from, side > 0 ? at + ROD_T + 1 : at - 2, room > 3 ? len : 0, bordercolor[2], a);'
-case_ "the rod's shadow on the paper is every frame's (§4: dwl.colors' shadow1 then shadow2), never the ink thinned (B4 G2-01: a grey-green smudge on light paper)"
-! sed -n '/^+rodbar(/,/^+}/p' "$P" | grep -q 'washink, a \*' && _ok || _no "a rod's shadow row is the ink thinned"
+for gone in ismount layermount scrollrods rodbar rodpart rodshade rodsend popupanimok; do
+  [[ -z $(added "$gone") ]] && _ok || _no "$gone() is still in the patch (S232: no rods)"
+done
+! grep -q '^+.*\(Rods\|ROD_T\|lacquer\|washink\|l->mount\|c->rods\|g->rods\)' "$P" && _ok || _no "a name of the rods is left in the patch"
+grep -q '^static float \(border\|focus\|urgent\)color\[4\] *= PCOLOR(' "$CH" && [[ $(grep -c '^static float \(border\|focus\|urgent\)color\[4\]' "$CH") == 3 ]] \
+  && _ok || _no "config.h: a frame's colour is more than its hairline"
+has "$(sed -n '/^+client_set_border_color(/,/^+}/p;/^ client_set_border_color(/,/^ }/p' "$P")" 'wlr_scene_rect_set_color(c->border[i], color);' "the hairline alone"
+for t in dark light; do
+  eq "$(grep -v '^#' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" | cut -d' ' -f1 | tr '\n' ' ')" "focus border urgent stair " "$t: dwl.colors holds only what dwl reads"
+done
 case_ "a ghost never takes the pointer, is freed with its monitor and at exit, and stays above the window that takes the focus after it"
 grep -q '^+		if (g->mon == m)$' "$P" && grep -A1 '^+	wl_list_for_each_safe(g, gtmp, &ghosts, link)$' "$P" | grep -q 'ghostfree(g);' \
-  && grep -q 'rodsend(&g->rods);' <(added ghostfree) && _ok || _no "ghost lifecycle"
+  && grep -q 'wlr_scene_node_destroy(&g->tree->node);' <(added ghostfree) && _ok || _no "ghost lifecycle"
 grep -q '^+		wl_list_for_each_reverse(g, &ghosts, link)' "$P" && _ok || _no "a focused neighbour is raised over the ghost"
 case_ "tearing (async) flips only while FreeSync is on for the screen (vrr 1)"
 grep -q '^+	if (m->vrr == 1 && (c = focustop(m)) && c->isfullscreen && client_surface(c)$' "$P" && _ok || _no "async flips without FreeSync"
@@ -196,9 +189,9 @@ w=$(sed -n '/^+washreply(/,/^+}/p' "$P")
 has "$w" 'strncmp(path, run, n) || path[n] != '"'"'/'"'"' || strstr(path, "/../")' "the answer only into the runtime folder"
 has "$w" 'O_WRONLY | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW' "never blocking on a fifo no one reads"
 has "$w" 'S_ISFIFO(st.st_mode) && st.st_uid == getuid()' "a fifo of this user's"
-has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" 'if (!strcmp(key, "ink")) {' "the rods' ink from dwl.colors"
+lacks "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" '"ink"' "the rods' ink still read from dwl.colors (S232)"
+lacks "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" '"lacquer"' "the rods' lacquer still read from dwl.colors (S232)"
 for t in dark light; do lacks "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" 'kanagu' "$t: brass in dwl.colors (no window wears it: S222)"; done
-for t in dark light; do grep -q '^ink [0-9a-f]\{6\}ff$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: no ink in dwl.colors"; done
 case_ "a window's hairline is opaque in both themes: seen through, it took the wallpaper's tone under it and no two windows' borders were alike (S114.7, measured: 128 117 95 over one part of the wallpaper, 153 141 120 over another)"
 for t in dark light; do grep -q '^border [0-9a-f]\{6\}ff$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: the border is seen through: $(grep '^border' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")"; done
 case_ "an unfocused window's border is the bar's: the thin rules' ink (v9-spec 2, FINAL-dark-desktop.png: 60281e, b07864; B4 G1-03: the windows' was the panels' hairline, 80735b and 343a35)"

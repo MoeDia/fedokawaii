@@ -610,9 +610,13 @@ def w_icon(name):
     return icons_()[name]
 
 
+PIP_ON, PIP_OFF, POINTER, CARET = "\U000ff00f", "\U000ff010", "\U000ff011", "\U000ff012"
+
+
 def meter_letters():
+    """A level's pips (§4 Meter, two a cell) and the old segments, so a segment left anywhere is counted too."""
     ic = icons_()
-    return {ic[k] for k in ic if k == "READ" or k == "READ_OFF" or (k.startswith("READ_") and k[5:].isdigit())}
+    return {PIP_ON, PIP_OFF} | {ic[k] for k in ic if k == "READ" or k == "READ_OFF" or (k.startswith("READ_") and k[5:].isdigit())}
 
 
 def cellstr(s, y):
@@ -653,13 +657,14 @@ def check_screen(s, cols):
 
 
 def one_accent(s, where):
-    """The accent only on focus and selection: the cursor's edge on its tint, or the search line's chevron while you type
-    there; never both; the brass of a meter (34, 35) nowhere."""
+    """The accent only on focus and selection: the cursor's pointer on its band, or the search line's chevron and its
+    caret while you type there; never both; the brass of a meter (34, 35) nowhere."""
     loud = sorted((y, x) for y in range(s.rows) for x in range(s.cols)
                   if s.cells[y][x][1] in (16, 20, 34, 35) and (s.cells[y][x][0] or " ") != " ")
     edge = [(y, x) for y, x in loud if s.cells[y][x][1] == 16 and s.cells[y][x][2] == 24 and x == 0]
     chevron = [(y, x) for y, x in loud if (y, x) == (0, 2) and s.cells[y][x][1] == 20]
-    eq(loud, sorted(edge + chevron), f"{where}: the accent only on the cursor's edge or the focused line's chevron")
+    caret = [(y, x) for y, x in loud if y == 0 and s.cells[y][x][0] == CARET and s.cells[y][x][1] == 16 and chevron]
+    eq(loud, sorted(edge + chevron + caret), f"{where}: the accent only on the cursor's pointer or the focused line's chevron and caret")
     assert len(edge) + len(chevron) <= 1, f"{where}: two accents at once: {loud}"
 
 
@@ -673,13 +678,12 @@ def layout():
     w.settle(0.3)
     s = w.screen
     eq(s.line(0)[2], w_icon("CHEVRON_RIGHT"), "the chevron at the rows' icon column")
-    eq(cellstr(s, 0)[6:18], "what to find", "the ghost a column in from the names' column")
+    eq(cellstr(s, 0)[3:].strip(), "", "no ghost words, no caret while the list has the keyboard (§7 Field)")
     eq(s.cells[0][2][1], 21, "the chevron muted while the list has the keyboard")
-    eq(s.cells[0][6][1], 22, "the ghost faint")
     eq(s.line(1).strip(), "", "a row of paper under the line")
     y = row_of(w, "Tears of Steel")
     eq(y, 2, "the newest first, on the list's first line")
-    eq(s.cells[y][0][:2], (w_icon("BAND_EDGE"), 16), "the cursor's edge, the accent, on the first row")
+    eq(s.cells[y][0][:3], (POINTER, 16, 24), "the one pointer (U+FF011), the accent, in the band's first cell, on the first row")
     one_accent(s, "the downloads")
     for name in ("Tears of Steel", "debian-13.1.0", "Nosferatu", "fedora-45"):
         r = row_of(w, name)
@@ -696,15 +700,15 @@ def layout():
         assert "/s" not in s.line(row_of(w, name)), f"{name}: a speed only while bytes come"
     eq(end_of(s, row_of(w, "The General"), "the disk is full"), 99, "a failure says what stopped it, in the values' place")
     eq(end_of(s, row_of(w, "全十五編"), "kB/s"), 99, "a kanji name: the row still ends where the others do")
-    # the meter: ten segments, those done solid, one part-way, the rest hollow; none while nothing is known
+    # the meter: a level, ten cells of pips (two a cell), those done lit, the rest faint; none while nothing is known
     meter = [c for c in s.line(dl) if c in meter_letters()]
-    eq(len(meter), 10, f"ten segments: {s.line(dl)!r}")
-    assert meter[:4] == [w_icon("READ")] * 4 and meter[4] not in (w_icon("READ"), w_icon("READ_OFF")) and meter[5:] == [w_icon("READ_OFF")] * 5, meter
-    x = cellstr(s, dl).index(w_icon("READ"))
+    eq(len(meter), 10, f"ten cells of pips: {s.line(dl)!r}")
+    eq(meter, [PIP_ON] * 4 + [PIP_OFF] * 6, "48 %: four cells lit, six not (no segment part-way)")
+    x = cellstr(s, dl).index(PIP_ON)
     eq(x, 68, "the meter's column: ten cells, two before the state's")
-    eq({s.cells[dl][x][1], s.cells[dl][x + 9][1]}, {23, 19}, "done in strong, to come in edge2")
-    eq(s.cells[row_of(w, "Nosferatu")][x][1], 22, "a paused one's in faint")
-    eq(s.cells[row_of(w, "fedora-45")][x][1], 21, "a finished one's in muted")
+    eq((s.cells[dl][x][1], s.cells[dl][x + 9][1]), (None, 22), "lit in the words' ink, to come faint")
+    eq(s.cells[row_of(w, "Nosferatu")][x][1], 21, "a paused one's lit muted")
+    eq(s.cells[row_of(w, "fedora-45")][x][1], None, "a finished one's lit whole, the words' ink")
     assert not any(c in meter_letters() for c in s.line(row_of(w, "Sintel"))), "nothing known yet: no meter at all"
     # the keys' line: tiles, what the row under the cursor takes first
     foot = last(w)
@@ -756,15 +760,14 @@ def search():
     s = w.screen
     w.keys("/")
     assert any("--busy" in c for c in calls("kawa-prowlarr")), "Prowlarr woken as the line takes the keyboard"
-    assert 25 in s.modes, "a caret on the line"
-    eq(s.shape, 6, "the caret a thin bar before the ghost's first letter, never foot's block over it (design-system)")
-    eq((s.y, s.x), (0, 5), "the caret on the names' column, the ghost a column in (B4 G2-14)")
+    assert 25 not in s.modes, "foot's own cursor hidden: the screen draws its caret (§7 Field)"
+    eq(s.cells[0][5][:2], (CARET, 16), "the one caret (U+FF012, the accent) on the names' column, no ghost words")
     eq(s.cells[0][2][1], 20, "the chevron in the accent: the keyboard is here")
     assert not any(s.cells[y][0][2] == 24 for y in range(s.rows)), "no cursor's band while you type"
     one_accent(s, "the line")
     for c in "debian":
         w.keys(c)
-    eq(cellstr(s, 0)[5:11], "debian", "typed at the names' column")
+    eq(cellstr(s, 0)[5:12], "debian" + CARET, "typed at the names' column, the caret after it")
     w.keys("\r")
     w.has("debian-13.1.0-amd64-netinst.iso", 5)
     assert not s.find("Nosferatu"), "the results in the list's place\n" + s.dump()
@@ -790,7 +793,7 @@ def search():
     eq(asked("add")[-1]["kind"], "url", "no hash: its link")
     w.keys("\x1b")
     w.has("Nosferatu", 3)
-    assert not s.find("woody") and s.find("what to find"), "Esc: the downloads, the line empty\n" + s.dump()
+    assert not s.find("woody") and cellstr(s, 0)[3:].strip() == "", "Esc: the downloads, the line empty\n" + s.dump()
     w.keys("/", *"debian", "\r")
     w.has("7 found", 1)                            # (the same search again: from memory, at once)
     eq(w.close(), 0, "ends clean")
@@ -828,7 +831,7 @@ def first_view():
     w = window()
     w.has("nothing yet", 5)
     w.settle(0.3)
-    assert 25 in w.screen.modes, "the caret on the line"
+    eq(w.screen.cells[0][5][:2], (CARET, 16), "the caret on the line")
     eq(w.screen.cells[0][2][1], 20, "the line has the keyboard")
     eq(w.close(), 0, "ends clean")
 
@@ -873,7 +876,7 @@ def offer_other_key():
     w = window()
     w.has("From The Clipboard", 5)
     w.keys("/")
-    assert not w.screen.find("From The Clipboard") and 25 in w.screen.modes, "/: left, and on to the line\n" + w.screen.dump()
+    assert not w.screen.find("From The Clipboard") and w.screen.cells[0][5][0] == CARET, "/: left, and on to the line\n" + w.screen.dump()
     eq(w.close(), 0, "ends clean")
     for text in ("magnet:?xt=urn:btih:" + "b" * 40 + "&dn=already", "https://example.org/a.torrent", "0123456789abcdef0123456789abcdef01234567"):
         clip(text)
@@ -1157,7 +1160,7 @@ def frame():
         for c, *_ in w.screen.cells[y]:
             if c and ord(c[0]) >= 0xf0000:
                 n = names.get(c, "")
-                out.append("▌" if n == "BAND_EDGE" else ">" if n == "CHEVRON_RIGHT" else "■" if n == "READ" else "□" if n == "READ_OFF"
+                out.append("▶" if c == POINTER else "█" if c == CARET else "●" if c == PIP_ON else "·" if c == PIP_OFF else "▌" if n == "BAND_EDGE" else ">" if n == "CHEVRON_RIGHT" else "■" if n == "READ" else "□" if n == "READ_OFF"
                            else "▣" if n.startswith("READ_") else "⇣" if n == "DOWNLOAD" else "⧗" if n == "HOURGLASS"
                            else "✓" if n == "CHECK" else "✘" if n == "CROSS" else "‖" if n == "PAUSE" else "U" if n == "MAGNET"
                            else "♣" if n == "SPROUT" else "[" if c == "\U000ff001" else "]" if c == "\U000ff002"

@@ -6,10 +6,11 @@
 -- the window, searches that ignore case. What is typed is saved as it is typed: there is no save key.
 --
 --   the column   on the left, every note of ~/notes (notes.md first, then the others by name), numbered;
---                the open one on the band with the pointer; "+ new" at its foot. Tab and Shift+Tab turn
+--                the open one on the band with the pointer (U+FF011); "+ new" at its foot. Tab and Shift+Tab turn
 --                to the next and the one before, a click opens one, Ctrl+N (or a click on "+ new")
 --                asks for a name and starts it
---   the page     the note, plain text, wrapped at words; its name over it, an accent rule under the name
+--   the page     the note, plain text, wrapped at words; its name over it as a heading (§7: the sign muted, the
+--                name strong, the beads in edge2 to the last column), as the column's word over the column
 --   the foot     "saved", quiet, at the right
 -- The inks are the theme's, read from ~/.config/fedokawaii/current/colors.sh, and again whenever the
 -- theme switches.
@@ -44,7 +45,7 @@ local function col_w() return vim.o.columns >= COLUMN + 24 and COLUMN or 0 end
 
 local function colours()
   -- the theme's inks (colors.sh, tools/build-themes.py): the current one's, or the dark one's
-  local c = { GROUND = false, EDGE2 = false, FAINT = false, MUTED = false, TEXT = false, ACCENT = false, ACCENT_TEXT = false }
+  local c = { GROUND = false, EDGE2 = false, FAINT = false, MUTED = false, TEXT = false, STRONG = false, ACCENT = false }
   local f = io.open(vim.fn.expand("~/.config/fedokawaii/current/colors.sh"))
     or io.open(vim.fn.expand("~/.config/fedokawaii/themes/dark/colors.sh"))
   if f then
@@ -58,13 +59,15 @@ local function colours()
     if not v then error("notes: the theme has no C_" .. k .. " (~/.config/fedokawaii/current/colors.sh)") end
   end
   local g = "#" .. c.GROUND
-  local band = g                           -- the selected row's band: the menus' own (panel.conf)
+  local band, on_band = g, "#" .. c.TEXT   -- the selected row's band and its words: the menus' own (panel.conf)
   local pf = io.open(vim.fn.expand("~/.config/fedokawaii/current/panel.conf"))
     or io.open(vim.fn.expand("~/.config/fedokawaii/themes/dark/panel.conf"))
   if pf then
     for line in pf:lines() do
       local v = line:match("^band=(%x%x%x%x%x%x)$")
       if v then band = "#" .. v end
+      v = line:match("^text_on_select=(%x%x%x%x%x%x)$")
+      if v then on_band = "#" .. v end
     end
     pf:close()
   end
@@ -74,12 +77,12 @@ local function colours()
   hl(0, "KawaSlot", { fg = "#" .. c.TEXT, bg = g })
   hl(0, "KawaBand", { bg = band })
   hl(0, "KawaBandNo", { fg = "#" .. c.FAINT, bg = band })
-  hl(0, "KawaBandName", { fg = "#" .. c.ACCENT_TEXT, bg = band })
+  hl(0, "KawaBandName", { fg = on_band, bg = band })
   hl(0, "KawaBandPointer", { fg = "#" .. c.ACCENT, bg = band })
   hl(0, "KawaDivide", { fg = "#" .. c.EDGE2, bg = g })
-  hl(0, "KawaColumnHead", { fg = "#" .. c.FAINT, bg = g, underline = true, sp = "#" .. c.EDGE2 })
-  hl(0, "KawaHead", { fg = "#" .. c.ACCENT_TEXT, bg = g, underline = true, sp = "#" .. c.ACCENT })
-  hl(0, "KawaHeadFill", { bg = g, underline = true, sp = "#" .. c.ACCENT })
+  hl(0, "KawaHeadSign", { fg = "#" .. c.MUTED, bg = g })    -- a heading (§7): its sign muted, its word strong, its beads edge2
+  hl(0, "KawaHeadWord", { fg = "#" .. c.STRONG, bg = g })
+  hl(0, "KawaBead", { fg = "#" .. c.EDGE2, bg = g })
   hl(0, "KawaFaint", { fg = "#" .. c.FAINT, bg = g })
   for _, name in ipairs({ "TabLine", "TabLineFill", "TabLineSel", "NormalFloat", "StatusLine", "StatusLineNC",
                           "FoldColumn", "WinBar", "WinBarNC" }) do
@@ -133,6 +136,31 @@ local function fit(name, w)
   return word and #word >= 3 and word or cut
 end
 
+-- the desktop's signs (icons.sh, tools/build-icons.py), and the beads of a heading's rule (Sumi Icons Term U+FF00E,
+-- one every other column, the last on the rule's last column: screen.sh screen_rule)
+local function sign(name)
+  local f = io.open(vim.fn.expand("~/.config/fedokawaii/icons.sh"))
+  if not f then error("notes: no ~/.config/fedokawaii/icons.sh") end
+  local s = f:read("a"); f:close()
+  local esc = s:match("\nICON_" .. name .. "=%$'([\\x%x]+)'")
+  if not esc then error("notes: icons.sh has no ICON_" .. name) end
+  return (esc:gsub("\\x(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
+end
+local SIGN_LIST, SIGN_PAGE = sign("NOTE"), sign("PEN")
+local POINTER, BEAD = "\xf3\xbf\x80\x91", "\xf3\xbf\x80\x8e"   -- U+FF011 the one pointer, U+FF00E a bead
+local function beads(n)
+  local t = {}
+  for i = n - 1, 0, -1 do t[#t + 1] = (i % 2 == 0) and BEAD or " " end
+  return table.concat(t)
+end
+-- a heading as a tabline piece: the sign at column 0 of W, two columns, the word, a space, the beads to W's last column
+local function heading(sg, word, w)
+  word = fit(word, math.max(w - 5, 1))
+  local n = w - 3 - vim.fn.strdisplaywidth(word) - 1
+  return "%#KawaHeadSign#" .. sg .. "%#KawaGround#  %#KawaHeadWord#" .. word:gsub("%%", "%%%%")
+    .. (n >= 1 and ("%#KawaGround# %#KawaBead#" .. beads(n)) or "")
+end
+
 -- the column: a float over the editor's first COLUMN columns, the page's margin that much further right.
 -- A blank row, the slots, a blank row, "+ new" on the window's last; more notes than rows: the open one
 -- kept in sight
@@ -168,14 +196,14 @@ local function column_rows()
     local n = list[i]
     if not n then row({})
     elseif i == at then
-      row({ { " ", "KawaGround" }, { "▸", "KawaBandPointer" }, { " ", "KawaBand" }, { ("%02d"):format(i), "KawaBandNo" },
+      row({ { POINTER, "KawaBandPointer" }, { " ", "KawaBand" }, { ("%02d"):format(i), "KawaBandNo" },
         { " ", "KawaBand" }, { fit(n.name, w - 8), "KawaBandName" }, band = true })
     else
-      row({ { "   ", "KawaGround" }, { ("%02d"):format(i), "KawaSlotNo" }, { " ", "KawaGround" }, { fit(n.name, w - 8), "KawaSlot" } })
+      row({ { "  ", "KawaGround" }, { ("%02d"):format(i), "KawaSlotNo" }, { " ", "KawaGround" }, { fit(n.name, w - 8), "KawaSlot" } })
     end
   end
   row({})
-  row({ { "   +  new", "KawaSlotNo" } })
+  row({ { "  +  new", "KawaSlotNo" } })
   vim.api.nvim_buf_set_lines(column.buf, 0, -1, false, lines)
   vim.api.nvim_buf_clear_namespace(column.buf, colns, 0, -1)
   for _, m in ipairs(marks) do
@@ -189,7 +217,7 @@ local function column_rows()
 end
 
 -- the page: plain text, no numbers, signs, folds or spell marks, no markdown highlighting (what was typed
--- is what shows); the words four columns in, past the column; its name in the top row over an accent rule
+-- is what shows); the words four columns in, past the column; its name in the top row, a heading
 local function page()
   local b = vim.api.nvim_get_current_buf()
   if vim.bo[b].buftype ~= "" then return end
@@ -206,9 +234,12 @@ local function page()
   vim.opt_local.fillchars:append({ eob = " " })
   vim.opt_local.statuscolumn = "%#KawaGround#" .. string.rep(" ", col_w() + 4)
   local name = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t:r")
-  local over = col_w() > 0 and ("%#KawaGround#  %#KawaColumnHead#notes" .. string.rep(" ", COLUMN - 9) .. "%#KawaGround#  ") or ""
+  -- (over the column: its sign over the numbers, "notes" over the names, the beads to the band's last column but one;
+  -- over the page: its sign three columns before the words, the name over them, the beads to the window's last column)
+  local cw = col_w()
+  local over = cw > 0 and ("%#KawaGround#  " .. heading(SIGN_LIST, "notes", cw - 4) .. "%#KawaGround#  ") or ""
   vim.o.showtabline = 2
-  vim.o.tabline = over .. "%#KawaGround#    %#KawaHead#" .. name:gsub("%%", "%%%%") .. "%#KawaHeadFill#%="
+  vim.o.tabline = over .. "%#KawaGround# " .. heading(SIGN_PAGE, name, vim.o.columns - cw - 1) .. "%#KawaGround#%="
   vim.opt_local.winbar = "%#KawaGround# "
   column_rows()
   foot_row()

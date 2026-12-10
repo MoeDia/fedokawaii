@@ -27,6 +27,14 @@ vim.o.ruler = false
 vim.o.list = true
 -- A completion menu of ten rows at most.
 vim.o.pumheight = 10
+-- Every float's frame and the completion menu's: the desktop's pop-up frame drawn in cells (S232 canon 1, frame A:
+-- Sumi Icons Term U+FF003..FF00A, square corners), clockwise from the top left (:help 'winborder', 'pumborder', nvim
+-- 0.12.6, read 10 Dec 2026: "comma-separated list of exactly 8 characters"). Its ink: kawa's FloatBorder (`rule`, no
+-- keys) and PmenuBorder / SnacksPickerBorder (the accent: they hold the keys). Eight characters and no more: the
+-- stair's cells beside each corner (U+FF017..FF01A) cannot be set — the top's and the bottom's cell is one, repeated.
+local FRAME = "\u{FF003},\u{FF004},\u{FF005},\u{FF007},\u{FF00A},\u{FF009},\u{FF008},\u{FF006}"
+vim.o.winborder = FRAME
+vim.o.pumborder = FRAME
 -- A long line that does wrap breaks at a word.
 vim.o.linebreak = true
 -- :grep uses ripgrep; its results go to the quickfix list.

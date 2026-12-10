@@ -54,7 +54,7 @@ rc 0 kawa-notes --help; has "$(kawa-notes --help)" "Super+N"
 if [[ -z $REAL_NVIM ]]; then
   skip "no neovim here: notes.lua not run"
 else
-  setup; rm -f "$STUBS/nvim"; config .config/fedokawaii/notes.lua; config .config/nvim/lua/config/clipboard.lua
+  setup; rm -f "$STUBS/nvim"; config .config/fedokawaii/notes.lua .config/fedokawaii/icons.sh; config .config/nvim/lua/config/clipboard.lua
   stub nvim "exec '$REAL_NVIM' --clean \"\$@\""     # (the page alone, without the editor's config)
   ours() { local p; for p in $(pgrep -f "$TMP" 2>/dev/null); do kill -KILL "$p" 2>/dev/null; done; }
   trap ours EXIT
@@ -93,6 +93,7 @@ end
 local function disk(f) local h = io.open(f); local s = h:read("a"); h:close(); return (s:gsub("\n", "|")) end
 local function run()
   out("list: " .. rows())
+  out("tabline: " .. vim.o.tabline)
   local f, last = foot()
   out("foot: " .. f .. " " .. tostring(last))
   out("first: " .. name() .. " mode " .. vim.fn.mode())
@@ -124,9 +125,13 @@ STEPSLUA
     KAWA_NOTES_DIR=$HOME/notes timeout 20 nvim --headless -n -i NONE -u ~/.config/fedokawaii/notes.lua -c "luafile $TMP/steps.lua" -- "$N" 2>&1
   }
   out=$(steps)
-  case_ "the column: notes.md first, then the other .md files by name (no .txt), numbered, the open one marked ▸, + new at its foot; a long name cut at a word, never an ellipsis"
-  has "$out" "list:  ▸ 01 notes|   02 a-very|   03 ideas|   04 shopping|   +  new"
+  case_ "the column: notes.md first, then the other .md files by name (no .txt), numbered, the open one marked by the one pointer (U+FF011) in the first cell, + new at its foot; a long name cut at a word, never an ellipsis"
+  has "$out" "list: 󿀑 01 notes|  02 a-very|  03 ideas|  04 shopping|  +  new"
   lacks "$out" "…"; lacks "$out" "list"$'.txt'
+  case_ "the headings (§7): over the column its sign muted, \"notes\" strong, the beads (U+FF00E) edge2; over the page its sign, the note's name, the beads to the last column; no underline anywhere"
+  has "$out" "tabline: %#KawaGround#  %#KawaHeadSign#"; has "$out" "%#KawaHeadWord#notes%#KawaGround# %#KawaBead#"
+  has "$out" "%#KawaGround# %#KawaHeadSign#$(sed -n "s/^ICON_PEN=\$'\(.*\)'$/\1/p" "$REPO/configs/home/.config/fedokawaii/icons.sh" | xargs -0 printf '%b')%#KawaGround#  %#KawaHeadWord#notes%#KawaGround# %#KawaBead#"
+  lacks "$(cat "$HOME/.config/fedokawaii/notes.lua")" "underline"
   case_ "the page opens on notes.md, typing; \"saved\" quiet at the foot, on the window's last row"
   has "$out" "first: notes.md mode i"; has "$out" "foot: saved true"
   case_ "what is typed is in the file at once, with no save key"
@@ -137,7 +142,7 @@ STEPSLUA
   case_ "a note left by Tab keeps what was typed in it"
   has "$out" "left typed: a clock clock|"
   case_ "Ctrl+N asks a name: NAME.md made in the folder (no folder in the name, no second .md), opened typing, in the column in its place; no name, or a hidden one: nothing; a name that is there opens that one"
-  has "$out" "new: trips2027.md    01 notes|   02 a-very|   03 ideas|   04 shopping| ▸ 05 trips2027|   +  new | pack the tent|"
+  has "$out" "new: trips2027.md   01 notes|  02 a-very|  03 ideas|  04 shopping|󿀑 05 trips2027|  +  new | pack the tent|"
   has "$out" "no name: trips2027.md 5"; has "$out" "same name: ideas.md 5"
   case_ "a click in the column opens a note (a slot), on the air nothing, on + new asks a name"
   has "$out" "click slot 2: a-very-long-name-of-a-note.md"; has "$out" "click slot 1: notes.md"

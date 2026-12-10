@@ -26,7 +26,7 @@ ln -s "/usr/share/icons/Sumi-$mood" "$W/home/.local/share/icons/default"
 
 cp "$art"/lock-* "$W/art/"
 # (the stylesheet kawa-lock gives it: the theme's, with the two pictures it names beside it)
-cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$W/"
+cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$W/"
 
 make -s -C "$repo/src/kawa-lockmod" O="$W/mod" CFLAGS="-O2 -pipe"
 cat >"$W/mod/pam.c" <<'PAM_EOF'

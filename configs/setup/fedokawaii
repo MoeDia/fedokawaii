@@ -761,7 +761,7 @@ pause() {   # pause RC [ACTION] — the outcome as a row (its glyph: done, or ne
 job_head() {
   local w n=$1
   on_console && return 0
-  w=$(screen_width) || return 0
+  w=$(screen_width) || return 0; w=$((w - 2))   # (set in by two columns, as every line of a job: screen_width is fzf's)
   case $1 in remind) n=reminders ;; keys) n=keybindings ;; file) n="a file, back" ;; esac
   printf '\n  %s\n\n' "$(screen_heading "$(icon_of "$1")" "$n" "$w")"
 }
@@ -888,7 +888,7 @@ snapshots() {   # the snapshots of / — read from the disk by kawa-snap, as roo
   [[ $fs == btrfs ]] || { echo "  no snapshots here: / is ${fs:-of an unknown kind}, and snapshots need Btrfs" >&2; return 1; }
   l=$(root kawa-snap list) || return 1
   [[ -n $l ]] || { echo "  no snapshots yet"; return 0; }
-  declare -F screen_row >/dev/null && w=$(screen_width 2>/dev/null) || w=0
+  declare -F screen_row >/dev/null && w=$(screen_width 2>/dev/null) && w=$((w - 2)) || w=0   # (two columns in: a job's)
   # fit TEXT N — TEXT in N letters at most, cut at a word's end (never mid-word, never an "…")
   fit() {
     local t=$1
@@ -931,7 +931,7 @@ snapshots() {   # the snapshots of / — read from the disk by kawa-snap, as roo
 time_rows() {
   local i t day today yday year w=0
   today=$(date +%F) yday=$(date -d yesterday +%F) year=$(date +%Y)
-  declare -F screen_row >/dev/null && w=$(screen_width 2>/dev/null) || w=0
+  declare -F screen_row >/dev/null && w=$(screen_width 2>/dev/null) && w=$((w - 2)) || w=0   # (two columns in: a job's)
   for i in "${!nums[@]}"; do
     t=${when[i]#* }
     # (a backup lives a year: one of last year's says its year)

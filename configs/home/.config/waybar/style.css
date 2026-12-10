@@ -7,8 +7,8 @@
      left     the three workspaces, 10 × 10 boxes on x 21, 37 and 53 (where a terminal's text starts): the one
               you are on filled in the accent, the others a 2 px outline (one that holds windows: a 2 × 2 dot)
      middle   the clock to the second, 6 px, AM/PM in the accent: its ink centred on the screen's middle
-              (x 923 to 996), never moving; the date ends 16 px before it, the sky's sign (in the accent)
-              starts 16 px after it, 6 px, the degrees — the date and the degrees in faint
+              (x 923 to 996), never moving; the date ends 24 px before it, the sky's sign (in the accent)
+              starts 24 px after it, 6 px, the degrees — the date and the degrees in faint, no separator
      right    only the arrow (10 × 6, the accent), x 1889 to 1898, the left's mirror: quick settings. What
               runs shows before it only while it runs; sound, memory and the keyboard's layout for two
               seconds when they change (memory also while it is high) — they live in quick settings
@@ -76,9 +76,10 @@ label {
 
 /* ── the middle: the clock's ink on the screen's middle. The date's cell and the sky's stand either side
    of it, the sky's 2 px narrower — the clock's last letter ends in 2 px of air that are no ink —, the
-   date set to its right end and the sky to its left: 16 px from ink to ink both ways ─────────────── */
+   date set to its right end and the sky to its left: 24 px from ink to ink both ways (S234.8: a little more room
+   than the 16 between what runs, the same both sides, no separator) ───────────────────────────────── */
 #custom-date { min-width: 72px; color: @muted; }
-#custom-time { padding-left: 14px; padding-right: 14px; }
+#custom-time { padding-left: 22px; padding-right: 22px; }
 #custom-weather { min-width: 70px; color: @muted; }
 
 /* ── what runs, and what just changed: 16 px from its ink to the next's, the last 16 px before the arrow.
@@ -89,9 +90,11 @@ label {
 #custom-kb, #custom-mem, #custom-volume { padding-right: 14px; }
 #custom-mode, #custom-drives, #custom-downloads.bare { padding-right: 16px; }
 
-/* the keyboard layout: muted, small letters (Caps Lock off); ink, capitals (on) — words, so 7 : 1 (S206.3b) */
-#custom-kb { color: @muted; }
-#custom-kb.caps { color: @text; }
+/* the keyboard layout: muted, small letters (Caps Lock off); ink, capitals (on) — words, so 7 : 1 (S206.3b).
+   The small letters are rows 2 to 4 of the grid (y 20 to 25): lifted 2 px, their ink is y 18 to 23, its middle the
+   capitals' and the clock's (y 20.5) in both states (S234.8) */
+#custom-kb { color: @muted; padding-top: 6px; padding-bottom: 8px; }
+#custom-kb.caps { color: @text; padding-top: 8px; padding-bottom: 6px; }
 
 /* ── what reacts: the accent ────────────────────────────────────────────────────────── */
 #custom-menu { color: @accent; margin-right: 13px; }   /* (its end on x 1898: the first box's mirror) */
@@ -102,22 +105,23 @@ label {
 .active, #custom-menu:hover, #custom-date:hover, #custom-time:hover, #custom-weather:hover,
 #custom-mem:hover, #custom-volume:hover, #custom-kb:hover, .tag:hover { color: @accent-text; }
 
-/* ── a tooltip: a panel one row high (design-system §4) — the solid surface in the frame of
-   everything that floats (kami-tip.png, sliced 2 2 3 2: the hairline, its corners left out, the
-   shadow), 8 px of pad round the words' row: the line on the row's rows 3–16 ───────────── */
+/* ── a tooltip: a panel one row high (design-system §4) — the solid surface in the windows' frame (S232: one frame
+   everywhere): the hairline in the bar's own @rule, square, and the stair in each corner a pixel inside it
+   (stair-*.png, 5 × 5, at the padding box's corners), 8 px of pad round the words' row: the line on the row's rows 3–16 */
 tooltip {
   background-color: @surface;
+  background-image: url("../fedokawaii/current/stair-tl.png"), url("../fedokawaii/current/stair-tr.png"),
+                    url("../fedokawaii/current/stair-bl.png"), url("../fedokawaii/current/stair-br.png");
+  background-position: left top, right top, left bottom, right bottom;
+  background-repeat: no-repeat;
+  background-origin: padding-box;
   background-clip: padding-box;
-  border-style: solid;
-  border-color: transparent;
-  border-width: 2px 2px 3px 2px;
-  border-image: url("../fedokawaii/current/kami-tip.png") 2 2 3 2 stretch;
+  border: 1px solid @rule;
   border-radius: 0;
   padding: 0;
 }
 tooltip box, tooltip * { padding: 0; margin: 0; min-height: 0; min-width: 0; }
 /* (GTK's tooltip window keeps a border of its own round its box — not CSS, so no rule removes
    it: 5 px at the left, the right and the top, 4 at the foot, measured — and the label's
-   padding is what is left of the design's: 8 of pad and the row's 3 above the line, one row and
-   one column of it in the picture) */
-tooltip label { color: @text; padding: 6px 3px 8px 3px; margin: 0; font-family: "Sumi UI", "Sumi Icons"; font-size: 14px; }
+   padding is what is left of the design's: 8 of pad and the row's 3 above the line) */
+tooltip label { color: @text; padding: 7px 4px 8px 4px; margin: 0; font-family: "Sumi UI", "Sumi Icons"; font-size: 14px; }

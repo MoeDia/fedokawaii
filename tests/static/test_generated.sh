@@ -138,6 +138,7 @@ by_cp = {v: k for k, v in icons.items()}
 for m in re.finditer(r"^@([\w-]+) .*\bcp=([0-9A-F]{5})", (repo / "art/icons.txt").read_text(), re.M):
     by_cp[int(m.group(2), 16)] = m.group(1)
 by_cp.update({0xFF000 + c: f"key-{c:02x}" for c in range(0x20, 0x7F)})
+by_cp.update({0xFF01B: "key-super", 0xFF01C: "key-shift"})   # (the keycaps' Super and Shift middles: panel-art's pictures)
 bad = []
 def pua(cp): return 0xF0000 <= cp <= 0xFFFFD
 for f in sorted((repo / "configs").rglob("*")):
@@ -208,7 +209,7 @@ cp "$REPO/src/dwl/config.h" "$TMP/kb/src/dwl/config.h"
 grep -v '^Super+Q ' "$REPO/configs/home/.config/fedokawaii/keybinds.txt" >"$TMP/kb/configs/home/.config/fedokawaii/keybinds.txt"
 has "$(python3 "$S/keybinds.py" "$TMP/kb")" "config.h binds Super+q, the help sheet never says so"
 
-case_ "Firefox's userChrome.css: each mode's block holds that mode's palette colours, and no other colour"
+case_ "Firefox's userChrome.css: each mode's block holds that mode's palette colours (and the shared ones S233 gives it: the band, the inset, the frames' rule), and no other colour; its menus, its urlbar's results and its selected words on the band"
 out=$(python3 - "$REPO" <<'PY'
 import importlib.util, re, sys, pathlib
 r = pathlib.Path(sys.argv[1])
@@ -216,10 +217,16 @@ s = importlib.util.spec_from_file_location("b", r / "tools/build-themes.py"); b 
 css = (r / "configs/home/.config/fedokawaii/firefox/userChrome.css").read_text()
 for m in ("light", "dark"):
     blk = re.search(r"prefers-color-scheme: %s\) \{(.*?)\n\}" % m, css, re.S).group(1)
-    got = set(re.findall(r"#([0-9a-f]{6})", blk)); allow = set(b.P[m].values())
+    got = set(re.findall(r"#([0-9a-f]{6})", blk)); allow = set(b.P[m].values()) | set(b.FAMILY[m].values()) | {b.RULE[m]}
     for c in sorted(got - allow): print(f"{m}: #{c} is not in the {m} palette")
     for k in ("ground", "surface", "text", "accent"):
         if b.P[m][k] not in got: print(f"{m}: the palette's {k} is missing")
+    band, tos = b.FAMILY[m]["band"], b.P[m]["text_on_select"]
+    if f"--urlbarview-background-color-selected: #{band} !important;" not in blk: print(f"{m}: the urlbar's chosen result is not on the band")
+    if not re.search(rf"menuitem\[_moz-menuactive\]:not\(\[disabled\]\) \{{ background-color: #{band} !important; color: #{tos} !important; \}}", blk):
+        print(f"{m}: a menu's row under the keys is not on the band")
+    if not re.search(rf"menupopup, panel \{{[^}}]*--panel-border-radius: 0px !important;[^}}]*--panel-border-color: #{b.RULE[m]} !important;", blk):
+        print(f"{m}: menus and panels are not square in the frames' rule")
 PY
 )
 while IFS= read -r ln; do [[ -n $ln ]] && _no "$ln"; done <<<"$out"
@@ -252,7 +259,7 @@ if [[ -z $fxo ]]; then _ok; else
   eq "$out" ""
 fi
 
-case_ "Sumi Icons Term's whole-cell glyphs fill the 10 px cell (F6, F29, row cp5): laid cell by cell as a terminal does, a text screen's pop-up ring is closed (its four lines unbroken, corners left out) and a key whole (its top line and foot from end to end)"
+case_ "Sumi Icons Term's whole-cell glyphs fill the 10 px cell (F6, F29, row cp5): laid cell by cell as a terminal does, a text screen's pop-up ring is closed (its four lines unbroken, its corners square: frame A, S233) with the stair a pixel inside each corner, and a key whole (its top line and foot from end to end on rows 2, 17, 18: the panels' cap)"
 out=$(python3 -I - "$REPO/configs/home/.local/share/fonts/SumiIconsTerm.ttf" <<'PY'
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -266,7 +273,8 @@ def lay(lines):
     return im
 def runs(px):        # (the runs of ink along a line of pixels: their count)
     return sum(1 for a, b in zip([0] + px, px) if b and not a)
-ring = lay([[0xFF003] + [0xFF004] * 3 + [0xFF005], [0xFF006] + [0x20] * 3 + [0xFF007], [0xFF008] + [0xFF009] * 3 + [0xFF00A]])
+ring = lay([[0xFF003, 0xFF017, 0xFF004, 0xFF018, 0xFF005], [0xFF006] + [0x20] * 3 + [0xFF007],
+            [0xFF008, 0xFF019, 0xFF009, 0xFF01A, 0xFF00A]])
 W, H = ring.size
 rows = [y for y in range(H) if sum(ring.getpixel((x, y)) > 127 for x in range(W)) > W // 2]
 cols = [x for x in range(W) if sum(ring.getpixel((x, y)) > 127 for y in range(H)) > H // 2]
@@ -279,13 +287,56 @@ for x in cols:
         bad.append(f"ring column {x} broken")
 if len(rows) != 2 or len(cols) != 2:
     bad.append(f"ring: {len(rows)} lines across, {len(cols)} down (spec 2 and 2)")
+else:
+    (t, b), (l, r) = rows, cols
+    for cx, cy, sx, sy in ((l, t, 1, 1), (r, t, -1, 1), (l, b, 1, -1), (r, b, -1, -1)):
+        if ring.getpixel((cx, cy)) < 128:
+            bad.append(f"ring corner {cx},{cy} cut (frame A: square)")
+        for j, n in enumerate((4, 3, 2, 1)):     # (the windows' stair: rows of 4, 3, 2, 1 from 2,2 of the corner)
+            got = [ring.getpixel((cx + sx * (2 + i), cy + sy * (2 + j))) > 127 for i in range(6)]
+            if got != [True] * n + [False] * (6 - n):
+                bad.append(f"ring stair at {cx},{cy} row {j}: {got}")
 key = lay([[0xFF001, 0xFF000 + ord("k"), 0xFF000 + ord("e"), 0xFF000 + ord("y"), 0xFF002]])
-for y in (1, 17, 18):
+for y in (2, 17, 18):
     if runs([key.getpixel((x, y)) > 127 for x in range(key.width)]) != 1:
         bad.append(f"key row {y} broken")
+chord = lay([[0xFF001, 0xFF01B, 0xFF000 + ord("+"), 0xFF01C, 0xFF002]])   # (super+shift: one tile, their pictures)
+for y in (2, 17, 18):
+    if runs([chord.getpixel((x, y)) > 127 for x in range(chord.width)]) != 1:
+        bad.append(f"chord row {y} broken")
+for cell, w in ((1, 8), (3, 7)):                # (the pictures' ink on rows 6–13, centred in their cells)
+    ys = [y for y in range(3, 17) if any(chord.getpixel((10 * cell + x, y)) > 127 for x in range(10))]
+    if (ys[0], ys[-1]) != (6, 13 if cell == 1 else 12):
+        bad.append(f"chord cell {cell}: picture rows {ys[0]}–{ys[-1]}")
+ink = [x for x in range(key.width) if any(key.getpixel((x, y)) > 127 for y in range(20))]
+if (ink[0], ink[-1]) != (7, 42):
+    bad.append(f"key from x {ink[0]} to {ink[-1]} (spec 7 to 42: sides on x 7 of the left cell, x 2 of the right)")
 print("; ".join(bad) or "whole")
 PY
 )
 eq "$out" whole
+
+case_ "the panels' pointer, caret and switch as whole cells (S233 canon 4, 6, 7; kawa-panel cursor(), finput, switch()): the 5 × 9 triangle tip right on rows 6–14, the 7 × 11 block on rows 5–15, the 18 × 9 outline from x 1 with its 5 × 5 knob filled right (on) or hollow left (off)"
+out=$(python3 -I - "$REPO/configs/home/.local/share/fonts/SumiIconsTerm.ttf" <<'PY'
+import sys
+from PIL import Image, ImageDraw, ImageFont
+f = ImageFont.truetype(sys.argv[1], 16)
+def px(cps):
+    im = Image.new("L", (10 * len(cps), 20), 0)
+    g = ImageDraw.Draw(im)
+    for i, c in enumerate(cps):
+        g.text((10 * i, 0), chr(c), font=f, fill=255)
+    return {(x, y) for x in range(im.width) for y in range(20) if im.getpixel((x, y)) > 127}
+box = lambda x0, y0, w, h: {(x, y) for x in range(x0, x0 + w) for y in range(y0, y0 + h)}
+frame = lambda x0, y0, w, h: box(x0, y0, w, h) - box(x0 + 1, y0 + 1, w - 2, h - 2)
+want = {"pointer": ([0xFF011], {(3 + i, 6 + j) for j in range(9) for i in range(min(j, 8 - j) + 1)}),
+        "caret": ([0xFF012], box(1, 5, 7, 11)),
+        "switch on": ([0xFF013, 0xFF014], frame(1, 6, 18, 9) | box(12, 8, 5, 5)),
+        "switch off": ([0xFF015, 0xFF016], frame(1, 6, 18, 9) | frame(3, 8, 5, 5))}
+bad = [k for k, (cps, w) in want.items() if px(cps) != w]
+print("; ".join(bad) or "as the panels")
+PY
+)
+eq "$out" "as the panels"
 
 done_

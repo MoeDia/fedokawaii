@@ -50,7 +50,7 @@ TWIN = 0xFE800                    # its bar twin at TWIN + the same place: a ran
 CELLS = 0xFF000                   # whole terminal cells at fixed places, for what cannot read icons.sh (a
                                   # patched yazi, its Lua, a script): the frame's ring (art/icons.txt, cp=) and
                                   # the keycaps: U+FF000 + a key's ASCII code, its ends U+FF001 and U+FF002 (§7)
-BAR_GAP = 6                       # the bar: from a sign's ink to its value's (bar-and-fetch.md, S172)
+BAR_GAP = 6                       # the bar: from a sign's ink to its value's (S172)
 BAR_SRC = ROOT / "art" / "icons-bar.txt"
 FACE = ROOT / "art" / "face.txt"
 FACE_ROWS, FACE_UP = 12, 9        # the face's rows: 9 up from the baseline (capitals, ascenders), 3 under
@@ -86,6 +86,8 @@ def parse(text, src="icons.txt", even=True):
             for o in opts:
                 k, _, v = o.partition("=")
                 if k == "cp" and re.fullmatch(r"[0-9A-F]{5}", v):   # a place of its own (CELLS, below)
+                    if CELLS + 0x20 <= int(v, 16) <= CELLS + 0x7E:     # (a keycap's: U+FF000 + its printable ASCII)
+                        sys.exit(f"{src}:{n}: cp={v} is the keycap of {chr(int(v, 16) - CELLS)!r} (U+FF000 + ASCII)")
                     settings[k] = int(v, 16)
                     continue
                 if k not in ("adv", "x", "tx") or not re.fullmatch(r"-?\d+", v):
@@ -306,28 +308,52 @@ def right_air(ic):
 
 
 def key_cells():
-    """The keycaps' middles (docs/design-system.md §7 Keys): every ASCII sign a whole terminal cell, 10 × 20 — the
-    tile's top (row 1) and its bottom with its lip (rows 17, 18), the sign from Sumi UI's own pixels, its ink
-    centred in the cell, the capitals on rows 4–13. In one ink, on any ground: never a filled block, so tiles on
-    two rows running stand 2 px apart (a row's two free rows, 0 and 19)."""
+    """The keycaps' middles (docs/design-system.md §7 Keys; S233 canon 2: the panels' cap, kawa-panel CAP_Y 2, CAP_H
+    16): every ASCII sign a whole terminal cell, 10 × 20 — the tile's top (row 2), its bottom (row 17) and its lip
+    (row 18), the sign from Sumi UI's own pixels, its ink centred in the cell, the capitals on rows 5–14 (centred in
+    the frame's inside, rows 3–16). In one ink, on any ground: never a filled block, so tiles on two rows running
+    stand 4 px apart (a row's free rows, 0, 1 and 19)."""
     from PIL import ImageFont
     face = ImageFont.truetype(str(ROOT / "configs/setup/fonts/SumiUI.ttf"), 14)
     out = []
     for c in range(0x20, 0x7F):
         grid = [["."] * TERM_CELL for _ in range(20)]
         for x in range(TERM_CELL):
-            grid[1][x] = grid[17][x] = grid[18][x] = "#"
+            grid[2][x] = grid[17][x] = grid[18][x] = "#"
         if c != 0x20:
             mask = face.getmask(chr(c), mode="1")
             w, h = mask.size
             left, top = face.getbbox(chr(c))[:2]
-            ox, oy = (TERM_CELL - w) // 2, top - 12 + 12 + 2  # (the em's row 0 on the cell's row 2)
+            ox, oy = (TERM_CELL - w) // 2, top - 12 + 12 + 3  # (the em's row 0 on the cell's row 3: the frame's inside)
             for y in range(h):
                 for x in range(w):
-                    if mask.getpixel((x, y)) and 0 <= y + oy < 17 and 0 <= x + ox < TERM_CELL:
+                    if mask.getpixel((x, y)) and 3 <= y + oy < 17 and 0 <= x + ox < TERM_CELL:
                         grid[y + oy][x + ox] = "#"
         out.append({"name": f"key-{c:02x}", "rows": ["".join(r) for r in grid], "line": 0, "adv": TERM_CELL, "x": 0,
                     "w": TERM_CELL, "h": 20, "twin": True, "code": CELLS + c})
+    # Super and Shift as the panels draw them inside a cap (kawa-panel cap(): the picture centred in the frame, rows 6–13):
+    # their pictures from panel-art.txt (@key-super 10 × 8, @key-shift 8 × 8) in a middle cell, so a chord is one tile —
+    # U+FF001, U+FF01B (super) or U+FF01C (shift), U+FF000 + '+', …, U+FF002 (S233 canon 2: screen.sh screen_tile)
+    art, cur = {}, None
+    for line in (ROOT / "configs/home/.config/fedokawaii/panel-art.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("@"):
+            cur = art.setdefault(line.split()[0][1:], [])
+        elif cur is not None and line and set(line) <= set(".#"):
+            cur.append(line)
+        else:
+            cur = None
+    for name, code in (("key-super", 0x1B), ("key-shift", 0x1C)):
+        rows = art[name]
+        grid = [["."] * TERM_CELL for _ in range(20)]
+        for x in range(TERM_CELL):
+            grid[2][x] = grid[17][x] = grid[18][x] = "#"
+        ox, oy = (TERM_CELL - len(rows[0])) // 2, 3 + (14 - len(rows)) // 2
+        for y, r in enumerate(rows):
+            for x, v in enumerate(r):
+                if v == "#":
+                    grid[oy + y][ox + x] = "#"
+        out.append({"name": name, "rows": ["".join(r) for r in grid], "line": 0, "adv": TERM_CELL, "x": 0,
+                    "w": TERM_CELL, "h": 20, "twin": True, "code": CELLS + code})
     return out
 
 

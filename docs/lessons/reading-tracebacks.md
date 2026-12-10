@@ -58,7 +58,7 @@ shelf = ["Dune", "Kokoro"]
 print(shelf(0))
 ```
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim broken.py and press [[Enter]], then i: INSERT shows at the bottom. Type total = 5 and press [[Enter]]. Type print(totl), typo included. Ignore the note nvim writes beside the line. Press [[Esc]], type :wq and press [[Enter]]. Type python3 broken.py and press [[Enter]]. Five lines appear. Read the last one first. Then find the File line: which line number does it give? Now run python3 broken.py 2>&1 | tail -n 1 and press [[Enter]]: only the last line is left.
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim broken.py and press [[Enter]], then i: insert shows at the bottom. Type total = 5 and press [[Enter]]. Type print(totl), typo included. Ignore the note nvim writes beside the line. Press [[Esc]], type :wq and press [[Enter]]. Type python3 broken.py and press [[Enter]]. Five lines appear. Read the last one first. Then find the File line: which line number does it give? Now run python3 broken.py 2>&1 | tail -n 1 and press [[Enter]]: only the last line is left.
 
 Stretch: Find the bug from the traceback alone; ignore nvim's note beside the line. Type nvim deep.py and press [[Enter]], then i. Type def label(book): and press [[Enter]]: nvim indents the next line. Type print(book, "on page", pages) and press [[Enter]] three times: two empty lines. Press [[Backspace]] until the cursor is at the left edge, then type label("Kokoro"). Press [[Esc]], :wq, [[Enter]], then python3 deep.py and [[Enter]]. How many File lines are there? Which line number does each one give? Which line holds the bug?
 

@@ -123,8 +123,10 @@ class Keyboard:
         self.wrong = set()
         self.heat = {}      # key → how sure of it you are, a token: filled where it wants work, only its legend where it is yours
         self.shift = False
-        self.rest = Look(INK['key'], INK['edge'], INK['edge2'], INK['muted'] if dark else INK['text'])
-        self.home = Look(INK['key'], INK['edge'], INK['edge2'], INK['text'])
+        # (a key at rest is the one keycap, §7 Keys: no fill, its frame, lip and legend muted; the home row's legends
+        # the words' ink, the bumps on f and j theirs)
+        self.rest = Look(0, INK['muted'], INK['muted'], INK['muted'])
+        self.home = Look(0, INK['muted'], INK['muted'], INK['text'])
         self.bad = Look(INK['accent'], INK['accent_lo'], INK['accent_lo'], INK['text_on_accent'])
 
     def look(self, name):
@@ -135,9 +137,9 @@ class Keyboard:
             return Look(FINGER_INK[f], INK['paper_ink'], INK['paper_ink'], INK['paper_ink'])
         h = self.heat.get(name)
         if h == 'asagi':
-            return Look(INK['key'], INK['edge'], INK['edge2'], INK['asagi'])
+            return Look(0, INK['muted'], INK['muted'], INK['asagi'])
         if h is not None:
-            return Look(INK[h], INK['edge'], INK['edge2'], INK['ground'])
+            return Look(INK[h], INK['muted'], INK['muted'], INK['ground'])
         return self.home if name in 'asdfjkl;' else self.rest
 
     def legend(self, name):
@@ -253,13 +255,12 @@ class Fingers:
         word = p[5] if name not in ('lshift', 'rshift') and any(n in ('lshift', 'rshift') for n in self.lit) else p[4]
         word = word or name
         g, gw = word_rows(word)
-        w = max(gw + 8, 18)
+        w = max(gw + 12, 20)                             # (a letter's: 20 across, as a text tile's frame)
         w += w & 1                                       # (an even width, so a centre on a dot is whole pixels)
         x0 = min(max(cx - w // 2, 0), KEY_W - w)
-        face, frame, lip, ink = INK['key'], INK['edge'], INK['edge2'], INK['text']
+        frame = lip = ink = INK['muted']           # (§7 Keys: the one keycap, no fill, frame, lip and letters muted)
         rows = [bytearray(w) for _ in range(CAP_H)]
         for y in range(18):
-            rows[y][:] = bytes([face]) * w
             rows[y][0] = rows[y][w - 1] = frame
         rows[0][1:w - 1] = rows[17][1:w - 1] = bytes([frame]) * (w - 2)
         rows[0][0] = rows[0][w - 1] = rows[17][0] = rows[17][w - 1] = 0

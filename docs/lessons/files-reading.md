@@ -62,7 +62,7 @@ The name books.txt is a relative path. Python looks for it in the folder you ran
 ## exercise
 Warm-up: Predict first. In the example, print(line.strip()) becomes print(line). What do you see now, line by line?
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type printf 'one\ntwo\nthree\n' > notes.txt and press [[Enter]]: a file of three lines. Type cat notes.txt and press [[Enter]] to see them. Type nvim read.py and press [[Enter]], then i: INSERT shows at the bottom. Type with open("notes.txt") as f: and press [[Enter]]: nvim indents. Type for number, line in enumerate(f, 1): and press [[Enter]]: one step deeper. Type print(number, line.strip()). Press [[Esc]], type :wq and press [[Enter]]. Type python3 read.py and press [[Enter]]. Three lines: 1 one, 2 two, 3 three?
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type printf 'one\ntwo\nthree\n' > notes.txt and press [[Enter]]: a file of three lines. Type cat notes.txt and press [[Enter]] to see them. Type nvim read.py and press [[Enter]], then i: insert shows at the bottom. Type with open("notes.txt") as f: and press [[Enter]]: nvim indents. Type for number, line in enumerate(f, 1): and press [[Enter]]: one step deeper. Type print(number, line.strip()). Press [[Esc]], type :wq and press [[Enter]]. Type python3 read.py and press [[Enter]]. Three lines: 1 one, 2 two, 3 three?
 
 Stretch: Find the bug. Type cd ~ and press [[Enter]]: you are in your home. Type python3 dojo/py/read.py and press [[Enter]]. Read the last line of the traceback. The program is the same, so why does it fail now? Type cd ~/dojo/py and press [[Enter]] to go back.
 

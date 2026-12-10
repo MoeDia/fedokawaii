@@ -9,7 +9,7 @@ from app import Screen
 from engine import analysis_request
 from play import MoveInput, board_marks, hand_line, moves_rows
 from term import ACCENT, ACCENT_TEXT, MUTED, STRONG
-from ui import Row, footed, heading, icon, keys_line, meter, window, wrap
+from ui import CARET, Row, footed, heading, icon, keys_line, meter, window, wrap
 
 # Expected-points loss → a word, the steps of chess.com's own classification
 CLASSES = ((0.20, "blunder"), (0.10, "mistake"), (0.05, "inaccuracy"), (0.02, "good"), (0.0, "excellent"))
@@ -258,7 +258,7 @@ class Replay(Screen):
 
     def panel(self, w, h):
         rec = self.rec
-        out = [heading(f"game {self.label}", w, right=self.g.result), ""]
+        out = [heading("SHEET", f"game {self.label}", w, right=self.g.result), ""]
         word = {"win": "you won", "loss": "you lost", "draw": "a draw"}.get(rec.get("score"), "")
         said = f"{word}: {rec['why']}" if rec.get("why") and word else word or rec.get("why", "")
         out += [[" ", (s, MUTED)] for s in wrap(said, w - 2)] + [""]
@@ -434,11 +434,11 @@ class Review(Screen):
 
     # ── the panel ───────────────────────────────────────────────────────────────────────────
     def panel(self, w, h):
-        out = [heading(self.title, w), ""]
+        out = [heading("SHEET", self.title, w), ""]
         if self.phase == "reading":
             out += [[("reading" if w < 16 else "reading the game", MUTED)], ""]
             frac = self.an.fraction() if self.an else 0.0
-            out.append(meter(frac, min(20, w)))
+            out.append(meter(frac, min(16, w - 2)))
             return footed(out, h, keys_line(w, ("esc", "later"), lead=1))
         if self.phase == "judge":
             ply = self.judge_plies[self.judge_i]
@@ -517,7 +517,7 @@ class Review(Screen):
             lines += ["", [" ", (icon("CHECK" if goal["ok"] else "CROSS"), ACCENT_TEXT), "  ", words[0]]]
             lines += [["    ", more] for more in words[1:]]
         lines += ["", [("one thing to remember:", MUTED)], ""]
-        lines += [[" ", (icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  ", (self.take[-(w - 5):], STRONG), (" ", None, ACCENT)]]
+        lines += [[" ", (icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  ", (self.take[-(w - 5):], STRONG), (CARET, ACCENT)]]
         return lines
 
     # ── keys ────────────────────────────────────────────────────────────────────────────────

@@ -273,21 +273,23 @@ blerc() {   # blerc TERM — init.sh read with stand-ins for ble.sh's commands: 
 }
 export T=$TMP
 for term in foot linux; do
-  case_ "init.sh ($term): every colour is one of the terminal's — 0–15, and foot's 16/17 only in foot"
+  case_ "init.sh ($term): every colour is one of the terminal's — 0–15, and foot's own past the sixteen (20, 22, 24, 25) only in foot"
   blerc "$term"; eq "$?" 0
   bad=$(grep -oE '(fg|bg)=[^,]*' "$TMP/faces" | grep -vE '^(fg|bg)=([0-9]|1[0-5])$' || true)
-  if [[ $term == foot ]]; then bad=$(grep -vxE '(fg|bg)=1[67]' <<<"$bad" || true); fi
+  if [[ $term == foot ]]; then bad=$(grep -vxE '(fg|bg)=2[0245]' <<<"$bad" || true); fi
   eq "$bad" "" "colours outside the palette: $bad"
   case_ "init.sh ($term): every face whose ble.sh colour is a fixed one is set here"
   for f in $FIXED; do
     grep -qE "^(${f}|${f%%_*}_@)=" "$TMP/faces" && _ok || _no "$f keeps ble.sh's own colour"
   done
 done
-case_ "init.sh: no bold (Fusion Pixel has none), the suggestion faint, the chosen entry filled in vermilion in foot"
+case_ "init.sh: no bold (Fusion Pixel has none), the suggestion faint, the chosen entry on the band in foot (S233 canon 4: bg 24, its words 25), matches accent_text (20)"
 blerc foot
 lacks "$(cat "$TMP/faces")" bold
 grep -qx 'auto_complete=fg=8' "$TMP/faces" && _ok || _no "the suggestion is not faint"
-grep -qx 'menu_complete_selected=fg=17,bg=16' "$TMP/faces" && _ok || _no "the chosen entry is not the desktop's active mark"
+grep -qx 'menu_complete_selected=fg=25,bg=24' "$TMP/faces" && _ok || _no "the chosen entry is not on the band"
+grep -qx 'auto_complete=fg=22' "$TMP/faces" && _ok || _no "the suggestion not foot's faint"
+grep -qx 'region_match=fg=20' "$TMP/faces" && _ok || _no "a match not accent_text"
 case_ "init.sh: ble.sh's own exit and time lines off (the prompt shows them), no bell; fzf and zoxide through ble.sh, after the first prompt"
 for o in exec_errexit_mark= exec_elapsed_mark= edit_bell=; do grep -qx "$o" "$TMP/opts" && _ok || _no "bleopt $o missing"; done
 eq "$(sort "$TMP/imports" | tr '\n' ' ')" "-d integration/fzf-completion -d integration/fzf-key-bindings -d integration/zoxide "

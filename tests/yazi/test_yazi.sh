@@ -134,6 +134,17 @@ quit
 EOF
 )
 eq "$(tr '\n' '|' <<<"$inks")" "a.txt 25|6 21|B 22|6 21|B 22|"
+case_ "S232 canon 4, 8: the heading's sign muted (21, never accent_text), the cursor's row its pointer (U+FF011) in the accent (16)"
+setup
+inks=$(y <<'EOF'
+wait a.txt
+settle
+ink 󾀱
+ink 󿀑
+quit
+EOF
+)
+eq "$(tr '\n' '|' <<<"$inks")" $'\U000FE031 21|\U000FF011 16|' "the sign's ink, the pointer's"
 case_ "Enter on a folder goes into it (yazi's own Enter would open it in the editor)"
 y <<'EOF'
 wait a.txt
@@ -911,7 +922,7 @@ case_ "a folder's preview: its rows (the override of yazi's folder recursed and 
 has "$out" "inner.txt" "sub dir's file in the preview"
 
 # Tab's pop-up: the card's facts in the pop-ups' frame (kawa-card's spot), never yazi's table of its own plugins
-if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii' && grep -aq $'\U000fe0e4' "$YAZI"; then   # (the ring's cells, the band's 2 px edge: the build of today's patch)
+if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii' && grep -aq $'\U000ff011' "$YAZI"; then   # (the frame's cells, the band's pointer: the build of S233's patch)
 out=$(y 120x30 <<'EOF'
 wait a.txt
 settle
@@ -920,7 +931,7 @@ wait owner
 settle
 screen
 key j
-wait 󾃤 size
+wait 󿀑 size
 screen
 key <Tab>
 settle
@@ -932,9 +943,9 @@ has "$out" $'\U000FF003' "the ring's corner cell"; has "$out" "what     folder" 
 for w in size changed created rights owner; do has "$out" "$w" "the fact: $w"; done
 for w in Plugins Previewer Spotter Mimetype Base; do lacks "$out" "$w" "yazi's own rows gone: $w"; done
 lacks "$out" "…" "nothing cut with an ellipsis"
-case_ "the band starts on the first fact, j moves it down (the row's 2 px edge, §1)"
-has "$(grep -F 'what     folder' <<<"$out" | head -n1)" $'\U000fe0e4' "the first drawing: on what"
-has "$(grep -E ' size  ' <<<"$out" | tail -n1)" $'\U000fe0e4' "after j: on size"
+case_ "the band starts on the first fact, j moves it down (the row's pointer, U+FF011: S232 canon 4)"
+has "$(grep -F 'what     folder' <<<"$out" | head -n1)" $'\U000ff011' "the first drawing: on what"
+has "$(grep -E ' size  ' <<<"$out" | tail -n1)" $'\U000ff011' "after j: on size"
 case_ "the frame's two sides stand in one column on every row of the card"
 python3 - "$out" <<'PY' && _ok || _no "a row of the card is wider than its ring"
 import sys, unicodedata
@@ -975,7 +986,7 @@ key <Tab>
 wait owner
 settle
 key j
-wait 󾃤 size
+wait 󿀑 size
 key cc
 waitfile $COPIED
 key <Tab>
@@ -1071,8 +1082,8 @@ EOF
 )
 case_ "marks: a muted fact at the rule's end, no block of colour"
 has "$(sed -n 1p <<<"$out")" "2 marked" "the count at the rule's end"
-if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii' && grep -aqF "$BEAD" "$YAZI"; then   # (the headings' beads: the build of S229.4's patch)
-  RING_TL=$(printf '\363\277\200\203') RING_T=$(printf '\363\277\200\204') KEY_L=$(printf '\363\277\200\201') KEY_R=$(printf '\363\277\200\202')
+if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii' && grep -aqF $'\U000FF012' "$YAZI"; then   # (the caret and frame A's stair: the build of S233's patch)
+  RING_TL=$(printf '\363\277\200\203') RING_T=$(printf '\363\277\200\204') STAIR_TL=$'\U000FF017' CARET=$'\U000FF012' POINTER=$'\U000FF011' KEY_L=$(printf '\363\277\200\201') KEY_R=$(printf '\363\277\200\202')
   key_of() { local i o=$KEY_L c n; for ((i = 0; i < ${#1}; i++)); do printf -v n %d "'${1:i:1}"; printf -v c '\\363\\277\\%03o\\%03o' $((0x80 + (n >> 6))) $((0x80 + (n & 63))); printf -v c '%b' "$c"; o+=$c; done; printf '%s%s' "$o" "$KEY_R"; }
   out=$(y 120x30 <<'EOF'
 wait a.txt
@@ -1102,7 +1113,7 @@ settle
 key <Esc>
 settle
 key ~
-wait a key or a word
+wait into the folder
 settle
 screen
 key <Esc>
@@ -1123,8 +1134,8 @@ settle
 quit
 EOF
   )
-  case_ "the pop-ups: the ring of cells, never rounded, nothing in its rule, a heading inside"
-  has "$out" "$RING_TL$RING_T" "the ring's corner and top"
+  case_ "the pop-ups: frame A in cells (S232 canon 1), never rounded, nothing in its rule, a heading inside"
+  has "$out" "$RING_TL$STAIR_TL$RING_T" "the frame's corner, the stair in the cell beside it, its top"
   for c in ╭ ╮ ╰ ╯; do lacks "$out" "$c" "no rounded corner"; done
   ruled "$out" "  rename" "rename's heading: its name, the rule"
   lacks "$out" "Rename:" "yazi's own word gone"; lacks "$out" "[Y]es" "yazi's button gone"
@@ -1135,8 +1146,10 @@ EOF
   has "$out" "~/work" "the folder"
   case_ "create: what is typed on the row's columns, its heading"
   has "$out" "plan.pdf"; ruled "$out" "new file"
-  case_ "help: keys as tiles, what they do lower case, a search line with its ghost and its count; its layer in plain words"
-  ruled "$out" "keys  files"; has "$out" "a key or a word"; has "$out" "$(key_of enter)" "a key's tile"; lacks "$out" "mgr.help"
+  case_ "help: keys as tiles, what they do lower case, a search line with its caret (no ghost) and its count; its layer in plain words"
+  ruled "$out" "keys  files"; lacks "$out" "a key or a word" "no ghost words (S232 canon 7)"; has "$out" "$CARET" "the desktop's caret (U+FF012)"
+  has "$out" "$(key_of enter)" "a key's tile"; lacks "$out" "mgr.help"
+  has "$out" "$POINTER" "the cursor's pointer (U+FF011)"; lacks "$out" $'\U000FE0E4' "no 2 px edge for a cursor"
   has "$out" "into the folder" "what it does, lower case"
   case_ "which (g): the same ring, each key its tile"
   has "$out" "$(key_of h)" "g h"

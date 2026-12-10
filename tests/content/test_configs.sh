@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # tests/content/test_configs.sh — the content helpers' configs, read as their programs read
 # them: zathura's (and each theme's colours it includes), bat's, btop's (and each theme's
-# colours), VisiData's and gdu's (terminal colours only, so they follow the theme through
-# foot; run by the real vd when this machine has it), the fzf options
+# colours), VisiData's (terminal colours only, so it follows the theme through foot; run by the
+# real vd when this machine has it) and gdu's (one per mood, the band where no name reaches), the fzf options
 # every list of the desktop shares — and the clipboard window's own fzf command
 # lines, parsed by the real fzf when this machine has it.
 . "$(dirname "$0")/lib.sh"
@@ -269,10 +269,11 @@ with open("big.csv", "w") as f:
 else skip "vd is not installed (dnf install visidata) — its config.py is checked, vd itself is not run"; fi
 
 # ── gdu ──────────────────────────────────────────────────────────────────────
-config .config/gdu/gdu.yaml
-GDU=$HOME/.config/gdu/gdu.yaml
-case_ "gdu.yaml: a style block only, every key gdu 5.32's (configuration.md), every colour one of tcell's 16 terminal names or the terminal's own (default)"
-out=$(python3 -I - "$GDU" <<'EOF'
+config .config/fedokawaii/themes/dark/gdu.yaml .config/fedokawaii/themes/light/gdu.yaml
+for m in dark light; do
+GDU=$HOME/.config/fedokawaii/themes/$m/gdu.yaml
+case_ "$m: gdu.yaml: a style block only, every key gdu 5.32's (configuration.md), every colour one of tcell's 16 terminal names, the terminal's own (default), or — the row under the cursor, S233 — the mood's band and text_on_select (panel.conf)"
+out=$(python3 -I - "$GDU" "$TH/$m/panel.conf" <<'EOF'
 import re, sys
 keys = {"style": {"header": {"text-color", "background-color", "hidden"}, "footer": {"text-color", "background-color", "number-color"},
                   "selected-row": {"text-color", "background-color"}, "result-row": {"number-color", "directory-color"},
@@ -281,6 +282,8 @@ keys = {"style": {"header": {"text-color", "background-color", "hidden"}, "foote
 # Default as "default": github.com/gdamore/tcell color/color.go, read 10 Dec 2026)
 names = {"black", "maroon", "green", "olive", "navy", "purple", "teal", "silver", "gray", "red", "lime", "yellow", "blue", "fuchsia", "aqua", "white",
          "default"}
+pc = dict(re.findall(r"^(\w+)=([0-9a-f]{6})$", open(sys.argv[2]).read(), re.M))
+row = {"text-color": f'"#{pc["text_on_select"]}"', "background-color": f'"#{pc["band"]}"'}
 path, bad = [], []
 for n, ln in enumerate(open(sys.argv[1]), 1):
     if not ln.strip() or ln.lstrip().startswith("#"): continue
@@ -291,12 +294,19 @@ for n, ln in enumerate(open(sys.argv[1]), 1):
     d = keys
     for k in path[:-1]: d = d.get(k) if isinstance(d, dict) else None
     if not isinstance(d, (dict, set)) or path[-1] not in d: bad.append(f"line {n}: {'.'.join(path)} is not a key gdu has"); continue
-    if m.group(3) is not None and path[-1].endswith("-color") and m.group(3) not in names:
+    if path[:2] == ["style", "selected-row"]:
+        if m.group(3) != row[path[-1]]: bad.append(f"line {n}: the row under the cursor's {path[-1]} is {m.group(3)!r}, not {row[path[-1]]}")
+    elif m.group(3) is not None and path[-1].endswith("-color") and m.group(3) not in names:
         bad.append(f"line {n}: {m.group(3)!r} is not one of tcell's 16 terminal colours")
+if "selected-row" not in open(sys.argv[1]).read(): bad.append("no selected-row: gdu's own blue band")
 print("\n".join(bad))
 EOF
 )
 eq "$out" ""
+done
+case_ "gdu.yaml: ~/.config/gdu/gdu.yaml is theme.sh's link to the mood's (current/), no file of its own in configs/home"
+has "$(cat "$REPO/theme.sh")" '"../fedokawaii/current/gdu.yaml:.config/gdu/gdu.yaml"'
+[[ ! -e $REPO/configs/home/.config/gdu/gdu.yaml ]] && _ok || _no "a second gdu.yaml, the same for both moods"
 if [[ -n $REAL_GDU ]]; then
   case_ "gdu reads gdu.yaml (no screen: --non-interactive) and sizes a folder"
   mkdir -p "$HOME/t/sub"; head -c 300000 /dev/zero >"$HOME/t/sub/big"; : >"$HOME/t/small"
@@ -315,12 +325,14 @@ else
   case_ "fzf.opts: every option and colour parsed by fzf ($("$REAL_FZF" --version | cut -d' ' -f1))"
   out=$(FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts "$REAL_FZF" --filter x </dev/null 2>&1); r=$?
   eq "$r" 1 "1 = nothing matched; 2 = an option it does not know: $out"
-  case_ "fzf.opts: one blank line between the search line and the first row; the count on the search line; never an ellipsis"
+  case_ "fzf.opts: the search line first (no margin), one blank line between it and the first row; the count on the search line; never an ellipsis; the pointer U+FF011"
   out=$(FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts SHELL=/bin/bash python3 -I "$REPO/tests/lib/pty_run.py" \
     --cols 40 --rows 8 --hangup 1.5 -- bash -c "printf 'alpha\nbeta gamma delta epsilon zeta eta theta iota\n' | '$REAL_FZF'" \
     | python3 -I -c 'import sys,pyte; s=pyte.Screen(40,8); pyte.ByteStream(s).feed(sys.stdin.buffer.read()); print("\n".join(l.rstrip() for l in s.display))')
   mapfile -t L <<<"$out"
-  has "${L[1]:-}" "2/2"; eq "${L[2]:-}" "" "the line under the search line"; has "${L[3]:-}" "alpha"; lacks "$out" "…"; lacks "$out" ".."
+  # (no margin of fzf's, S233 canon 10: the search line is the window's first; foot's pad is the paper)
+  has "${L[0]:-}" "2/2"; eq "${L[1]:-}" "" "the line under the search line"; has "${L[2]:-}" "alpha"; lacks "$out" "…"; lacks "$out" ".."
+  has "${L[2]:-}" $'\U000FF011'"alpha" "the pointer U+FF011 in the row's first column, the row from the next"
   # the windows' own command lines: fzf's stand-in runs the real one, filtering, with them
   stub fzf "exec '$REAL_FZF' \"\$@\" --filter '' >/dev/null 2>\"\$HOME/fzf.err\" </dev/null"
   stub kawa-cell 'echo 9x21'; stub cliphist

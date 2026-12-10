@@ -143,8 +143,14 @@ left = 960 - (dw + pl + clock + pr + ww) / 2 + dw + pl          # the clock's fi
 want("the clock's ink", (left, left + clock - 2 - 1), (923, 996))
 want("its middle the screen's", (left + left + clock - 2) / 2, 960)
 want("figures to AM/PM, ink to ink", 2 + 2 * font.getlength(gap), 6)
-want("the date: ten characters, its ink's end 16 px before the clock", (font.getlength("MON 16 NOV"), dw, left - (left - pl - 2)), (72.0, 72, 16))
-want("the sky: its sign 16 px after the clock's ink", (left + clock + pr) - (left + clock - 2), 16)
+want("the date: ten characters, its ink's end 24 px before the clock (S234.8)", (font.getlength("MON 16 NOV"), dw, left - (left - pl - 2)), (72.0, 72, 24))
+want("the sky: its sign 24 px after the clock's ink (S234.8)", (left + clock + pr) - (left + clock - 2), 24)
+# the layout's tag on the clock's middle in both states (S234.8): capitals rows 0-10 of the line, small letters 4-10
+kb, kc = rules["#custom-kb"], rules["#custom-kb.caps"]
+small, cap = ink("\ue061\ue072")[1::2], ink("AR")[1::2]
+mid = lambda pad, rows: conf["margin-top"] + int(pad.rstrip("px")) + (rows[0] + rows[1] - 1) / 2
+want("the layout's rows add up to the bar's", {int(kb["padding-top"][:-2]) + line + int(kb["padding-bottom"][:-2]), int(kc["padding-top"][:-2]) + line + int(kc["padding-bottom"][:-2])}, {26})
+want("the layout's ink on the clock's middle, Caps Lock off and on", (mid(kb["padding-top"], small), mid(kc["padding-top"], cap)), (20.5, 20.5))
 want("the date to the right, the sky to the left", (conf["custom/date"]["align"], conf["custom/weather"]["align"]), (1, 0))
 want("the date and the degrees muted (words: 7 : 1, S206.3b)", (rules["#custom-date"]["color"], rules["#custom-weather"]["color"]), ("@muted", "@muted"))
 # what runs: 16 px from its ink to the next's (S185.2a: the layout 16 px before the arrow) — a module

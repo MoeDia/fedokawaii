@@ -566,8 +566,8 @@ lacks "$(rows)" red-fuji "the other theme's pictures are not offered"
 
 case_ "the rows (design system §7): a column in, the glyph, two columns, the name; the value right-aligned in muted"
 d=$(plain | head -n1)
-eq "$d" " $ICON_KAKEJIKU  solid colour$(printf '%*s' $((84 - 5 - 12 - 17)) '')current · default" "the default, shown now: 'current · default' a column in from the last"
-eq "$(plain | grep -F "$ICON_THEME" | while IFS= read -r l; do printf '%s\n' "$(LC_ALL=C.UTF-8 wc -L <<<"$l")"; done | sort -u)" 83 "the ◐ marks: a column in from the last"
+eq "$d" " $ICON_KAKEJIKU  solid colour$(printf '%*s' $((86 - 5 - 12 - 17)) '')current · default" "the default, shown now: 'current · default' a column in from the last"
+eq "$(plain | grep -F "$ICON_THEME" | while IFS= read -r l; do printf '%s\n' "$(LC_ALL=C.UTF-8 wc -L <<<"$l")"; done | sort -u)" 85 "the ◐ marks: a column in from the last"
 eq "$(grep -cF "$ICON_THEME" "$TMP/rows")" 3 "kanji-night, quay-night and old-pier-at-night have a pair"
 has "$(pics | sed -n 1p)" $'\e[38;5;21mcurrent · default' "the value in muted (palette 21)"
 has "$(pics | sed -n 1p)" $'\e[38;5;21m'"$ICON_KAKEJIKU" "the glyph in muted"
@@ -576,7 +576,7 @@ lab=$(grep -a '^§' "$TMP/rows" | cut -f3 | sed 's/\x1b\[[0-9;]*m//g')
 bead=$'\xf3\xbf\x80\x8e'   # (the rule's bead: screen.sh STITCH)
 eq "$(sed -E "s/ ( ?$bead)+ / /" <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' ink and brush 1' ' woven ground 1')" "(the fetched ones' sections, counted)"
 eq "$(sed -n 2p "$TMP/rows" | cut -f1)" "§" "the default's row stands over the first label"
-eq "$(grep -a '^§' "$TMP/rows" | cut -f3 | head -n1 | sed 's/\x1b\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 83 "a label's count on the values' column"
+eq "$(grep -a '^§' "$TMP/rows" | cut -f3 | head -n1 | sed 's/\x1b\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 85 "a label's count on the values' column"
 has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mink and brush' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m' "the rule's ink"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\xf3\xbf\x80\x8e' "its beads (S229.4)"
 a=$(args_of fzf "$(ncalls fzf)")
 has "$a" 'down:down+transform:[[ {1} == § ]] && echo down'; has "$a" 'up:up+transform:[[ {1} == § ]] && echo up'; has "$a" 'focus:transform:[[ {1} == § ]] && echo down' "whatever moved the cursor there"
@@ -593,9 +593,9 @@ echo pack:quay-night >"$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
 eq "$(plain | grep 'current' | sed 's/.*quay-night *//')" "current  $ICON_THEME" "a pack with a pair: current, its ◐ after it"
 lacks "$(plain | head -n1)" "current"
 rm -f "$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
-case_ "the window (§7): the heading (its picture in accent_text, wallpaper, the rule in edge2), the settings under the list as options, each its key's tile at its row's end, nothing obvious (enter, esc), no input line, no pointer glyph of its own"
+case_ "the window (§7): the heading (its picture muted, S233 canon 8; wallpaper, the rule in edge2), the settings under the list as options, each its key's tile at its row's end, nothing obvious (enter, esc), no input line, no pointer glyph of its own"
 a=$(args_of fzf "$(ncalls fzf)")
-has "$a" $'\e[38;5;20m'"$ICON_PICTURE"; has "$a" "wallpaper"$'\e[0m \e[38;5;19m'; has "$a" $'\xf3\xbf\x80\x8e'
+has "$a" $'\e[38;5;21m'"$ICON_PICTURE"$'\e[0m  \e[38;5;23mwallpaper'; has "$a" "wallpaper"$'\e[0m \e[38;5;19m'; has "$a" $'\xf3\xbf\x80\x8e'
 lacks "$a" "╌"; lacks "$a" "壁" "no kanji (§13)"
 lacks "$a" "--pointer"; lacks "$a" "--border-label"
 has "$a" "--footer="$'\n'" "$'\e[38;5;21m'"$ICON_HOURGLASS" "the settings under a blank row, each a row"
@@ -657,7 +657,7 @@ for v in off 1h 4h daily off; do
   rc 0 kawa-wallpaper --rotate cycle
 done
 eq "$(kawa-state get wallpaper-rotate)" off "round to off again"
-eq "$(foot | sed -n 2p | LC_ALL=C.UTF-8 wc -L)" 83 "a setting's tile ends on the values' column"
+eq "$(foot | sed -n 2p | LC_ALL=C.UTF-8 wc -L)" 85 "a setting's tile ends on the values' column"
 kawa-state set wallpaper-rotate on; has "$(foot | sed -n 2p)" $'\U000FF00C 4 h' "an earlier version's on: every 4 hours"; kawa-state unset wallpaper-rotate
 has "$(foot | sed -n 3p)" $'\U000FF00C in turn'; rc 0 kawa-wallpaper --order cycle; has "$(foot | sed -n 3p)" $'\U000FF00C shuffle'; rc 0 kawa-wallpaper --order cycle; eq "$(kawa-state get wallpaper-order)" turn
 has "$(foot | sed -n 4p)" $'\U000FF00C both'; rc 0 kawa-wallpaper --from masters; has "$(foot | sed -n 4p)" $'\U000FF00C old masters'; rc 0 kawa-wallpaper --from cycle; has "$(foot | sed -n 4p)" $'\U000FF00C scenes'; rc 0 kawa-wallpaper --from both
@@ -736,7 +736,7 @@ eq "$(cat "$TMP/err")" ""
 head -c 200 "$WP/ok.png" >"$WP/cut.png"; echo "not a picture" >"$WP/fake.jpg"
 for f in "$WP/cut.png" "$WP/fake.jpg" "$WP/missing.png" pack:not-there ""; do
   out=$(kawa-wallpaper --preview "$f" 2>"$TMP/err")
-  eq "$out" "  $ICON_PICTURE no preview" "[$f]"
+  eq "$out" "  "$'\e[38;5;21m'"$ICON_PICTURE"$'\e[0m'"  no preview" "[$f]"
   eq "$(cat "$TMP/err")" "" "[$f]: nothing on stderr"
 done
 art "$PACK/dark/moon-road-ink.src" 1920x1080
@@ -748,7 +748,7 @@ eq "$(cat "$PREVIEWS/geometry")" "12x26 86x17"
 case_ "the preview's own size: a whole fraction of the screen, centred across the pane and down to the window's hairline (as far as it lets: clear of its last line)"
 f=$PREVIEWS/1920x1080-12x26-$GD-framed/$(key_of moon-road-ink).86x17.six
 [[ -s $f ]] && _ok || _no "not kept where the picker's command looks"
-eq "$(head -c 40 "$f" | grep -ao '"1;1;[0-9]*;[0-9]*')" '"1;1;836;390' "640×360 (a third of 1080p) at 196,56 in a 1032×442 pane, the row of the pane's first line above the sixel"
+eq "$(head -c 40 "$f" | grep -ao '"1;1;[0-9]*;[0-9]*')" '"1;1;836;385' "640×360 (a third of 1080p) at 196,51 in a 1032×442 pane — centred between its top and the hairline under foot's 20 px (no margin row of fzf's: S233) — the row of the pane's first line above the sixel"
 
 read -r r g b < <(sed -n 's/^C_FAINT=\(..\)\(..\)\(..\).*/0x\1 0x\2 0x\3/p' "$TH/dark/colors.sh")
 has "$(grep -ao '#[0-9]*;2;[0-9;]*' "$f" | sed 's/^#[0-9]*;2;//')" "$(((r * 100 + 127) / 255));$(((g * 100 + 127) / 255));$(((b * 100 + 127) / 255))" "a hairline in the theme's faint ink round it"

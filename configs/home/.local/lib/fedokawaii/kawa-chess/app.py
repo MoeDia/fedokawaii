@@ -12,7 +12,7 @@ from art import Art, BoardView, MARGIN
 from engine import Engine
 from store import Store
 from term import ACCENT, MUTED, ON_SELECT, SELECT, Term, Wakeups
-from ui import Hits, Layout, icon, load_icons, span_len, wrap
+from ui import POINTER, Hits, Layout, load_icons, span_len, wrap
 
 HOME = os.path.expanduser("~")
 DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local/share"), "fedokawaii/chess")
@@ -210,10 +210,10 @@ class App:
                 if hasattr(ln, "spans"):
                     self.rows_at[row] = i
                     sel = cur == i
-                    # (the cursor's column before the content, its edge there, and one beyond it: §7)
+                    # (the cursor's column before the content, the pointer there, and one beyond it: §7)
                     spans = ln.spans(lay.pw, sel)
                     if sel:
-                        spans = [(icon("BAND_EDGE"), ACCENT, SELECT), *spans, (" ", ON_SELECT, SELECT)]
+                        spans = [(POINTER, ACCENT, SELECT), *spans, (" ", ON_SELECT, SELECT)]
                     else:
                         spans = [" ", *spans, " "]
                     t.text(row, lay.pc - 1, spans, lay.pw + 2)
@@ -491,9 +491,9 @@ def main(argv):
 
 
 def in_window(_argv):
-    """A foot window of its own: on the whole screen its paper (1028 px high) leaves the board and its frame (962) 33
+    """A foot window of its own, its paper 20 at the sides as every text screen's (§7): on the whole screen its paper (1028 px high) leaves the board and its frame (962) 33
     above and below: 26 and the picture's own 7 over the frame, 49 rows of 20, 22 under them."""
-    os.execvp("kawa-term", ["kawa-term", "--app", "kawa-chess", "chess", "--pad", "12x26x12x22", os.path.abspath(sys.argv[0])])
+    os.execvp("kawa-term", ["kawa-term", "--app", "kawa-chess", "chess", "--pad", "20x26x20x22", os.path.abspath(sys.argv[0])])
 
 
 __all__ = ["App", "Screen", "MARGIN", "DATA"]

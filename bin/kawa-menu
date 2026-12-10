@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # kawa-menu — one look for every small menu: the panel's, drawn as the sound panel is — parts
-# under kanji seals, rows, keys —, list order kept; and the launcher.
+# under their headings, rows, keys —, list order kept; and the launcher.
 #
 #   … | kawa-menu [--drop [--middle]] [--family] [--title TEXT] [--width N] [--lines N] [--select N] [--prompt P [--fuzzy]] [--index] [--stay]
 #   kawa-menu --launcher
@@ -8,8 +8,8 @@
 #
 #   the lines   one a thing, its fields apart by tabs (kawa-panel's "a menu"): part ICON NAME
 #               [VALUE] · row|on|off|info GLYPH NAME [DETAIL [VALUE [KEY]]] · key GLYPH NAME · hint KEY
-#               NAME · seal PIC NAME [ASK] · foot TEXT · sand END TOTAL · watch START · label TEXT · cell
-#               TEXT [today|dim|head|sun|sat|head-sun|head-sat] · note TEXT · an empty line · any other
+#               NAME · sand END TOTAL · watch START · label TEXT · cell
+#               TEXT [today|dim|head] · note TEXT · an empty line · any other
 #               line: a choice of that text
 #   --drop      open as a dropdown from the bar: under the button just clicked, or from a key
 #               under the bar's right end (where quick settings' panel opens too); its button
@@ -30,9 +30,7 @@
 #   --password  with --prompt: what is typed shows as ◆ each (a passphrase), and Enter gives it
 #   --fuzzy     with --prompt: a word typed finds the choices that hold its letters in order too
 #               ("lck": lock screen), the best first, each under its part
-#   --ghost T   with --prompt: T in the field, faint, while nothing is typed
 #   --caps      each row's name is a key: drawn as keycaps (a key sheet)
-#   --dim       the desktop dimmed behind it: a dialog of its own
 #   --family    drawn in the family (Super+U, power): a box 256 wide, rows 24 apart — row SIGN NAME ""
 #               [VALUE [KEY [ASK]]], SIGN a character of the face's own (icons.sh's ICON_SIGN_*_BAR), an
 #               empty line the air between two groups; ASK: what the row says at the first press, the
@@ -57,7 +55,7 @@
 # Prints the chosen line; exits 1 when the menu is dismissed (Esc, a click outside, its key
 # again) or cannot open, 2 on wrong use.
 set -u
-usage() { echo "usage: … | kawa-menu [--drop [--middle]] [--title TEXT] [--width N] [--lines N] [--select N] [--prompt P [--password | --fuzzy] [--ghost T]] [--caps] [--dim] [--index] [--stay] · kawa-menu --done · kawa-menu --launcher" >&2; exit 2; }
+usage() { echo "usage: … | kawa-menu [--drop [--middle]] [--title TEXT] [--width N] [--lines N] [--select N] [--prompt P [--password | --fuzzy]] [--caps] [--index] [--stay] · kawa-menu --done · kawa-menu --launcher" >&2; exit 2; }
 pargs=()                                      # (a menu's options, as the panel takes them)
 launcher=0 idx=0 done=0 toggle=launcher
 while (($#)); do
@@ -72,10 +70,9 @@ while (($#)); do
     --password) pargs+=(--password); shift; continue ;;
     --fuzzy)  pargs+=(--fuzzy); shift; continue ;;
     --caps)   pargs+=(--caps); shift; continue ;;
-    --dim)    pargs+=(--dim); shift; continue ;;
     --family) pargs+=(--family); shift; continue ;;
     -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
-    --title|--width|--lines|--select|--prompt|--ghost) (($# >= 2)) || usage ;;
+    --title|--width|--lines|--select|--prompt) (($# >= 2)) || usage ;;
     *) echo "kawa-menu: unknown option $1" >&2; usage ;;
   esac
   case $1 in

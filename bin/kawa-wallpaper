@@ -52,7 +52,7 @@ T0=${EPOCHREALTIME/[.,]/}
 # and -resize lose their "i" (kawa-sixel and kawa-clip do the same)
 magick() { LC_ALL=C command magick "$@"; }
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; esac
-WIN_COLS=88 W=84            # the picker's window (kawa-term --float 88x37) and its rows' width: below
+WIN_COLS=88 W=86            # the picker's window (kawa-term --float 88x37) and its rows' width: below
 # Super+W: the picker window at once, before anything else is read (a second press while it
 # is open closes it, as fast: kawa-term --float --once). 88 × 37: the 88-column grid (docs/design-system.md), an
 # odd height (centred to the pixel, the tallest that fits under the bar): the list, its settings,
@@ -423,8 +423,8 @@ make_preview() {   # make_preview SCREEN CELL COLSxROWS → KEY's sixel there (f
   # scroll the window: fzf #2544); its outermost pixels a hairline in the faint ink: a screen, even where it
   # shows one colour only, close to the window's own
   local s=$1 cell=$2 area=$3 w h aw ah bw bh n m pw ph lp tp screen out
-  # (centred between what is above the pane and the window's hairline: the pane's own height, fzf's margin
-  # of a row and foot's 12 px under it. The pane's first line is an empty one, written at once — over a pane that has
+  # (centred between what is above the pane and the window's hairline: the pane's own height and foot's 20 px
+  # under it (S233: no margin of fzf's). The pane's first line is an empty one, written at once — over a pane that has
   # said nothing for half a second fzf writes "Loading .." in a block of its own —, the picture starts under it)
   w=${s%x*} h=${s#*x}
   aw=$(( ${area%x*} * ${cell%x*} )) ah=$(( ${area#*x} * ${cell#*x} ))   # the area
@@ -433,7 +433,7 @@ make_preview() {   # make_preview SCREEN CELL COLSxROWS → KEY's sixel there (f
   n=$(( (w + bw - 1) / bw )) m=$(( (h + bh - 1) / bh )); ((m > n)) && n=$m; ((n < 1)) && n=1
   pw=$((w / n)) ph=$((h / n))
   ((pw > 0 && ph > 0)) || return 1
-  lp=$(( (aw - pw) / 2 )) tp=$(( (ah + ${cell#*x} + 12 - ph) / 2 )); ((tp > bh - ph)) && tp=$((bh - ph)); ((tp < ${cell#*x})) && tp=${cell#*x}
+  lp=$(( (aw - pw) / 2 )) tp=$(( (ah + 20 - ph) / 2 )); ((tp > bh - ph)) && tp=$((bh - ph)); ((tp < ${cell#*x})) && tp=${cell#*x}
   out=$(preview_path "$s" "$cell" "$area" "$C_GROUND")
   [[ -s $out && ! $SRC -nt $out ]] && { printf '%s' "$out"; return 0; }
   screen=$(cover "$s") || return 1
@@ -581,7 +581,7 @@ cache_status() {   # the report's and verify's look: complete and current?
 # right-aligned in muted; under the list the settings, as options: every value in sight, the one
 # in force chosen, its key at the row's end (no input line: nothing to type, the letters are the
 # keys'). The window is fixed (kawa-term --float 88x37), so the rows' width is known: its columns
-# less two each side (fzf's margin and the cursor fill's: W, at the top)
+# less the cursor's column each side (fzf's pointer column and the band's last cell: W, at the top; screen.sh)
 declare -A OWN_SUM=()
 current() {   # the choice shown now, as the list names it (nothing saved yet: "default")
   local c
@@ -818,7 +818,7 @@ case ${1:-menu} in
        && source_of "$(resolve "$c")" 2>/dev/null && f=$(make_preview "$screen" "$cell" "$area"); then
       [[ $(geometry) == "$cell $area" ]] || { printf '%s %s\n' "$cell" "$area" >"$GEOMETRY.$$" && mv -f "$GEOMETRY.$$" "$GEOMETRY"; }
       cat "$f"
-    else printf '  %s %s\n' "$ICON_PICTURE" "no preview"; fi ;;   # (a row: its icon at column 1, its words at 4)
+    else printf '  %s%s%s  %s\n' "$INK_MUTED" "$ICON_PICTURE" "$INK_OFF" "no preview"; fi ;;   # (a row: its icon at column 1, its words at 4)
   --warm)      # every preview of the picker's list drawn ahead, nearest the cursor first, as
     # many at once as there are cores (the picker starts it, and stops it when it closes)
     renice -n 10 $$ >/dev/null 2>&1

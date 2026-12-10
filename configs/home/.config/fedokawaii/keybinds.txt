@@ -73,7 +73,6 @@ Up / Down               history matching what you typed
 Ctrl+R                  search the whole history (fzf)
 Ctrl+T · Alt+C          insert a path · go into a folder (fzf)
 cd NAME                 jump to a folder you use (zoxide)
-fetch                   system summary
 ── drives: USB sticks, disks, SD cards ────────────────────────────
 plug one in             it opens; click its notice for its files
 the bar's drive mark    open or eject a drive (quick settings too)

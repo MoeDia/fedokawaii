@@ -5,7 +5,7 @@
 local inks = {
   dark = {
     bg = "#181715",
-    float = "#1c1916",
+    float = "#181715",
     key = "#221e1a",
     line = "#1c1916",
     edge = "#2d251e",
@@ -27,7 +27,10 @@ local inks = {
     accent = "#eb5324",
     on_accent = "#111314",
     cursorline = "#2d251e",
-    sel = "#46271d",
+    band = "#242321",
+    accent_text = "#f88f70",
+    rule = "#60281e",
+    sel = "#242321",
     sel_text = "#f8a17a",
     add = "#96d1aa",
     del = "#f58e84",
@@ -40,7 +43,7 @@ local inks = {
   },
   light = {
     bg = "#e8e3c2",
-    float = "#ecdfb3",
+    float = "#e8e3c2",
     key = "#f8f3d8",
     line = "#ecdfb3",
     edge = "#dfcc9c",
@@ -62,7 +65,10 @@ local inks = {
     accent = "#a84222",
     on_accent = "#f8f3d8",
     cursorline = "#ecdfb3",
-    sel = "#dcbd9b",
+    band = "#d9d3b1",
+    accent_text = "#733421",
+    rule = "#b07864",
+    sel = "#d9d3b1",
     sel_text = "#5f3223",
     add = "#437742",
     del = "#a84222",
@@ -91,12 +97,15 @@ local function link(from, to) hl(from, { link = to, default = false }) end
 hl("Normal", { fg = c.text })
 hl("NormalNC", { fg = c.text })
 hl("NormalFloat", { fg = c.text, bg = c.float })
-hl("FloatBorder", { fg = c.edge2, bg = c.float })
+-- a float's frame (S232 canon 1): frame A in cells ('winborder', 'pumborder': lua/config/options.lua), `rule` where it
+-- holds no keys (a hover, a diagnostic), the accent where it does (the completion menu, the finder)
+hl("FloatBorder", { fg = c.rule, bg = c.float })
+hl("PmenuBorder", { fg = c.accent, bg = c.float })
 hl("FloatTitle", { fg = c.strong, bg = c.float })
 hl("FloatFooter", { fg = c.muted, bg = c.float })
 hl("Cursor", { fg = c.bg, bg = c.text })
 link("lCursor", "Cursor"); link("CursorIM", "Cursor"); link("TermCursor", "Cursor")
-hl("CursorLine", { bg = c.cursorline })
+hl("CursorLine", { bg = c.band })
 hl("ColorColumn", { bg = c.cursorline })
 hl("CursorColumn", { bg = c.cursorline })
 fg("CursorLineNr", c.strong, {})
@@ -112,15 +121,16 @@ fg("Directory", c.aqua)
 fg("VertSplit", c.edge2); fg("WinSeparator", c.edge2)
 hl("Visual", { bg = c.edge2 })
 hl("VisualNOS", { bg = c.edge2 })
-hl("Search", { fg = c.bg, bg = c.yellow })
-hl("CurSearch", { fg = c.on_accent, bg = c.accent })
-hl("IncSearch", { fg = c.on_accent, bg = c.accent })
+-- a match (S232 canon 7): accent_text on the band, the one at the cursor underlined too; no other fill
+hl("Search", { fg = c.accent_text, bg = c.band })
+hl("CurSearch", { fg = c.accent_text, bg = c.band, underline = true })
+hl("IncSearch", { fg = c.accent_text, bg = c.band, underline = true })
 hl("Substitute", { fg = c.bg, bg = c.orange })
 hl("MatchParen", { bg = c.edge2 })
 fg("ErrorMsg", c.red, {}); fg("WarningMsg", c.yellow, {})
 fg("MoreMsg", c.green, {}); fg("ModeMsg", c.muted, {})
 fg("Question", c.orange, {})
-fg("Title", c.accent, {})
+fg("Title", c.strong, {})
 fg("QuickFixLine", c.strong, {})
 hl("WinBar", { fg = c.muted }); hl("WinBarNC", { fg = c.faint })
 hl("TabLine", { fg = c.muted, bg = c.line }); hl("TabLineFill", { bg = c.line })
@@ -129,6 +139,7 @@ hl("StatusLine", { fg = c.muted, bg = c.line }); hl("StatusLineNC", { fg = c.mut
 hl("Pmenu", { fg = c.text, bg = c.float })
 hl("PmenuSel", { fg = c.sel_text, bg = c.sel })
 hl("PmenuSbar", { bg = c.float }); hl("PmenuThumb", { bg = c.edge2 })
+hl("PmenuMatch", { fg = c.accent_text, bg = c.float }); hl("PmenuMatchSel", { fg = c.accent_text, bg = c.sel })
 hl("PmenuKind", { fg = c.aqua, bg = c.float }); hl("PmenuExtra", { fg = c.muted, bg = c.float })
 hl("WildMenu", { fg = c.sel_text, bg = c.sel })
 hl("SpellBad", { sp = c.red, undercurl = true }); hl("SpellCap", { sp = c.yellow, undercurl = true })
@@ -209,10 +220,10 @@ fg("GitSignsAdd", c.add); fg("GitSignsChange", c.chg); fg("GitSignsDelete", c.de
 fg("GitSignsAddNr", c.add); fg("GitSignsChangeNr", c.chg); fg("GitSignsDeleteNr", c.del)
 hl("GitSignsAddLn", { bg = c.addbg }); hl("GitSignsChangeLn", { bg = c.chgbg })
 hl("GitSignsDeleteLn", { bg = c.delbg }); fg("GitSignsCurrentLineBlame", c.faint)
-hl("SnacksPickerMatch", { fg = c.accent })
+hl("SnacksPickerMatch", { fg = c.accent_text }); fg("SnacksPickerPrompt", c.faint)
 fg("SnacksPickerDir", c.muted); fg("SnacksPickerPathHidden", c.muted)
 fg("SnacksPickerPathIgnored", c.faint); fg("SnacksPickerTotals", c.comment)
-hl("SnacksPickerBorder", { fg = c.edge2, bg = c.float }); hl("SnacksPickerTitle", { fg = c.strong, bg = c.float })
+hl("SnacksPickerBorder", { fg = c.accent, bg = c.float }); hl("SnacksPickerTitle", { fg = c.strong, bg = c.float })
 fg("SnacksIndent", c.edge); fg("SnacksIndentScope", c.edge2)
 fg("SnacksNotifierInfo", c.text); fg("SnacksNotifierWarn", c.yellow); fg("SnacksNotifierError", c.red)
 fg("DapBreakpoint", c.red); fg("DapBreakpointCondition", c.yellow); fg("DapLogPoint", c.aqua)

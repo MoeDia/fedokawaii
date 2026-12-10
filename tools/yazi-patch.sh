@@ -15,7 +15,9 @@ src/yazi/yazi.patch — the desktop's yazi (setup.sh: build_yazi), against YAZI_
 yazi 26.9.1 draws its pop-ups in Rust: rounded, their titles in the rule, theme.toml reaching only their colours. Here every
 one of them (rename and the other inputs, trash and the other confirms, help, which, open with, completion, tasks, notices) is
 §4's panel drawn in whole cells of Sumi Icons Term (yazi-fm/src/frame.rs), with §7's heading inside, its keys as tiles; never a
-rounded frame, from Lua either; a confirm fits what it says; its files named under their folder. `yazi --version`: Patch.
+rounded frame, from Lua either; a confirm fits what it says; its files named under their folder. The frame is S232's frame A
+(square corners, the stair in the cells beside them); a chosen row's pointer (U+FF011) and a field's caret (U+FF012, the
+terminal's cursor hidden) are the desktop's, as the panels draw them. `yazi --version`: Patch.
 Regenerate: tools/yazi-patch.sh.
 
 HEAD

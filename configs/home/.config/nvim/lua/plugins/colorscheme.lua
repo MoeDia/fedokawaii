@@ -19,25 +19,25 @@ return {
         group = vim.api.nvim_create_augroup("kawa_cursorline", { clear = true }),
         pattern = "kawa",
         callback = function()
-          local bg = vim.o.background == "light" and "#ecdfb3" or "#2d251e"
+          -- the cursor's line: the band (S232 canon 4), as a list's chosen row
+          local bg = vim.o.background == "light" and "#d9d3b1" or "#242321"
           vim.api.nvim_set_hl(0, "CursorLine", { bg = bg })
           -- the picker's counts ("12/403"): in the comments' quiet ink
               vim.api.nvim_set_hl(0, "SnacksPickerTotals", { link = "Comment" })
-          -- what is selected (the completion menu's row, the wild menu's): the seal's tint with the
-          -- strongest ink on it, as every menu has it
+          -- what is chosen (the completion menu's row, the wild menu's): the band, text_on_select on it (S232 canon 4)
           local sel = vim.o.background == "light"
-            and { bg = "#e8e3c2", fg = "#5f3223" }
-            or { bg = "#181715", fg = "#f8a17a" }
+            and { bg = "#d9d3b1", fg = "#5f3223" }
+            or { bg = "#242321", fg = "#f8a17a" }
           vim.api.nvim_set_hl(0, "PmenuSel", sel)
           vim.api.nvim_set_hl(0, "WildMenu", sel)
-          -- the first screen (snacks.lua) as a text screen: the heading's icon vermilion, its
-          -- name in the text's ink, the stitch in edge2; the rows' glyphs vermilion, their
-          -- names the text, their keys and the start's time muted
+          -- the first screen (snacks.lua) as a text screen (§4 Heading, S232 canon 8): the heading's sign muted, its
+          -- name strong, the beads in edge2; the rows' signs muted, their names the text, their keys (tiles) and the
+          -- start's time muted
           local t = vim.o.background == "light"
-            and { icon = "#733421", text = "#122625", stitch = "#d7bc8c", muted = "#293936" }
-            or { icon = "#f88f70", text = "#ead5a8", stitch = "#3c2f22", muted = "#d6bf9a" }
+            and { icon = "#293936", strong = "#121b1b", text = "#122625", stitch = "#d7bc8c", muted = "#293936" }
+            or { icon = "#d6bf9a", strong = "#f5ecc2", text = "#ead5a8", stitch = "#3c2f22", muted = "#d6bf9a" }
           vim.api.nvim_set_hl(0, "KawaIcon", { fg = t.icon })
-          vim.api.nvim_set_hl(0, "KawaName", { fg = t.text })
+          vim.api.nvim_set_hl(0, "KawaName", { fg = t.strong })
           vim.api.nvim_set_hl(0, "KawaStitch", { fg = t.stitch })
           vim.api.nvim_set_hl(0, "SnacksDashboardIcon", { fg = t.icon })
           vim.api.nvim_set_hl(0, "SnacksDashboardDesc", { fg = t.text })
@@ -61,32 +61,30 @@ return {
             vim.api.nvim_set_hl(0, "DiagnosticFloating" .. k, { fg = t.text })
             vim.api.nvim_set_hl(0, "DiagnosticUnderline" .. k, { sp = c, underline = true })
           end
-          -- the status line (lua/config/statusline.lua): a tile that says the mode, the branch and
-          -- the place on the key's ground, the words between in the muted ink on the line's own
+          -- the status line (lua/config/statusline.lua), quiet (S232 canon 11): every word muted on the line's own
+          -- ground, no tile, no fill; the mode's word in accent_text where keys write (insert, replace, a terminal)
           local p = ({
-            dark = { ground = "#181715", line = "#1c1916", edge2 = "#3c2f22", strong = "#f5ecc2", key = "#221e1a", text = "#ead5a8", muted = "#d6bf9a", accent = "#eb5324", teal = "#82c1b4", yellow = "#e2b540", blue = "#a7d4e4", red = "#eb5324", on_accent = "#111314" },
-            light = { ground = "#e8e3c2", line = "#ecdfb3", edge2 = "#d7bc8c", strong = "#121b1b", key = "#f8f3d8", text = "#122625", muted = "#293936", accent = "#a84222", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
+            dark = { ground = "#181715", line = "#1c1916", edge2 = "#3c2f22", strong = "#f5ecc2", key = "#221e1a", text = "#ead5a8", muted = "#d6bf9a", accent = "#eb5324", accent_text = "#f88f70", teal = "#82c1b4", yellow = "#e2b540", blue = "#a7d4e4", red = "#eb5324", on_accent = "#111314" },
+            light = { ground = "#e8e3c2", line = "#ecdfb3", edge2 = "#d7bc8c", strong = "#121b1b", key = "#f8f3d8", text = "#122625", muted = "#293936", accent = "#a84222", accent_text = "#733421", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
           })[vim.o.background == "light" and "light" or "dark"]
           local function set(name, spec) vim.api.nvim_set_hl(0, "KawaSt" .. name, spec) end
-          local function tile(name, ink)
-            set(name, { bg = ink, fg = ink == p.accent and p.on_accent or ink == p.edge2 and p.strong or p.ground })
-          end
-          -- (one accent a surface: the tile is lit where keys write; a selection is the muted ink's, the rest quiet)
-          tile("Normal", p.edge2); tile("Insert", p.accent); tile("Visual", p.muted)
-          tile("Replace", p.accent); tile("Command", p.edge2); tile("Terminal", p.accent)
+          local function tile(name, ink) set(name, { bg = p.line, fg = ink }) end
+          tile("Normal", p.muted); tile("Insert", p.accent_text); tile("Visual", p.muted)
+          tile("Replace", p.accent_text); tile("Command", p.muted); tile("Terminal", p.accent_text)
           vim.api.nvim_set_hl(0, "StatusLine", { bg = p.line, fg = p.muted })
           vim.api.nvim_set_hl(0, "StatusLineNC", { bg = p.line, fg = p.muted })
-          set("Key", { bg = p.key, fg = p.text })
+          set("Key", { bg = p.line, fg = p.muted })
           set("Quiet", { bg = p.line, fg = p.muted })
           set("File", { bg = p.line, fg = p.muted })
           set("Changed", { bg = p.line, fg = p.text })
           set("Root", { bg = p.line, fg = p.muted })
-          set("Recording", { bg = p.line, fg = p.accent })
-          set("Debug", { bg = p.line, fg = p.yellow })
+          set("Recording", { bg = p.line, fg = p.accent_text })
+          set("Debug", { bg = p.line, fg = p.muted })
           set("Added", { bg = p.line, fg = p.muted })
           set("Modified", { bg = p.line, fg = p.muted })
           set("Removed", { bg = p.line, fg = p.muted })
-          for k, c in pairs(d) do set(k, { bg = p.line, fg = c }) end
+          -- (a count of errors in accent_text, the others muted: no yellow, no asagi in the line)
+          for k, c in pairs(d) do set(k, { bg = p.line, fg = k == "Error" and c or p.muted }) end
         end,
       })
     end,

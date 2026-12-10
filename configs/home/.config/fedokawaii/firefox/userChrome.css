@@ -8,25 +8,33 @@
     --toolbar-text-color: #122625 !important;
     --tab-background-color-selected: #ecdfb3 !important;
     --tab-text-color-selected: #121b1b !important;
-    --toolbar-field-background-color: #e8e3c2 !important;
+    --toolbar-field-background-color: #f7f1cf !important;
     --toolbar-field-text-color: #122625 !important;
-    --toolbar-field-background-color-focus: #e8e3c2 !important;
+    --toolbar-field-background-color-focus: #f7f1cf !important;
     --toolbar-field-text-color-focus: #121b1b !important;
     --toolbar-field-border-color-focus: #a84222 !important;
-    --toolbar-field-border-color: #dfcc9c !important;
+    --toolbar-field-border-color: #f7f1cf !important;
     --panel-background-color: #ecdfb3 !important;
     --panel-text-color: #122625 !important;
-    --panel-border-color: #d7bc8c !important;
+    --panel-border-color: #b07864 !important;
     --sidebar-background-color: #ecdfb3 !important;
     --sidebar-text-color: #122625 !important;
     --chrome-content-separator-color: #d7bc8c !important;
     --tabs-navbar-separator-color: #d7bc8c !important;
     --tab-box-shadow-selected: none !important;
-    --urlbarview-background-color-selected: #dcbd9b !important;
+    --urlbarview-background-color-selected: #d9d3b1 !important;
     --urlbarview-text-color-selected: #5f3223 !important;
     --focus-outline-color: #a84222 !important;
     --link-color: #733421 !important;
   }
+  menupopup, panel { --panel-border-radius: 0px !important; --menuitem-border-radius: 0px !important; --panel-box-shadow: none !important; --panel-border-color: #b07864 !important; }
+  menu[_moz-menuactive]:not([disabled]), menuitem[_moz-menuactive]:not([disabled]) { background-color: #d9d3b1 !important; color: #5f3223 !important; }
+  #urlbar:not([focused]) > .urlbar-background { box-shadow: inset 0 -1px #953321 !important; }
+  #urlbar, .urlbar { --urlbar-border-radius: 0px !important; --urlbarview-border-radius: 0px !important; --urlbar-background-border-radius: 0px !important; --urlbar-inner-border-radius: 0px !important; --urlbarview-row-border-radius: 0px !important; }
+  .urlbarView { --urlbarview-row-border-radius: 0px !important; }
+  #urlbar > .urlbar-background { border-radius: 0 !important; }
+  #urlbar[open] > .urlbar-background { box-shadow: none !important; }
+  ::selection { background-color: #d9d3b1 !important; color: #5f3223 !important; }
   #navigator-toolbox, #TabsToolbar { background-color: #e8e3c2 !important; }
   #nav-bar { background-color: #ecdfb3 !important; }
   #statuspanel-label { border-color: #d7bc8c !important; border-radius: 0 !important; background-color: #ecdfb3 !important; color: #122625 !important; }
@@ -40,25 +48,33 @@
     --toolbar-text-color: #ead5a8 !important;
     --tab-background-color-selected: #1c1916 !important;
     --tab-text-color-selected: #f5ecc2 !important;
-    --toolbar-field-background-color: #181715 !important;
+    --toolbar-field-background-color: #0e0d0b !important;
     --toolbar-field-text-color: #ead5a8 !important;
-    --toolbar-field-background-color-focus: #181715 !important;
+    --toolbar-field-background-color-focus: #0e0d0b !important;
     --toolbar-field-text-color-focus: #f5ecc2 !important;
     --toolbar-field-border-color-focus: #eb5324 !important;
-    --toolbar-field-border-color: #2d251e !important;
+    --toolbar-field-border-color: #0e0d0b !important;
     --panel-background-color: #1c1916 !important;
     --panel-text-color: #ead5a8 !important;
-    --panel-border-color: #3c2f22 !important;
+    --panel-border-color: #60281e !important;
     --sidebar-background-color: #1c1916 !important;
     --sidebar-text-color: #ead5a8 !important;
     --chrome-content-separator-color: #3c2f22 !important;
     --tabs-navbar-separator-color: #3c2f22 !important;
     --tab-box-shadow-selected: none !important;
-    --urlbarview-background-color-selected: #46271d !important;
+    --urlbarview-background-color-selected: #242321 !important;
     --urlbarview-text-color-selected: #f8a17a !important;
     --focus-outline-color: #eb5324 !important;
     --link-color: #f88f70 !important;
   }
+  menupopup, panel { --panel-border-radius: 0px !important; --menuitem-border-radius: 0px !important; --panel-box-shadow: none !important; --panel-border-color: #60281e !important; }
+  menu[_moz-menuactive]:not([disabled]), menuitem[_moz-menuactive]:not([disabled]) { background-color: #242321 !important; color: #f8a17a !important; }
+  #urlbar:not([focused]) > .urlbar-background { box-shadow: inset 0 -1px #82241f !important; }
+  #urlbar, .urlbar { --urlbar-border-radius: 0px !important; --urlbarview-border-radius: 0px !important; --urlbar-background-border-radius: 0px !important; --urlbar-inner-border-radius: 0px !important; --urlbarview-row-border-radius: 0px !important; }
+  .urlbarView { --urlbarview-row-border-radius: 0px !important; }
+  #urlbar > .urlbar-background { border-radius: 0 !important; }
+  #urlbar[open] > .urlbar-background { box-shadow: none !important; }
+  ::selection { background-color: #242321 !important; color: #f8a17a !important; }
   #navigator-toolbox, #TabsToolbar { background-color: #181715 !important; }
   #nav-bar { background-color: #1c1916 !important; }
   #statuspanel-label { border-color: #3c2f22 !important; border-radius: 0 !important; background-color: #1c1916 !important; color: #ead5a8 !important; }

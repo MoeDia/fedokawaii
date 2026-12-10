@@ -2,49 +2,93 @@ src/bluetui/bluetui.patch — the desktop's bluetui (setup.sh: build_bluetui), a
 bluetui 0.8.3 gives the name column of its device tables a fixed width (Max(25), Length(20)) and cuts a longer name
 mid-word ("Xbox Wireless Controll"). Here the name's column takes what the values leave (Fill(1)): a name whole.
 Its panes are framed as the desktop frames its windows (S223): one plain line, the one with the keys in the focused
-window's edge, the others in the quiet edge, heads muted, the chosen row the menus' band (foot's own 16-25).
+window's edge, the others in the quiet edge, heads muted, the chosen row the band with the pointer (foot's own 16-25).
+S232/S233 canon: its pop-ups in frame A drawn in cells (U+FF003.., the stair beside each corner; the accent where they
+hold the keys, `rule` where not), a switch the panels' (U+FF013..16) for yes/no and on/off, a level as pips, a field
+what is typed and the caret (U+FF012), an answer chosen as a list's row (band and pointer); no other colour, no bold.
 It speaks the desktop's voice (pf3, 10 Dec 2026): its titles, heads and values lower case (paired, found, adapter;
 yes/no, on/off), its prompts short, and its keys one line as every text screen shows them (docs/design-system.md §7
 Keys): a tile and its word, muted, three columns between, whole keys only, the arrows left out.
 The release binary (lib/upstream.sh) is no longer installed. The tree: tools/bluetui-patch.sh.
 
 diff --git a/src/alias.rs b/src/alias.rs
-index 949fe5c..d01d7ec 100644
+index 949fe5c..3e98b82 100644
 --- a/src/alias.rs
 +++ b/src/alias.rs
-@@ -31,8 +31,8 @@ pub fn render_set_alias(
-     frame.render_widget(Clear, center_cutout);
-     frame.render_widget(
-         Block::bordered()
+@@ -2,9 +2,9 @@ use crate::bluetooth::Controller;
+ use ratatui::{
+     Frame,
+     layout::{Alignment, Constraint, Layout, Rect},
+-    style::{Color, Style, Stylize},
++    style::{Color, Stylize},
+     text::Line,
+-    widgets::{Block, BorderType, Clear, Padding, Paragraph, TableState},
++    widgets::{Block, Padding, Paragraph, TableState},
+ };
+ use tui_input::Input;
+ 
+@@ -28,30 +28,25 @@ pub fn render_set_alias(
+ 
+     let input_area = full_input_area.centered_horizontally(Constraint::Percentage(60));
+ 
+-    frame.render_widget(Clear, center_cutout);
+-    frame.render_widget(
+-        Block::bordered()
 -            .border_type(BorderType::Thick)
 -            .border_style(Style::default().green()),
-+            .border_type(BorderType::Plain)
-+            .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
-         center_cutout,
-     );
+-        center_cutout,
+-    );
++    crate::app::fk_popup(frame, center_cutout, true); // fedokawaii: frame A (S232 canon 1), the accent: it holds the keys
  
+     if let Some(selected_controller) = controller_state.selected() {
+         let controller = &controllers[selected_controller];
+         if let Some(index) = paired_devices_state.selected() {
+             let name = controller.paired_devices[index].alias.as_str();
+ 
++            // (fedokawaii: the desktop's voice, lower case; the name strong, no italics — Sumi Term has one upright face)
+             let message_line =
+-                Line::from(vec!["Enter the new name for ".into(), name.bold().italic()]);
++                Line::from(vec!["a new name for ".into(), name.fg(Color::Indexed(23))]);
+ 
+             let message_paragraph = Paragraph::new(message_line)
+                 .centered()
+                 .block(Block::new().padding(Padding::horizontal(2)));
+ 
+-            let alias_input = Paragraph::new(new_alias.value())
++            // (S232 canon 7: what is typed and the caret, no fill)
++            let alias_input = Paragraph::new(crate::app::fk_field(new_alias.value(), new_alias.cursor(), true))
+                 .alignment(Alignment::Left)
+-                .style(Style::default().fg(Color::White))
+-                .block(Block::new().on_dark_gray().padding(Padding::horizontal(2)));
++                .block(Block::new().padding(Padding::horizontal(2)));
+ 
+             frame.render_widget(message_paragraph, message_area);
+             frame.render_widget(alias_input, input_area);
 diff --git a/src/app.rs b/src/app.rs
-index f30b20f..8322043 100644
+index f30b20f..ff9beb1 100644
 --- a/src/app.rs
 +++ b/src/app.rs
-@@ -13,7 +13,7 @@ use futures::FutureExt;
+@@ -13,14 +13,125 @@ use futures::FutureExt;
  use ratatui::{
      Frame,
      layout::{Constraint, Layout, Margin, Rect},
 -    style::{Style, Stylize},
+-    text::{Line, ToLine, ToSpan},
 +    style::{Color, Style, Stylize},
-     text::{Line, ToLine, ToSpan},
++    text::{Line, Span},
      widgets::{
-         Block, BorderType, Cell, Clear, Padding, Row, Scrollbar, ScrollbarOrientation,
-@@ -21,6 +21,31 @@ use ratatui::{
+-        Block, BorderType, Cell, Clear, Padding, Row, Scrollbar, ScrollbarOrientation,
++        Block, BorderType, Cell, Clear, HighlightSpacing, Padding, Row, Scrollbar, ScrollbarOrientation,
+         ScrollbarState, Table, TableState,
      },
  };
  use tokio::sync::mpsc::UnboundedSender;
 +
 +// fedokawaii: the panes framed as the desktop frames its windows (S223): one plain line, the pane with the keys in
 +// the focused window's edge (foot's 16, the accent), the others in the quiet edge (19, edge2); a title strong when
-+// focused, muted when not (21, 23); the lists' heads muted; the selected row the menus' band (36), its name in 25 (fk_row). The
-+// numbers are foot's palette, switched with the theme (tools/build-themes.py, foot.ini)
++// focused, muted when not (21, 23); the lists' heads muted; the selected row the band (24, S232 canon 4) with the pointer
++// (U+FF011, in the accent) in its first cell, its name in 25 (fk_row). The numbers are foot's palette, switched with the
++// theme (tools/build-themes.py, foot.ini)
 +pub(crate) fn fk_edge(focused: bool) -> Style {
 +    Style::default().fg(Color::Indexed(if focused { 16 } else { 19 }))
 +}
@@ -55,11 +99,96 @@ index f30b20f..8322043 100644
 +    Style::default().fg(Color::Indexed(21))
 +}
 +fn fk_band(focused: bool) -> Style {
-+    if focused { Style::default().bg(Color::Indexed(36)) } else { Style::default() }
++    if focused { Style::default().bg(Color::Indexed(24)) } else { Style::default() }
++}
++// the pointer of the chosen row (Sumi Icons Term U+FF011, the panels' 5 × 9 triangle), only in the pane with the keys
++fn fk_pointer(focused: bool) -> Span<'static> {
++    if focused { Span::styled("\u{FF011}", Style::default().fg(Color::Indexed(16))) } else { Span::raw(" ") }
++}
++// a switch (S232 canon 6): two cells of Sumi Icons Term, the panels' 18 × 9 outline and its knob — on, filled at the
++// right, in the words' ink (U+FF013 U+FF014); off, hollow at the left, faint (U+FF015 U+FF016). Never on/off, yes/no.
++pub(crate) fn fk_switch(on: bool) -> Line<'static> {
++    if on {
++        Line::from("\u{FF013}\u{FF014}")
++    } else {
++        Line::styled("\u{FF015}\u{FF016}", Style::default().fg(Color::Indexed(22)))
++    }
++}
++// a level (S232 canon 5): pips, two a cell (U+FF00F lit, U+FF010 a faint dot), ten in five cells, then the number, muted
++fn fk_level(percent: u8) -> Line<'static> {
++    let lit = (percent.min(100) as usize) / 20;
++    Line::from(vec![
++        Span::raw("\u{FF00F}".repeat(lit)),
++        Span::styled("\u{FF010}".repeat(5 - lit), Style::default().fg(Color::Indexed(22))),
++        Span::styled(format!(" {percent}"), Style::default().fg(Color::Indexed(21))),
++    ])
++}
++// A pop-up's frame (S232 canon 1, frame A): the hairline in whole cells (U+FF003..FF00A: square corners), the stair in
++// the cell beside each corner (U+FF017..FF01A), in the accent where it holds the keys, `rule` (33) where it does not (a
++// notice); one ink a cell, so the stair takes the line's. Clears the place first; returns what is inside the line.
++pub(crate) const FK_FRAME: ratatui::symbols::border::Set = ratatui::symbols::border::Set {
++    top_left: "\u{FF003}",
++    top_right: "\u{FF005}",
++    bottom_left: "\u{FF008}",
++    bottom_right: "\u{FF00A}",
++    vertical_left: "\u{FF006}",
++    vertical_right: "\u{FF007}",
++    horizontal_top: "\u{FF004}",
++    horizontal_bottom: "\u{FF009}",
++};
++pub(crate) fn fk_popup(frame: &mut Frame, area: Rect, keys: bool) -> Rect {
++    frame.render_widget(Clear, area);
++    let block = Block::bordered()
++        .border_set(FK_FRAME)
++        .border_style(Style::default().fg(Color::Indexed(if keys { 16 } else { 33 })));
++    let inner = block.inner(area);
++    frame.render_widget(block, area);
++    if area.width >= 4 && area.height >= 2 {
++        let (l, r, t, b) = (area.x + 1, area.right() - 2, area.y, area.bottom() - 1);
++        let buf = frame.buffer_mut();
++        for (x, y, c) in [(l, t, "\u{FF017}"), (r, t, "\u{FF018}"), (l, b, "\u{FF019}"), (r, b, "\u{FF01A}")] {
++            if let Some(cell) = buf.cell_mut((x, y)) {
++                cell.set_symbol(c);
++            }
++        }
++    }
++    inner
++}
++// A choice between answers (S232 canon 4): each a word, muted; the chosen one on the band, its words text_on_select, the
++// pointer in the accent in the cell before it — as a list's chosen row. Three columns between.
++pub(crate) fn fk_choice<'a>(answers: &[&'a str], chosen: usize) -> Line<'a> {
++    let mut spans = Vec::new();
++    for (i, a) in answers.iter().enumerate() {
++        if i > 0 {
++            spans.push(Span::raw("   "));
++        }
++        if i == chosen {
++            let band = Style::default().bg(Color::Indexed(24));
++            spans.push(Span::styled("\u{FF011}", band.fg(Color::Indexed(16))));
++            spans.push(Span::styled(format!("{a} "), band.fg(Color::Indexed(25))));
++        } else {
++            spans.push(Span::raw(" "));
++            spans.push(Span::styled(format!("{a} "), Style::default().fg(Color::Indexed(21))));
++        }
++    }
++    Line::from(spans)
++}
++// A field (S232 canon 7): what is typed, then the caret (U+FF012, a still block in the accent) where the cursor stands —
++// a cell of its own; no fill, no ghost words. `cursor` counts characters, as tui_input's.
++pub(crate) fn fk_field(value: &str, cursor: usize, focused: bool) -> Line<'static> {
++    if !focused {
++        return Line::from(value.to_string());
++    }
++    let at = value.char_indices().nth(cursor).map_or(value.len(), |(i, _)| i);
++    Line::from(vec![
++        Span::raw(value[..at].to_string()),
++        Span::styled("\u{FF012}", Style::default().fg(Color::Indexed(16))),
++        Span::raw(value[at..].to_string()),
++    ])
 +}
 +// a row as cells, the chosen one's name (cell `name`: a device's icon and name, the adapter's) in the ink of a name on
 +// the band (25), every other cell its own ink, a value as at rest (§4 Cursor)
-+fn fk_row<'a>(cells: Vec<String>, on: bool, name: usize) -> Row<'a> {
++fn fk_row<'a>(cells: Vec<Line<'a>>, on: bool, name: usize) -> Row<'a> {
 +    Row::new(cells.into_iter().enumerate().map(|(k, s)| {
 +        let c = Cell::from(s);
 +        if on && k == name { c.style(Style::default().fg(Color::Indexed(25))) } else { c }
@@ -68,7 +197,7 @@ index f30b20f..8322043 100644
  use tui_input::Input;
  
  use crate::{
-@@ -172,23 +197,25 @@ impl App {
+@@ -172,23 +283,19 @@ impl App {
          selected_controller_index: usize,
          frame: &mut Frame,
      ) {
@@ -78,30 +207,31 @@ index f30b20f..8322043 100644
              .iter()
 -            .map(|controller| {
 -                Row::new(vec![
-+            .enumerate()
-+            .map(|(i, controller)| {
-+                fk_row(vec![
-                     controller.name.clone(),
-                     controller.alias.clone(),
-                     {
-                         if controller.is_powered {
+-                    controller.name.clone(),
+-                    controller.alias.clone(),
+-                    {
+-                        if controller.is_powered {
 -                            "On".to_string()
-+                            "on".to_string()
-                         } else {
+-                        } else {
 -                            "Off".to_string()
-+                            "off".to_string()
-                         }
-                     },
+-                        }
+-                    },
 -                    controller.is_pairable.to_string(),
 -                    controller.is_discoverable.to_string(),
 -                ])
-+                    (if controller.is_pairable { "yes" } else { "no" }).to_string(),
-+                    (if controller.is_discoverable { "yes" } else { "no" }).to_string(),
++            .enumerate()
++            .map(|(i, controller)| {
++                fk_row(vec![
++                    controller.name.clone().into(),
++                    controller.alias.clone().into(),
++                    fk_switch(controller.is_powered),
++                    fk_switch(controller.is_pairable),
++                    fk_switch(controller.is_discoverable),
 +                ], Some(i) == sel, 0)
              })
              .collect();
  
-@@ -203,48 +230,22 @@ impl App {
+@@ -203,48 +310,24 @@ impl App {
          let rows_len = rows.len();
  
          const CONTROLLER_TABLE_HEADER: [&str; 5] =
@@ -153,11 +283,13 @@ index f30b20f..8322043 100644
 -            } else {
 -                Style::default()
 -            });
++            .highlight_symbol(fk_pointer(self.focused_block == FocusedBlock::Adapter))
++            .highlight_spacing(HighlightSpacing::Always)
 +            .row_highlight_style(fk_band(self.focused_block == FocusedBlock::Adapter));
  
          frame.render_stateful_widget(
              controller_table,
-@@ -275,12 +276,14 @@ impl App {
+@@ -275,121 +358,39 @@ impl App {
          selected_controller_index: usize,
          frame: &mut Frame,
      ) {
@@ -173,38 +305,130 @@ index f30b20f..8322043 100644
 +                fk_row(vec![
                      if d.is_favorite {
                          if self.config.ascii {
-                             "*".to_string()
-@@ -299,16 +302,16 @@ impl App {
+-                            "*".to_string()
++                            "*".into()
+                         } else {
+-                            " ".to_string()
++                            " ".into()
+                         }
+                     } else {
+-                        String::new()
++                        Line::default()
                      },
                      {
-                         if d.is_trusted {
+                         if self.config.ascii {
+-                            d.alias.clone()
+-                        } else {
+-                            format!("{} {}", d.icon, d.alias)
+-                        }
+-                    },
+-                    {
+-                        if d.is_trusted {
 -                            "Yes".to_string()
-+                            "yes".to_string()
+-                        } else {
+-                            "No".to_string()
+-                        }
+-                    },
+-                    {
+-                        if d.is_connected {
+-                            "Yes".to_string()
++                            d.alias.clone().into()
                          } else {
 -                            "No".to_string()
-+                            "no".to_string()
++                            format!("{} {}", d.icon, d.alias).into()
                          }
                      },
-                     {
-                         if d.is_connected {
--                            "Yes".to_string()
-+                            "yes".to_string()
-                         } else {
--                            "No".to_string()
-+                            "no".to_string()
-                         }
-                     },
-                     {
-@@ -389,7 +392,7 @@ impl App {
-                             String::new()
-                         }
+-                    {
+-                        if let Some(battery_percentage) = d.battery_percentage {
+-                            match battery_percentage {
+-                                n if n >= 90 => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰥈 ")
+-                                    }
+-                                }
+-                                n if (80..90).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰥅 ")
+-                                    }
+-                                }
+-                                n if (70..80).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰥄 ")
+-                                    }
+-                                }
+-                                n if (60..70).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰥃 ")
+-                                    }
+-                                }
+-                                n if (50..60).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰥂 ")
+-                                    }
+-                                }
+-                                n if (40..50).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰥁 ")
+-                                    }
+-                                }
+-                                n if (30..40).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰥀 ")
+-                                    }
+-                                }
+-                                n if (20..30).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰤿 ")
+-                                    }
+-                                }
+-                                n if (10..20).contains(&n) => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰤾 ")
+-                                    }
+-                                }
+-                                _ => {
+-                                    if self.config.ascii {
+-                                        format!("{battery_percentage}%")
+-                                    } else {
+-                                        format!("{battery_percentage}% 󰤾 ")
+-                                    }
+-                                }
+-                            }
+-                        } else {
+-                            String::new()
+-                        }
++                    fk_switch(d.is_trusted),
++                    fk_switch(d.is_connected),
++                    // (the level as pips, S232 canon 5; the release's Nerd Font battery glyphs gone)
++                    match d.battery_percentage {
++                        Some(n) if self.config.ascii => format!("{n}%").into(),
++                        Some(n) => fk_level(n),
++                        None => Line::default(),
                      },
 -                ])
 +                ], Some(i) == sel, 1)
              })
              .collect();
          let rows_len = rows.len();
-@@ -408,7 +411,7 @@ impl App {
+@@ -408,7 +409,7 @@ impl App {
  
          let mut widths = vec![
              Constraint::Length(1),
@@ -213,7 +437,7 @@ index f30b20f..8322043 100644
              Constraint::Length(7),
              Constraint::Length(9),
          ];
-@@ -420,51 +423,21 @@ impl App {
+@@ -420,51 +421,23 @@ impl App {
          let paired_devices_table = Table::new(rows, widths)
              .header(
                  if show_battery_column {
@@ -268,6 +492,8 @@ index f30b20f..8322043 100644
 -            } else {
 -                Style::default()
 -            });
++            .highlight_symbol(fk_pointer(self.focused_block == FocusedBlock::PairedDevices))
++            .highlight_spacing(HighlightSpacing::Always)
 +            .row_highlight_style(fk_band(self.focused_block == FocusedBlock::PairedDevices));
  
          frame.render_stateful_widget(
@@ -285,11 +511,13 @@ index f30b20f..8322043 100644
 -                Row::new(vec![d.addr.to_string(), {
 +            .enumerate()
 +            .map(|(i, d)| {
-+                fk_row(vec![d.addr.to_string(), {
++                fk_row(vec![d.addr.to_string().into(), {
                      if self.config.ascii {
-                         d.alias.clone()
+-                        d.alias.clone()
++                        d.alias.clone().into()
                      } else {
-                         format!("{} {}", d.icon, d.alias)
+-                        format!("{} {}", d.icon, d.alias)
++                        format!("{} {}", d.icon, d.alias).into()
                      }
 -                }])
 +                }], Some(i) == sel, 1)
@@ -321,7 +549,7 @@ index f30b20f..8322043 100644
                  .bottom_margin(1),
              )
              .block(
-@@ -534,35 +501,19 @@ impl App {
+@@ -534,35 +501,21 @@ impl App {
                      .padding(Padding::horizontal(1))
                      .title(if selected_controller.is_scanning.load(Ordering::Relaxed) {
                          if self.config.ascii {
@@ -360,22 +588,29 @@ index f30b20f..8322043 100644
 -            } else {
 -                Style::default()
 -            });
++            .highlight_symbol(fk_pointer(self.focused_block == FocusedBlock::NewDevices))
++            .highlight_spacing(HighlightSpacing::Always)
 +            .row_highlight_style(fk_band(self.focused_block == FocusedBlock::NewDevices));
  
          if rows_len > 0
              && self.focused_block == FocusedBlock::NewDevices
-@@ -599,8 +550,8 @@ impl App {
-         frame.render_widget(Clear, center_area);
+@@ -596,14 +549,7 @@ impl App {
  
-         let block = Block::bordered()
+     fn render_unpair_confirmation(&self, confirm: bool, frame: &mut Frame, area: Rect) {
+         let center_area = area.centered(Constraint::Max(70), Constraint::Length(6));
+-        frame.render_widget(Clear, center_area);
+-
+-        let block = Block::bordered()
 -            .border_type(BorderType::Thick)
 -            .border_style(Style::default().green());
-+            .border_type(BorderType::Plain)
-+            .border_style(fk_edge(true)); // fedokawaii: the one with the keys
-         frame.render_widget(&block, center_area);
+-        frame.render_widget(&block, center_area);
+-
+-        let inside_area = block.inner(center_area);
++        let inside_area = fk_popup(frame, center_area, true); // fedokawaii: frame A, the accent: it holds the keys
  
-         let inside_area = block.inner(center_area);
-@@ -611,13 +562,13 @@ impl App {
+         let [message_block, choices_block] = inside_area.layout(&Layout::vertical([
+             Constraint::Length(1),
+@@ -611,40 +557,30 @@ impl App {
          ]));
  
          let Some(selected_controller) = self.controller_state.selected() else {
@@ -391,28 +626,50 @@ index f30b20f..8322043 100644
              return;
          };
  
-@@ -636,8 +587,8 @@ impl App {
-             .layout(&Layout::horizontal([Constraint::Fill(1); 2]))
-             .map(|b| b.centered_vertically(Constraint::Length(1)));
++        // (the desktop's voice: lower case, the name strong, no italics — Sumi Term has one upright face)
+         let device_alias = &controller.paired_devices[selected_device].alias;
+         frame.render_widget(
+             Line::from(vec![
+-                " Are you sure you want to unpair ".into(),
+-                device_alias.to_span().italic(),
+-                " ".into(),
++                "unpair ".into(),
++                Span::styled(device_alias.to_string(), Style::default().fg(Color::Indexed(23))),
++                "?".into(),
+             ])
+             .centered(),
+             message_block,
+         );
  
+-        let [no_block, yes_block] = choices_block
+-            .layout(&Layout::horizontal([Constraint::Fill(1); 2]))
+-            .map(|b| b.centered_vertically(Constraint::Length(1)));
+-
 -        let no = "No".to_line().centered();
 -        let yes = "Yes".to_line().centered();
-+        let no = "no".to_line().centered();
-+        let yes = "yes".to_line().centered();
-         if confirm {
-             frame.render_widget(no, no_block);
-             frame.render_widget(yes.on_dark_gray().bold(), yes_block);
-@@ -742,7 +693,7 @@ impl App {
+-        if confirm {
+-            frame.render_widget(no, no_block);
+-            frame.render_widget(yes.on_dark_gray().bold(), yes_block);
+-        } else {
+-            frame.render_widget(no.on_dark_gray().bold(), no_block);
+-            frame.render_widget(yes, yes_block);
+-        }
++        let choices = fk_choice(&["keep", "unpair"], usize::from(confirm)).centered();
++        frame.render_widget(choices, choices_block.centered_vertically(Constraint::Length(1)));
+     }
+ 
+     pub fn render(&mut self, frame: &mut Frame) {
+@@ -742,7 +678,7 @@ impl App {
                  req.render(frame, popup_area);
              }
          } else {
 -            frame.render_widget("No Bluetooth adapters found. This will automatically refresh when any adapter is detected!".red().bold(), self.area(frame));
-+            frame.render_widget("no bluetooth adapter: this shows it when one is there".red().bold(), self.area(frame));
++            frame.render_widget("no bluetooth adapter: this shows it when one is there".fg(Color::Indexed(21)), self.area(frame));
          }
      }
  
 diff --git a/src/help.rs b/src/help.rs
-index dbdc20b..988c29e 100644
+index dbdc20b..45b5aa3 100644
 --- a/src/help.rs
 +++ b/src/help.rs
 @@ -3,7 +3,7 @@ use std::sync::Arc;
@@ -606,7 +863,7 @@ index dbdc20b..988c29e 100644
 -                    tab,
 -                    Span::from(" Nav"),
 -                ])]
-+                vec![("enter".into(), "yes"), ("esc".into(), "no")]
++                vec![("enter".into(), "choose"), ("esc".into(), "cancel")] // (the answers are words now: keep, unpair, pair, refuse)
              }
 -            FocusedBlock::EnterPinCode | FocusedBlock::EnterPasskey => {
 -                vec![Line::from(vec![
@@ -657,38 +914,103 @@ index dbdc20b..988c29e 100644
      }
  }
 diff --git a/src/notification.rs b/src/notification.rs
-index 865d0f0..d102e15 100644
+index 865d0f0..2e44250 100644
 --- a/src/notification.rs
 +++ b/src/notification.rs
-@@ -26,9 +26,9 @@ pub enum NotificationLevel {
+@@ -1,9 +1,9 @@
+ use ratatui::{
+     Frame,
+     layout::{Alignment, Constraint, Layout, Rect},
+-    style::{Color, Modifier, Style},
++    style::{Color, Style},
+     text::{Line, Text},
+-    widgets::{Block, BorderType, Borders, Clear, Paragraph, Wrap},
++    widgets::{Paragraph, Wrap},
+ };
+ use tokio::sync::mpsc::UnboundedSender;
+ 
+@@ -25,36 +25,27 @@ pub enum NotificationLevel {
+ 
  impl Notification {
      pub fn render(&self, index: usize, frame: &mut Frame, area: Rect) {
-         let (color, title) = match self.level {
+-        let (color, title) = match self.level {
 -            NotificationLevel::Info => (Color::Green, "Info"),
 -            NotificationLevel::Warning => (Color::Yellow, "Warning"),
 -            NotificationLevel::Error => (Color::Red, "Error"),
-+            NotificationLevel::Info => (Color::Green, "info"),
-+            NotificationLevel::Warning => (Color::Yellow, "warning"),
-+            NotificationLevel::Error => (Color::Red, "error"),
++        // (fedokawaii, S232 canon 1, 8, 11: a notice holds no keys — frame A in `rule`; its word a heading's, strong,
++        // never green/yellow/red, never bold; what it says in the words' ink)
++        let title = match self.level {
++            NotificationLevel::Info => "info",
++            NotificationLevel::Warning => "warning",
++            NotificationLevel::Error => "error",
          };
  
-         let mut text = Text::from(vec![
-@@ -47,8 +47,8 @@ impl Notification {
-                 Block::default()
-                     .borders(Borders::ALL)
-                     .style(Style::default())
+-        let mut text = Text::from(vec![
+-            Line::from(title).style(Style::new().fg(color).add_modifier(Modifier::BOLD)),
+-        ]);
++        let mut text = Text::from(vec![Line::from(title).style(Style::new().fg(Color::Indexed(23)))]);
+ 
+         text.extend(Text::from(self.message.as_str()));
+ 
+         let notification_height = text.height() as u16 + 2;
+         let notification_width = text.width() as u16 + 4;
+ 
+-        let block = Paragraph::new(text)
+-            .alignment(Alignment::Center)
+-            .wrap(Wrap { trim: false })
+-            .block(
+-                Block::default()
+-                    .borders(Borders::ALL)
+-                    .style(Style::default())
 -                    .border_type(BorderType::Thick)
 -                    .border_style(Style::default().fg(color)),
-+                    .border_type(BorderType::Plain)
-+                    .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
-             );
+-            );
++        let block = Paragraph::new(text).alignment(Alignment::Center).wrap(Wrap { trim: false });
  
          let area = notification_rect(index as u16, notification_height, notification_width, area);
+ 
+-        frame.render_widget(Clear, area);
+-        frame.render_widget(block, area);
++        let inner = crate::app::fk_popup(frame, area, false);
++        frame.render_widget(block, inner);
+     }
+     pub fn send(
+         message: StringRef,
+diff --git a/src/requests.rs b/src/requests.rs
+index 540a90b..da4a703 100644
+--- a/src/requests.rs
++++ b/src/requests.rs
+@@ -48,14 +48,3 @@ fn pad_str(input: &str, length: usize) -> Cow<'_, str> {
+         Cow::Owned(s)
+     }
+ }
+-
+-fn pad_string(input: String, length: usize) -> String {
+-    let current_length = input.chars().count();
+-    if current_length >= length {
+-        input
+-    } else {
+-        let mut s = String::with_capacity(length);
+-        write!(&mut s, "{:<width$}", input, width = length).unwrap();
+-        s
+-    }
+-}
 diff --git a/src/requests/confirmation.rs b/src/requests/confirmation.rs
-index d1dc715..f14f07c 100644
+index d1dc715..80158a2 100644
 --- a/src/requests/confirmation.rs
 +++ b/src/requests/confirmation.rs
-@@ -81,13 +81,13 @@ impl Confirmation {
+@@ -1,9 +1,8 @@
+ use ratatui::{
+     Frame,
+     layout::{Constraint, Layout, Rect},
+-    style::{Color, Style, Stylize},
++    style::{Color, Style},
+     text::{Line, Span, Text},
+-    widgets::{Block, BorderType, Borders, Clear},
+ };
+ 
+ use bluer::Address;
+@@ -81,50 +80,22 @@ impl Confirmation {
  
          let message = Text::from(vec![
              Line::from(vec![
@@ -700,59 +1022,68 @@ index d1dc715..f14f07c 100644
              Line::from(""),
              Line::from(vec![
 -                Span::from("Confirm Passkey "),
+-                Span::styled(
+-                    format!("{:06}", self.passkey),
+-                    Style::new().bg(Color::DarkGray).bold(),
+-                ),
 +                Span::from("the passkey "),
-                 Span::styled(
-                     format!("{:06}", self.passkey),
-                     Style::new().bg(Color::DarkGray).bold(),
-@@ -99,19 +99,19 @@ impl Confirmation {
-         let choice = {
-             if self.confirmed {
-                 Line::from(vec![
++                Span::styled(format!("{:06}", self.passkey), Style::new().fg(Color::Indexed(23))),
+             ])
+             .centered(),
+         ]);
+ 
+-        let choice = {
+-            if self.confirmed {
+-                Line::from(vec![
 -                    Span::from("No").style(Style::default()),
-+                    Span::from("no").style(Style::default()),
-                     Span::from("        "),
+-                    Span::from("        "),
 -                    Span::from("Yes")
-+                    Span::from("yes")
-                         .style(Style::default().bg(Color::Blue))
-                         .bold(),
-                 ])
-             } else {
-                 Line::from(vec![
+-                        .style(Style::default().bg(Color::Blue))
+-                        .bold(),
+-                ])
+-            } else {
+-                Line::from(vec![
 -                    Span::from("No")
-+                    Span::from("no")
-                         .style(Style::default().bg(Color::Blue))
-                         .bold(),
-                     Span::from("        "),
+-                        .style(Style::default().bg(Color::Blue))
+-                        .bold(),
+-                    Span::from("        "),
 -                    Span::from("Yes").style(Style::default()),
-+                    Span::from("yes").style(Style::default()),
-                 ])
-             }
-         };
-@@ -121,8 +121,8 @@ impl Confirmation {
-         frame.render_widget(
-             Block::new()
-                 .borders(Borders::ALL)
+-                ])
+-            }
+-        };
+-
+-        frame.render_widget(Clear, block);
++        // (fedokawaii, S232 canon 4: the answers as a list's rows — the chosen on the band, its pointer)
++        let choice = crate::app::fk_choice(&["refuse", "pair"], usize::from(self.confirmed));
+ 
+-        frame.render_widget(
+-            Block::new()
+-                .borders(Borders::ALL)
 -                .border_type(BorderType::Thick)
 -                .border_style(Style::default().fg(Color::Green)),
-+                .border_type(BorderType::Plain)
-+                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
-             block,
-         );
+-            block,
+-        );
++        crate::app::fk_popup(frame, block, true); // fedokawaii: frame A (S232 canon 1), the accent: it holds the keys
          frame.render_widget(message, message_block);
+         frame.render_widget(choice.centered(), choices_block);
+     }
 diff --git a/src/requests/display_passkey.rs b/src/requests/display_passkey.rs
-index 8baa43e..c6aa42e 100644
+index 8baa43e..07b80e2 100644
 --- a/src/requests/display_passkey.rs
 +++ b/src/requests/display_passkey.rs
-@@ -1,7 +1,7 @@
+@@ -1,9 +1,9 @@
  use ratatui::{
      Frame,
      layout::{Constraint, Layout, Margin, Rect},
 -    style::{Color, Style, Stylize},
 +    style::{Color, Stylize},
      text::{Line, Span},
-     widgets::{Block, BorderType, Borders, Clear, Paragraph},
+-    widgets::{Block, BorderType, Borders, Clear, Paragraph},
++    widgets::{Clear, Paragraph},
  };
-@@ -54,10 +54,10 @@ impl DisplayPasskey {
+ 
+ use bluer::Address;
+@@ -54,29 +54,21 @@ impl DisplayPasskey {
          .split(block)[1];
  
          let message = vec![
@@ -765,63 +1096,97 @@ index 8baa43e..c6aa42e 100644
              )])
              .centered(),
              Line::from(""),
-@@ -73,8 +73,8 @@ impl DisplayPasskey {
-         frame.render_widget(
-             Block::new()
-                 .borders(Borders::ALL)
+-            Line::from(self.passkey.to_string())
+-                .bold()
+-                .bg(Color::DarkGray),
++            Line::from(self.passkey.to_string()).fg(Color::Indexed(23)),
+         ];
+ 
+         let message = Paragraph::new(message).centered();
+ 
+         frame.render_widget(Clear, block);
+ 
+-        frame.render_widget(
+-            Block::new()
+-                .borders(Borders::ALL)
 -                .border_type(BorderType::Thick)
 -                .border_style(Style::default().fg(Color::Green)),
-+                .border_type(BorderType::Plain)
-+                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
-             block,
-         );
+-            block,
+-        );
++        crate::app::fk_popup(frame, block, true); // fedokawaii: frame A (S232 canon 1), the accent: it holds the keys
          frame.render_widget(
+             message,
+             block.inner(Margin {
 diff --git a/src/requests/display_pin_code.rs b/src/requests/display_pin_code.rs
-index fd54355..9a386fc 100644
+index fd54355..3d13697 100644
 --- a/src/requests/display_pin_code.rs
 +++ b/src/requests/display_pin_code.rs
-@@ -1,7 +1,7 @@
+@@ -1,9 +1,9 @@
  use ratatui::{
      Frame,
      layout::{Constraint, Layout, Margin, Rect},
 -    style::{Color, Style, Stylize},
 +    style::{Color, Stylize},
      text::Line,
-     widgets::{Block, BorderType, Borders, Clear, Paragraph},
+-    widgets::{Block, BorderType, Borders, Clear, Paragraph},
++    widgets::{Clear, Paragraph},
  };
-@@ -52,7 +52,7 @@ impl DisplayPinCode {
+ 
+ use bluer::Address;
+@@ -52,25 +52,16 @@ impl DisplayPinCode {
          .split(block)[1];
  
          let message = vec![
 -            Line::from(format!("Pin Code for the device {} ", self.device)).centered(),
 +            Line::from(format!("the pin for {} ", self.device)).centered(),
              Line::from(""),
-             Line::from(self.pin_code.clone())
-                 .centered()
-@@ -67,8 +67,8 @@ impl DisplayPinCode {
-         frame.render_widget(
-             Block::new()
-                 .borders(Borders::ALL)
+-            Line::from(self.pin_code.clone())
+-                .centered()
+-                .bold()
+-                .bg(Color::DarkGray),
++            Line::from(self.pin_code.clone()).centered().fg(Color::Indexed(23)),
+         ];
+ 
+         let message = Paragraph::new(message).centered();
+ 
+         frame.render_widget(Clear, block);
+ 
+-        frame.render_widget(
+-            Block::new()
+-                .borders(Borders::ALL)
 -                .border_type(BorderType::Thick)
 -                .border_style(Style::default().fg(Color::Green)),
-+                .border_type(BorderType::Plain)
-+                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
-             block,
-         );
+-            block,
+-        );
++        crate::app::fk_popup(frame, block, true); // fedokawaii: frame A (S232 canon 1), the accent: it holds the keys
          frame.render_widget(
+             message,
+             block.inner(Margin {
 diff --git a/src/requests/enter_passkey.rs b/src/requests/enter_passkey.rs
-index 4dfc332..966a306 100644
+index 4dfc332..3a86077 100644
 --- a/src/requests/enter_passkey.rs
 +++ b/src/requests/enter_passkey.rs
-@@ -3,7 +3,7 @@ use crossterm::event::{KeyCode, KeyEvent};
+@@ -3,9 +3,9 @@ use crossterm::event::{KeyCode, KeyEvent};
  use ratatui::{
      Frame,
      layout::{Constraint, Layout, Rect},
 -    style::{Color, Style, Stylize},
 +    style::{Color, Stylize},
      text::{Line, Span, Text},
-     widgets::{Block, BorderType, Borders, Clear, List},
+-    widgets::{Block, BorderType, Borders, Clear, List},
++    widgets::{Clear, List},
  };
+ 
+ use bluer::Address;
+@@ -15,7 +15,7 @@ use crate::{
+     agent::AuthAgent,
+     app::AppResult,
+     event::Event,
+-    requests::{pad_str, pad_string},
++    requests::pad_str,
+ };
+ 
+ #[derive(Debug, Clone, PartialEq, Default)]
 @@ -74,19 +74,19 @@ impl EnterPasskey {
      pub fn validate(&mut self) {
          self.passkey.error = None;
@@ -845,7 +1210,7 @@ index 4dfc332..966a306 100644
          }
      }
  
-@@ -161,7 +161,7 @@ impl EnterPasskey {
+@@ -161,24 +161,27 @@ impl EnterPasskey {
          .split(input_block)[1];
  
          let message = Text::from(format!(
@@ -854,54 +1219,93 @@ index 4dfc332..966a306 100644
              self.device, self.adapter,
          ))
          .centered();
-@@ -170,9 +170,9 @@ impl EnterPasskey {
+ 
+         let items = vec![
              Line::from(vec![
-                 {
-                     if self.focused_section == FocusedSection::Input {
+-                {
+-                    if self.focused_section == FocusedSection::Input {
 -                        Span::from("Passkey").green().bold()
-+                        Span::from("passkey").fg(Color::Indexed(16)).bold()
-                     } else {
+-                    } else {
 -                        Span::from("Passkey")
-+                        Span::from("passkey")
-                     }
-                 },
+-                    }
+-                },
++                // (fedokawaii, S232 canon 7: the field's word muted, what is typed, the caret where it stands — no fill)
++                Span::from("passkey").fg(Color::Indexed(21)),
                  Span::from("  "),
-@@ -192,9 +192,9 @@ impl EnterPasskey {
+-                Span::from(pad_string(format!(" {}", self.passkey.field.value()), 60))
+-                    .bg(Color::DarkGray),
+-            ]),
++            ]
++            .into_iter()
++            .chain(
++                crate::app::fk_field(
++                    self.passkey.field.value(),
++                    self.passkey.field.cursor(),
++                    self.focused_section == FocusedSection::Input,
++                )
++                .spans,
++            )
++            .collect::<Vec<_>>()),
+             Line::from(vec![Span::from(pad_str(" ", 9)), {
+                 if let Some(error) = &self.passkey.error {
+                     Span::from(pad_str(error, 60))
+@@ -186,26 +189,18 @@ impl EnterPasskey {
+                     Span::from("")
+                 }
+             }])
+-            .red(),
++            .fg(Color::Indexed(20)),
+         ];
+ 
          let user_input = List::new(items);
  
-         let submit = if self.focused_section == FocusedSection::Submit {
+-        let submit = if self.focused_section == FocusedSection::Submit {
 -            Text::from("Submit").centered().bold().green()
-+            Text::from("send").centered().bold().fg(Color::Indexed(16))
-         } else {
+-        } else {
 -            Text::from("Submit").centered()
-+            Text::from("send").centered()
-         };
+-        };
++        // (send: the band and the pointer while it is chosen, as a list's row; else a muted word)
++        let submit = crate::app::fk_choice(&["send"], if self.focused_section == FocusedSection::Submit { 0 } else { 1 })
++            .centered();
  
          frame.render_widget(Clear, block);
-@@ -202,8 +202,8 @@ impl EnterPasskey {
-         frame.render_widget(
-             Block::new()
-                 .borders(Borders::ALL)
+ 
+-        frame.render_widget(
+-            Block::new()
+-                .borders(Borders::ALL)
 -                .border_type(BorderType::Thick)
 -                .border_style(Style::default().fg(Color::Green)),
-+                .border_type(BorderType::Plain)
-+                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
-             block,
-         );
+-            block,
+-        );
++        crate::app::fk_popup(frame, block, true); // fedokawaii: frame A (S232 canon 1), the accent: it holds the keys
  
+         frame.render_widget(message, message_block);
+         frame.render_widget(user_input, input_block);
 diff --git a/src/requests/enter_pin_code.rs b/src/requests/enter_pin_code.rs
-index 4228e79..332b13b 100644
+index 4228e79..2d55ac0 100644
 --- a/src/requests/enter_pin_code.rs
 +++ b/src/requests/enter_pin_code.rs
-@@ -3,7 +3,7 @@ use crossterm::event::{KeyCode, KeyEvent};
+@@ -3,9 +3,9 @@ use crossterm::event::{KeyCode, KeyEvent};
  use ratatui::{
      Frame,
      layout::{Constraint, Layout, Rect},
 -    style::{Color, Style, Stylize},
 +    style::{Color, Stylize},
      text::{Line, Span, Text},
-     widgets::{Block, BorderType, Borders, Clear, List},
+-    widgets::{Block, BorderType, Borders, Clear, List},
++    widgets::{Clear, List},
  };
+ 
+ use bluer::Address;
+@@ -15,7 +15,7 @@ use crate::{
+     agent::AuthAgent,
+     app::AppResult,
+     event::Event,
+-    requests::{pad_str, pad_string},
++    requests::pad_str,
+ };
+ 
+ #[derive(Debug, Clone, PartialEq, Default)]
 @@ -74,13 +74,13 @@ impl EnterPinCode {
      pub fn validate(&mut self) {
          self.pin_code.error = None;
@@ -918,7 +1322,7 @@ index 4228e79..332b13b 100644
          }
      }
  
-@@ -154,7 +154,7 @@ impl EnterPinCode {
+@@ -154,24 +154,27 @@ impl EnterPinCode {
                  .split(input_block)[1];
  
          let message = Text::from(format!(
@@ -927,38 +1331,65 @@ index 4228e79..332b13b 100644
              self.device, self.adapter,
          ))
          .centered();
-@@ -163,9 +163,9 @@ impl EnterPinCode {
+ 
+         let items = vec![
              Line::from(vec![
-                 {
-                     if self.focused_section == FocusedSection::Input {
+-                {
+-                    if self.focused_section == FocusedSection::Input {
 -                        Span::from("Pin Code").green().bold()
-+                        Span::from("pin").fg(Color::Indexed(16)).bold()
-                     } else {
+-                    } else {
 -                        Span::from("Pin Code")
-+                        Span::from("pin")
-                     }
-                 },
+-                    }
+-                },
++                // (fedokawaii, S232 canon 7: the field's word muted, what is typed, the caret where it stands — no fill)
++                Span::from("pin").fg(Color::Indexed(21)),
                  Span::from("  "),
-@@ -185,9 +185,9 @@ impl EnterPinCode {
+-                Span::from(pad_string(format!(" {}", self.pin_code.field.value()), 60))
+-                    .bg(Color::DarkGray),
+-            ]),
++            ]
++            .into_iter()
++            .chain(
++                crate::app::fk_field(
++                    self.pin_code.field.value(),
++                    self.pin_code.field.cursor(),
++                    self.focused_section == FocusedSection::Input,
++                )
++                .spans,
++            )
++            .collect::<Vec<_>>()),
+             Line::from(vec![Span::from(pad_str(" ", 10)), {
+                 if let Some(error) = &self.pin_code.error {
+                     Span::from(pad_str(error, 60))
+@@ -179,26 +182,18 @@ impl EnterPinCode {
+                     Span::from("")
+                 }
+             }])
+-            .red(),
++            .fg(Color::Indexed(20)),
+         ];
+ 
          let user_input = List::new(items);
  
-         let submit = if self.focused_section == FocusedSection::Submit {
+-        let submit = if self.focused_section == FocusedSection::Submit {
 -            Text::from("Submit").centered().bold().green()
-+            Text::from("send").centered().bold().fg(Color::Indexed(16))
-         } else {
+-        } else {
 -            Text::from("Submit").centered()
-+            Text::from("send").centered()
-         };
+-        };
++        // (send: the band and the pointer while it is chosen, as a list's row; else a muted word)
++        let submit = crate::app::fk_choice(&["send"], if self.focused_section == FocusedSection::Submit { 0 } else { 1 })
++            .centered();
  
          frame.render_widget(Clear, block);
-@@ -195,8 +195,8 @@ impl EnterPinCode {
-         frame.render_widget(
-             Block::new()
-                 .borders(Borders::ALL)
+ 
+-        frame.render_widget(
+-            Block::new()
+-                .borders(Borders::ALL)
 -                .border_type(BorderType::Thick)
 -                .border_style(Style::default().fg(Color::Green)),
-+                .border_type(BorderType::Plain)
-+                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
-             block,
-         );
+-            block,
+-        );
++        crate::app::fk_popup(frame, block, true); // fedokawaii: frame A (S232 canon 1), the accent: it holds the keys
  
+         frame.render_widget(message, message_block);
+         frame.render_widget(user_input, input_block);

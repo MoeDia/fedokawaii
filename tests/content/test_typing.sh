@@ -168,7 +168,7 @@ for i in range(len(h.rows)):
             elif p[:2] == [48, 5]: bg = p[2]
         else:
             runs += [(t, fg, bg) for t in re.split(r' {2,}', m[2].strip()) if t]
-    edge = runs[0] == (a.icon('BAND_EDGE'), 16, 24)
+    edge = runs[0] == ('\U000FF011', 16, 24)
     runs = runs[1:]
     r = h.rows[i]
     name = [f for t, f, b in runs if r.name.startswith(t)]
@@ -178,7 +178,7 @@ for i in range(len(h.rows)):
     print(i, edge, name[:1] == [25], icon[:1] == [25], other25 or 'none', nobg or 'tinted')
 PY
 )
-lacks "$out" "False" "no 2 px edge in the accent first, or a name or its picture not 25"
+lacks "$out" "False" "no pointer (U+FF011) in the accent first, or a name or its picture not 25"
 eq "$(grep -cv ' none tinted$' <<<"$out")" "0" "an ink other than the name's at 25, or a run off the tint: $out"
 case_ "the finger line (S91, S92): f lights the left index, F it and the right little (its shift), space a thumb; untyped text 4.5:1; the board off until asked, then kept"
 python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" "$TMP/fl" <<'PY2' >"$TMP/fl.out" 2>&1
@@ -197,7 +197,12 @@ for dark in (True, False):
     x = art.DOT_X[3] * 2
     assert pic.rows[y][x - 1] == art.INK['accent'], 'the index dot not lit'
     assert pic.rows[y][art.DOT_X[6] * 2 - 1] == 0, 'a finger at rest filled'
-    assert any(pic.rows[2 * 2][art.DOT_X[3] * 2 - 4:art.DOT_X[3] * 2 + 4]), 'no key-cap over the finger'
+    assert any(pic.rows[0][art.DOT_X[3] * 2 - 4:art.DOT_X[3] * 2 + 4]), 'no key-cap over the finger'
+    # (the one keycap, §7 Keys: no fill, its frame, lip and letter muted, its corners left out)
+    cap = {v for r in pic.rows[:art.CAP_H * 2] for v in r} - {0}
+    assert cap == {art.INK['muted']}, ('the key-cap not the one keycap', cap)
+    top = [x for x, v in enumerate(pic.rows[0]) if v]
+    assert pic.rows[2][top[0] - 2] == art.INK['muted'] and not pic.rows[0][top[0] - 2], 'its corner not left out'
 st = store.Store(sys.argv[2])
 assert st.progress['board'] is False
 st.progress['board'] = True

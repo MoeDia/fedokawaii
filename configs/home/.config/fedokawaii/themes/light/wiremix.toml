@@ -35,7 +35,7 @@ config_profile = { fg = "#293936" }
 dropdown_icon = { fg = "#293936" }
 dropdown_border = { fg = "#a84222" }
 dropdown_item = { fg = "#122625" }
-dropdown_selected = { fg = "#5f3223", bg = "#e8e3c2" }
+dropdown_selected = { fg = "#5f3223", bg = "#d9d3b1" }
 dropdown_more = { fg = "#3b4a44" }
 help_border = { fg = "#a84222" }
 help_item = { fg = "#122625" }
@@ -70,3 +70,8 @@ tab_marker_right = " "
 list_more = "···"
 dropdown_more = "···"
 help_more = "···"
+# the chosen line of a dropdown: the pointer (U+FF011, the panels' triangle; its own ">" was a letter), on the band
+dropdown_selector = "󿀑"
+# its pop-ups' frame: square (S232 canon 1; its own "Rounded"), in the accent (dropdown_border, help_border above)
+dropdown_border = "Plain"
+help_border = "Plain"

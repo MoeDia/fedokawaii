@@ -15,7 +15,10 @@ src/bluetui/bluetui.patch — the desktop's bluetui (setup.sh: build_bluetui), a
 bluetui 0.8.3 gives the name column of its device tables a fixed width (Max(25), Length(20)) and cuts a longer name
 mid-word ("Xbox Wireless Controll"). Here the name's column takes what the values leave (Fill(1)): a name whole.
 Its panes are framed as the desktop frames its windows (S223): one plain line, the one with the keys in the focused
-window's edge, the others in the quiet edge, heads muted, the chosen row the menus' band (foot's own 16-25).
+window's edge, the others in the quiet edge, heads muted, the chosen row the band with the pointer (foot's own 16-25).
+S232/S233 canon: its pop-ups in frame A drawn in cells (U+FF003.., the stair beside each corner; the accent where they
+hold the keys, `rule` where not), a switch the panels' (U+FF013..16) for yes/no and on/off, a level as pips, a field
+what is typed and the caret (U+FF012), an answer chosen as a list's row (band and pointer); no other colour, no bold.
 It speaks the desktop's voice (pf3, 10 Dec 2026): its titles, heads and values lower case (paired, found, adapter;
 yes/no, on/off), its prompts short, and its keys one line as every text screen shows them (docs/design-system.md §7
 Keys): a tile and its word, muted, three columns between, whole keys only, the arrows left out.

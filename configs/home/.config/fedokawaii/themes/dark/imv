@@ -3,6 +3,6 @@
 [options]
 background = 181715
 overlay_font = Noto Sans:11
-overlay_text_color = ead5a8
-overlay_background_color = 1c1916
+overlay_text_color = d6bf9a
+overlay_background_color = 181715
 overlay_background_alpha = e6

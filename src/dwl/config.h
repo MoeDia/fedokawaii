@@ -31,8 +31,6 @@
 #define HAIR      0x60281eff   /* the other windows: the thin rules' ink, the bar's border (v9-spec 2)  */
 #define SHU       0xeb5324ff   /* the focused window: vermilion                        */
 #define ASAGI     0x82c1b4ff   /* a window asking for attention: asagi                 */
-#define SHADOW1   0x111314aa   /* a rod's first shade row: Black at 67 %              */
-#define SHADOW2   0x11131450   /* its second: at 31 %                                  */
 
 /* appearance */
 static const int sloppyfocus               = 1;  /* focus follows mouse */
@@ -46,10 +44,10 @@ static const unsigned int outergappx       = 8;  /* …and from the screen's edg
                                                     their tops on y 38 (dwl.patch) */
 static const unsigned int snap             = 16; /* snap pixel */
 static const float rootcolor[]             = COLOR(SUMI);
-/* { the hairline, a scroll rod's two shade rows (dwl.patch rodshade) } */
-static float bordercolor[3][4]             = { PCOLOR(HAIR), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };
-static float focuscolor[3][4]              = { PCOLOR(SHU), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };
-static float urgentcolor[3][4]             = { PCOLOR(ASAGI), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };
+/* the hairline, premultiplied (dwl.patch loadcolours) */
+static float bordercolor[4]                = PCOLOR(HAIR);
+static float focuscolor[4]                 = PCOLOR(SHU);
+static float urgentcolor[4]                = PCOLOR(ASAGI);
 static const float fullscreen_bg[]         = {0.059f, 0.055f, 0.047f, 1.0f};
 
 /* motion (dwl.patch; docs/design-system.md §11, S225.18): only a window moves — shown, it unrolls from
@@ -62,11 +60,8 @@ static const unsigned int anim_close_ms    = 140;  /* …its roll-up: closed, pu
 static const unsigned int anim_wash_hold_ms = 3000; /* a theme switch's cover (the screen held as it was
                                                      * while the switch is made, then gone at once)
                                                      * never told to go goes then */
-/* layer surfaces shown and gone at once (S225.18); a menu, by its namespace, framed as a scroll while
- * shown: its two rods and the silk round its frame (dwl.patch layermount) */
-static const Mount mounts[] = {
-	{ "kawa-panel" },
-};
+/* layer surfaces and popups (app-id "float": menus) shown and gone at once (S225.18, S232), dwl
+ * drawing nothing round them */
 
 /* tagging - TAGCOUNT must be no greater than 31 */
 #define TAGCOUNT (3)   /* exactly three workspaces (owner, S108, 12 Nov 2026) */

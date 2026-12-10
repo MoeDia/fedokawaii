@@ -4,7 +4,7 @@ subtitle: "Learning Linux on a hand-drawn Fedora desktop, from the first USB sti
 date: "November 2026 · Fedora 45 · dwl 0.9 · wlroots 0.20"
 ---
 
-<!-- fig:desktop-dark | The desktop on the dark theme: the bar on top, a terminal with the prompt, fetch and a listing. -->
+<!-- fig:desktop-dark | The desktop on the dark theme: the bar on top, a terminal with the prompt and a listing. -->
 
 <!-- fig:desktop-light | The same desktop on the light theme — switched live with Super+Shift+W. -->
 
@@ -151,8 +151,7 @@ you are going.
 Fedokawaii takes a **minimal Fedora Server** install and turns it into a small, fast Wayland
 desktop built around **dwl**, a tiling compositor of about three thousand lines (the words are
 explained in §2.3). Everything you see on screen was drawn for it: the icons, the Fuji
-wallpaper scene, the lock screen, the boot menu, the pictures in `fetch` (the terminal's
-summary of the machine). Nothing comes from a
+wallpaper scene, the lock screen and the boot menu. Nothing comes from a
 theme pack. The name is Fedora + *kawaii* (かわいい), the Japanese word for cute.
 
 **What you will have at the end.**
@@ -2751,7 +2750,7 @@ program's own files.
 ├── .config/               every program's settings; fedokawaii/ holds the desktop's own,
 │                          and secrets.sh, your keys
 ├── .local/
-│   ├── bin/               the kawa-* helpers, fetch, the release tools (yazi, lazygit…)
+│   ├── bin/               the kawa-* helpers, the release tools (yazi, lazygit…)
 │   ├── share/             programs' data: the wallpaper pack, fonts,
 │   │                      LocalSend, neovim's plugins, the trash
 │   └── state/             what programs remember: each theme's wallpaper, copies of
@@ -3196,7 +3195,7 @@ site main* $
 You are in `site`, on the branch `main`; the `*` says something is changed, staged or not
 yet tracked (git is ch. 41; `git status` says which).
 
-<!-- fig:terminal | A real terminal: the prompt per command — an ordinary command, one that failed with its code, and one in a git repository with changes — fetch, and ls. -->
+<!-- fig:terminal | A real terminal: the prompt per command — an ordinary command, one that failed with its code, and one in a git repository with changes — and ls. -->
 
 | Part | Shows |
 |---|---|
@@ -5671,17 +5670,17 @@ here to look back at.
 
 ## 17.1 Modes
 
-Neovim is always in one *mode*. Its name stands in the box at the left end of the
-status line: lit in vermilion where what you press is written, quiet where it commands. Esc leaves every other mode for Normal.
+Neovim is always in one *mode*. Its name is the first word at the left end of the status
+line: vermilion where what you press is written, quiet where it commands. Esc leaves every other mode for Normal.
 
-| Mode | The box | You are | Get there with |
+| Mode | The word | You are | Get there with |
 |---|---|---|---|
-| Normal | NORMAL, quiet | giving commands: moving, deleting, copying. Neovim starts here | Esc |
-| Insert | INSERT, vermilion | typing text, as in any editor | `i`, `a`, `o` and a few others (below) |
-| Visual | VISUAL, the selection's pale ink | selecting text, to act on it | `v`, `V`, Ctrl+V |
-| Command-line | COMMAND, quiet | typing a command after `:`, or a search after `/`; Enter runs it, Esc drops it | `:` or `/` |
-| Replace | REPLACE, vermilion | typing over the existing text | `R` |
-| Terminal | TERMINAL, vermilion | in a shell inside neovim; Esc Esc, quickly, stops typing into it; then `q` hides it | Space f t |
+| Normal | normal, quiet | giving commands: moving, deleting, copying. Neovim starts here | Esc |
+| Insert | insert, vermilion | typing text, as in any editor | `i`, `a`, `o` and a few others (below) |
+| Visual | visual, quiet | selecting text, to act on it | `v`, `V`, Ctrl+V |
+| Command-line | command, quiet | typing a command after `:`, or a search after `/`; Enter runs it, Esc drops it | `:` or `/` |
+| Replace | replace, vermilion | typing over the existing text | `R` |
+| Terminal | terminal, vermilion | in a shell inside neovim; Esc Esc, quickly, stops typing into it; then `q` hides it | Space f t |
 
 `:` opens the command line on the last row, in the status line's place (Tab lists what could
 come next, and completes); a search with `/` does the same.
@@ -5692,7 +5691,7 @@ come next, and completes); a search with `/` does the same.
 nvim /tmp/practice.txt      # a new, empty file
 ```
 
-The box at the left of the status line says NORMAL. Press **i**: it says INSERT, and what you
+The word at the left of the status line says normal. Press **i**: it says insert, and what you
 type now goes into the file. Type these five lines, with Enter after each:
 
 ```text
@@ -5703,7 +5702,7 @@ mv old_name.txt "new name.txt"
 call the bank
 ```
 
-Press **Esc** — NORMAL again — then type `:wq` and press Enter. Back in the shell, look:
+Press **Esc** — normal again — then type `:wq` and press Enter. Back in the shell, look:
 
 ```text
 $ cat /tmp/practice.txt
@@ -8217,7 +8216,7 @@ The whole picture, place by place, with who writes there and what may go:
 | `/etc` | system-wide settings: DNF (`/etc/dnf/libdnf5.conf.d/90-fedokawaii.conf`, the snapshot hook in `/etc/dnf/libdnf5-plugins/actions.d/`), the tuned profile, NetworkManager, `/etc/dconf`, `/etc/default/grub`, snapper's configs | Setup and Theme (as root), and Fedora's packages | no. Change Fedokawaii's own files through `fedokawaii.conf` and the toolkit (§5.5); anything else with `sudoedit FILE`, as a drop-in where the program reads one (§28.3) |
 | `~/.config` | every program's settings | Theme owns the files listed in §42.2; the rest are yours | no — but a managed file edited here is replaced at the next Theme run |
 | `~/.config/fedokawaii/` | `env`, `themes/`, `current`, `icons.sh`, `width.sh`, `files.sh`, `backup-exclude`, `secrets.sh` | Theme (`env` is written from `fedokawaii.conf`); `secrets.sh` is yours | no |
-| `~/.local/bin` | `kawa-*` helpers, `fetch`, `kawa-browser`, `kawa-clipkeep`, the release binaries (`yazi`, `ya`, `satty`, `lazygit`, `bluetui`) | Theme and `update` | no. Your own scripts may live here too, under names the desktop does not use there |
+| `~/.local/bin` | `kawa-*` helpers, `kawa-browser`, `kawa-clipkeep`, the release binaries (`yazi`, `ya`, `satty`, `lazygit`, `bluetui`) | Theme and `update` | no. Your own scripts may live here too, under names the desktop does not use there |
 | `~/.local/share` | program data: uv's Pythons, podman's images, the trash, neovim's plugins and Mason tools, the lock screen's pictures and the wallpaper pack | the programs themselves | no, not as a whole; see §38.1 and §38.2 for the parts you can trim |
 | `~/.local/state/fedokawaii/` | theme stamps, each theme's wallpaper choice, `backup/<time>/`, `last-backup` (when kawa-backup last ran, for the menus), `together/` (the servers, rooms, names and server passwords you used watching together, §15.7) | Theme, `update` and the session | the old folders in `backup/` — the theme itself keeps only its newest 10 |
 | `~/.cache` | logs, previews, the scaled wallpapers, the clipboard history, launcher counts | the programs | yes, piece by piece; every program rebuilds its part (§38.2) |
@@ -14155,7 +14154,7 @@ To change a colour: edit the palette at the top of `tools/build-themes.py` in yo
 run `python3 tools/build-themes.py` there, then apply (ch. 42). **Super+Shift+U →
 colours** does the middle step for you: it runs the generator when you save, then offers to
 apply. A few files cannot read a generated one —
-dwl's `config.h` (the dark theme's, until it reads the theme's `dwl.colors`), mpv's subtitle colours, satty, `fetch` and the
+dwl's `config.h` (the dark theme's, until it reads the theme's `dwl.colors`), mpv's subtitle colours, satty and the
 scripts' fallbacks — so they hold the colours themselves, and every run of the generator
 checks that each one is still a palette colour (it stops if not).
 
@@ -14165,7 +14164,7 @@ checks that each one is still a palette colour (it stops if not).
 |---|---|---|
 | **Sumi UI** (東雲 Shinonome Gothic 14) | everything the desktop draws itself: the bar, the launcher, menus, panels and notifications at 14 px; the lock and login screens (their clock at 56); the boot menu at 28, 42 or 56 px; the boot splash | a dot face with Latin, kana and kanji in one face, on a 14 px grid (a letter 7 px wide, a kanji 14), every stroke one pixel — set at 14 px or a whole multiple, never in points, with smoothing off. No two letters touch (each one-cell character keeps its last column empty); its five old-fashioned signs (the tilde, the backslash, both quotes, the grave accent) are redrawn, the signs and punctuation the desktop uses (‘ ’ “ ” – — … • arrows ◆ ● ✓ ° ± × ÷ €) drawn by hand on its grid (`art/signs.txt`), Latin Extended-A (ā č ę ł ő ř ş ž) composed from its own letters and accents, and Greek, Cyrillic and the rarer signs taken from Cozette (MIT). A file of this repository (`configs/setup/fonts`, made by `tools/build-fonts.py`; MIT), installed for every account in `/usr/local/share/fonts/fedokawaii` because the login screen runs as its own user, and declared bold so no program ever smears it with a bold of its own making |
 | **Sumi Term** (UDEV Gothic NF) | the terminal and all in it (neovim, yazi, btop…) at 16 px, on 20 px lines (§11.9); and every program's `monospace` — GTK and Qt, mpv's on-screen text, Syncplay's words on the film, zathura | JetBrains Mono's letters with BIZ UDGothic's Japanese and the Nerd Font symbols, one face for all code: installed as it comes from its own release (`lib/upstream.sh`, each of its four files pinned by SHA-256; SIL Open Font License 1.1, "UDEV Gothic" its reserved name), and named "Sumi Term" by an alias in `/etc/fonts/conf.d/60-fedokawaii-pixel.conf`; drawn smoothed in grey with light hinting |
-| **Sumi Icons** | every icon in the bar, menus and notifications — and, as *Sumi Icons Term*, in the prompt, fetch and the clipboard and wallpaper windows | the desktop's own icon font, built from `art/icons.txt` on the same grid |
+| **Sumi Icons** | every icon in the bar, menus and notifications — and, as *Sumi Icons Term*, in the prompt and the clipboard and wallpaper windows | the desktop's own icon font, built from `art/icons.txt` on the same grid |
 | **Noto Naskh Arabic** · **Noto Kufi Arabic** | Arabic: Naskh in GTK and Qt programs, Firefox and LibreOffice (fontconfig's `sans-serif` for `lang=ar`, Amiri for `serif`); Kufi in the bar, the menus and the notices, beside the pixel letters | joined and right to left wherever the program shapes text. The terminal (foot) cannot: it would draw Arabic unjoined and left to right, so nothing the desktop shows there carries it — the weather window names your city as `WEATHER_CITY` spells it |
 | **Noto Sans CJK** | Japanese, Chinese and Korean in programs, web pages and subtitles | a full, smooth face where text is read at length |
 | **Terminus** | the text console | sharp bitmap font for the console under the login screen |
@@ -14355,17 +14354,12 @@ The prompt sends four, and foot acts on them:
 
 *Read more:* foot's README, *Shell integration* ([codeberg.org/dnkl/foot](https://codeberg.org/dnkl/foot#shell-integration)).
 
-## 40.8 fetch and the sixteen colours
+## 40.8 The sixteen colours
 
-`fetch` prints the fedokawaii logo, twice its size and in the theme's own ink, beside the
-system facts. `fetch NAME` draws one of twelve pictures instead — a game's inventory, a skull,
-a beckoning cat, a daruma, a beige computer showing Mt Fuji,
-Fuji at dawn, an onigiri, a paper lantern, a cassette, a fox mask and a bowl of ramen
-(`inventory`, `skull`, `neko`, `daruma`, `pc`, `fuji`, `onigiri`, `chochin`,
-`cassette`, `kitsune`, `ramen`; `logo` the logo again); `fetch random` any of them. It is pure
-bash and prints in a few milliseconds.
-
-<!-- fig:fetch | The twelve fetch pictures (the logo first), on ink and on paper: two pixels per character cell, drawn with half blocks. -->
+Foot has a palette of sixteen colours, eight and their bright twins, and a program that asks for
+"red" or "bright blue" gets the desktop's own ink for it: the dark theme's in the dark mood, the
+light theme's in the light one (`[colors-dark]` and `[colors-light]` in `~/.config/foot/foot.ini`).
+Bold, dim, italic, underline, reverse and strike are drawn by the font and the terminal.
 
 <!-- fig:colors | The terminal's sixteen colours on both themes, with bold, dim, italic, underline, reverse and strike. -->
 
@@ -15134,7 +15128,7 @@ will undo it.
 | `~/.bashrc.d/local.sh` (any name but `fedokawaii.sh`) | your aliases, functions and `export`s. Fedora's `~/.bashrc` reads every file in `~/.bashrc.d` by name, so `local.sh` comes after `fedokawaii.sh`, and what you set there wins | by every new terminal |
 | `~/.config/dwl/autostart.local.sh` | programs to start at every login. End each one that keeps running with `&` | at the next login (its output goes to `~/.cache/dwl.log`) |
 | `~/.config/nvim/lua/plugins/local.lua` | your own neovim plugins and settings (§17.22) | at neovim's next start |
-| `~/.local/bin/` — names the desktop does not use there (`kawa-…`, `fetch`, `kawa-browser`, the release tools such as `yazi`) | your own scripts, on your `PATH` | at once |
+| `~/.local/bin/` — names the desktop does not use there (`kawa-…`, `kawa-browser`, the release tools such as `yazi`) | your own scripts, on your `PATH` | at once |
 | the right-hand column of the table in §42.2 | each program's own settings: `mpv/input.conf`, `foot/foot.ini`… | by that program |
 
 **Super+Shift+U → yours alone** opens the first three in neovim — the first time, it starts
@@ -15492,7 +15486,7 @@ commit `fedokawaii copy` made: the toolkit as it came.
    (`@DEFAULT_AUDIO_SINK@` is no token: it is wpctl's own name for the default output.)
 4. **A script's first line decides its mode.** The theme makes a file executable when it
    starts with `#!`, so a new script in `bin/` begins with `#!/usr/bin/env bash`.
-5. **Names**: the desktop's helpers are `kawa-…`, beside `fetch`, `kawa-browser` and the release
+5. **Names**: the desktop's helpers are `kawa-…`, beside `kawa-browser` and the release
    tools in `~/.local/bin`. Give your own scripts other names.
 6. **A key in `config.h` gets its line in `keybinds.txt`**, so **Super+/** stays complete.
 7. **A package goes into the manifest.** Never only `dnf install`: `verify` would list it
@@ -16227,7 +16221,6 @@ a package is §42.11.
 | notifications | mako | |
 | drives | udiskie (udisks) · `kawa-drives` (this repository) | udiskie only mounts; the notices, the bar's mark, the menu, yazi's **M** and an eject that says *safe to unplug* are one small script, so a GUI file manager and its daemons are not needed |
 | brightness | ddcutil · logind (a laptop's own screen) | the monitor's real backlight |
-| fetch | `fetch` (this repository) | replaces fastfetch: a few milliseconds, pictures drawn here |
 | torrents | `kawa-torrents` + Prowlarr | the desktop's own window, on libtorrent; it searches through Prowlarr's hundreds of indexers |
 | video | mpv (+ mpv-mpris, yt-dlp, Node.js) · `kawa-play` (this repository) | plays nearly any file, and web links through yt-dlp; Node.js answers YouTube's JavaScript challenges for yt-dlp; `kawa-play` sends what you open to the mpv window already open (Syncplay's first), so one window serves the evening |
 | office | LibreOffice Writer, Calc, Impress (+ libreoffice-gtk3, English and Arabic dictionaries) | opens and edits Word, Excel and PowerPoint files and saves back to them; drawn by GTK, so it follows the theme; only these three of the suite |
@@ -16271,7 +16264,7 @@ report.
 | steam-devices · ntsync-autoload | the rules that open a controller to the seat's user · `/dev/ntsync` at boot | a gamepad works in Steam · Proton's faster Windows synchronisation (ch. 21) |
 
 **Removed as redundant** across versions: tuigreet and agreety (kawa-greet), wlogout (the
-power menu, `kawa-power`), fastfetch (own `fetch`), a separate clock script (waybar's clock), starship
+power menu, `kawa-power`), fastfetch, a separate clock script (waybar's clock), starship
 (native prompt), GStreamer plugins (nothing uses them), and the Rust toolchain (release
 binaries instead).
 
@@ -16693,7 +16686,6 @@ The keys and the bar run these; each also works typed in a terminal, and each sa
 | `kawa-term` · `kawa-term --float` | a command in a new terminal window · in a small floating one | `kawa-term btop` |
 | `kawa-display` | every monitor at its best refresh rate (≤ `MONITOR_HZ`) | `kawa-display` |
 | `kawa-prowlarr` | Prowlarr's web page (it starts when asked, sleeps after) · asleep now | `kawa-prowlarr stop` |
-| `fetch` | the small system summary with a pixel picture | `fetch` |
 | `kawa-help` | every keybinding in one list, type to filter (Super+/) | `kawa-help` |
 | `kawa-power` | the power menu (Super+Shift+E) · `sleep`: locked, then asleep, with no menu (the Sleep key) | `kawa-power sleep` |
 | `kawa-lock` | the lock screen · `--sleep`: still locked 90 seconds later, the computer sleeps (Super+Escape) | `kawa-lock` |

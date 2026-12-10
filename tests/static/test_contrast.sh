@@ -52,10 +52,14 @@ out=$(python3 -I "$G3/tools/contrast.py" --apca --quiet 2>&1); rc=$?
 eq "$rc" 1 "a 10-Lc step passed"
 has "$out" "strong over text"
 
-case_ "every menu's selected row is a colour change on the ground (select is the ground: no band), its pointer: fzf's bg+ 24 (select), fg+ 25 (text_on_select), pointer 16 (accent), every other ink its own (no :strip)"
+case_ "every menu's selected row on the band (S233 canon 4: select is the band), its pointer U+FF011: fzf's bg+ 24 (select), fg+ 25 (text_on_select), pointer 16 (accent), every other ink its own (no :strip); a marked row on the band too (no second fill)"
 has "$(cat "$REPO/configs/home/.config/fedokawaii/fzf.opts")" "fg+:25:regular,bg:-1,bg+:24"
 has "$(cat "$REPO/configs/home/.config/fedokawaii/fzf.opts")" "pointer:16"
-has "$(cat "$REPO/configs/home/.config/fedokawaii/fzf.opts")" "--pointer='@ICON_BAND_EDGE@'"
+has "$(cat "$REPO/configs/home/.config/fedokawaii/fzf.opts")" "--pointer='"$'\U000FF011'"'"
+has "$(cat "$REPO/configs/home/.config/fedokawaii/fzf.opts")" "selected-bg:24"
+lacks "$(cat "$REPO/configs/home/.config/fedokawaii/fzf.opts")" "--margin" "no margin of fzf's (S233 canon 10: foot's pad is the paper)"
+eq "$(sed -n 's/^select=//p' "$REPO/configs/home/.config/fedokawaii/themes/dark/panel.conf") $(sed -n 's/^select=//p' "$REPO/configs/home/.config/fedokawaii/themes/light/panel.conf")" \
+   "$(sed -n 's/^band=//p' "$REPO/configs/home/.config/fedokawaii/themes/dark/panel.conf") $(sed -n 's/^band=//p' "$REPO/configs/home/.config/fedokawaii/themes/light/panel.conf")" "select is the band, both moods"
 lacks "$(cat "$REPO/configs/home/.config/fedokawaii/fzf.opts")" ":strip"
 
 case_ "quick settings' cursor draws with the names contrast.py measures"

@@ -68,7 +68,7 @@ greet()
 print(name)
 ```
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim scope.py and press [[Enter]], then i: INSERT shows at the bottom. Type the example line by line. After each line ending in a colon, press [[Enter]]: nvim indents the next one. After the line inside for, press [[Backspace]] once: four spaces go. After return total, nvim steps out by itself. Leave an empty line before def and before the first print. Press [[Esc]], type :wq and press [[Enter]]: on saving, nvim tidies the empty lines. Type python3 scope.py and press [[Enter]]. Two lines: 3, then 100?
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim scope.py and press [[Enter]], then i: insert shows at the bottom. Type the example line by line. After each line ending in a colon, press [[Enter]]: nvim indents the next one. After the line inside for, press [[Backspace]] once: four spaces go. After return total, nvim steps out by itself. Leave an empty line before def and before the first print. Press [[Esc]], type :wq and press [[Enter]]: on saving, nvim tidies the empty lines. Type python3 scope.py and press [[Enter]]. Two lines: 3, then 100?
 
 Stretch: Find the bug. Type nvim scope.py and press [[Enter]]. Type G, then $, then b: the cursor is on the t of the last line's total. Type cw, then secret and press [[Esc]]. The line is now print(secret). Type :wq, [[Enter]], then python3 scope.py, [[Enter]]. Read the last line of the traceback. Do it again with book in place of secret: G, $, b, cw. The loop made book; why does Python still not know it? Put total back the same way, then :wq.
 

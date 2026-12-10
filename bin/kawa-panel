@@ -131,9 +131,16 @@ DROP_POKE = {"kawa-calendar": "19", "kawa-drives": "13", "kawa-weather": "18",
 
 # ── the grid (pixels): docs/design-system.md §3–§4 — every column on 8 px, every row 24 (v9-spec 1.2, S171) ──
 CELL, ROW = 8, 24                    # the cell: a letter's advance in the one face, and a row
-HAIR, PAD = 1, 16                    # the frame's hairline; the paper from it to the content, all round
-BORDER = HAIR                        # (the content starts BORDER + PAD from the frame's outer edge)
-SHADOW_R, SHADOW_B = 1, 2            # the frame's shadow: a column at its right, two rows under it
+HAIR = 1                             # the frame's hairline
+PAD_X, PAD_Y = 28, 20                # the paper from it to the content (S232.2, one spacing: the family's): 20 px to the
+                                     # content's box all round — at the sides a row's band reaches BAND_OUT past its words
+BORDER = HAIR                        # (the content starts BORDER + PAD_X, BORDER + PAD_Y from the frame's outer edge)
+STAIR = (4, 3, 2, 1)                 # the stair in each corner (a window's, S232): its rows from 2,2 of the corner, mirrored
+# the pointer's nudge (S234.9, design-system §9 Motion): (whole pixels right of its place, ms held) — at rest, then a
+# step out, the far end held, a step back; stepped, never eased. The same frames as the text screens' (screen.sh
+# KAWA_NUDGE): one breath of 1.2 s, only while a panel is open (it holds the keys: the focused window)
+NUDGE = ((0, 640), (1, 100), (2, 360), (1, 100))
+NUDGE_PX = max(n for n, _ in NUDGE)
 GAP = 8                              # the air between two keys, two groups' halves (§3)
 INNER = 47 * CELL                    # 376: the content (quick settings, the sound panel, the launcher)
 COL = 8                              # a column of the one face (art/face.txt, "Sumi Face"): a letter or a digit
@@ -147,13 +154,12 @@ NARROW = {"!": 2, '"': 4, "'": 2, "(": 4, ")": 4, ",": 3, ".": 2, ":": 2, "°": 
 UI_COL, UI_LINE = 7, 14              # Sumi UI's column and em (the fallback's)
 SIGNS = range(0xFEF00, 0xFF000)      # the face's own signs (art/icons-bar.txt's own names: icons.sh's ICON_SIGN_*)
 # ── the family (v9-spec 4, S171, S186.2: quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no
-# rule, in the scroll's mount (dwl's rods: 8 px of the box's top and of its foot are rod and shadow; the hairline
-# 1 px either side); the rows' band 20 px from the mount's edge on all four sides (x 21 to 235, 214 wide); rows 24
+# rule, in the windows' frame (S232: the hairline round it, 1 px); the rows' band 20 px inside the hairline on all
+# four sides (x 21 to 235, 214 wide); rows 24
 # apart, the selected one a band 21 tall; the one pointer centred 8 px in the band, a row's sign 20 px in (its
 # 9 px ink), its label 40 in, its control ending 20 px before the band's right end — the sign's mirror; groups 8 apart
 FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 21, 20, 21, 8
-MOUNT_T, MOUNT_B = 8, 8              # the rods and their two rows of shade over the top and the foot (measured: paper from row 8, to 8 from the end)
-FAM_TOP, FAM_FOOT = MOUNT_T + FAM_PAD, FAM_PAD + MOUNT_B   # the first band's y; the foot below the last band
+FAM_TOP, FAM_FOOT = HAIR + FAM_PAD, FAM_PAD + HAIR       # the first band's y; the foot below the last band
 FAM_BAND_W = FAM_W - 2 * FAM_X       # 214: from x 21 to 235, the same air (20 beyond the hairline) either side
 FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = FAM_X + 8, FAM_X + 24, FAM_X + 40, FAM_X + FAM_BAND_W - 20
 PIPS, PIP_W, PIP_H, PIP_PITCH = 12, 3, 9, 5     # a level: 12 pips 3 × 9, 5 px apart; an empty one a dot
@@ -166,7 +172,7 @@ HEAD_X = 3 * CELL                    # a heading's name (cell 3: its icon in the
 HEAD_H = ROW + GAP                   # a heading: its row, then 8 px of air
 BEAD = 20                            # … its rule's beads apart: a text screen's two columns (S229.4)
 QUICK_VALUE = 20 * CELL              # … a state's words at most this wide
-QUICK_MARKS = 46                     # … its marks' column: a seal and its letter (16 + 2 + 14), or a chord of three keys (14 + 2 + 14 + 2 + 14)
+QUICK_MARKS = 46                     # … its marks' column: a chord of three keys (14 + 2 + 14 + 2 + 14)
 ABSENT = ("none", "offline", "not set up", "never", "not offered")   # … a state that is nothing there (§5: faint)
 SECTION = ROW                        # the air above a heading (none at a panel's top)
 KEY_H = ROW                          # a key: one row high, its 1 px frame inside the row
@@ -178,42 +184,22 @@ PIC_W = 32                           # an instrument's picture: 32 wide (x0 + 8 
 WORD_X = 6 * CELL + 2                # … its words, on its meter's first segment (the meter's run ends on the right inset)
 QUICK_ROW = ROW + 4                  # quick settings (S87: more air): a row 24 high, its contents on its middle
 QUICK_AIR, QUICK_UNDER = 2 * CELL, 4  # … 16 px of air above a section's label, 4 under it
-KANAGU = (".hhhhhhhhhh.",       # a chest's fitting, one arm along each edge, a rivet in the crook (h lit, o brass, s shade, # rivet)
-          "hoooooooooos",
-          "hoooooooos..",
-          "hoo##osss...",
-          "hoo##os.....",
-          "hooooos.....",
-          "hoosss......",
-          "hoos........",
-          "hoos........",
-          "hos.........",
-          "ho..........",
-          ".s..........")
 BAND_OUT = CELL                      # the cursor's band (v9-spec 4: the family's, everywhere): a cell past the row either
                                      # side, so its pointer, sign and label stand 8, 24 and 40 px in it, as the family's
 RIGHT_IN = CELL                      # a row's right inset: its value's ink ends this far inside the band —
                                      # the same as its icon's left inset (§4: the row is symmetric in its band)
-SEAL_W = 16                          # a switch's seal: 16 × 16, on the row's rows 2–17
 CAP_H, CAP_Y = 16, 2                 # a keycap: 16 rows (the em inside its frame), from the row's row 2; a lip under it
 CAP_PAD = 3                          # … the paper either side of its label (and its 1 px frame)
 CAP_MIN = 14                         # … at least: a single letter's
 CAP_GAP = 2                          # … 2 px between the caps of one chord
-TILE, TILE_GAP = 72, 8               # a seal tile (a dialog's choice): 72 square, 8 apart: 80 from one to the next (the longest word, nine letters of the face, fits under it)
-TILE_PIC = 40                        # … its picture, 12 px of paper round it
-TILE_APART = 28                      # … before the first that asks for a second press: what cannot be undone stands apart
-TILE_IN = 6                          # … at least this much air either side of the row, in the content (23 px from the frame's edge or more)
-ROD_W, ROD_CAP = 14, 6               # a dialog is a hanging scroll (sa16, his pick g 1 jiku): a rod 14 wide either side
-                                     # of its frame, its gold caps 6 rows past the frame's top and bottom
-SILK = 2                             # … the gold silk's edge inside the hairline, left and right
 ARM_HOLD = 0.35                      # a choice that needs a second press: none counts sooner after the last (a double click)
 # the level display (design-system §9): one row — the icon in its column, the meter from cell 3,
 # the value right-aligned at the content's end (a gap and four letters after the meter: 28
-# cells) — in 16 px of pad and the hairline; its window the frame and the shadow
+# cells) — in 16 px of pad and the hairline; its window the frame
 LEVEL_CONTENT = 28 * CELL            # 224
 LEVEL_SEG_X = 3 * CELL               # the meter's first segment (the icon's column, a cell of air)
-LEVEL_W = 2 * (HAIR + PAD) + LEVEL_CONTENT   # 258
-LEVEL_H = 2 * (HAIR + PAD) + ROW             # 58
+LEVEL_W = 2 * (HAIR + PAD_X) + LEVEL_CONTENT   # 282
+LEVEL_H = 2 * (HAIR + PAD_Y) + ROW             # 66
 LEVEL_BOTTOM = 72                    # its frame's foot 72 px above the screen's bottom edge
 LEVEL_MS = 1200                      # it goes 1.2 s after the last key
 CELL_W = 5 * CELL                    # a calendar's day: 40 px, 8 apart — 7 × 40 + 6 × 8 = 328, three keys of 104
@@ -662,13 +648,12 @@ def where(click, w):
     if click:
         x, out_x, out_x_w = click
         return "left", hang(x, out_x, out_x_w, w), out_x
-    return "right", EDGE - SHADOW_R, None      # (its right hairline EDGE px in; its shadow past it)
+    return "right", EDGE, None                 # (its right hairline EDGE px in, as a window's)
 
 
 def middle_left(out_w, w):
     """A menu from the bar's middle: its left margin on its output, so its frame's middle is the output's (the clock's),
-    rounded as dwl centres a window (B4 G2-05: centring the window instead needed a column of air before the frame, and
-    dwl's rods, hung on the window's edge, left that column showing the desk)."""
+    rounded as dwl centres a window (B4 G2-05: a window centred with a column of air before its frame showed the desk there)."""
     return (out_w - w + 1) // 2
 
 
@@ -706,7 +691,7 @@ class Item:
 
 def quick_rows(s):
     """Quick settings' rows after the meters, in their sections (§4): [(label, [(key, picture, name,
-    value, on, seal, keys)])]. Seal: a switch's state, inked on, blank off (None: no switch, its words say
+    value, on, seal, keys)])]. Seal: a switch's state, its knob on or off (None: no switch, its words say
     it); keys: what the row teaches: the chord that does it anywhere, else its own letter here (never h j k l,
     the cursor's)."""
     dark = s.get("theme", "dark") != "light"
@@ -775,11 +760,6 @@ class Layout:
 #     hint  KEY    NAME             the panel's footer (§4): KEY's cap and what it does in muted ink; hints one
 #                                   after another share a row. KEY (a key's name: t, Left, more apart by |:
 #                                   the first drawn) or a click chooses it; the cursor never lands there
-#     seal  PIC    NAME [ASK [KEY]] a dialog's tile (§4): the picture on a square seal, the word under it, a row of
-#                                   them; ASK: what the foot says at the first press, the second does it; KEY: a
-#                                   letter of NAME that chooses it, in red (the first such letter). The
-#                                   dialog hangs as a scroll between two rods (sa16), the asking ones apart
-#     foot  TEXT                    the dialog's foot, centred, quiet (a seal's ASK takes its place)
 #     sand  END    TOTAL            a running timer: a sand bar running out as END (epoch seconds) nears,
 #                                   TOTAL seconds long, and the time left beside it
 #     watch START                   a running stopwatch: the time since START, ticking
@@ -792,7 +772,7 @@ class Layout:
 # Printed: the chosen line's number (--index), else its name (with --prompt, Enter on what
 # matches nothing: what was typed). Exit 0 chosen, 1 dismissed (Esc, a click outside, its key
 # again, another menu or panel), 2 wrong use.
-LINE_KINDS = ("part", "row", "on", "off", "info", "key", "cell", "note", "hint", "seal", "foot", "sand", "watch", "label")
+LINE_KINDS = ("part", "row", "on", "off", "info", "key", "cell", "note", "hint", "sand", "watch", "label")
 ROW_KINDS = ("row", "on", "off", "info")
 SHOWN_KINDS = ("off", "info")       # rows drawn but never chosen
 MENU_MAX_H = 1080 - 31 - 8 - 8       # (a list taller than the screen under the bar: it scrolls)
@@ -816,11 +796,9 @@ class Menu:
 
     def __init__(self, lines, drop=False, title="", width=0, lines_shown=0, select=None,
                  prompt=None, index=False, stay=False, password=False, middle=False, fuzzy=False,
-                 ghost="", caps=False, dim=False, family=False):
+                 caps=False, family=False):
         self.lines = [parse_line(i, ln) for i, ln in enumerate(lines)]
-        self.ghost = ghost        # (the field's words while nothing is typed, faint)
         self.caps = caps          # (each row's name is a key: drawn as keycaps, §4)
-        self.dim = dim            # (the desktop dimmed behind it: a dialog of its own)
         self.family = family      # (drawn in the family, v9-spec 4: Super+U, power — layout_family)
         self.stay = stay          # (its keys answer and keep it on screen: the next page in place)
         self.drop, self.title, self.width, self.shown = drop, title, width, lines_shown
@@ -843,10 +821,6 @@ class Menu:
         base, name_w = (HEAD_X, chord_w) if self.caps else (NAME_X, px_of)
         dx, vright = columns(rows, px_of, base, name_w)
         need = [NAME_X + px_of(title_parts(self.title)[1]) if self.title else 0, vright + RIGHT_IN if vright else 0]
-        seals = [f for _, k, f in self.lines if k == "seal"]
-        if seals:
-            need.append(len(seals) * TILE + (len(seals) - 1) * TILE_GAP + 2 * TILE_IN
-                        + (TILE_APART - TILE_GAP if any(fld(f, 2) for f in seals[1:]) else 0))
         hints = [f for _, k, f in self.lines if k == "hint"]
         if hints:
             need.append(2 * CELL + sum(hint_w(f) for f in hints) + (len(hints) - 1) * 2 * CELL)
@@ -1063,15 +1037,15 @@ def layout_menu(m):
     px touching, keys one row high sharing a row 8 px apart (8 px from what is above them), a
     month's days 40 × 20, 8 apart. While something is typed only the choices it finds show,
     under their parts."""
-    x0 = BORDER + PAD
+    x0, y0 = BORDER + PAD_X, BORDER + PAD_Y
     w = m.inner()
-    y = x0
+    y = y0
     items, heads, marks, r = [], [], [], 0
     if m.title:
         marks.append(("note", x0, y, w, m.title))
         y += ROW + GAP
     if m.prompt is not None:
-        marks.append(("input", x0, y, w, KEY_H, m.prompt, "◆" * len(m.query) if m.password else m.query, m.ghost))
+        marks.append(("input", x0, y, w, KEY_H, m.prompt, "◆" * len(m.query) if m.password else m.query))
         # (the line typed on, then a row of air before the first row — as in every text screen,
         # one blank line between where you type and what it finds; a field alone, a password's,
         # ends the window: the pad under it as above the title)
@@ -1134,30 +1108,6 @@ def layout_menu(m):
                 xx += hint_w(g) + 2 * CELL
             y += ROW
             prev = "hint"
-        elif kind == "seal":
-            run = []
-            while k < len(lines) and lines[k][1] == "seal":
-                run.append(lines[k])
-                k += 1
-            k -= 1
-            asks = any(fld(g, 2) for _, _, g in run[1:])
-            rw = len(run) * TILE + (len(run) - 1) * TILE_GAP + (TILE_APART - TILE_GAP if asks else 0)
-            xx, apart = x0 + (w - rw) // 2, False    # (centred: the content is whole cells, the row not)
-            for c, (j, _, g) in enumerate(run):
-                if c and fld(g, 2) and not apart:  # (the first that asks: apart from the rest)
-                    xx += TILE_APART - TILE_GAP
-                    apart = True
-                items.append(Item(str(j), "seal", xx, y, TILE, TILE + GAP + 2 * ROW, r,
-                                  glyph=g[0], name=fld(g, 1), confirm=fld(g, 2), accel=fld(g, 3)))
-                xx += TILE + TILE_GAP
-            y += TILE + GAP + 2 * ROW
-            r += 1
-            prev = "seal"
-        elif kind == "foot":
-            y += GAP
-            marks.append(("foot", x0, y, w, f[0]))
-            y += ROW
-            prev = "note"
         elif kind == "label":
             y += GAP if prev is not None else 0
             marks.append(("label", x0, y, w, f[0]))
@@ -1207,7 +1157,7 @@ def layout_menu(m):
         marks.append(("none", x0, y))             # (nothing found: Enter gives what was typed)
         y += ROW
     height = y - top
-    view_h = min(height, MENU_MAX_H - top - PAD - BORDER)
+    view_h = min(height, MENU_MAX_H - top - PAD_Y - BORDER)
     # (each line's foot — a choice's, or a row only read: keys share one)
     ends = sorted({it.y + it.h for it in items} | {mk[2] + ROW for mk in marks if mk[0] in SHOWN_KINDS})
     if m.shown and m.prompt is not None and not m.password:
@@ -1234,7 +1184,7 @@ def layout_menu(m):
     if not any(ln[1] in ROW_KINDS or ln[1] == "plain" for ln in m.lines):
         # (no rows, so no name column to stand on: a dialog's words, a password's title start where its keys and field do)
         marks = [("lead",) + q[1:] if q[0] == "note" and not title_parts(q[4])[0] else q for q in marks]
-    return Layout(items, (x0, x0), [], (w + 2 * (PAD + BORDER), top + box_h + PAD + BORDER), heads,
+    return Layout(items, (x0, y0), [], (w + 2 * (PAD_X + BORDER), top + box_h + PAD_Y + BORDER), heads,
                   [], marks, (top, view_h, height) if view_h < height else None)
 
 
@@ -1320,7 +1270,7 @@ def layout_sound(s):
     """The sound panel (§4): sound — the level as quick settings has it, then mute and the mixer, rows with
     their keys · output and input: a row per device, its own name, the one in use marked (a list with
     none says "none") · the microphone's rows at the input's foot. Each part under its heading."""
-    x0 = y = BORDER + PAD
+    x0, y = BORDER + PAD_X, BORDER + PAD_Y
     items, heads, nones, r = [], [], [], 0
     muted = s.get("muted") == "on"
     heads.append(("@speaker-on", "sound", x0, y))
@@ -1356,15 +1306,15 @@ def layout_sound(s):
         r += 1
         items.append(Item("mictest", "row", x0, y, INNER, ROW, r, glyph="@mic-test", name="test microphone", accel="t", keys="t"))
         y += ROW
-    y += PAD + BORDER
-    return Layout(items, (x0, x0), [], (INNER + 2 * (PAD + BORDER), y), heads, nones)
+    y += PAD_Y + BORDER
+    return Layout(items, (x0, BORDER + PAD_Y), [], (INNER + 2 * (PAD_X + BORDER), y), heads, nones)
 
 
 def layout_brightness(s):
     """The brightness alone, the instrument quick settings has, the size of what it holds."""
-    x0 = BORDER + PAD
-    it = instrument("brightness", x0, x0, 0, "@lantern", "brightness", s)
-    return Layout([it], (x0, x0), [], (INNER + 2 * (PAD + BORDER), x0 + BIG_H + PAD + BORDER))
+    x0, y0 = BORDER + PAD_X, BORDER + PAD_Y
+    it = instrument("brightness", x0, y0, 0, "@lantern", "brightness", s)
+    return Layout([it], (x0, y0), [], (INNER + 2 * (PAD_X + BORDER), y0 + BIG_H + PAD_Y + BORDER))
 
 
 def layout(s, mode="quick"):
@@ -1554,8 +1504,8 @@ def no_answer(asked, said):
 
 
 def layout_calc(m):
-    x0, w = BORDER + PAD, INNER
-    y = x0
+    x0, w = BORDER + PAD_X, INNER
+    y = y0 = BORDER + PAD_Y
     heads = [("calc", "calculator", x0, y)]
     y += HEAD_H
     marks = [("input", x0, y, w, KEY_H, "equals\t", m.query, "")]
@@ -1572,7 +1522,7 @@ def layout_calc(m):
     y += CALC_ROWS * ROW + GAP
     marks.append(("keys", x0, y, w, (("ctrl+u", "clear"), ("ctrl+q", "qalc's own prompt"))))
     y += ROW
-    lay = Layout(items, (x0, x0), [], (w + 2 * (PAD + BORDER), y + PAD + BORDER), heads, [], marks)
+    lay = Layout(items, (x0, y0), [], (w + 2 * (PAD_X + BORDER), y + PAD_Y + BORDER), heads, [], marks)
     lay.fixed = True                         # (its size kept: never trimmed to its ink)
     return lay
 
@@ -1627,15 +1577,11 @@ class Panel:
         self.holds = 0           # … each hold's number: its 1 s close is that hold's alone, never a later page's
         self.queued = []         # keys pressed meanwhile: each one done on the page as it comes
         self.scroll = 0          # how far a menu's list is scrolled (px)
-        self.ox = 0              # the frame's air in its window (a middle menu: a column, §4)
-        self.rods = False        # (a dialog: a hanging scroll, its rods either side of the frame — sa16)
-        self.oy = 0              # … above it (a menu in the middle of the screen: as many rows as its shadow's under it)
         self.pressed = None      # the item the pointer holds down (its tint deeper until let go)
-        self.armed = None        # a seal's first press taken: its key (the foot asks for the second)
+        self.armed = None        # a row's first press taken when it asks a second (its name says what it asks)
         self.armed_at = 0.0      # … the last press on it, a repeat's too
         self.key_down = False    # a key has gone down and not come up: GDK's next press is its repeat, not a press
         self.repeat = False      # … and this one was that
-        self.dimmed = False      # a dialog's dim behind it, shown
         self.ticks = 0           # (a running timer's second: each menu its own)
         self.last_lit = 0        # the brightness before its picture's click put it out (S87): 0, none yet
         self.relayout()
@@ -1672,22 +1618,9 @@ class Panel:
             self.scroll = max((y for y in self.stops() if y <= self.scroll), default=0)
         else:
             self.scroll = 0
-        # the window: the frame's box (the layout's size, in whole cells) and its shadow, a
-        # column at the right and two rows under it (docs/design-system.md §4); ox px of air
-        # before it (a menu from the bar's middle: a column as wide as the shadow's, so dwl,
-        # centring the window, centres the frame to the pixel)
+        # the window: the frame's box (the layout's size, in whole cells), nothing round it (S232: no shadow, no rods)
         self.dy = 0
-        self.rods = any(it.kind == "seal" for it in self.items)
-        self.fit_win()
-
-    def fit_win(self):
-        """The window round the frame: a hanging scroll (a dialog's seals) its rods and caps either side,
-        symmetric (they cover the shadow's column and rows), else the shadow and ox, oy of air."""
-        if self.rods:
-            self.ox, self.oy = ROD_W, ROD_CAP
-            self.win = (self.size[0] + 2 * ROD_W, self.size[1] + 2 * ROD_CAP)
-        else:
-            self.win = (self.ox + self.size[0] + SHADOW_R, self.oy + self.size[1] + SHADOW_B)
+        self.win = self.size
 
     # the state
     def refresh(self, mode=None):
@@ -1808,7 +1741,6 @@ class Panel:
         self.scrolled = (None, 0.0)
         self.relayout()
         self.place = where(self.ui.clicked(), self.size[0])   # (under the click, or its key's place)
-        self.at_place()
         self.ui.show()
         self.ui.light(mode, True)
         self.refresh()
@@ -1835,10 +1767,6 @@ class Panel:
         self.focus = self.first_key()
         self.place = menu_place(menu.drop, self.ui.clicked() if menu.drop else None, self.size[0],
                                 menu.middle)
-        self.at_place()
-        if menu.dim:
-            self.dimmed = True
-            self.ui.dim(True)                         # (first: the dialog comes over it)
         self.ui.show()
         if menu.drop or what == "launcher":
             self.ui.light(what, True)                 # (its button on the bar lit)
@@ -1856,15 +1784,6 @@ class Panel:
             self.ui.redraw()
             self.ui.later(to_second(), lambda: self.tick(n, menu))
 
-    def at_place(self):
-        """The frame's air in the window for where it hangs: so dwl, centring the window, centres the frame
-        to the pixel (a middle one hangs by its left margin, middle_left). No air above it in the middle of the screen either:
-        dwl hangs the rods on the window's edges and centres the window, rods and all — two rows of air there put the top rod
-        2 px higher than the frame's own, 22 px of paper above the first row against 20 under the last (B4 G2-04)."""
-        self.ox = 0
-        self.oy = 0
-        self.fit_win()
-
     def answer(self, rc, text=""):
         """The menu's caller told, once."""
         reply, self.reply = self.reply, None
@@ -1877,9 +1796,6 @@ class Panel:
         self.visible = False
         self.holding, self.queued = False, []
         self.armed = None
-        if self.dimmed:
-            self.dimmed = False
-            self.ui.dim(False)
         if how == "lost":
             # a click outside it: on the bar, a click not yet asked for — the request it makes
             # (if it is this one's button) is this close
@@ -2154,7 +2070,7 @@ class Panel:
         # (a row's own key, a footer's: at once; with Ctrl, Alt or Super held it is some other key)
         hit = None if mods else next((i for i in self.items if i.accel and name in i.accel.split("|")), None)
         if hit:
-            if hit.kind == "seal" or hit.confirm:   # (a seal's letter, a row's that asks: the cursor goes to it — the
+            if hit.confirm:                       # (a row's that asks: the cursor goes to it — the
                 self.focus = hit.key              # one asked is the one lit, and Enter is its second press, no other row's)
             self.activate(hit.key)
             return
@@ -2610,18 +2526,18 @@ def ask(line):
 
 def menu_args(args):
     """A menu's options (kawa-menu's, as it passes them) → the request's, or None (wrong use):
-    --drop, --middle, --index, --stay, --password, --fuzzy, --caps, --dim, --family, --title TEXT, --width N,
-    --lines N, --select N, --prompt TEXT, --ghost TEXT."""
+    --drop, --middle, --index, --stay, --password, --fuzzy, --caps, --family, --title TEXT, --width N,
+    --lines N, --select N, --prompt TEXT."""
     req = {"drop": False, "middle": False, "index": False, "stay": False, "password": False, "fuzzy": False,
-           "caps": False, "dim": False, "family": False, "title": "", "width": 0, "lines": 0, "select": None, "prompt": None, "ghost": ""}
+           "caps": False, "family": False, "title": "", "width": 0, "lines": 0, "select": None, "prompt": None}
     i = 0
     while i < len(args):
         a = args[i]
-        if a in ("--drop", "--middle", "--index", "--stay", "--password", "--fuzzy", "--caps", "--dim", "--family"):
+        if a in ("--drop", "--middle", "--index", "--stay", "--password", "--fuzzy", "--caps", "--family"):
             req[a[2:]] = True
             i += 1
             continue
-        if a not in ("--title", "--width", "--lines", "--select", "--prompt", "--ghost") or i + 1 >= len(args):
+        if a not in ("--title", "--width", "--lines", "--select", "--prompt") or i + 1 >= len(args):
             return None
         v = args[i + 1]
         if a in ("--width", "--lines", "--select"):
@@ -2648,7 +2564,7 @@ def menu_request(text):
     return lines[0], Menu(lines[2 + n:], drop=req["drop"], title=req["title"], width=req["width"],
                           lines_shown=req["lines"], select=req["select"], prompt=req["prompt"],
                           index=req["index"], stay=req["stay"], password=req["password"],
-                          middle=req["middle"], fuzzy=req["fuzzy"], ghost=req["ghost"], caps=req["caps"], dim=req["dim"], family=req["family"])
+                          middle=req["middle"], fuzzy=req["fuzzy"], caps=req["caps"], family=req["family"])
 
 
 # ── on screen ─────────────────────────────────────────────────────────────────────────────
@@ -2719,11 +2635,10 @@ def main(argv):
     # — made ahead, though: the next one waits built and realized (spare), so an open only
     # places it and maps it; the first after login costs no more than any other
     view = {"win": None, "area": None, "spare": None}
+    nudge = {"timer": None, "at": 0, "focus": None, "box": None}     # (the pointer's step, S234.9)
 
-    def build_window(name="kawa-panel"):
-        """A panel window, all but its place, title and size: its surface, its keys, its events.
-        name: what dwl knows it by — a menu (kawa-panel) stays a scroll while open, its rods round
-        it; a dialog (kawa-dialog) unrolls the same but draws its own rods (sa16)."""
+    def build_window():
+        """A panel window, all but its place, title and size: its surface, its keys, its events."""
         win = Gtk.Window()
         # a see-through ground, as the terminal's (a panel and a menu are text screens too):
         # an RGBA surface, painted whole by the drawing — the wallpaper shows a little through
@@ -2733,7 +2648,7 @@ def main(argv):
         win.set_app_paintable(True)
         see[0] = glass()
         GtkLayerShell.init_for_window(win)
-        GtkLayerShell.set_namespace(win, name)
+        GtkLayerShell.set_namespace(win, "kawa-panel")
         GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
         # the keyboard its own while open (exclusive): every key reaches it at once,
         # never a window behind — and dwl treats it as a menu: a click outside or a workspace
@@ -2777,11 +2692,8 @@ def main(argv):
         return False
 
     def make_window():
-        if panel.rods:                           # (a dialog: a window of its own name; the spare kept)
-            win, area = build_window("kawa-dialog")
-        else:
-            win, area = view["spare"] or build_window()
-            view["spare"] = None
+        win, area = view["spare"] or build_window()
+        view["spare"] = None
         GLib.timeout_add(200, spare)            # (the next one, once this one is drawn)
         win.set_title(TITLE[panel.mode])
         # under the bar, 8 px from it: under the click on its output (the output whose x it is),
@@ -2796,7 +2708,7 @@ def main(argv):
                 # is mode "menu": its what says it, B4 G1-01)
                 disp = Gdk.Display.get_default()
                 mon = disp.get_primary_monitor() or disp.get_monitor(0)
-                full = launch_h(LAUNCH_ROWS) + SHADOW_B   # (its window: the frame and the shadow's rows under it)
+                full = launch_h(LAUNCH_ROWS)           # (its window: the frame)
                 GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
                 GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, max(0, (mon.get_geometry().height - full + 1) // 2))
         if side == "middle":                     # (its top and its left: the frame's middle on its output's, middle_left)
@@ -2841,7 +2753,7 @@ def main(argv):
                 return
             if items and view.get("size") == panel.win and not panel.view:
                 for it in items:                  # (the cursor's band, a cell past the row either side)
-                    a.queue_draw_area(it.x + panel.ox - BAND_OUT, it.y + panel.oy - panel.dy, it.w + 2 * BAND_OUT, it.h)
+                    a.queue_draw_area(it.x - BAND_OUT, it.y - panel.dy, it.w + 2 * BAND_OUT, it.h)
                 return
             if view.get("size") != panel.win:
                 view["size"] = panel.win
@@ -2854,21 +2766,16 @@ def main(argv):
         def show(self):
             self.hide()
             make_window().show_all()
+            nudge_start()
 
         def later(self, ms, fn):
             GLib.timeout_add(ms, lambda: fn() and False)
-
-        def dim(self, on):
-            """The desktop dimmed behind a dialog (§4), a window of its own (first shown: under it)."""
-            if on and dim_win[0] is None:
-                dim_win[0] = dim_window()
-            if dim_win[0] is not None:
-                dim_win[0].show_all() if on else dim_win[0].hide()
 
         def now(self):
             return time.monotonic()
 
         def hide(self):
+            nudge_stop()
             if view["win"]:
                 w, view["win"], view["area"] = view["win"], None, None
                 w.hide()
@@ -3165,10 +3072,41 @@ def main(argv):
         cr.fill()
 
     def cursor(cr, x, y, w, h, at):
-        """The cursor (v9-spec 4): its band, and in it the one pointer (5 × 9, its tip right) centred on x `at`."""
+        """The cursor (v9-spec 4): its band, and in it the one pointer (5 × 9, its tip right) centred on x `at`, moved
+        right by the nudge's whole pixels (S234.9); where it stands kept, in the window's pixels, for the nudge's redraw."""
         box(cr, x, y, w, h, "band")
+        step = NUDGE[nudge["at"]][0] if nudge["focus"] == panel.focus else 0     # (a row just reached: at rest)
+        px, py = at - 2 + step, y + (h - 9) // 2
         for j in range(9):
-            box(cr, at - 2, y + (h - 9) // 2 + j, min(j, 8 - j) + 1, 1, "select_edge")
+            box(cr, px, py + j, min(j, 8 - j) + 1, 1, "select_edge")
+        dx, dy = cr.user_to_device(at - 2, py)
+        nudge["box"] = (int(dx), int(dy), 5 + NUDGE_PX, 9)
+
+    def nudge_step():
+        """The pointer's next step (S234.9), its own pixels redrawn; a new row under the cursor starts it at rest."""
+        a = view["area"]
+        if a is None or not view["win"].is_visible():
+            nudge["timer"] = None
+            return False
+        if nudge["focus"] != panel.focus:
+            nudge["focus"], nudge["at"] = panel.focus, 0
+        else:
+            nudge["at"] = (nudge["at"] + 1) % len(NUDGE)
+        if nudge["box"]:
+            a.queue_draw_area(*nudge["box"])
+        nudge["timer"] = GLib.timeout_add(NUDGE[nudge["at"]][1], nudge_step)
+        return False
+
+    def nudge_start():
+        """While a panel is open, and only then: the arrow alive (the idle desktop wakes for nothing)."""
+        nudge_stop()
+        nudge.update(at=0, focus=panel.focus, box=None)
+        nudge["timer"] = GLib.timeout_add(NUDGE[0][1], nudge_step)
+
+    def nudge_stop():
+        if nudge["timer"]:
+            GLib.source_remove(nudge["timer"])
+        nudge.update(timer=None, at=0, box=None)
 
     def frame(cr, x, y, w, h, name, t=1, cut=False):
         """A t px frame round x, y, w × h; cut: its four corner pixels left out (§4: the corner
@@ -3179,29 +3117,13 @@ def main(argv):
         box(cr, x, y + t, t, h - 2 * t, name)
         box(cr, x + w - t, y + t, t, h - 2 * t, name)
 
-    def rod(cr, x, H):
-        """A scroll's rod (sa16, g 1 jiku): 14 px of lacquer (wood on the paper) in bands — its ends dark, the
-        light down its middle — from 2 rows inside the frame's top to 2 inside its bottom; a gold cap past
-        each end: a ring 4 rows high, 14 wide, the knob 10 wide beyond it, a glint 4 wide on both."""
-        y = 2
-        h = H - 4
-        for name, w in (("rod_end", 1), ("rod_lo", 2), ("rod", 3), ("rod_hi", 2), ("rod", 3), ("rod_lo", 2), ("rod_end", 1)):
-            box(cr, x, y, w, h, name)
-            x += w
-        x -= ROD_W
-        for ring, knob in ((y - 4, y - 8), (y + h, y + h + 4)):
-            box(cr, x, ring, ROD_W, 4, "cap")
-            box(cr, x + 2, knob, ROD_W - 4, 4, "cap_lo")
-            box(cr, x + 5, min(ring, knob), 4, 4, "cap_hi")
-
-    def kanagu(cr, W, H):
-        """P3 (owner's pick, 6 Nov): a brass fitting off an old chest in each corner of a frame, on the hairline."""
-        ink = {"h": "kanagu_hi", "o": "kanagu", "s": "kanagu_lo", "#": "kanagu_rivet"}
+    def window_frame(cr, W, H, hair):
+        """The frame (§4, S232: the windows' own, everywhere): the hairline round W × H, its corners drawn (a square
+        corner), and in each corner a pixel inside it the stair, rows of 4, 3, 2 and 1 px from 2,2, mirrored."""
+        frame(cr, 0, 0, W, H, hair)
         for fx, fy, sx, sy in ((0, 0, 1, 1), (W - 1, 0, -1, 1), (0, H - 1, 1, -1), (W - 1, H - 1, -1, -1)):
-            for j, line in enumerate(KANAGU):
-                for i, c in enumerate(line):
-                    if c != ".":
-                        box(cr, fx + sx * i, fy + sy * j, 1, 1, ink[c])
+            for j, n in enumerate(STAIR):
+                box(cr, fx + sx * 2 if sx > 0 else fx - 1 - n, fy + sy * (2 + j), n, 1, "stair")
 
     def text_layout(cr, s):
         lay = PangoCairo.create_layout(cr)
@@ -3349,9 +3271,16 @@ def main(argv):
             xx += w
         return xx - x
 
-    def seal_mark(cr, x, y, on, ink=None):
-        """A switch's state (§4): its seal on the row at y — inked, or blank."""
-        pic(cr, "seal-on" if on else "seal-off", x, y + (ROW - SEAL_W) // 2, ink or "faint")
+    def switch(cr, right, y, on, quiet):
+        """The one switch (§4, S232: the family's, everywhere): an 18 × 9 outline ending on x right, 6 rows into the
+        row's band at y; on, its 5 × 5 knob filled at the right in `text`; off, hollow at the left in quiet. Its x."""
+        sx, ink = right - SWITCH_W, "text" if on else quiet
+        frame(cr, sx, y + 6, SWITCH_W, SWITCH_H, ink)
+        if on:
+            box(cr, sx + SWITCH_W - 2 - KNOB, y + 8, KNOB, KNOB, ink)
+        else:
+            frame(cr, sx + 2, y + 8, KNOB, KNOB, ink)
+        return sx
 
     def named(cr, x, ty, name, ink, width=None):
         """A row's name: what follows TAIL in it is its muted end ("25␟ min": a unit)."""
@@ -3378,7 +3307,7 @@ def main(argv):
         """A part of a panel or a menu (§4): its icon (12 px, muted) in the icon column at
         the content's first cell, its name strong from cell 3, 8 px, then the rule — waku, on
         the row's row 10 — to the content's right edge (or 8 px before a value at its end, muted)."""
-        right = panel.size[0] - PAD - BORDER
+        right = panel.size[0] - PAD_X - BORDER
         ty = y + (ROW - LINE) // 2
         row_icon(cr, x, y, ic.get(icon, icon), "muted")
         w = text(cr, x + HEAD_X, ty, name, "strong")
@@ -3426,8 +3355,7 @@ def main(argv):
                 box(cr, sx + 1, y, h - 2, h, "accent")
                 box(cr, sx, y + 1, h, h - 2, "accent")
             lw = text_layout(cr, t).get_pixel_extents()[0]
-            name = {"today": "text_on_accent", "dim": "faint", "head": "muted", "sun": "accent_text", "sat": "ai",
-                    "head-sun": "accent_text", "head-sat": "ai"}.get(state, "text")
+            name = {"today": "text_on_accent", "dim": "faint", "head": "muted"}.get(state, "text")
             text(cr, x + (w - lw.width) // 2 - lw.x, y + (h - LINE) // 2, t, name)
         elif k == "finput":                       # (the launcher's search inset, v9-spec 4: the find sign quiet in the
             _, x, y, w, h, query = m              # signs' column, what is typed from the labels', a 7 × 11 block
@@ -3441,7 +3369,7 @@ def main(argv):
             lw = text_layout(cr, t).get_pixel_extents()[0]
             text(cr, x + (w - lw.width) // 2 - lw.x, y + 6, t, ink, width=w)
         elif k == "input":
-            _, x, y, w, h, prompt, query, ghost = m   # (the launcher's inset, a band's place: the find sign — a
+            _, x, y, w, h, prompt, query = m   # (the launcher's inset, a band's place: the find sign — a
             box(cr, x - BAND_OUT, y, w + 2 * BAND_OUT, FAM_H, "inset")   # prompt's mark, "MARK\twords", or none —
             box(cr, x - BAND_OUT, y + FAM_H, w + 2 * BAND_OUT, 1, "accent_lo")   # in the icon column, what is typed
             ty = y + (h - LINE) // 2              # from the names', a block cursor after it, still)
@@ -3454,8 +3382,6 @@ def main(argv):
             pw = text(cr, tx, ty, words, "muted") if words else 0
             qw = text(cr, tx + pw, ty, query, "text", width=w - NAME_X - 2 * CELL - pw, tail=True) if query else 0
             box(cr, tx + pw + qw, y + 5, 7, 11, "accent")
-            if ghost and not query:               # (what the field finds, until a key: after the cursor)
-                text(cr, tx + pw + 7 + CELL, ty, ghost, "faint")
         elif k == "none":
             _, x, y = m
             text(cr, x + NAME_X, y + (ROW - LINE) // 2, "none", "faint")
@@ -3475,12 +3401,6 @@ def main(argv):
             _, x, y, w, t = m
             lw = text(cr, x, y + (ROW - LINE) // 2, t, "muted")
             waku(cr, x + lw + GAP, y + 10, w - lw - GAP)
-        elif k == "foot":                         # (the dialog's foot; a seal's first press: what it asks)
-            _, x, y, w, t = m
-            it = panel.item(panel.armed) if panel.armed else None
-            t, ink = (it.confirm, "strong") if it else (t, "muted")
-            lw = text_layout(cr, t).get_pixel_extents()[0]
-            text(cr, x + (w - lw.width) // 2 - lw.x, y + (ROW - LINE) // 2, t, ink)
         elif k == "sand":                         # (a running timer: the sand bar, the time left)
             _, x, y, w, end, total = m
             left = max(0, int(end) - int(time.time())) if digits(end) else 0
@@ -3489,7 +3409,7 @@ def main(argv):
             right = x + w - RIGHT_IN
             tw = text(cr, right, ty, clock_words(left), "strong", right=True)
             w_bar = right - tw - 2 * CELL - (x + CELL) + (CELL - SEG_W)
-            meter_px(cr, False, x + CELL, y + (ROW - SEG_H) // 2, w_bar, -(-pips_of(w_bar) * left // tot))
+            meter_px(cr, False, x + CELL, y + (ROW - LINE) // 2, w_bar, -(-pips_of(w_bar) * left // tot))
         elif k == "watch":                        # (a running stopwatch: its time, ticking)
             _, x, y, w, start = m
             ty = y + (ROW - LINE) // 2
@@ -3545,11 +3465,10 @@ def main(argv):
     value_r = [0]           # (a menu's values' right edge; 0: each row's own right edge)
 
     def draw(widget, cr):
-        W, H = panel.size                         # the frame's box; the window is SHADOW more
+        W, H = panel.size                         # the frame's box: the window
         cr.set_operator(cairo.OPERATOR_SOURCE)
         cr.set_source_rgba(0, 0, 0, 0)
         cr.paint()
-        cr.translate(panel.ox, panel.oy)          # (the frame's own place in the window)
         # the ground: the terminal's own, at its alpha (kawa-glass) — the same see-through cloth
         # as every text screen; everything on it drawn opaque, as the terminal's text
         cr.set_source_rgba(*pal["ground"], see[0])
@@ -3562,21 +3481,9 @@ def main(argv):
         cr.translate(0, -panel.dy)
         content(cr)
         cr.restore()
-        # the frame (§4): the hairline, its four corners left out; the shadow — light from the
-        # top left — two rows under it (the first from a pixel in to under the right hairline,
-        # the second a pixel further right) and a column at its right from its third row down
+        # the frame (§4): a window's — the accent's hairline, as the focused window's: a panel holds the keys
         cr.set_operator(cairo.OPERATOR_SOURCE)
-        frame(cr, 0, 0, W, H, "hair", cut=True)
-        box(cr, HAIR, H, W - HAIR, 1, "shadow1")
-        box(cr, 2 * HAIR, H + 1, W - HAIR, 1, "shadow2")
-        box(cr, W, 2 * HAIR, 1, H - 2 * HAIR, "shadow2")
-        if panel.rods:                            # (a hanging scroll: its silk's gold edges, its rods; their caps its metal)
-            box(cr, HAIR, HAIR, SILK, H - 2 * HAIR, "cap")
-            box(cr, W - HAIR - SILK, HAIR, SILK, H - 2 * HAIR, "cap")
-            rod(cr, -ROD_W, H)
-            rod(cr, W, H)
-        else:
-            kanagu(cr, W, H)
+        window_frame(cr, W, H, "hair_focus")
         cr.set_operator(cairo.OPERATOR_OVER)
         return True
 
@@ -3676,18 +3583,14 @@ def main(argv):
         cr.paint()
         box(cr, HAIR, HAIR, W - 2 * HAIR, H - 2 * HAIR, "surface")
         cr.set_operator(cairo.OPERATOR_OVER)
-        x0, y0 = HAIR + PAD, HAIR + PAD
+        x0, y0 = HAIR + PAD_X, HAIR + PAD_Y
         ty = y0 + (ROW - LINE) // 2
         glyph(cr, x0, ty, lvl["icon"], "muted")
-        segments(cr, lvl["off"], x0 + LEVEL_SEG_X, y0 + (ROW - SEG_H) // 2, lvl["pct"])
+        segments(cr, lvl["off"], x0 + LEVEL_SEG_X, y0 + (ROW - LINE) // 2, lvl["pct"])
         text(cr, x0 + LEVEL_CONTENT, ty, "off" if lvl["off"] else f"{lvl['pct']}%",
              "faint" if lvl["off"] else "muted", right=True)
         cr.set_operator(cairo.OPERATOR_SOURCE)
-        frame(cr, 0, 0, W, H, "hair", cut=True)
-        kanagu(cr, W, H)
-        box(cr, HAIR, H, W - HAIR, 1, "shadow1")
-        box(cr, 2 * HAIR, H + 1, W - HAIR, 1, "shadow2")
-        box(cr, W, 2 * HAIR, 1, H - 2 * HAIR, "shadow2")
+        window_frame(cr, W, H, "hair")             # (it never holds the keys: a window's other hairline)
         cr.set_operator(cairo.OPERATOR_OVER)
         return True
 
@@ -3703,41 +3606,11 @@ def main(argv):
         GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.NONE)
         GtkLayerShell.set_exclusive_zone(win, -1)            # (over the bar's zone, never moving it)
         GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.BOTTOM, True)
-        # (the window holds the frame's shadow under it: two rows below the frame's foot)
-        GtkLayerShell.set_margin(win, GtkLayerShell.Edge.BOTTOM, LEVEL_BOTTOM - SHADOW_B)
-        win.set_size_request(LEVEL_W + SHADOW_R, LEVEL_H + SHADOW_B)
+        GtkLayerShell.set_margin(win, GtkLayerShell.Edge.BOTTOM, LEVEL_BOTTOM)
+        win.set_size_request(LEVEL_W, LEVEL_H)
         area = Gtk.DrawingArea()
         win.add(area)
         area.connect("draw", level_draw)
-        win.connect("realize", lambda w: w.input_shape_combine_region(cairo.Region()))
-        return win
-
-    dim_win = [None]
-
-    def dim_draw(widget, cr):
-        cr.set_operator(cairo.OPERATOR_SOURCE)
-        cr.set_source_rgba(*pal["dim"])
-        cr.paint()
-        return True
-
-    def dim_window():
-        """The desktop dimmed behind a dialog (§4: 40 %), over everything but the dialog, taking no key and
-        no click (a click outside goes on to what is there: the dialog closes, as every menu)."""
-        win = Gtk.Window()
-        rgba = win.get_screen().get_rgba_visual()
-        if rgba is not None:
-            win.set_visual(rgba)
-        win.set_app_paintable(True)
-        GtkLayerShell.init_for_window(win)
-        GtkLayerShell.set_namespace(win, "kawa-dim")
-        GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
-        GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.NONE)
-        GtkLayerShell.set_exclusive_zone(win, -1)
-        for e in (GtkLayerShell.Edge.TOP, GtkLayerShell.Edge.BOTTOM, GtkLayerShell.Edge.LEFT, GtkLayerShell.Edge.RIGHT):
-            GtkLayerShell.set_anchor(win, e, True)
-        area = Gtk.DrawingArea()
-        win.add(area)
-        area.connect("draw", dim_draw)
         win.connect("realize", lambda w: w.input_shape_combine_region(cairo.Region()))
         return win
 
@@ -3788,8 +3661,6 @@ def main(argv):
         if it.kind == "hint":
             w = caps(cr, it.x, it.y, it.accel.split("|")[0], lk["glyph"])
             text(cr, it.x + w + GAP, ty, it.name, lk["label"])
-        elif it.kind == "seal":
-            seal_tile(cr, it, focused)
         elif it.kind == "meter" and it.big:
             level_pic(cr, it, lk["glyph"])
             pct = percent(it.value)
@@ -3811,7 +3682,7 @@ def main(argv):
             if pct is None:
                 text(cr, it.x + it.w - RIGHT_IN, ty, it.value, lk["value"], right=True)
                 return
-            segments(cr, it.muted, Panel.slider_x(it), it.y + (ROW - SEG_H) // 2, pct)
+            segments(cr, it.muted, Panel.slider_x(it), it.y + (ROW - LINE) // 2, pct)   # (its top the words', as the family's)
         elif it.kind == "app":                   # (the launcher's: its icon, its name, the answer's "copy")
             ix, iy = it.x + GLYPH_X, it.y + (it.h - APP_ICON) // 2
             pic_ = ic["calc"] if it.app is None else it.app.pic
@@ -3837,12 +3708,12 @@ def main(argv):
             if it.keys:
                 w = chord_w(it.keys)
                 caps(cr, right - w, it.y, it.keys)
-                if it.seal is not None:           # (its seal against its key: every key's last cap in one column, every seal in one)
-                    seal_mark(cr, right - w - CAP_GAP - SEAL_W, it.y, it.seal)
-                right -= w + 2 * CELL
+                right -= w
+                if it.seal is not None:           # (its switch against its key: every key's last cap in one column, every switch in one)
+                    right = switch(cr, right - CAP_GAP, it.y, it.seal, "muted" if focused else "faint")
+                right -= 2 * CELL
             elif it.seal is not None:
-                seal_mark(cr, right - SEAL_W, it.y, it.seal)
-                right -= SEAL_W + 2 * CELL
+                right = switch(cr, right, it.y, it.seal, "muted" if focused else "faint") - 2 * CELL
             if value_r[0]:
                 right = min(right, value_r[0])
             if cols:
@@ -3869,9 +3740,6 @@ def main(argv):
                 text(cr, x - nink.x, ty, it.name, lk["label"])
             else:
                 glyph(cr, it.x, it.y, g, lk["glyph"], it.w, it.h)
-
-    # a seal tile's rim: which pixels the carving lost (each seal the same hand), x, y on its 64 × 64
-    CHIPS = ((16, 0), (17, 0), (47, 1), (0, 25), (1, 42), (63, 14), (62, 46), (63, 47), (34, 63), (35, 62))
 
     def fam_row(cr, it, focused, lk):
         """A row of the family (v9-spec 4): under the cursor its band, the one pointer, its sign and label in the
@@ -3918,48 +3786,11 @@ def main(argv):
                 box(cr, right - 3, ty + 2 + j, min(j, 4 - j) + 1, 1, "muted")
             return
         if it.seal is not None:                   # (a switch: on, its knob filled at the right; off, hollow at the left, quiet)
-            sx, col_ = right - SWITCH_W, "text" if it.seal else quiet
-            frame(cr, sx, ty, SWITCH_W, SWITCH_H, col_)
-            kx = sx + SWITCH_W - 2 - KNOB if it.seal else sx + 2
-            if it.seal:
-                box(cr, kx, ty + 2, KNOB, KNOB, col_)
-            else:
-                frame(cr, kx, ty + 2, KNOB, KNOB, col_)
-            right = sx - CELL
+            right = switch(cr, right, it.y, it.seal, quiet) - CELL
         if it.value:
             # (its words are read: muted, and text on the band — 7 : 1 both; nothing there, faint)
             text(cr, right, ty, it.value, quiet if it.absent or it.value in ABSENT else "text" if focused else "muted", right=True,
                  width=right - FAM_LABEL - px_of(it.name) - CELL)
-
-    def seal_tile(cr, it, focused):
-        """A dialog's tile (§4): a square seal 64 px, its corners stepped. Inked under the cursor — the seal's
-        red, the picture carved out in the paper's ink; blank else — the key's paper in a 2 px rim, the picture in
-        its muted ink; the first press of one that asks for a second: lit, the foot asks. The word under it, its
-        key's cap under that."""
-        x, y, S = it.x, it.y, TILE
-        armed = panel.armed == it.key
-        fill = "accent_hi" if armed else "accent" if focused else "key"
-        box(cr, x + 2, y, S - 4, S, fill)
-        box(cr, x + 1, y + 1, S - 2, S - 2, fill)
-        box(cr, x, y + 2, S, S - 4, fill)
-        if not focused:                           # (the rim: 2 px, inside)
-            for dx, dy, w, h in ((3, 0, S - 6, 2), (3, S - 2, S - 6, 2), (0, 3, 2, S - 6), (S - 2, 3, 2, S - 6),
-                                 (2, 1, 2, 2), (S - 4, 1, 2, 2), (1, 2, 2, 2), (S - 3, 2, 2, 2),
-                                 (2, S - 3, 2, 2), (S - 4, S - 3, 2, 2), (1, S - 4, 2, 2), (S - 3, S - 4, 2, 2)):
-                box(cr, x + dx, y + dy, w, h, "edge2")
-        for dx, dy in CHIPS:                      # (where the carving broke the rim)
-            box(cr, x + dx, y + dy, 1, 1, "ground")
-        ink = "text_on_accent" if focused else "muted"
-        s = pic_surface(it.glyph[1:], ink) if it.glyph.startswith("@") else None
-        if s is not None:
-            pic(cr, it.glyph[1:], x + (S - s.get_width()) // 2, y + (S - s.get_height()) // 2, ink)
-        lay = text_layout(cr, it.name)
-        lw = lay.get_pixel_extents()[0]
-        tx, ty = x + (S - lw.width) // 2 - lw.x, y + S + GAP + (ROW - LINE) // 2
-        text(cr, tx, ty, it.name, "strong" if focused else "text")
-        if it.accel:                              # (its key under the word: a keycap, as every menu shows one, §4)
-            cw = cap_w(it.accel)
-            cap(cr, x + (S - cw) // 2, y + S + GAP + ROW, it.accel, cw, "text" if focused else "muted")
 
     drawing.append(True)                          # (from here on, every layout measured)
     panel.relayout()
@@ -3975,11 +3806,11 @@ def main(argv):
         return True
 
     def on_motion(w, ev):
-        panel.hover(ev.x - panel.ox, ev.y - panel.oy + panel.dy, dragging=bool(ev.state & Gdk.ModifierType.BUTTON1_MASK))
+        panel.hover(ev.x, ev.y + panel.dy, dragging=bool(ev.state & Gdk.ModifierType.BUTTON1_MASK))
         return True
 
     def on_enter(w, ev):
-        panel.enter(ev.x - panel.ox, ev.y - panel.oy + panel.dy)
+        panel.enter(ev.x, ev.y + panel.dy)
         return False
 
     def on_leave(w, ev):
@@ -3991,11 +3822,11 @@ def main(argv):
 
     def on_press(w, ev):
         if ev.button == 1 and ev.type == Gdk.EventType.BUTTON_PRESS:
-            panel.press(ev.x - panel.ox, ev.y - panel.oy + panel.dy)
+            panel.press(ev.x, ev.y + panel.dy)
         return True
 
     def on_release(w, ev):
-        panel.release(ev.x - panel.ox, ev.y - panel.oy + panel.dy)
+        panel.release(ev.x, ev.y + panel.dy)
         return True
 
     def on_scroll(w, ev):
@@ -4003,13 +3834,13 @@ def main(argv):
         mouse = dev is not None and dev.get_source() == Gdk.InputSource.MOUSE
         if ev.direction == Gdk.ScrollDirection.SMOOTH:
             _, dx, dy = ev.get_scroll_deltas()
-            panel.scroll_event(ev.x - panel.ox, ev.y - panel.oy + panel.dy, dy=dy, mouse=mouse)
+            panel.scroll_event(ev.x, ev.y + panel.dy, dy=dy, mouse=mouse)
         elif ev.direction in (Gdk.ScrollDirection.UP, Gdk.ScrollDirection.DOWN):
-            panel.scroll_event(ev.x - panel.ox, ev.y - panel.oy + panel.dy, up=ev.direction == Gdk.ScrollDirection.UP)
+            panel.scroll_event(ev.x, ev.y + panel.dy, up=ev.direction == Gdk.ScrollDirection.UP)
         return True
 
     def on_tip(w, x, y, kb, tip):
-        it = panel.at(x - panel.ox, y - panel.oy + panel.dy)
+        it = panel.at(x, y + panel.dy)
         if it and it.tip:
             tip.set_text(it.tip)
             return True

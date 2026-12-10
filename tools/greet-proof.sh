@@ -11,7 +11,7 @@ mood=$1
 repo=$(cd "$(dirname "$0")/.." && pwd)
 W=/dev/shm/r29/greet/$mood
 rm -rf "$W"; mkdir -p "$W/run" "$W/home" "$W/share/$mood" "$W/frames"; chmod 700 "$W/run"
-cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,lock-scroll.png,lock-fibre.png} \
+cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} \
   "$repo/configs/home/.local/share/fedokawaii/$mood/"lock-{ground,box,flower,flower-new,caret}.png \
   "$repo/configs/home/.local/share/fonts/SumiFace.ttf" "$W/share/$mood/"
 printf '#!/bin/sh\necho %s\n' "$mood" >"$W/sun"; chmod +x "$W/sun"   # (the mood by the clock since s73b: kawa-sun stood in)

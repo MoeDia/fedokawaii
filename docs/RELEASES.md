@@ -16,7 +16,7 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 | Launcher | every program by name, what it does and its keywords; sums and unit conversions on the same line | Super+Space |
 | Quick settings | brightness, sound, network, Bluetooth, night light, do not disturb, the lights | Super+X |
 | The system | update, undo the last update, the daily lessons, typing, chess | Super+U |
-| Terminal | foot with the desktop's face and colours, a one-line prompt, fetch with the chick penguin | Super+Return |
+| Terminal | foot with the desktop's face and colours and a one-line prompt | Super+Return |
 | Files | yazi, also as every program's file dialog; archives and PDFs: unpack, pack, merge, sign | Super+E, Super+D |
 | Browser | Firefox in the moods' colours, its own layout and font kept | Super+B |
 | Notes | your notes down the left, the page beside them, saved as you type | Super+N |
@@ -37,8 +37,9 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
   migration from older installs (every install is fresh).
 - **Rebuilt design, one source of tokens**: every word ink at 7 : 1 contrast on every ground; the accent vermilion
   only for focus, selection and what needs you; one keycap, one separator, one band; the pane that has the keys
-  framed in the accent, the others quiet (lazygit, the mixer, pairing, torrents); borders square with a gold stair,
-  brass only on the desktop's own floating panels.
+  framed in the accent, the others quiet (lazygit, the mixer, pairing, torrents); one frame on everything — the
+  bar, every window, notices, menus, panels, dialogs, the lock: a square hairline with a small yellow stair in each
+  corner, the accent on what holds the keys, nothing round it (no shadow, no rods, no brass).
 - **Motion**: only a window opening and closing moves. A workspace, a layout change, the lock, a theme switch, a
   menu, a notice appear and disappear at once; nothing fades; nothing loops for its own sake.
 - **Torrents** made one screen (search, add, the list), every feature kept and tested.
@@ -50,11 +51,33 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 
 ## Known limits
 
-- A critical notice draws its key hint as filled keys: mako's markup cannot outline the desktop's keycap.
+- A frame drawn in a terminal's cells (a pop-up in files, the pairing window) has its stair in the frame's own ink,
+  not the windows' yellow: a cell takes one colour, and the stair shares its cell with the hairline.
 - Firefox's first start shows the Proton Pass extension's own welcome tab.
 - The mixer's tab names are wiremix's own, in Title Case: its configuration has no key for them (only their order
   and their marks), per its own `wiremix.toml` (wiremix 0.11.0, Fedora 45's package, `/usr/share/doc/wiremix`, read
   10 Dec 2026). The tab shown is marked as every tab here: by its ink alone.
+- Disk usage (gdu 5.32.0) draws each folder's share as a filled bar: its settings offer only that or `#` marks
+  (`style.use-old-size-bar`, `/usr/share/doc/gdu/configuration.md`, read 10 Dec 2026), never the desktop's pips.
+- Agents (herdr 0.9.5) takes one set of colours for both moods, by name or hex (`[theme.custom]`; a set per mood only
+  with `auto_switch`, which follows what the terminal reports: herdr's own config template, `strings
+  ~/.local/bin/herdr`, read 10 Dec 2026): the band has no name among the terminal's 16, so the row you are on stays
+  on the palette's black, and its mode badge (PREFIX) is a filled vermilion.
+- lazygit's panel titles and its `Filter:` line, and bat's `File:` header, are their own words in their own case: no
+  setting names them (`lazygit --config`, lazygit 0.66.3; `bat --help`, `--style`, bat 0.26.1; read 10 Dec 2026).
+- In a list's search line (fzf: the clipboard, git, a file's contents, the together form) the caret is the terminal's
+  own steady block in the accent, a whole cell, not the panels' 7 × 11 block: fzf draws the terminal's cursor and has
+  no option to hide it or draw another (`fzf --help` and `man fzf`, fzf 0.74.5, Fedora 45's package, read 10 Dec
+  2026), and foot's cursor is a block, a beam or an underline (`man foot.ini`, [cursor], foot 1.28.0, read 10 Dec
+  2026). A field a screen draws itself (git's address, a password) has the panels' caret.
+- Neovim's floats and completion menu are framed by eight characters, one for each side and corner: the pop-up frame's
+  stair, which needs the cell beside each corner, is left out, and the left hairline stands 2 px from the text because
+  a float has no padding. The completion menu's chosen row is on the band with no pointer, because the menu has no
+  column for one (`:help 'winborder'`, `'pumborder'`, `hl-PmenuSel`, Neovim 0.12.6, read 10 Dec 2026).
+- The mixer's dropdown and help are framed square in the accent, but not with the cells' frame or its stair: wiremix
+  only takes one of its named borders ("Plain", "Rounded" …). Its help lists its own words for its actions, in Title
+  Case. A focused stream is marked by the 2 px edge instead of the band, because no style fills a stream's rows
+  (`/usr/share/doc/wiremix/wiremix.toml`, wiremix 0.11.0, read 10 Dec 2026).
 
 ## The proof
 

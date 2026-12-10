@@ -24,7 +24,7 @@ their contrast. This script is the only place the colours are written down; it r
   configs/home/.config/nvim/lua/plugins/colorscheme.lua   the plugin spec; colors/kawa.lua (our own scheme, both moods)
 
 A few files cannot include a generated one (dwl's config.h is compiled in; mpv's subtitles,
-satty, fetch and the scripts' fallbacks hold literal colours): each run checks that
+satty and the scripts' fallbacks hold literal colours): each run checks that
 every colour written in them is one of the palettes' (COPIES below), and stops if not.
 
 Outputs are committed, so installing needs no Python. Run again after changing a colour.
@@ -131,79 +131,16 @@ def _mixc(a, b, t):
 
 
 
-def kami_tip(m, fill, w=12):
-    """A tooltip's frame (§4, a tooltip: a panel one row high): the hairline, its corners left
-    out, the paper (fill) inside, the shadow — the tile's frame without the bar's air above it.
-    Sliced 2 2 3 2 by style.css (the top slice holds the hairline and a row of paper, so the
-    right edge it stretches — the hairline and the shadow's column — is the same in every row)."""
-    k = KAMI[m]
-    none = (0, 0, 0, 0)
-    h = 6
-    c = [[none] * w for _ in range(h)]
-    L, R, T, B = 0, w - 2, 0, h - 3
-    for y in range(T + 1, B):
-        for x in range(L + 1, R):
-            c[y][x] = _rgb(fill)
-    for x in range(L + 1, R):
-        c[T][x] = c[B][x] = k["hair"]
-    for y in range(T + 1, B):
-        c[y][L] = c[y][R] = k["hair"]
-    for x in range(L + 1, R + 1):
-        c[B + 1][x] = k["shadow"][0]
-    for x in range(L + 2, R + 2):
-        c[B + 2][x] = k["shadow"][1]
-    for y in range(T + 2, B + 1):
-        c[y][R + 1] = k["shadow"][1]
-    return png(w, h, c)
-
-
-def kami_fibre(m, fill, s=1):
-    """The paper's fibres, a 12 × 7 tile repeated inside the frame: short strands a shade off."""
-    k = KAMI[m]
-    f = _mixc(fill, k["fibre_to"], k["fibre_t"])
-    c = [[_rgb(fill)] * 12 for _ in range(7)]
-    for x, y in ((2, 1), (3, 1), (4, 1), (8, 4), (9, 4), (5, 6), (6, 6), (10, 2)):
-        c[y][x] = _rgb(f)
-    return png(12 * s, 7 * s, _scaled(c, s))
-
-
-def _scaled(c, s):
-    """Rows of pixels enlarged s times, each pixel an s × s square (pixel art: whole numbers only)."""
-    return [[px for px in row for _ in range(s)] for row in c for _ in range(s)]
-
-
-def lock_scroll(m, fill, rule, s=2):
-    """The lock and login screens' scroll — the bar's before round 27 (31 rows: a printer's rule
-    inside the paper), twice its size, sliced 12 16 12 16 by gtklock.css. T20 draws the lock
-    anew (the dungeon scenes); until then it keeps this picture."""
-    k = KAMI[m]
-    none = (0, 0, 0, 0)
-    h, w = 31, 19
-    c = [[none] * w for _ in range(h)]
-    x0, x1 = 4, w - 5
-    for y in range(3, 28):
-        for x in range(x0, x1 + 1):
-            c[y][x] = _rgb(fill)
-    for x in range(x0 + 2, x1 - 1):
-        c[5][x] = c[25][x] = _rgb(rule)
-    for y in range(5, 26):
-        c[y][x0 + 2] = c[y][x1 - 2] = _rgb(rule)
-    for x in range(x0, x1 + 1):
-        c[2][x] = c[28][x] = k["hair"]
-    for i, a in enumerate(k["shadow"]):
-        for x in range(x0, x1 + 1):
-            c[29 + i][x] = a
-    for rx in (0, w - 4):
-        for y in range(1, 30):
-            for x in range(rx, rx + 4):
-                c[y][x] = _rgb(k["rod"])
-            out, lit = (rx, rx + 1) if rx == 0 else (rx + 3, rx + 2)
-            c[y][out] = _rgb(k["rod_dk"])
-            c[y][lit] = _rgb(k["rod_hi"])
-        for y in (1, 2, 28, 29):
-            for x in range(rx, rx + 4):
-                c[y][x] = _rgb(k["gold"])
-    return png(w * s, h * s, _scaled(c, s))
+def stair_corner(m, p, corner):
+    """A corner of the windows' frame for what CSS frames (the bar's tooltip, S232: one frame everywhere): its stair, rows
+    of 4, 3, 2 and 1 px a pixel inside the padding box (2,2 of the frame, its 1 px hairline the CSS border), mirrored
+    for corner tl, tr, bl or br; laid as background-images at the padding box's corners (style.css)."""
+    c = [[(0, 0, 0, 0)] * 5 for _ in range(5)]
+    for j, n in enumerate((4, 3, 2, 1)):
+        for i in range(n):
+            x, y = 1 + i, 1 + j
+            c[4 - y if corner[0] == "b" else y][4 - x if corner[1] == "r" else x] = _rgb(p["yellow"])
+    return png(5, 5, c)
 
 
 # the weather on the bar (kawa-weather --bar's class sky-NAME): its sky drawn, 20 × 20 (r28 sa25d3c:
@@ -430,15 +367,10 @@ def sky(m, p, art):
 
 
 def ornaments(m, p):
-    """Every picture of the bar, name → bytes."""
-    k = KAMI[m]
-    fill = TILE[m]
+    """Every picture of the bar and the lock's CSS, name → bytes."""
     return {
-        "kami-tip.png": kami_tip(m, p["surface"]),
+        **{f"stair-{c}.png": stair_corner(m, p, c) for c in ("tl", "tr", "bl", "br")},
         **{f"sky-{n}.png": sky(m, p, a) for n, a in SKY.items()},
-        # the lock and login screens' scroll (sliced 12 16 12 16), until T20 draws them anew
-        "lock-scroll.png": lock_scroll(m, fill, k["rule"]),
-        "lock-fibre.png": kami_fibre(m, fill, 2),
     }
 
 
@@ -474,7 +406,7 @@ def foot_block():
         out += [f"bright{i}={a[8 + i]}" for i in range(8)]
         # the desktop's own four, past the sixteen, for every list in a terminal (fzf.opts,
         # VisiData) and the shell's prompt: 16 the vermilion (accent), 17 the words on it,
-        # 24 the fill of what is selected (select: the seal's 12 % tint), 25 the words on it (fzf's bg+
+        # 24 the fill of what is selected (select: the panels' band, S233), 25 the words on it (fzf's bg+
         # and fg+), 18 the soft fill under the pointer, 19 the stitched rules (edge2:
         # a heading's ╌, as in the panels), and the text screens' own inks (docs/design-system.md
         # §7, ~/.config/fedokawaii/screen.sh): 20 accent_text (a heading's kanji), 21 muted (a
@@ -486,9 +418,9 @@ def foot_block():
         # 26 the prompt's one accent (S97: its skull and a failure's code; its words the foreground): the
         # vermilion made words, as a selected row's (dark 8.9 : 1, light 7.1 : 1: words, not a mark)
         out += [f"26={p['text_on_select']}"]
-        # 33 the hairline of what floats (§4: dark, text at 50 %; light, strong at 84 %), for a frame a text
-        # screen draws itself: the ring of yazi's pop-ups (the patched yazi, its theme.toml)
-        out += [f"33={_mixc(p['ground'], p['text'], 0.5) if m == 'dark' else _mixc(p['ground'], p['strong'], 0.84)}"]
+        # 33 `rule` (S232 canon 1: the frame's ink where it holds no keys — the windows' unfocused hairline), for a
+        # frame a text screen draws itself in cells: yazi's notices (its theme.toml), bluetui's (src/bluetui/bluetui.patch)
+        out += [f"33={RULE[m]}"]
         # 36 the menus' band (§3) under a text screen's chosen row: the patched bluetui's panes (S223)
         out += [f"36={FAMILY[m]['band']}"]
     out.append("# <<< colours")
@@ -504,15 +436,21 @@ def solid_hair(k, ground):
 
 
 def mako(m, p):
-    k = KAMI[m]
-    def hx(c):
-        return "".join(f"{v:02x}" for v in c)
+    def tile(k):
+        """A key as the one keycap (S232.2), the text screens' tile in whole cells of Sumi Icons Term (screen.sh
+        screen_tile): U+FF001, U+FF000 + each letter's ASCII (Super and Shift their pictures' cells, U+FF01B and U+FF01C), U+FF002. At the font's own size, 16 px (its em: 10 × 20
+        cells, crisp), lowered a pixel (rise) so its 16 up and 4 down keep the 20 px row Sumi UI's words are set on."""
+        k = k.replace("super", "\U000FF01B").replace("shift", "\U000FF01C")   # (Super's scroll, Shift's arrow: their cells)
+        cells = "\U000FF001" + "".join(c if ord(c) > 0xFF000 else chr(0xFF000 + ord(c)) for c in k) + "\U000FF002"
+        return f'<span font_desc="Sumi Icons Term 16px" rise="-1024" foreground="#{p["muted"]}">{cells}</span>'
     return f"""# {header('~/.config/fedokawaii/current/mako', NAMES[m] + ' colours for notifications')}
 # Included at the top of ~/.config/mako/config (mako allows include only outside a
 # [section]); this file starts at the top level again, so it can have sections of its own.
-# A notice is a panel (docs/design-system.md §4, §9) on a solid ground, surface, in the frame of
-# everything that floats — the hairline in the bar's tiles' ink, its corners left out, and the
-# shadow under it (the desktop's mako: src/mako/mako.patch's shadow-color). Its first row the
+# A notice is a panel (docs/design-system.md §4, §9) on a solid ground, surface, in the frame the
+# bar and every window wear (S232: one frame everywhere) — a 1 px hairline round it, its corner
+# pixels too, in the ink of a window without the keyboard (dwl.colors' border: a notice never holds
+# it), the stair in each corner (dwl.colors' stair; the desktop's mako: src/mako/mako.patch's
+# stair-color), no shadow, no brass. Its first row the
 # title — the app's pixel icon muted (summary-icon-color: a sign at rest, v9 §2), its words on a panel heading's column, in text —,
 # then the body muted (v9 §7: name in ink, its line in muted; F26, F11: no accent at rest), every line on a 20 px row (line_height in Pango units: px × 1024) and
 # under the title's words (the main config's hanging-indent). mako hands the title over as plain
@@ -520,25 +458,23 @@ def mako(m, p):
 # synthesised one smears their pixels.
 background-color=#{p['surface']}ff
 text-color=#{p['muted']}
-border-color=#{hx(solid_hair(k, p['surface']))}
-shadow-color=#{hx(k['shadow'][0])} #{hx(k['shadow'][1])}
+border-color=#{RULE[m]}ff
+stair-color=#{p['yellow']}
 summary-icon-color=#{p['muted']}
-# kanagu (P3): the brass chest fitting in each corner, as on the panels (lit edge, body, shade, rivet), and the
-# desk's ground for the corner pixel the frame leaves out: lying on a window's corner, it shows no pixel of that line
-kanagu-color={' '.join('#' + c for c in BRASS[m])} #{DESK[m]}
 # an app's own progress (the hint "value"): mako fills the card from the left, under the
 # words — asagi, the meters' colour, thinned so the words keep their contrast
 progress-color=over #{p['asagi']}40
 format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>
 
-# critical: what needs you (the main config keeps these on screen until dismissed) — the hairline in vermilion, a
-# 3 px bar of it inside the left one, the title's icon in a filled seal, and the key that takes it away
+# critical: what needs you (the main config keeps these on screen until dismissed) — the same frame (S232),
+# a 3 px bar of vermilion inside the left hairline between the two stairs, the title's icon in a filled
+# seal, and the key that takes it away: the one keycap (S232.2), the text screens' tile in muted, a chord one tile
+# as they write it (Sumi Icons Term has cells for ASCII only: no Super or Shift sign cell)
 [urgency=critical]
-border-color=#{p['accent']}
 left-edge=3 #{p['accent']}
 summary-icon-seal=#{p['accent']}
 summary-icon-color=#{p['text_on_accent']}
-format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480"><span background="#{p['edge']}" foreground="#{p['strong']}"> ⛩ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> ⇧ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> n </span><span foreground="#{p['muted']}"> close</span></span>
+format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480">{tile('super+shift+n')}<span foreground="#{p['muted']}"> close</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]
@@ -553,11 +489,13 @@ format=<span foreground="#{p['text']}" line_height="20480">\U000FE044 not opened
 
 def gtk_vars(m, p):
     v = p["view"]
-    return [("accent_color", p["accent_text"]), ("accent_bg_color", p["lacquer"]), ("accent_fg_color", p["text_on_lacquer"]),
+    # (accent_bg/fg: what GTK fills for a chosen thing — a selected row, a default button, words selected in a field —
+    # the menus' band and its words, S233: one selection everywhere, no lacquer)
+    return [("accent_color", p["accent_text"]), ("accent_bg_color", FAMILY[m]["band"]), ("accent_fg_color", p["text_on_select"]),
             ("window_bg_color", p["ground"]), ("window_fg_color", p["text"]),
             ("view_bg_color", v), ("view_fg_color", p["text"]),
             ("headerbar_bg_color", p["surface"]), ("headerbar_fg_color", p["text"]),
-            ("headerbar_border_color", p["edge"]), ("headerbar_backdrop_color", p["ground"]),
+            ("headerbar_border_color", p["edge2"]), ("headerbar_backdrop_color", p["ground"]),
             ("sidebar_bg_color", p["surface"]), ("sidebar_fg_color", p["text"]),
             ("card_bg_color", v), ("card_fg_color", p["text"]),
             ("dialog_bg_color", v), ("dialog_fg_color", p["text"]),
@@ -580,18 +518,26 @@ SQUARE_NOTE = ["/* The desktop's parts (docs/design-system.md), as far as GTK dr
                "   would leave a gap inside that border. Every window, dialog, decoration and popover",
                "   fills its border exactly. A button is a key — the key fill in a 1 px edge frame;",
                "   under the pointer only its words and icon turn accent_text, no box; pressed or",
-               "   switched on it is filled with the lacquer, its ink text_on_lacquer, as a dialog's default",
-               "   button always is. A check box or a radio button is the panels' check: □, and ▣",
-               "   when chosen (an 8 px frame, the 4 px square in it). What is selected — a row — changes",
-               "   colour (text_on_select, no band); the words in a field are filled with the lacquer,",
-               "   cream on it; the text cursor is vermilion.",
+               "   switched on it is on the menus' band, its words text_on_select, as a dialog's default",
+               "   button always is (S233: one selection everywhere, no lacquer). The keyboard's focus is",
+               "   the accent's 1 px edge, nothing else. A menu or a popover wears the windows' frame:",
+               "   the rule's 1 px hairline, square, no shadow (GTK 4: the stair a pixel inside each corner).",
+               "   A check box or a radio button is the panels' check: □, and ▣",
+               "   when chosen (an 8 px frame, the 4 px square in it). What is selected — a row, the",
+               "   words in a field — is on the band, its words text_on_select; a field is the inset with",
+               "   the accent_lo rule under it; the text cursor is vermilion.",
                "   GTK's CSS has no !important: each rule carries :not(#kawa-…) twice, which counts",
                "   as two ids and so outweighs the base theme's own rules, whatever their classes. */"]
 WIN = ["window", "window.csd", "window.solid-csd", "window.dialog", "window.popup", "decoration",
        ".csd decoration", ".titlebar", "headerbar", "messagedialog", "dialog", "popover", "menu", ".menu",
        ".context-menu", ".background.csd"]
 # the panels' inks the rules below use (gtk_vars gives the vermilion: accent_bg/fg_color)
-KAWA = ("key", "edge", "faint", "muted", "strong", "accent_text", "text_on_select")
+KAWA = ("key", "edge", "faint", "muted", "strong", "accent", "accent_text", "accent_lo", "text_on_select", "rule", "inset")
+
+
+def kawa_ink(m, k):
+    """One of KAWA's inks in mood m: the palette's, the frames' hairline (RULE) or the fields' inset (FAMILY)."""
+    return RULE[m] if k == "rule" else FAMILY[m][k] if k in FAMILY[m] else P[m][k]
 # a key: every button but the flat ones (a toolbar's icons), a window's own, a link, a spin
 # button's arrows — and, filled with the accent, the default one
 KEY = ":not(.flat):not(.titlebutton):not(.link):not(.up):not(.down)"
@@ -622,13 +568,13 @@ def square_rules(gtk):
              f"{sel(['button'], KEY + ':active')}, {sel(['button'], KEY + ':checked')}, "
              f"{sel(['button.flat'], ':active')}, {sel(['button.flat'], ':checked')} {{ {fill} }}",
              # the button Enter presses (GTK's default, which follows the focus in a dialog): the
-             # lacquer at rest and under the pointer — the keyboard's cursor, as in the menus; one
-             # button at a time. An app's suggested action elsewhere: framed in the lacquer, not
+             # band at rest and under the pointer — the keyboard's cursor, as in the menus; one
+             # button at a time. An app's suggested action elsewhere: its words accent_text, not
              # filled (two filled buttons read as two cursors)
              f"{sel(['button.default'], KEY + ':not(:disabled)')}, "
              f"{sel(['button.default'], KEY + ':not(:disabled):hover')} "
-             f"{{ {fill} border-color: {accent}; }}",
-             f"{sel(['button.suggested-action'], KEY + ':not(.default):not(:disabled)')} {{ border-color: {accent}; }}",
+             f"{{ {fill} }}",
+             f"{sel(['button.suggested-action'], KEY + ':not(.default):not(:disabled)')} {{ color: {c['accent_text']}; }}",
              # □ and ▣
              f"{sel(['check', 'radio'])} {{ min-width: 4px; min-height: 4px; padding: 1px; margin: 0 6px 0 0; "
              f"border: 1px solid {c['muted']}; border-radius: 0; background-image: none; "
@@ -641,14 +587,49 @@ def square_rules(gtk):
              f"{sel(['check', 'radio'], ':disabled')} {{ border-color: {c['faint']}; }}",
              f"{sel(['check', 'radio'], ':checked:disabled')} {{ background-color: {c['faint']}; }}",
              # what is selected, and the text cursor
-             # (r28-sa15b2: a selected row changes colour, no band behind it; the words selected in a
-             # field keep the lacquer, they would vanish otherwise)
-             f"{sel(rows, ':selected')} {{ background-image: none; background-color: transparent; color: {c['text_on_select']}; }}",
+             # (S233: a selected row on the menus' band, its words text_on_select, as every list's; the words
+             # selected in a field the same)
+             f"{sel(rows, ':selected')} {{ {fill} }}",
              f"{sel(['selection'])} {{ {fill} }}",
-             f"{sel(['entry', 'textview', 'text'])} {{ caret-color: {accent}; }}"]
-    if gtk == 4:   # (GTK 4 knows a focus the keyboard moved: the cursor, filled as in the panels)
-        rules.append(f"button{w}{KEY}:focus-visible {{ {fill} outline: none; }}")
+             f"{sel(['entry', 'textview', 'text'])} {{ caret-color: {c['accent']}; }}",
+             # a field: the inset, the accent_lo rule under it (the panels' field, §4)
+             f"{sel(['entry'])} {{ background-image: none; background-color: {c['inset']}; border-color: transparent; "
+             f"box-shadow: inset 0 -1px {c['accent_lo']}; }}",
+             # a menu, a popover: the windows' frame — the rule's hairline, square, no shadow (the stair: stair_rules)
+             # (GTK 4: the frame on the contents alone — popover.menu is a .menu too, and framed both read as two frames;
+             # its arrow gone, which left a gap in the line)
+             f"{sel(['menu', '.menu', '.context-menu', 'popover'] if gtk == 3 else ['popover > contents'])} "
+             f"{{ border: 1px solid {c['rule']}; border-radius: 0; box-shadow: none; }}",
+             # a menu's row under the keys or the pointer: the band, its words text_on_select (no focus ring: it is the cursor)
+             f"{sel(['menuitem', 'popover modelbutton'], ':hover')}, {sel(['popover modelbutton'], ':focus')}, "
+             + (f"{sel(['popover modelbutton'], ':focus:focus-visible')}, " if gtk == 4 else "") +
+             f"{sel(['popover modelbutton'], ':selected')} {{ {fill} outline: none; }}"]
+    if gtk == 4:
+        rules.append(f"{sel(['popover > contents'])} {{ margin: 0; }} {sel(['popover > arrow'])} "
+                     "{ min-width: 0; min-height: 0; background: none; border: none; }")
+    if gtk == 4:   # (GTK 4 knows a focus the keyboard moved: the accent's 1 px edge, nothing filled)
+        # (:focus-visible alone is every widget of a window the keyboard moved in, GTK 4 sets it down the tree; the
+        # focused one is :focus too, as libadwaita's own rules read it)
+        rules += [f"*{w}:focus:focus-visible {{ outline: 1px solid {c['accent']}; outline-offset: -1px; }}",
+                  f"button{w}{KEY}:focus:focus-visible {{ border-color: {c['accent']}; outline: none; }}",
+                  # (a field's focus is its caret: no second frame inside the window's — zathura's line showed two)
+                  f"{sel(['entry', 'entry > text', 'text'], ':focus:focus-visible')}, {sel(['entry'], ':focus-within')} {{ outline: none; }}"]
+    else:          # (GTK 3 draws the outline only while the focus is the keyboard's)
+        rules += [f"*{w}:focus {{ outline: 1px solid {c['accent']}; outline-offset: -1px; }}",
+                  f"{sel(['entry', 'textview', 'text'], ':focus')} {{ outline: none; }}"]
     return rules
+
+
+def stair_rules(gtk, m):
+    """GTK 4's: the stair of the windows' frame (S232) a pixel inside each corner of a menu and a popover: the mood's four
+    stair-*.png (ornaments: the theme folders), laid at the padding box's corners as the bar's tooltip does (style.css)."""
+    w = ":not(#kawa-square):not(#kawa-sq)"
+    up = "../fedokawaii"   # (from ~/.config/gtk-4.0/)
+    boxes = ["popover > contents"]
+    imgs = ", ".join(f'url("{up}/themes/{m}/stair-{c}.png")' for c in ("tl", "tr", "bl", "br"))
+    return [f"{', '.join(b + w for b in boxes)} {{ background-image: {imgs}; "
+            "background-position: left top, right top, left bottom, right bottom; background-repeat: no-repeat; "
+            "background-origin: padding-box; background-clip: padding-box; }"]
 
 
 def gtk3_theme(m, p):
@@ -661,7 +642,9 @@ def gtk3_theme(m, p):
            "   (the redefined colours after the import replace adw-gtk3's own) */",
            f'@import url("file:///usr/share/themes/{p["base"]}/gtk-3.0/gtk.css");']
     out += [f"@define-color {k:<26}#{v};" for k, v in gtk_vars(m, p)]
-    out += [f"@define-color {'kawa_' + k:<26}#{p[k]};" for k in KAWA]
+    out += [f"@define-color {'kawa_' + k:<26}#{kawa_ink(m, k)};" for k in KAWA]
+    # (no stair in GTK 3: Firefox takes its menus' colour from GTK 3's menu by painting its background — the stair's
+    # yellow came back as every Firefox menu's ground, seen in the kit 10 Dec 2026)
     out += ["", *SQUARE_NOTE, *square_rules(3)]
     return "\n".join(out) + "\n"
 
@@ -674,7 +657,7 @@ def gtk3_index(m, p):
 
 def gtk4_css():
     def block(m, indent):
-        rows = gtk_vars(m, P[m]) + [("kawa_" + k, P[m][k]) for k in KAWA]
+        rows = gtk_vars(m, P[m]) + [("kawa_" + k, kawa_ink(m, k)) for k in KAWA]
         return "\n".join(f"{indent}--{k.replace('_', '-')}: #{v};" for k, v in rows)
     return f"""/* ~/.config/gtk-4.0/gtk.css — GTK 4 / libadwaita apps (Satty, LACT…)
    in the desktop's two palettes. Generated by tools/build-themes.py; edit the palette there.
@@ -690,7 +673,10 @@ def gtk4_css():
   }}
 }}
 
-{chr(10).join(SQUARE_NOTE + square_rules(4))}
+{chr(10).join(SQUARE_NOTE + square_rules(4) + stair_rules(4, "light"))}
+@media (prefers-color-scheme: dark) {{
+  {chr(10).join(stair_rules(4, "dark"))}
+}}
 
 {ZATHURA_LINE}
 """
@@ -716,15 +702,15 @@ QT_ROLES = ["WindowText", "Button", "Light", "Midlight", "Dark", "Mid", "Text", 
 def qt_colors(m, p):
     """Qt's palette roles, each one of the panels' tokens (docs/design-system.md): the window
     on the ground as GTK's; buttons and fields the key fill, their bevels and frames the
-    edges (flat: no shade darker than the stitch); what is selected filled with the lacquer,
-    cream on it; links accent_text, visited ones the dim vermilion; words not there yet faint;
-    a disabled window's words faint and its selection the edge, muted on it."""
+    edges (flat: no shade darker than the stitch); what is selected on the menus' band, its words
+    text_on_select (S233: one selection everywhere, no lacquer); links accent_text, visited ones the dim
+    vermilion; words not there yet faint; a disabled window's words faint and its selection the edge, muted on it."""
     fg = p["text"]      # (the words of a window, as GTK's: text in both moods, Lc ≥ 75)
     base = {
         "WindowText": fg, "Button": p["key"], "Light": p["edge2"], "Midlight": p["edge"],
         "Dark": p["edge2"], "Mid": p["edge"], "Text": fg, "BrightText": p["text_on_accent"],
         "ButtonText": fg, "Base": p["key"], "Window": p["ground"], "Shadow": p["edge2"],
-        "Highlight": p["lacquer"], "HighlightedText": p["text_on_lacquer"],
+        "Highlight": FAMILY[m]["band"], "HighlightedText": p["text_on_select"],
         "Link": p["accent_text"], "LinkVisited": p["accent_lo"],
         "AlternateBase": p["surface"], "NoRole": p["ground"], "ToolTipBase": p["surface"],
         "ToolTipText": fg, "PlaceholderText": p["faint"],
@@ -744,9 +730,9 @@ def qt_colors(m, p):
         return ", ".join(vals)
     return (f"# {header('~/.config/fedokawaii/current/qt6ct-colors.conf', NAMES[m] + ' colours for Qt (qt6ct)')}\n"
             "[ColorScheme]\n"
-            f"active_colors={line(fg, p['lacquer'], p['text_on_lacquer'])}\n"
+            f"active_colors={line(fg, FAMILY[m]['band'], p['text_on_select'])}\n"
             f"disabled_colors={line(p['faint'], p['edge'], p['muted'])}\n"
-            f"inactive_colors={line(fg, p['lacquer'], p['text_on_lacquer'])}\n")
+            f"inactive_colors={line(fg, FAMILY[m]['band'], p['text_on_select'])}\n")
 
 
 def btop_theme(m, p):
@@ -755,26 +741,21 @@ def btop_theme(m, p):
         # (title: btop's rules are full of its keys' words, "menu", "filter", "pause", each with a key letter in hi_fg: all
         # of them stepping back, the numbers and the graphs in front; red only where it means something: the ramp's top)
         "main_bg": p["ground"], "main_fg": p["text"], "title": p["muted"], "hi_fg": p["faint"],
-        "selected_bg": p["select"], "selected_fg": p["text_on_select"],
-        "inactive_fg": p["faint"], "graph_text": p["muted"], "meter_bg": p["edge"] if m == "dark" else p["ansi0"],
-        "proc_misc": p["asagi"],
+        # (the chosen process: the menus' band, its words text_on_select — S233, one selection everywhere)
+        "selected_bg": FAMILY[m]["band"], "selected_fg": p["text_on_select"],
+        # (a meter's unlit pips: the faint dots — src/btop/btop.patch draws U+FF010 in this ink)
+        "inactive_fg": p["faint"], "graph_text": p["muted"], "meter_bg": p["faint"],
+        "proc_misc": p["muted"],
         # (a divider in its box's ink: btop draws its junction cells, ├ and ┤, in the box's, so any other ink makes
         # every divider two-tone, 6 px of the box's at each end: row cp4)
         "cpu_box": box, "mem_box": box, "net_box": box, "proc_box": box, "div_line": box,
-        # what rises toward alarm, one ramp: asagi, the seal's gold, the seal's red (every meter of the desktop, §4)
-        "temp_start": p["asagi"], "temp_mid": p["yellow"], "temp_end": p["accent"],
-        "cpu_start": p["asagi"], "cpu_mid": p["yellow"], "cpu_end": p["accent"],
-        "used_start": p["asagi"], "used_mid": p["yellow"], "used_end": p["accent"],
-        "process_start": p["asagi"], "process_mid": p["yellow"], "process_end": p["accent"],
-        # what is good to have much of, one calm ink; the network's two ways, two
-        "free_start": p["asagi"], "free_mid": p["asagi"], "free_end": p["asagi"],
-        "cached_start": p["asagi"], "cached_mid": p["asagi"], "cached_end": p["asagi"],
-        "available_start": p["asagi"], "available_mid": p["asagi"], "available_end": p["asagi"],
-        "download_start": p["asagi"], "download_mid": p["asagi"], "download_end": p["asagi"],
-        "upload_start": p["yellow"], "upload_mid": p["yellow"], "upload_end": p["yellow"],
+        # a level is the words' ink (S233, docs/design-system.md: pips lit `text`), the same at every height: the
+        # numbers beside it say how high; the meters and the graphs alike, no ramp of colours
+        **{f"{g}_{s}": p["text"] for g in ("temp", "cpu", "used", "process", "free", "cached", "available",
+                                            "download", "upload") for s in ("start", "mid", "end")},
     }
     out = [f"# {header('~/.config/fedokawaii/current/btop.theme', NAMES[m] + ' colours for btop')}",
-           "# One ramp for what rises: asagi → gold → the seal's red, calm when idle, warm under load."]
+           "# Quiet: every level and graph in the words' ink, unlit pips faint, the chosen process on the band."]
     out += [f'theme[{k}]="#{v}"' for k, v in t.items()]
     return "\n".join(out) + "\n"
 
@@ -784,26 +765,29 @@ def zathurarc(m, p):
     return f"""# {header('~/.config/fedokawaii/current/zathurarc', NAMES[m] + ' colours for zathura')}
 set default-bg          "#{p['ground']}"
 set default-fg          "#{fg}"
-set statusbar-bg        "#{p['surface']}"
-set statusbar-fg        "#{p['text']}"
-set inputbar-bg         "#{p['surface']}"
-set inputbar-fg         "#{fg}"
-set notification-bg     "#{p['surface']}"
-set notification-fg     "#{fg}"
-set notification-error-bg "#{p['red']}"
-set notification-error-fg "#{p['text_on_accent']}"
-set notification-warning-bg "#{p['yellow']}"
-set notification-warning-fg "#{p['ground'] if m == 'dark' else p['hi']}"
-set highlight-color     "rgba({int(p['yellow'][0:2],16)},{int(p['yellow'][2:4],16)},{int(p['yellow'][4:6],16)},0.40)"
+set statusbar-bg        "#{p['ground']}"
+set statusbar-fg        "#{p['muted']}"
+set inputbar-bg         "#{FAMILY[m]['inset']}"
+set inputbar-fg         "#{p['strong']}"
+set notification-bg     "#{p['ground']}"
+set notification-fg     "#{p['muted']}"
+set notification-error-bg "#{p['ground']}"
+set notification-error-fg "#{p['accent_text']}"
+set notification-warning-bg "#{p['ground']}"
+set notification-warning-fg "#{p['strong']}"
+set highlight-color     "rgba({int(p['accent_text'][0:2],16)},{int(p['accent_text'][2:4],16)},{int(p['accent_text'][4:6],16)},0.40)"
+set highlight-fg        "#{p['strong']}"
 set highlight-active-color "rgba({int(p['accent'][0:2],16)},{int(p['accent'][2:4],16)},{int(p['accent'][4:6],16)},0.55)"
-set completion-bg       "#{p['surface']}"
-set completion-fg       "#{fg}"
-set completion-highlight-bg "#{p['edge']}"
-set completion-highlight-fg "#{fg}"
+set completion-bg       "#{p['ground']}"
+set completion-fg       "#{p['muted']}"
+set completion-group-bg "#{p['ground']}"
+set completion-group-fg "#{p['strong']}"
+set completion-highlight-bg "#{FAMILY[m]['band']}"
+set completion-highlight-fg "#{p['text_on_select']}"
 set index-bg            "#{p['ground']}"
 set index-fg            "#{fg}"
-set index-active-bg     "#{p['edge']}"
-set index-active-fg     "#{fg}"
+set index-active-bg     "#{FAMILY[m]['band']}"
+set index-active-fg     "#{p['text_on_select']}"
 # Ctrl+r recolours the page itself: ink on paper, or paper on ink
 set recolor-lightcolor  "#{p['ground']}"
 set recolor-darkcolor   "#{fg}"
@@ -816,8 +800,8 @@ def imv(m, p):
 [options]
 background = {p['ground']}
 overlay_font = Noto Sans:11
-overlay_text_color = {p['text']}
-overlay_background_color = {p['surface']}
+overlay_text_color = {p['muted']}
+overlay_background_color = {p['ground']}
 overlay_background_alpha = e6
 """
 
@@ -828,12 +812,10 @@ def gtklock_css(m, p):
     and what is typed — the rules under window.kawa leave gtklock's line there to take
     the keys, unseen, and set the line of words (a note from the system on the way) in the
     desktop's face, under the box. Without a scene (a lock whose module did not build, a login without its
-    pictures) the bar's clock grown into a hanging scroll (紙 kami, design-system §9) holds the
-    password's line — the same washi, rule and lacquered, gold-capped rods, at twice the bar's
-    pixels (lock-scroll.png, sliced 12 16 12 16; its fibres lock-fibre.png): each typed
-    character a ◆ in accent_text at 28 px, a wrong password said over it. Sumi UI at 14 px, as in
-    every panel. The pictures sit beside this file (current/ for the lock, the greeter's own
-    folder for the login)."""
+    pictures) a box in the windows' frame (S232: one frame everywhere; the accent's hairline: it holds the keys, the
+    stair in its corners, stair-*.png) holds the password's line: each typed character a ◆ in accent_text at 28 px,
+    a wrong password said over it. Sumi UI at 14 px, as in every panel. The pictures sit beside this file (current/
+    for the lock, the greeter's own folder for the login)."""
     def ink(k):
         return f"#{p[k]}"
     k = KAMI[m]
@@ -842,13 +824,13 @@ window {{ background-color: {ink('ground')}; }}
 * {{ font-family: "Sumi UI"; font-size: 14px; color: {ink('text')}; box-shadow: none;
   text-shadow: none; outline: none; -gtk-icon-shadow: none; transition: none; }}
 /* (no transitions: nothing on the lock moves through GTK — a style eased in shows for frames) */
-/* without a scene — the scroll: the bar's clock, twice its size — 24 px of its picture at the top
-   and the foot (hairline, paper, rule), 32 at the sides (the rods, the paper, the rule); 40 px of
-   paper inside the rule to the line, 32 above and below it */
+/* without a scene — a box in the windows' frame: the hairline (the accent: it holds the keys), the stair a pixel
+   inside it in each corner; 40 px of paper to the line, 32 above and below it */
 #window-box {{
-  border-style: solid; border-color: transparent; border-width: 12px 16px;
-  border-image: url("lock-scroll.png") 12 16 12 16 stretch;
-  background-color: #{TILE[m]}; background-image: url("lock-fibre.png"); background-repeat: repeat;
+  border: 1px solid {ink('accent')}; border-radius: 0;
+  background-color: {ink('ground')};
+  background-image: url("stair-tl.png"), url("stair-tr.png"), url("stair-bl.png"), url("stair-br.png");
+  background-position: left top, right top, left bottom, right bottom; background-repeat: no-repeat;
   background-clip: padding-box; background-origin: padding-box;
   padding: 32px 40px 28px; min-width: 400px;
 }}
@@ -868,7 +850,7 @@ window {{ background-color: {ink('ground')}; }}
 #input-field selection {{ background-color: {ink('lacquer')}; color: {ink('text_on_lacquer')}; }}
 /* the scene (window.kawa): gtklock's line takes the keys, unseen — no scroll, no words, nothing
    typed shows here: the scene draws the marks and the caret */
-window.kawa #window-box {{ border-image: none; border-width: 0; background: none; padding: 0; min-width: 0; }}
+window.kawa #window-box {{ border: none; background: none; padding: 0; min-width: 0; }}
 window.kawa #messages {{ opacity: 0; }}
 window.kawa #input-field {{ min-width: 1px; min-height: 1px; font-size: 1px; letter-spacing: 0; padding: 0;
   color: transparent; caret-color: transparent; border: none; }}
@@ -881,21 +863,21 @@ window.kawa #error-label {{ color: {ink('strong')}; font-family: "Sumi Face"; fo
 def mpv_conf(m, p):
     ink = p["strong"]                     # the strongest ink on either ground
     rows = [("osd-color", ink), ("osd-outline-color", p["ground"]), ("osd-back-color", p["surface"]),
-            ("osd-selected-color", p["accent"]), ("osd-selected-outline-color", p["ground"])]
+            ("osd-selected-color", p["text_on_select"]), ("osd-selected-outline-color", p["ground"])]
     opts = [("osc-background_color", p["ground"]), ("osc-title_color", ink),
             ("osc-timecode_color", ink), ("osc-time_pos_color", ink),
             ("osc-time_pos_outline_color", p["ground"]),
             ("osc-buttons_color", p["text"]), ("osc-small_buttonsL_color", p["text"]),
             ("osc-small_buttonsR_color", p["text"]), ("osc-top_buttons_color", p["text"]),
             ("osc-held_element_color", p["asagi"]),
-            ("console-focused_color", p["text_on_select"]), ("console-focused_back_color", p["select"]),
-            ("console-match_color", p["asagi"]),
+            ("console-focused_color", p["text_on_select"]), ("console-focused_back_color", FAMILY[m]["band"]),
+            ("console-match_color", p["accent_text"]),
             ("context_menu-focused_color", p["text_on_select"]),
-            ("context_menu-focused_back_color", p["select"])]
+            ("context_menu-focused_back_color", FAMILY[m]["band"])]
     body = "\n".join([f'{k}="#{v}"' for k, v in rows] + [f'script-opt="{k}=#{v}"' for k, v in opts])
     return f"""# {header('~/.config/fedokawaii/current/mpv.conf', "mpv's colours in " + NAMES[m])}
 # Read by ~/.config/mpv/mpv.conf (include) and handed to open players by kawa-theme.
-# On-screen text and menus: ink with a ground outline, vermilion for the chosen row ·
+# On-screen text and menus: ink with a ground outline; the chosen row on the menus' band, its words text_on_select ·
 # controller: the ground behind, title and time in ink (they sit over the picture too, so
 # they take the strongest contrast), buttons in the text colour, teal while held.
 # Every value holding a "#" is quoted whole (an unquoted # starts a comment in mpv).
@@ -944,8 +926,11 @@ def wiremix(m, p):
     # the focused stream's edge; the default device the chosen dot
     # (§5), strong; the tab shown strong, the others faint, no brackets (§7 Tabs: nothing but its ink marks it;
     # the tabs' names are wiremix's own, Title Case: its config has no key for them — its wiremix.toml,
-    # /usr/share/doc/wiremix, 0.11.0-2.fc45, read 10 Dec 2026); lists as the menus draw them (the chosen
-    # line in the lacquer, cream on it). Unset styles keep foot's own text and ground.
+    # /usr/share/doc/wiremix, 0.11.0-2.fc45, read 10 Dec 2026); a list as the menus draw it (S232 canon 4: the
+    # chosen line on the band, its words text_on_select, the pointer U+FF011 in the accent before it). Its pop-ups
+    # (a dropdown, help) hold the keys: their frame in the accent, square — the border is one of wiremix's named
+    # kinds ("Plain", "Rounded" …, the same file): the cells' frame A (U+FF003..) cannot be set. Unset styles keep
+    # foot's own text and ground.
     styles = [("default_device", f'fg = "#{p["strong"]}"'), ("default_stream", f'fg = "#{p["strong"]}"'),
               ("selector", f'fg = "#{p["accent"]}"'),
               ("tab", f'fg = "#{p["faint"]}"'), ("tab_selected", f'fg = "#{p["strong"]}"'), ("tab_marker", f'fg = "#{p["strong"]}"'),
@@ -956,7 +941,7 @@ def wiremix(m, p):
               ("meter_center_inactive", f'fg = "#{p["faint"]}"'), ("meter_center_active", f'fg = "#{p["muted"]}"'),
               ("config_device", f'fg = "#{p["strong"]}"'), ("config_profile", f'fg = "#{p["muted"]}"'),
               ("dropdown_icon", f'fg = "#{p["muted"]}"'), ("dropdown_border", f'fg = "#{p["accent"]}"'),
-              ("dropdown_item", f'fg = "#{p["text"]}"'), ("dropdown_selected", f'fg = "#{p["text_on_select"]}", bg = "#{p["select"]}"'),
+              ("dropdown_item", f'fg = "#{p["text"]}"'), ("dropdown_selected", f'fg = "#{p["text_on_select"]}", bg = "#{FAMILY[m]["band"]}"'),
               ("dropdown_more", f'fg = "#{p["faint"]}"'),
               ("help_border", f'fg = "#{p["accent"]}"'), ("help_item", f'fg = "#{p["text"]}"'), ("help_more", f'fg = "#{p["faint"]}"')]
     body = "\n".join(f"{k} = {{ {v} }}" for k, v in styles)
@@ -1006,6 +991,11 @@ tab_marker_right = " "
 list_more = "···"
 dropdown_more = "···"
 help_more = "···"
+# the chosen line of a dropdown: the pointer (U+FF011, the panels' triangle; its own ">" was a letter), on the band
+dropdown_selector = "\U000FF011"
+# its pop-ups' frame: square (S232 canon 1; its own "Rounded"), in the accent (dropdown_border, help_border above)
+dropdown_border = "Plain"
+help_border = "Plain"
 """
 
 
@@ -1024,7 +1014,9 @@ def kawa_inks(m):
     d = m == "dark"
     ad, de, ch = (p["bgreen"], p["bred"], p["yellow"]) if d else (p["green"], p["red"], p["yellow"])
     return [
-        ("bg", p["ground"]), ("float", p["surface"]), ("key", p["key"]), ("line", p["surface"]),
+        # (a float on the ground, as yazi's pop-ups: its frame's cells — the hairline inside them, S232 canon 1 — carry
+        # the float's fill outside the line too, and a surface fill showed there as a halo round the hairline)
+        ("bg", p["ground"]), ("float", p["ground"]), ("key", p["key"]), ("line", p["surface"]),
         ("edge", p["edge"]), ("edge2", p["edge2"]), ("text", p["text"]), ("strong", p["strong"]),
         ("muted", p["muted"]), ("faint", p["faint"]), ("comment", EDITOR["comment"] if d else p["muted"]),
         ("red", p["red"]), ("kw", p["accent_hi"] if d else p["red"]),
@@ -1033,7 +1025,10 @@ def kawa_inks(m):
         ("blue", p["bblue"] if d else p["blue"]), ("purple", p["bpurple"] if d else p["purple"]),
         ("accent", p["accent"]), ("on_accent", p["text_on_accent"]),
         ("cursorline", p["edge"] if d else p["surface"]),
-        ("sel", p["select_hi"]), ("sel_text", p["text_on_select"]),
+        # (S232 canon 4, 7, 1: the cursor's line and a menu's chosen row the band; a match accent_text; a frame that holds
+        # no keys `rule`)
+        ("band", FAMILY[m]["band"]), ("accent_text", p["accent_text"]), ("rule", RULE[m]),
+        ("sel", FAMILY[m]["band"]), ("sel_text", p["text_on_select"]),
         ("add", p["bgreen"] if d else p["green"]), ("del", p["bred"] if d else p["red"]),
         ("chg", p["yellow"]), ("addbg", _mix(p["ground"], ad, .16)), ("delbg", _mix(p["ground"], de, .16)),
         ("chgbg", _mix(p["ground"], ch, .16)), ("textbg", _mix(p["ground"], ad, .32)),
@@ -1070,12 +1065,15 @@ local function link(from, to) hl(from, { link = to, default = false }) end
 hl("Normal", { fg = c.text })
 hl("NormalNC", { fg = c.text })
 hl("NormalFloat", { fg = c.text, bg = c.float })
-hl("FloatBorder", { fg = c.edge2, bg = c.float })
+-- a float's frame (S232 canon 1): frame A in cells ('winborder', 'pumborder': lua/config/options.lua), `rule` where it
+-- holds no keys (a hover, a diagnostic), the accent where it does (the completion menu, the finder)
+hl("FloatBorder", { fg = c.rule, bg = c.float })
+hl("PmenuBorder", { fg = c.accent, bg = c.float })
 hl("FloatTitle", { fg = c.strong, bg = c.float })
 hl("FloatFooter", { fg = c.muted, bg = c.float })
 hl("Cursor", { fg = c.bg, bg = c.text })
 link("lCursor", "Cursor"); link("CursorIM", "Cursor"); link("TermCursor", "Cursor")
-hl("CursorLine", { bg = c.cursorline })
+hl("CursorLine", { bg = c.band })
 hl("ColorColumn", { bg = c.cursorline })
 hl("CursorColumn", { bg = c.cursorline })
 fg("CursorLineNr", c.strong, {})
@@ -1091,15 +1089,16 @@ fg("Directory", c.aqua)
 fg("VertSplit", c.edge2); fg("WinSeparator", c.edge2)
 hl("Visual", { bg = c.edge2 })
 hl("VisualNOS", { bg = c.edge2 })
-hl("Search", { fg = c.bg, bg = c.yellow })
-hl("CurSearch", { fg = c.on_accent, bg = c.accent })
-hl("IncSearch", { fg = c.on_accent, bg = c.accent })
+-- a match (S232 canon 7): accent_text on the band, the one at the cursor underlined too; no other fill
+hl("Search", { fg = c.accent_text, bg = c.band })
+hl("CurSearch", { fg = c.accent_text, bg = c.band, underline = true })
+hl("IncSearch", { fg = c.accent_text, bg = c.band, underline = true })
 hl("Substitute", { fg = c.bg, bg = c.orange })
 hl("MatchParen", { bg = c.edge2 })
 fg("ErrorMsg", c.red, {}); fg("WarningMsg", c.yellow, {})
 fg("MoreMsg", c.green, {}); fg("ModeMsg", c.muted, {})
 fg("Question", c.orange, {})
-fg("Title", c.accent, {})
+fg("Title", c.strong, {})
 fg("QuickFixLine", c.strong, {})
 hl("WinBar", { fg = c.muted }); hl("WinBarNC", { fg = c.faint })
 hl("TabLine", { fg = c.muted, bg = c.line }); hl("TabLineFill", { bg = c.line })
@@ -1108,6 +1107,7 @@ hl("StatusLine", { fg = c.muted, bg = c.line }); hl("StatusLineNC", { fg = c.mut
 hl("Pmenu", { fg = c.text, bg = c.float })
 hl("PmenuSel", { fg = c.sel_text, bg = c.sel })
 hl("PmenuSbar", { bg = c.float }); hl("PmenuThumb", { bg = c.edge2 })
+hl("PmenuMatch", { fg = c.accent_text, bg = c.float }); hl("PmenuMatchSel", { fg = c.accent_text, bg = c.sel })
 hl("PmenuKind", { fg = c.aqua, bg = c.float }); hl("PmenuExtra", { fg = c.muted, bg = c.float })
 hl("WildMenu", { fg = c.sel_text, bg = c.sel })
 hl("SpellBad", { sp = c.red, undercurl = true }); hl("SpellCap", { sp = c.yellow, undercurl = true })
@@ -1188,10 +1188,10 @@ fg("GitSignsAdd", c.add); fg("GitSignsChange", c.chg); fg("GitSignsDelete", c.de
 fg("GitSignsAddNr", c.add); fg("GitSignsChangeNr", c.chg); fg("GitSignsDeleteNr", c.del)
 hl("GitSignsAddLn", { bg = c.addbg }); hl("GitSignsChangeLn", { bg = c.chgbg })
 hl("GitSignsDeleteLn", { bg = c.delbg }); fg("GitSignsCurrentLineBlame", c.faint)
-hl("SnacksPickerMatch", { fg = c.accent })
+hl("SnacksPickerMatch", { fg = c.accent_text }); fg("SnacksPickerPrompt", c.faint)
 fg("SnacksPickerDir", c.muted); fg("SnacksPickerPathHidden", c.muted)
 fg("SnacksPickerPathIgnored", c.faint); fg("SnacksPickerTotals", c.comment)
-hl("SnacksPickerBorder", { fg = c.edge2, bg = c.float }); hl("SnacksPickerTitle", { fg = c.strong, bg = c.float })
+hl("SnacksPickerBorder", { fg = c.accent, bg = c.float }); hl("SnacksPickerTitle", { fg = c.strong, bg = c.float })
 fg("SnacksIndent", c.edge); fg("SnacksIndentScope", c.edge2)
 fg("SnacksNotifierInfo", c.text); fg("SnacksNotifierWarn", c.yellow); fg("SnacksNotifierError", c.red)
 fg("DapBreakpoint", c.red); fg("DapBreakpointCondition", c.yellow); fg("DapLogPoint", c.aqua)
@@ -1229,25 +1229,25 @@ return {{
         group = vim.api.nvim_create_augroup("kawa_cursorline", {{ clear = true }}),
         pattern = "kawa",
         callback = function()
-          local bg = vim.o.background == "light" and "#{P['light']['surface']}" or "#{P['dark']['edge']}"
+          -- the cursor's line: the band (S232 canon 4), as a list's chosen row
+          local bg = vim.o.background == "light" and "#{FAMILY['light']['band']}" or "#{FAMILY['dark']['band']}"
           vim.api.nvim_set_hl(0, "CursorLine", {{ bg = bg }})
           -- the picker's counts ("12/403"): in the comments' quiet ink
               vim.api.nvim_set_hl(0, "SnacksPickerTotals", {{ link = "Comment" }})
-          -- what is selected (the completion menu's row, the wild menu's): the seal's tint with the
-          -- strongest ink on it, as every menu has it
+          -- what is chosen (the completion menu's row, the wild menu's): the band, text_on_select on it (S232 canon 4)
           local sel = vim.o.background == "light"
             and {{ bg = "#{P['light']['select']}", fg = "#{P['light']['text_on_select']}" }}
             or {{ bg = "#{P['dark']['select']}", fg = "#{P['dark']['text_on_select']}" }}
           vim.api.nvim_set_hl(0, "PmenuSel", sel)
           vim.api.nvim_set_hl(0, "WildMenu", sel)
-          -- the first screen (snacks.lua) as a text screen: the heading's icon vermilion, its
-          -- name in the text's ink, the stitch in edge2; the rows' glyphs vermilion, their
-          -- names the text, their keys and the start's time muted
+          -- the first screen (snacks.lua) as a text screen (§4 Heading, S232 canon 8): the heading's sign muted, its
+          -- name strong, the beads in edge2; the rows' signs muted, their names the text, their keys (tiles) and the
+          -- start's time muted
           local t = vim.o.background == "light"
-            and {{ icon = "#{P['light']['accent_text']}", text = "#{P['light']['text']}", stitch = "#{P['light']['edge2']}", muted = "#{P['light']['muted']}" }}
-            or {{ icon = "#{P['dark']['accent_text']}", text = "#{P['dark']['text']}", stitch = "#{P['dark']['edge2']}", muted = "#{P['dark']['muted']}" }}
+            and {{ icon = "#{P['light']['muted']}", strong = "#{P['light']['strong']}", text = "#{P['light']['text']}", stitch = "#{P['light']['edge2']}", muted = "#{P['light']['muted']}" }}
+            or {{ icon = "#{P['dark']['muted']}", strong = "#{P['dark']['strong']}", text = "#{P['dark']['text']}", stitch = "#{P['dark']['edge2']}", muted = "#{P['dark']['muted']}" }}
           vim.api.nvim_set_hl(0, "KawaIcon", {{ fg = t.icon }})
-          vim.api.nvim_set_hl(0, "KawaName", {{ fg = t.text }})
+          vim.api.nvim_set_hl(0, "KawaName", {{ fg = t.strong }})
           vim.api.nvim_set_hl(0, "KawaStitch", {{ fg = t.stitch }})
           vim.api.nvim_set_hl(0, "SnacksDashboardIcon", {{ fg = t.icon }})
           vim.api.nvim_set_hl(0, "SnacksDashboardDesc", {{ fg = t.text }})
@@ -1271,31 +1271,29 @@ return {{
             vim.api.nvim_set_hl(0, "DiagnosticFloating" .. k, {{ fg = t.text }})
             vim.api.nvim_set_hl(0, "DiagnosticUnderline" .. k, {{ sp = c, underline = true }})
           end
-          -- the status line (lua/config/statusline.lua): a tile that says the mode, the branch and
-          -- the place on the key's ground, the words between in the muted ink on the line's own
+          -- the status line (lua/config/statusline.lua), quiet (S232 canon 11): every word muted on the line's own
+          -- ground, no tile, no fill; the mode's word in accent_text where keys write (insert, replace, a terminal)
           local p = ({{
 {statusline_palettes()}
           }})[vim.o.background == "light" and "light" or "dark"]
           local function set(name, spec) vim.api.nvim_set_hl(0, "KawaSt" .. name, spec) end
-          local function tile(name, ink)
-            set(name, {{ bg = ink, fg = ink == p.accent and p.on_accent or ink == p.edge2 and p.strong or p.ground }})
-          end
-          -- (one accent a surface: the tile is lit where keys write; a selection is the muted ink's, the rest quiet)
-          tile("Normal", p.edge2); tile("Insert", p.accent); tile("Visual", p.muted)
-          tile("Replace", p.accent); tile("Command", p.edge2); tile("Terminal", p.accent)
+          local function tile(name, ink) set(name, {{ bg = p.line, fg = ink }}) end
+          tile("Normal", p.muted); tile("Insert", p.accent_text); tile("Visual", p.muted)
+          tile("Replace", p.accent_text); tile("Command", p.muted); tile("Terminal", p.accent_text)
           vim.api.nvim_set_hl(0, "StatusLine", {{ bg = p.line, fg = p.muted }})
           vim.api.nvim_set_hl(0, "StatusLineNC", {{ bg = p.line, fg = p.muted }})
-          set("Key", {{ bg = p.key, fg = p.text }})
+          set("Key", {{ bg = p.line, fg = p.muted }})
           set("Quiet", {{ bg = p.line, fg = p.muted }})
           set("File", {{ bg = p.line, fg = p.muted }})
           set("Changed", {{ bg = p.line, fg = p.text }})
           set("Root", {{ bg = p.line, fg = p.muted }})
-          set("Recording", {{ bg = p.line, fg = p.accent }})
-          set("Debug", {{ bg = p.line, fg = p.yellow }})
+          set("Recording", {{ bg = p.line, fg = p.accent_text }})
+          set("Debug", {{ bg = p.line, fg = p.muted }})
           set("Added", {{ bg = p.line, fg = p.muted }})
           set("Modified", {{ bg = p.line, fg = p.muted }})
           set("Removed", {{ bg = p.line, fg = p.muted }})
-          for k, c in pairs(d) do set(k, {{ bg = p.line, fg = c }}) end
+          -- (a count of errors in accent_text, the others muted: no yellow, no asagi in the line)
+          for k, c in pairs(d) do set(k, {{ bg = p.line, fg = k == "Error" and c or p.muted }}) end
         end,
       }})
     end,
@@ -1351,7 +1349,7 @@ def statusline_palettes():
     for m, p in P.items():
         blue = p["bblue"] if m == "dark" else p["blue"]
         vals = [("ground", p["ground"]), ("line", p["surface"]), ("edge2", p["edge2"]), ("strong", p["strong"]), ("key", p["key"]), ("text", p["text"]),
-                ("muted", p["muted"]), ("accent", p["accent"]), ("teal", p["asagi"]), ("yellow", p["yellow"]),
+                ("muted", p["muted"]), ("accent", p["accent"]), ("accent_text", p["accent_text"]), ("teal", p["asagi"]), ("yellow", p["yellow"]),
                 ("blue", blue), ("red", p["red"]), ("on_accent", p["text_on_accent"])]
         out.append(f"            {m} = {{ " + ", ".join(f'{k} = "#{v}"' for k, v in vals) + " },")
     return "\n".join(out)
@@ -1359,7 +1357,7 @@ def statusline_palettes():
 
 # files that hold literal copies of palette colours (they cannot include a generated file)
 COPIES = ["bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", "bin/kawa-lock",
-          "bin/kawa-wallpaper", "bin/kawa-screenshot", "bin/kawa-record", "bin/fetch", "src/dwl/config.h",
+          "bin/kawa-wallpaper", "bin/kawa-screenshot", "bin/kawa-record", "src/dwl/config.h",
           "configs/home/.config/mpv/mpv.conf", "configs/home/.config/satty/config.toml",
           ]
 
@@ -1367,7 +1365,7 @@ COPIES = ["bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", "bin/kawa-lock",
 def check_copies():
     known = {v for p in P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
     known |= {c for p in P.values() for c in ansi(p)} | set(EDITOR.values())
-    # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch); the bar's border
+    # the owner's own colours (S109): the logo's (tools/build-logo.py INK); the bar's border
     known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c", "485a58"} | set(RULE.values()) \
         | {v for d in FAMILY.values() for v in d.values()}
     known |= set(RULE.values())   # (an unfocused window's border: dwl's default in config.h)
@@ -1393,39 +1391,22 @@ BRASS = {"dark": ("d6c09a", "c5a56e", "746346", "111314"), "light": ("ebcb79", "
 
 
 # the family's two grounds (design v9's colours, S171): the selected row's band, the launcher's search inset
-FAMILY = {"dark": {"band": "242321", "inset": "0e0d0b"}, "light": {"band": "d9d3b1", "inset": "f7f1cf"}}
+FAMILY = {"dark": {"band": _wada.BAND["dark"], "inset": "0e0d0b"}, "light": {"band": _wada.BAND["light"], "inset": "f7f1cf"}}
 
 
 def panel_conf(m, p):
     """kawa-panel, quick settings: it draws itself (every square and segment on the pixel grid),
-    so it takes the colours by name rather than as CSS — and its frame's, as the bar's tiles have
-    it (KAMI: the hairline and the shadow's two rows, each with its own opacity: rrggbbaa)."""
+    so it takes the colours by name rather than as CSS — and its frame's, the windows' own (S232, 10 Dec 2026:
+    one frame everywhere): the hairline as dwl.colors has it (`hair` a window's, `hair_focus` the focused one's:
+    a panel holds the keys), the stair of its corners."""
     keys = ("ground", "surface", "key", "edge", "edge2", "lo", "faint", "muted", "text", "strong", "accent",
             "accent_text", "accent_hi", "accent_lo", "text_on_accent", "select", "select_hi", "select_edge", "text_on_select",
             "asagi", "flame", "gold")
-    k = KAMI[m]   # (accent_hi: a tile's seal the moment it is stamped — design-system §11)
-    brass = BRASS[m]
-    frame = {"hair": solid_hair(k, p["ground"]), "shadow1": k["shadow"][0], "shadow2": k["shadow"][1], "dim": (0x11, 0x13, 0x14, 0x66)}
-    # (sand: a running timer's bar; ai: a Saturday's indigo; the dim: Wada's Black at 40 %, a dialog's, in either mood)
+    # (accent_hi: a tile's seal the moment it is stamped — design-system §11)
     return (f"# {header('~/.config/fedokawaii/current/panel.conf', 'quick settings in ' + NAMES[m])}\n"
             + "".join(f"{k}={p[k]}\n" for k in keys)
-            + f"sand={p['gold'] if m == 'dark' else p['yellow']}\nai={p['blue'] if m == 'dark' else p['bblue']}\n"
             + f"band={FAMILY[m]['band']}\ninset={FAMILY[m]['inset']}\n"
-            + "".join(f"{n}={v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), brass, strict=True))
-            + "".join(f"{n}={v}\n" for n, v in zip(("rod_end", "rod_lo", "rod", "rod_hi", "cap", "cap_lo", "cap_hi"), rod_inks(m, p), strict=True))
-            + "".join(f"{n}={''.join(f'{c:02x}' for c in v)}\n" for n, v in frame.items()))
-
-
-def rod_inks(m, p):
-    """The power dialog's scroll rods (sa16, his pick g 1 jiku): lacquer on the ink, olive wood on the paper — the bands from
-    each end in (end, lo, body, the light down its middle) — and their gold caps (ring, knob, a glint)."""
-    def mix(a, b, t):
-        return "".join(f"{round(int(a[i:i + 2], 16) + (int(b[i:i + 2], 16) - int(a[i:i + 2], 16)) * t):02x}" for i in (0, 2, 4))
-    if m == "dark":
-        bands = [p["lo"], p["accent_lo"], p["lacquer"], mix(p["lacquer"], p["accent_hi"], .45)]
-    else:
-        bands = [p["art_ink"], p["art_umber"], p["art_olive"], mix(p["art_olive"], p["hi"], .4)]
-    return bands + [p["gold"], mix(p["gold"], p["lo"] if m == "dark" else p["art_ink"], .45), mix(p["gold"], "ffffff", .3)]
+            + f"hair={RULE[m]}\nhair_focus={p['accent']}\nstair={p['yellow']}\n")
 
 
 def saver_conf(m, p):
@@ -1447,32 +1428,51 @@ def saver_conf(m, p):
 def dwl_colors(m, p):
     """dwl's window frames (design-system §4, §12) — the hairline of the focused window, of the
     others (the thin rules' ink, the bar's border), of one asking for attention, every window's stair (the bar's
-    `yellow`, S221; floating ones too, S222) — and the two shade rows where a scroll's paper goes round its rod,
-    KAMI's, as the tiles and panels have them, and the wash's ink (§11): RRGGBBAA. dwl reads the file at its start and
-    again at every switch (kawa-theme sends it SIGUSR1)."""
-    k = KAMI[m]
-    def hx(c):
-        return "".join(f"{v:02x}" for v in c)
-    # the wash's ink (a theme switch, a new wallpaper: dwl.patch washframe): the mood's darkest —
-    # of the saver's colours, as the wash drawn by kawa-saver took it
-    dark = m == "dark"
-    inks = [p["ground"], p["surface"], p["edge2"], p["muted"] if dark else p["blue"],
-            p["lo"] if dark else p["edge"], p["text"], p["accent"], p["accent_text"]]
-    ink = min(inks, key=lambda c: sum(int(c[i:i + 2], 16) for i in (0, 2, 4)))
+    `yellow`, S221; floating ones too, S222): RRGGBBAA. Nothing else: dwl draws no rods round anything (S232).
+    dwl reads the file at its start and again at every switch (kawa-theme sends it SIGUSR1)."""
     return (f"# {header('~/.config/fedokawaii/current/dwl.colors', 'the window frames in ' + NAMES[m])}\n"
             f"focus {p['accent']}ff\nborder {RULE[m]}ff\nurgent {p['asagi']}ff\n"
-            f"shadow1 {hx(k['shadow'][0])}\nshadow2 {hx(k['shadow'][1])}\nink {ink}ff\nlacquer {p['lacquer']}ff\n"
             f"stair {p['yellow']}\n")
 
 
 def lazygit_yml(m, p):
     """lazygit's whole config for the mood, from tools/lazygit.yml: its quiet frames in edge2 (S223)."""
     t = (ROOT / "tools/lazygit.yml").read_text()
-    return t.replace("@PATH@", f"~/.config/fedokawaii/themes/{m}/lazygit.yml").replace("@EDGE2@", p["edge2"])
+    for k, v in (("@PATH@", f"~/.config/fedokawaii/themes/{m}/lazygit.yml"), ("@EDGE2@", p["edge2"]),
+                 ("@BAND@", FAMILY[m]["band"]), ("@MUTED@", p["muted"]), ("@ACCENT_TEXT@", p["accent_text"])):
+        t = t.replace(k, v)
+    return t
+
+
+def gdu_yaml(m, p):
+    """gdu's config for the mood (~/.config/gdu/gdu.yaml is a link to it: theme.sh), a style block only."""
+    return f"""# {header('~/.config/fedokawaii/current/gdu.yaml', 'gdu, what fills the disk (handbook §38.2), in ' + NAMES[m])}
+# gdu reads it at start (/usr/share/doc/gdu/configuration.md lists every key; `gdu --write-config` would overwrite
+# it with them all). gdu's own colours are fixed hex blues and an orange (#2479D0, #e67100 …), in neither palette.
+# Here: the terminal's own by tcell's names for the 16 (gray = 8 muted, silver = 7 the words: foot's palette, so a
+# running gdu follows a switch), and the mood's hex where no name reaches (S233: one selection everywhere) — the
+# row under the cursor on the menus' band, its words text_on_select (tcell writes 24-bit colour: foot sets
+# COLORTERM=truecolor, man foot, read 10 Dec 2026). The header's line ("Use arrow keys to navigate, press ? for
+# help") hidden, as no window here explains itself (style.header.hidden; gdu 5.32.0's configuration.md, read
+# 10 Dec 2026); the footer quiet: its words muted, its numbers the words' ink, on the window's own ground.
+style:
+  header:
+    hidden: true
+  footer:
+    text-color: gray
+    background-color: default
+    number-color: silver
+  selected-row:
+    text-color: "#{p['text_on_select']}"
+    background-color: "#{FAMILY[m]['band']}"
+  result-row:
+    number-color: silver
+    directory-color: aqua
+"""
 
 
 FILES = {
-    "colors.sh": colors_sh, "lazygit.yml": lazygit_yml, "waybar.css": waybar_css, "foot.ini": foot_mode,
+    "colors.sh": colors_sh, "lazygit.yml": lazygit_yml, "gdu.yaml": gdu_yaml, "waybar.css": waybar_css, "foot.ini": foot_mode,
     "mako": mako, "qt6ct-colors.conf": qt_colors, "btop.theme": btop_theme,
     "zathurarc": zathurarc, "imv": imv, "gtklock.css": gtklock_css,
     "qt6ct.conf": qt6ct_conf, "mpv.conf": mpv_conf, "wiremix.toml": wiremix,
@@ -1483,7 +1483,7 @@ FILES = {
 def firefox_chrome():
     # Firefox keeps its own layout and font (S183); only colours: the browser's own variables, one block
     # per mode (the system's color-scheme picks it, as kawa-theme sets it), the page's UI too.
-    def block(p):
+    def block(p, m):
         # (Firefox 160's own names, read from its omni.ja — tab.tokens.css, urlbar/view-proton.css, 23 Nov 2026: the
         # selected tab is --tab-background-color-selected, the toolbar --toolbar-background-color; the names before
         # them, --toolbar-bgcolor and --tab-selected-bgcolor, are read nowhere now, so the tab kept Firefox's grey: B4 G3-04;
@@ -1495,19 +1495,37 @@ def firefox_chrome():
              ("--toolbox-background-color", p["ground"]), ("--toolbar-background-color", p["surface"]),
              ("--toolbar-text-color", p["text"]),
              ("--tab-background-color-selected", p["surface"]), ("--tab-text-color-selected", p["strong"]),
-             ("--toolbar-field-background-color", p["ground"]), ("--toolbar-field-text-color", p["text"]),
-             ("--toolbar-field-background-color-focus", p["ground"]), ("--toolbar-field-text-color-focus", p["strong"]),
-             ("--toolbar-field-border-color-focus", p["accent"]), ("--toolbar-field-border-color", p["edge"]),
+             # (the urlbar is a field, §4: the inset, the accent_lo rule under it (#urlbar-background below), the
+             # accent's edge round it while it has the keys)
+             ("--toolbar-field-background-color", FAMILY[m]["inset"]), ("--toolbar-field-text-color", p["text"]),
+             ("--toolbar-field-background-color-focus", FAMILY[m]["inset"]), ("--toolbar-field-text-color-focus", p["strong"]),
+             ("--toolbar-field-border-color-focus", p["accent"]), ("--toolbar-field-border-color", FAMILY[m]["inset"]),
+             # (a menu, a panel: the windows' frame — the rule's hairline, square, no shadow — S232/S233; the row
+             # under the keys or the pointer on the menus' band, its words text_on_select)
              ("--panel-background-color", p["surface"]), ("--panel-text-color", p["text"]),
-             ("--panel-border-color", p["edge2"]), ("--sidebar-background-color", p["surface"]),
+             ("--panel-border-color", RULE[m]), ("--sidebar-background-color", p["surface"]),
              ("--sidebar-text-color", p["text"]), ("--chrome-content-separator-color", p["edge2"]),
              ("--tabs-navbar-separator-color", p["edge2"]), ("--tab-box-shadow-selected", "none"),
-             ("--urlbarview-background-color-selected", p["select_hi"]), ("--urlbarview-text-color-selected", p["text_on_select"]),
+             ("--urlbarview-background-color-selected", FAMILY[m]["band"]), ("--urlbarview-text-color-selected", p["text_on_select"]),
              ("--focus-outline-color", p["accent"]), ("--link-color", p["accent_text"])]
         return "\n".join(f"    {k}: {'' if c == 'none' else '#'}{c} !important;" for k, c in v)
     out = [f"/* ~/.mozilla/firefox/kawa/chrome/userChrome.css — Firefox colours. {header('x', 'x').split('. ', 1)[1]} */"]
     for m in ("light", "dark"):
-        out.append(f"@media (prefers-color-scheme: {m}) {{\n  :root {{\n{block(P[m])}\n  }}\n  #navigator-toolbox, #TabsToolbar {{ background-color: #{P[m]['ground']} !important; }}\n  #nav-bar {{ background-color: #{P[m]['surface']} !important; }}\n  #statuspanel-label {{ border-color: #{P[m]['edge2']} !important; border-radius: 0 !important; background-color: #{P[m]['surface']} !important; color: #{P[m]['text']} !important; }}\n}}")
+        q = P[m]
+        out.append(f"@media (prefers-color-scheme: {m}) {{\n  :root {{\n{block(P[m], m)}\n  }}\n"
+                   f"  menupopup, panel {{ --panel-border-radius: 0px !important; --menuitem-border-radius: 0px !important; --panel-box-shadow: none !important; "
+                   f"--panel-border-color: #{RULE[m]} !important; }}\n"
+                   f"  menu[_moz-menuactive]:not([disabled]), menuitem[_moz-menuactive]:not([disabled]) {{ "
+                   f"background-color: #{FAMILY[m]['band']} !important; color: #{q['text_on_select']} !important; }}\n"
+                   f"  #urlbar:not([focused]) > .urlbar-background {{ box-shadow: inset 0 -1px #{q['accent_lo']} !important; }}\n"
+                   f"  #urlbar, .urlbar {{ --urlbar-border-radius: 0px !important; --urlbarview-border-radius: 0px !important; "
+                   f"--urlbar-background-border-radius: 0px !important; --urlbar-inner-border-radius: 0px !important; "
+                   f"--urlbarview-row-border-radius: 0px !important; }}\n"
+                   f"  .urlbarView {{ --urlbarview-row-border-radius: 0px !important; }}\n"
+                   f"  #urlbar > .urlbar-background {{ border-radius: 0 !important; }}\n"
+                   f"  #urlbar[open] > .urlbar-background {{ box-shadow: none !important; }}\n"
+                   f"  ::selection {{ background-color: #{FAMILY[m]['band']} !important; color: #{q['text_on_select']} !important; }}\n"
+                   f"  #navigator-toolbox, #TabsToolbar {{ background-color: #{P[m]['ground']} !important; }}\n  #nav-bar {{ background-color: #{P[m]['surface']} !important; }}\n  #statuspanel-label {{ border-color: #{P[m]['edge2']} !important; border-radius: 0 !important; background-color: #{P[m]['surface']} !important; color: #{P[m]['text']} !important; }}\n}}")
     return "\n".join(out) + "\n"
 
 

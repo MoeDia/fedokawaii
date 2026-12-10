@@ -18,8 +18,8 @@ import board as B
 from app import Screen
 from play import MoveInput, board_marks, hand_line
 from puzzles import Session
-from term import ACCENT_TEXT, MUTED, STRONG
-from ui import footed, heading, icon, keys_line, window, wrap
+from term import ACCENT, ACCENT_TEXT, MUTED, STRONG
+from ui import CARET, footed, heading, icon, keys_line, window, wrap
 
 
 class Page:
@@ -257,7 +257,7 @@ class Lesson(Screen):
     def panel(self, w, h):
         pg = self._page()
         right = f"{self.at + 1} of {len(self.pages)}"
-        out = [heading(self.meta["title"], w, right=right), ""]
+        out = [heading("BOOK", self.meta["title"], w, right=right), ""]
         body = []
         for para in pg.words:
             for line in wrap(para, w - 2):
@@ -266,7 +266,7 @@ class Lesson(Screen):
         if self.hand.pos is not None:
             body.append(hand_line(self.hand, w))
         if self.find:
-            body += [[" ", (icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  ", (self.find[0], STRONG), "  ", (self.typed, None)], ""]
+            body += [[" ", (icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  ", (self.find[0], STRONG), "  ", (self.typed, None), (CARET, ACCENT)], ""]
         if self.note:
             body.append("")
             body += [[" ", (s, MUTED)] for s in wrap(self.note, w - 2)]

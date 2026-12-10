@@ -5,21 +5,21 @@
 -- the theme. The first screen has no line at all, and no row is given up or taken back for that.
 local M = {}
 
--- what nvim_get_mode() says → the word, and the colour of its tile
+-- what nvim_get_mode() says → the word (lower case, S232 canon 11, 12), and its ink's group
 local MODES = {
-  n = { "NORMAL", "Normal" }, no = { "O-PENDING", "Normal" }, nov = { "O-PENDING", "Normal" },
-  noV = { "O-PENDING", "Normal" }, ["no\22"] = { "O-PENDING", "Normal" },
-  v = { "VISUAL", "Visual" }, vs = { "VISUAL", "Visual" }, V = { "V-LINE", "Visual" },
-  Vs = { "V-LINE", "Visual" }, ["\22"] = { "V-BLOCK", "Visual" }, ["\22s"] = { "V-BLOCK", "Visual" },
-  s = { "SELECT", "Visual" }, S = { "S-LINE", "Visual" }, ["\19"] = { "S-BLOCK", "Visual" },
-  i = { "INSERT", "Insert" }, ic = { "INSERT", "Insert" }, ix = { "INSERT", "Insert" },
-  R = { "REPLACE", "Replace" }, Rc = { "REPLACE", "Replace" }, Rx = { "REPLACE", "Replace" },
-  Rv = { "V-REPLACE", "Replace" }, Rvc = { "V-REPLACE", "Replace" }, Rvx = { "V-REPLACE", "Replace" },
-  c = { "COMMAND", "Command" }, cv = { "EX", "Command" }, ce = { "EX", "Command" },
-  r = { "REPLACE", "Command" }, rm = { "MORE", "Command" }, ["r?"] = { "CONFIRM", "Command" },
-  ["!"] = { "SHELL", "Terminal" }, t = { "TERMINAL", "Terminal" }, nt = { "NORMAL", "Normal" },
+  n = { "normal", "Normal" }, no = { "o-pending", "Normal" }, nov = { "o-pending", "Normal" },
+  noV = { "o-pending", "Normal" }, ["no\22"] = { "o-pending", "Normal" },
+  v = { "visual", "Visual" }, vs = { "visual", "Visual" }, V = { "v-line", "Visual" },
+  Vs = { "v-line", "Visual" }, ["\22"] = { "v-block", "Visual" }, ["\22s"] = { "v-block", "Visual" },
+  s = { "select", "Visual" }, S = { "s-line", "Visual" }, ["\19"] = { "s-block", "Visual" },
+  i = { "insert", "Insert" }, ic = { "insert", "Insert" }, ix = { "insert", "Insert" },
+  R = { "replace", "Replace" }, Rc = { "replace", "Replace" }, Rx = { "replace", "Replace" },
+  Rv = { "v-replace", "Replace" }, Rvc = { "v-replace", "Replace" }, Rvx = { "v-replace", "Replace" },
+  c = { "command", "Command" }, cv = { "ex", "Command" }, ce = { "ex", "Command" },
+  r = { "replace", "Command" }, rm = { "more", "Command" }, ["r?"] = { "confirm", "Command" },
+  ["!"] = { "shell", "Terminal" }, t = { "terminal", "Terminal" }, nt = { "normal", "Normal" },
 }
-local UNKNOWN = { "NORMAL", "Normal" }
+local UNKNOWN = { "normal", "Normal" }
 local LOCK = "\243\190\128\160"     -- Sumi Icons: lock (U+FE020), as in icons.sh
 local FOLDER = "\243\190\128\177"   -- Sumi Icons: folder (U+FE031), as in icons.sh
 
@@ -112,9 +112,9 @@ function M.render()
   local dir, name = path()
   local rec = vim.fn.reg_recording()
   local dap = package.loaded["dap"] and require("dap").status() or ""
-  -- the place: Top, Bot or its percent, the line, the column
+  -- the place: top, end or its percent, the line, the column
   local line, last = vim.fn.line("."), vim.fn.line("$")
-  local where = line == 1 and "Top" or line == last and "Bot" or string.format("%2d%%%%", math.floor(line / last * 100))
+  local where = line == 1 and "top" or line == last and "end" or string.format("%2d%%%%", math.floor(line / last * 100))
   local p = {
     tile = "%#KawaSt" .. mode[2] .. "# " .. mode[1] .. " ",
     branch = head ~= "" and "%#KawaStKey# " .. text(head) .. " " or "",

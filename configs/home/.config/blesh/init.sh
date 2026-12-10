@@ -51,14 +51,14 @@ ble-face filename_directory=fg=12,underline filename_directory_sticky=fg=12,unde
   filename_other=underline filename_ls_colors=underline
 # the suggestion: faint, like a pencil line, nothing behind it
 ble-face auto_complete=fg=8 disabled=fg=8
-# the completion menu: entries coloured by kind, as eza colours them. The chosen one wears
-# the desktop's mark for what is active — filled in vermilion, as in every fzf list (foot's
-# colours 16 and 17, which only foot has: elsewhere, on the text consoles, reversed).
-# Selected text is reversed, as foot shows a selection; a history search's match vermilion.
+# the completion menu: entries coloured by kind, as eza colours them. The chosen one on the band, its
+# words text_on_select, as every list's chosen row (S233 canon 4: foot's colours 24 and 25, which only foot
+# has: elsewhere, on the text consoles, reversed). Selected text is reversed, as foot shows a selection; a
+# search's matched letters accent_text (foot's 20, canon 7), the suggestion faint (22) in foot.
 ble-face menu_complete_match=none menu_filter_input=fg=9 menu_filter_fixed=fg=15 \
   region=reverse region_target=reverse region_insert=fg=12 region_match=fg=9 overwrite_mode=reverse
 if [[ $TERM == foot* ]]; then
-  ble-face menu_complete_selected=fg=17,bg=16
+  ble-face menu_complete_selected=fg=25,bg=24 menu_filter_input=fg=20 region_match=fg=20 auto_complete=fg=22 disabled=fg=22
 else
   ble-face menu_complete_selected=reverse
 fi

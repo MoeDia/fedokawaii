@@ -2,9 +2,9 @@
 # of the terminal's, by name or by its number in foot's palette, so an open yazi switches
 # with the dark and light theme exactly like the shell, bat and the code previews (yazi's
 # built-in "ansi" highlighting, used while syntect_theme is empty). The design system's roles
-# are foot's 18–25 (tools/build-themes.py): 18 edge · 19 edge2 · 20 accent_text · 21 muted ·
-# 22 faint · 23 strong · 24 select (the lacquer) · 25 text_on_select — as fzf's colours.
-#   red = vermilion · lightcyan = asagi
+# are foot's 16–25 and 33 (tools/build-themes.py): 16 accent · 18 edge · 19 edge2 · 20 accent_text ·
+# 21 muted · 22 faint · 23 strong · 24 select (the band) · 25 text_on_select · 33 rule (a frame that
+# holds no keys) — as fzf's colours. No ANSI colour names: only the shared tokens (S232 canon).
 # For yazi 26.x (sections [mgr], [pick], [cmp]); yazi names any key it does not know.
 
 [mgr]
@@ -12,11 +12,12 @@ cwd            = { fg = "23" }
 find_keyword   = { fg = "20" }
 find_position  = { fg = "21", bg = "reset" }
 symlink_target = { fg = "21" }
-# a mark: half a cell of its ink against the row, on the rail's column (copied, cut, marked, selected)
-marker_copied   = { fg = "green" }
-marker_cut      = { fg = "red" }
-marker_marked   = { fg = "lightcyan" }
-marker_selected = { fg = "yellow" }
+# a mark: half a cell of its ink against the row, on the rail's column — what you marked in accent_text, what waits to
+# be pasted (copied, cut) and a visual mode's marking muted: the header's words say which (init.lua Header:count)
+marker_copied   = { fg = "21" }
+marker_cut      = { fg = "21" }
+marker_marked   = { fg = "21" }
+marker_selected = { fg = "20" }
 marker_symbol   = "▐"
 count_copied   = { fg = "21" }
 count_cut      = { fg = "21" }
@@ -25,26 +26,25 @@ border_symbol = "│"
 border_style  = { fg = "19" }
 syntect_theme = ""
 
-# tabs and the mode badge are lit keys, like the bar's: vermilion in normal mode, asagi
-# while selecting, ochre while unselecting
+# tabs: drawn by init.lua (§7 Tabs: the one shown strong, the others muted, no fill); these for what yazi draws itself
 [tabs]
-active    = { fg = "black", bg = "red" }
-inactive  = { fg = "gray", bg = "black" }
+active    = { fg = "23" }
+inactive  = { fg = "21" }
 sep_inner = { open = "", close = "" }
 sep_outer = { open = " ", close = "" }   # one free column before the first tab, as on every row
 
 [mode]
-# the status line is a text screen's footer (§7): words in muted, no blocks of colour; the
-# mode's name alone in accent_text (vermilion), as a list's search line has its chevron
-normal_main = { fg = "red" }
-normal_alt  = { fg = "darkgray" }
-select_main = { fg = "lightcyan" }
-select_alt  = { fg = "darkgray" }
-unset_main  = { fg = "yellow" }
-unset_alt   = { fg = "darkgray" }
+# the status line is a text screen's footer (§7, canon 11: quiet): words in muted, no blocks of colour, no
+# colour a mode; a mode's word (select, unset: init.lua says it only when it is not the usual one) in accent_text
+normal_main = { fg = "20" }
+normal_alt  = { fg = "21" }
+select_main = { fg = "20" }
+select_alt  = { fg = "21" }
+unset_main  = { fg = "20" }
+unset_alt   = { fg = "21" }
 
-# the row under the cursor: the lacquer, every ink on it text_on_select (§4: what is selected),
-# as fzf's cursor; a place in another folder — the one you are in, in the parent column, and
+# the row under the cursor: the band (slot 24), its pointer in the row's first cell (init.lua), its words
+# text_on_select (§4 Selection), as fzf's cursor; a place in another folder — the one you are in, in the parent column, and
 # where you would land in the preview's — no band, its words strong (the
 # kinds' colours stay on the rows at rest: on a band, a folder's blue falls under 4.5 : 1).
 # padding: the bar's first and last cells, a space on the bar's ground — it keeps the row's name in
@@ -61,29 +61,30 @@ padding = { open = " ", close = " " }
 overall         = {}
 sep_left        = { open = "", close = "" }
 sep_right       = { open = "", close = "" }
-perm_sep        = { fg = "darkgray" }
-perm_type       = { fg = "darkgray" }
-perm_read       = { fg = "darkgray" }
-perm_write      = { fg = "darkgray" }
-perm_exec       = { fg = "darkgray" }
+perm_sep        = { fg = "21" }
+perm_type       = { fg = "21" }
+perm_read       = { fg = "21" }
+perm_write      = { fg = "21" }
+perm_exec       = { fg = "21" }
 progress_label  = { fg = "23" }
-progress_normal = { fg = "red", bg = "black" }
-progress_error  = { fg = "yellow", bg = "red" }
+progress_normal = { fg = "21" }
+progress_error  = { fg = "20" }
 
-# pop-ups (the patched yazi, src/yazi/yazi.patch, draws them as §4's panels): 33 the hairline of what floats; a
-# heading's name strong (23), a key in the words' own ink, what it does muted (21), the cursor's row 24 and 25
+# pop-ups (the patched yazi, src/yazi/yazi.patch, draws them as §4's panels in cells: frame A, U+FF003..FF00A): the
+# frame in the accent (16) — a pop-up holds the keys —, a notice's in `rule` (33: it holds none); a heading's name
+# strong (23), a key its tile in muted (21), what it does muted, the cursor's row the band (24) and 25
 [which]
-border          = { fg = "33" }
+border          = { fg = "16" }
 cols            = 3
 mask            = {}
-cand            = {}
-rest            = {}
+cand            = { fg = "21" }
+rest            = { fg = "21" }
 desc            = { fg = "21" }
 separator       = "  "
 separator_style = {}
 
 [confirm]
-border     = { fg = "33" }
+border     = { fg = "16" }
 title      = { fg = "23" }
 body       = { fg = "21" }
 list       = {}
@@ -92,43 +93,43 @@ btn_no     = {}
 btn_labels = [ "y", "n" ]
 
 [spot]
-border   = { fg = "33" }
+border   = { fg = "16" }
 title    = { fg = "23" }
 tbl_col  = { fg = "21" }
 tbl_cell = { bg = "24", fg = "25" }
 
 [notify]
-# a notice's ring in the hairline, an error's in the seal's red; the heading's icon the desktop's own
+# a notice holds no keys: its frame in `rule` (33), an error's too — its sign says it is one; the heading's icon the desktop's own
 title_info  = { fg = "33" }
 title_warn  = { fg = "33" }
-title_error = { fg = "16" }
+title_error = { fg = "33" }
 icon_info   = "\U000FE028"
 icon_warn   = "\U000FE028"
 icon_error  = "\U000FE050"
 
 [pick]
-border   = { fg = "33" }
+border   = { fg = "16" }
 active   = { bg = "24", fg = "25" }
 inactive = {}
 
 [input]
-border   = { fg = "33" }
+border   = { fg = "16" }
 title    = { fg = "23" }
 value    = {}
-selected = { bg = "18" }
+selected = { bg = "24", fg = "25" }
 
 [cmp]
-border   = { fg = "33" }
+border   = { fg = "16" }
 active   = { bg = "24", fg = "25" }
 inactive = {}
 
 [tasks]
-border  = { fg = "33" }
+border  = { fg = "16" }
 title   = { fg = "23" }
 hovered = { bg = "24", fg = "25" }
 
 [help]
-border  = { fg = "33" }
+border  = { fg = "16" }
 chord   = { fg = "21" }
 action  = {}
 hovered = { bg = "24", fg = "25" }

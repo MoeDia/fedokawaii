@@ -1353,14 +1353,14 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
   install -m 0755 "$REPO_DIR/configs/setup/kawa-greet" "$REPO_DIR/bin/kawa-sun" /usr/local/bin/
   rm -f /usr/local/bin/kawa-greeter                      # (the text login before it)
   # its look, both themes (the greeter's own user reads them): the lock's pictures (tools/build-lock4.py),
-  # gtklock.css and its scroll for a login without them, the words' face — the old look's padlock and
+  # gtklock.css and its corners' stair for a login without them, the words' face — the old look's padlock and
   # seals and the scenes of before (greet-*, the lock-* copies) gone
   for t in dark light; do
     d=/usr/local/share/fedokawaii/greeter/$t
     install -d -m 0755 "$d"
     find "$d" -maxdepth 1 \( -name 'greet-*' -o -name 'lock-*' \) -delete
     install -m 0644 "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/gtklock.css" \
-      "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/"lock-{scroll,fibre}.png \
+      "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/"stair-{tl,tr,bl,br}.png \
       "$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png \
       "$REPO_DIR/configs/home/.local/share/fonts/SumiFace.ttf" "$d/"
     rm -f "$d/padlock.png" "$d"/seal-[1-7].png
@@ -1616,11 +1616,11 @@ s_filechooser() {
 }
 
 # ── the notices: mako, built here (the pinned tag, src/mako/mako.patch) ──────────────
-# Fedora's mako draws a notice's frame as a stroked path: no corner pixels left out, no
-# shadow; it puts "…" where text does not fit; and a title's icon cannot take an ink of its
-# own. The patch adds three options of the desktop's (docs/design-system.md §4, §9): shadow-color
-# (the frame of everything that floats: the corners left out, the shadow's two rows and its
-# column, drawn into the margin), summary-icon-color (a title's leading pixel icon in its own
+# Fedora's mako draws a notice's frame as a plain stroked path, no stair in its corners; it puts
+# "…" where text does not fit; and a title's icon cannot take an ink of its own. The patch adds
+# the desktop's options (docs/design-system.md §4, §9): stair-color (the fixed frame the bar and
+# every window wear: dwl's stair in each corner, S232), left-edge and summary-icon-seal (what
+# needs you), summary-icon-color (a title's leading pixel icon in its own
 # ink, its words 8 px on) and hanging-indent (the lines after the title under its words; never
 # "…": whole lines, the rest cut). ~/.config/mako/config uses them, so only this mako can read
 # it: built as you in ~/.local/src (the tag must resolve to the pinned commit), its binary
@@ -1663,7 +1663,7 @@ build_mako() {
   as_user meson compile -C "$src/build" >>"$LOG_FILE" 2>&1
   [[ -f $src/build/mako && ! -L $src/build/mako ]] || die "the mako build did not make its binary"
   as_user "$src/build/mako" --help >/dev/null 2>&1 || die "the mako just built does not run"
-  grep -q 'shadow-color' "$src/build/mako" || die "the mako just built lacks the desktop's options (src/mako/mako.patch)"
+  grep -q 'stair-color' "$src/build/mako" || die "the mako just built lacks the desktop's options (src/mako/mako.patch)"
   take_built "$src/build/mako" "$MAKO_BIN" 0755 || die "could not install $MAKO_BIN"
   restorecon "$MAKO_BIN"
   mkdir -p "${MAKO_DROPIN%/*}"
@@ -1853,7 +1853,7 @@ s_bluetui() {
   ((CONTAINED_RC == 0)) || log "bluetui did not build (why: above, or $LOG_FILE): no pairing window until update or repair builds it"
 }
 
-# ── btop: the monitor, built with the desktop's patch (src/btop/btop.patch: a memory row's value whole over its divider) ──
+# ── btop: the monitor, built with the desktop's patch (src/btop/btop.patch: a memory row's value whole over its divider, pip meters) ──
 # As bluetui: the pinned tag at the pinned commit, btop's own Makefile (no dependency but the C++ compiler, PKG_BUILD), the card
 # through the ROCm SMI library opened by name as Fedora builds it (GPU_SUPPORT=true, not static); then ~/.local/bin/btop and
 # the record; the checkout gone. Fedora's btop is forbidden: if this fails there is no btop, verify says so, update builds it.
@@ -1890,7 +1890,7 @@ build_btop() {
   btop_sum | user_put 0644 "$(btop_record)" || die "could not record the btop build"
   as_user rm -rf -- "$src"
   btop_current || die "btop $BTOP_TAG is not in place after installing it"
-  ok "monitor: btop $BTOP_TAG with a memory row's value whole (src/btop/btop.patch)"
+  ok "monitor: btop $BTOP_TAG with a memory row's value whole and pip meters (src/btop/btop.patch)"
 }
 s_btop() {
   contained build_btop

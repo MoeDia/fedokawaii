@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/wada-palette.py — the two themes' palettes, built from Sanzo Wada's colours (A Dictionary of
 Color Combinations, 1933–34): every token a Wada colour, or a stated mix of two in OKLab. Nothing
-else: no colour is written here that is not a Wada swatch or a mix of two.
+else: no colour is written here that is not a Wada swatch or a mix of two — but the band (BAND: design v9's, S171).
 
   python3 -I tools/wada-palette.py [--sheet OUT.png] [--palette OUT.py] [--table] [--doc]
 
@@ -59,6 +59,11 @@ def from_lab(L, a, b):
     bb = -0.0041960863 * lc - 0.7034186147 * m + 1.7076147010 * s
     return "".join(f"{round(_gam(c) * 255):02x}" for c in (r, g, bb))
 
+
+# the band under what is selected (design v9's family band, S171, approved by the owner; S233 canon 4: `select`, every
+# selected row's ground, panels and terminals alike): the one pair here not from Wada's book — tools/build-themes.py
+# FAMILY reads it from here
+BAND = {"dark": "242321", "light": "d9d3b1"}
 
 RECIPE = {}
 
@@ -121,10 +126,10 @@ def dark():
     # the keyboard's place on a row (the owner's page, 4 Nov, 00f RIGHT): a 12 % tint of the seal's red
     # and a 2 px edge of it, the strongest ink on it (13 : 1) — a red "on" icon and a red value keep
     # their red there, which the full lacquer swallowed; every other ink stays its own
-    # r28-sa15b (the owner's rule, 7 Nov 17:35): what is selected changes COLOUR — its words and
-    # picture take a lifted vermilion — and has no band: `select` is the ground itself
-    p["select"] = p["ground"]
-    RECIPE["dark.select"] = "ground (no band)"
+    # what is selected (S233 canon 4, 10 Dec 2026: one band everywhere): the panels' band, under every terminal
+    # list's chosen row too (foot's slot 24) — its words and picture the lifted vermilion, the pointer the accent
+    p["select"] = BAND["dark"]
+    RECIPE["dark.select"] = "the band (design v9)"
     p["select_hi"] = mix(p["ground"], "Jasper Red", 0.24, "dark.select_hi")   # (held down by the pointer)
     p["select_edge"] = p["accent"]
     p["text_on_select"] = mix(p["accent_hi"], p["strong"], 0.32, "dark.text_on_select")   # (7 : 1 and over on every ground)
@@ -137,7 +142,7 @@ def dark():
     p["asagi"] = mix("Venice Green", "Ecru", 0.25, "dark.asagi")
     p["flame"] = w("Apricot Orange", "dark.flame")
     p["gold"] = w("Isabella Color", "dark.gold")
-    # the old masters' ramp (tools/build-masters.py, fetch's pictures): three tones between the
+    # the old masters' ramp (tools/build-masters.py): three tones between the
     # stone and the cream — art's, never words' (the words' roles moved for legibility in T19m; the
     # art keeps its even steps in lightness)
     p["art_umber"] = mix("Light Brownish Olive", "Black", 0.22, "dark.art_umber")
@@ -174,8 +179,8 @@ def light():
     p["accent_lo"] = mix("Brick Red", "Vandyke Red", 0.5, "light.accent_lo")
     p["accent_text"] = w("Brick Red", "light.accent_text")
     p["text_on_accent"] = p["key"]
-    p["select"] = p["ground"]                                            # (no band, as the dark's)
-    RECIPE["light.select"] = "ground (no band)"
+    p["select"] = BAND["light"]                                          # (the band, as the dark's)
+    RECIPE["light.select"] = "the band (design v9)"
     p["select_hi"] = mix(p["ground"], "Brick Red", 0.24, "light.select_hi")
     p["select_edge"] = p["accent"]
     p["text_on_select"] = mix(p["accent_text"], p["strong"], 0.47, "light.text_on_select")   # (7 : 1 on every ground, the band too)

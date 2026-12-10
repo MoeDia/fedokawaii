@@ -71,7 +71,11 @@ eq "$(grep -c '^sixel' <<<"${s##*--- cursor}")" 0 "a sixel by itself"
 case_ "Space: the next step, the page still; a third, then Space moves the page; Backspace a step back"
 s=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!dump' ' ' '!wait' 0.4 '!sixels' '!dump')
 has "$s" "step  2 of 3"
-a=$(awk '/^--- screen/{n++} n==1' <<<"$s" | sed -n 4,20p); b=$(awk '/^--- screen/{n++} n==2' <<<"$s" | sed -n 4,20p); eq "$b" "$a" "the page moved with the step"
+# (the line under the picture is a level, a cell of pips a step: lit or not, a pip is a pip — the page itself the same)
+pip() { sed $'s/\U000ff00f/o/g; s/\U000ff010/o/g'; }
+a=$(awk '/^--- screen/{n++} n==1' <<<"$s" | sed -n 4,20p | pip); b=$(awk '/^--- screen/{n++} n==2' <<<"$s" | sed -n 4,20p | pip); eq "$b" "$a" "the page moved with the step"
+case_ "the line under a picture: a level, a cell of pips a step, those seen lit (§4 Meter), no rule pieces"
+has "$s" $'\U000ff00f\U000ff00f\U000ff010'; lacks "$s" "────"
 s=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 ' ' ' ' '!wait' 0.4 '!dump' '\x7f' '!wait' 0.4 '!dump')
 has "$(awk '/^--- screen/{n++} n==1' <<<"$s")" "step  3 of 3"; has "$(awk '/^--- screen/{n++} n==2' <<<"$s")" "step  2 of 3"
 case_ "no cell size: the picture's own words in its place, the steps' key not offered"

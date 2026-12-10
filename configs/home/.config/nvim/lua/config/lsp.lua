@@ -56,10 +56,26 @@ vim.lsp.config("taplo", {
 })
 
 -- The problems: a square before the message at the line's end, the sign in the margin, the worst
--- first, and a float framed by single lines.
+-- first, and a float in the pop-ups' frame ('winborder', lua/config/options.lua).
+-- A float has no padding of its own (:help 'winborder', nvim 0.12.6, read 10 Dec 2026), and the frame's left hairline lies
+-- 2 px from its cell's right edge (Sumi Icons Term U+FF006): a column of paper each side of what a float says, as the
+-- completion menu has — the diagnostics' own prefix and suffix (their highlights know of them), a hover's and a
+-- signature's lines padded here (markdown only: the diagnostics' float is plaintext and places its highlights itself)
+local float_preview = vim.lsp.util.open_floating_preview
+vim.lsp.util.open_floating_preview = function(contents, syntax, opts, ...)
+  if syntax == "markdown" and type(contents) == "table" then
+    contents = vim.tbl_map(function(l) return l == "" and l or " " .. l .. " " end, contents)
+  end
+  return float_preview(contents, syntax, opts, ...)
+end
 vim.diagnostic.config({
   virtual_text = { prefix = "■", spacing = 2, source = "if_many" },
-  float = { border = "single", source = "if_many" },
+  float = {
+    header = "",   -- (nvim's own "Diagnostics:": the sign says it, and never a word in capitals)
+    source = "if_many",
+    prefix = function(_, i, total) return total > 1 and (" " .. i .. ". ") or " ", "" end,
+    suffix = function(d) return (d.code and (" " .. tostring(d.code)) or "") .. " ", "" end,
+  },
   -- the margin carries the same square, in the severity's colour, not nvim's letters E W I H
   signs = { text = {
     [vim.diagnostic.severity.ERROR] = "■", [vim.diagnostic.severity.WARN] = "■",

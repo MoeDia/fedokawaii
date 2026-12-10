@@ -3,12 +3,12 @@
 shots (tools/kit.sh --out DIR/dark, DIR/light): a window cut out where it differs from the shot
 under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
-  terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
+  terminal colors app-yazi app-nvim app-lazygit app-btop yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes wallpaper-picker
   app-visidata app-wiremix app-bluetui app-torrents osd lock drives menu-drives menu-change yazi-drives app-share
   app-filechooser app-zathura app-mpv app-brave pack packsheet icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
-terminal's written part (terminal, colors; fetch: the twelve pictures in two rows of six, above the prompt).
+terminal's written part (terminal, colors).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
 from base.png (power: from its own dim), a row a theme. A warm window (clipboard, notes) and the wallpaper
 picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened.
@@ -249,8 +249,6 @@ for n in names:
         im = written("dark", n)
     elif n == "colors":
         im = pair(written("dark", n), written("light", n), shot("dark", n).getpixel((960, 1000)))
-    elif n == "fetch":
-        im = stack([written("dark", n, bottom=500), written("light", n, bottom=500)], shot("dark", n).getpixel((960, 1000)))
     elif n in ("app-yazi", "app-nvim", "app-lazygit", "app-btop", "yazi-preview", "nvim-split", "nvim-picker",
                "nvim-whichkey", "nvim-grep", "nvim-lsp", "lazygit-stage", "lazygit-commit", "lazygit-log"):
         im = shot("dark", n)

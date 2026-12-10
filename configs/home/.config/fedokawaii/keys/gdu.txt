@@ -2,7 +2,7 @@
 # command: gdu --version
 # source: https://github.com/dundee/gdu/blob/v5.32.0/tui/show.go (its help window; all 27 lines also found in the installed binary) and tui/keys.go (the key handling)
 # source: /usr/share/doc/gdu/README.md (installed; identical to the tag's)
-# ours: configs/home/.config/gdu/gdu.yaml (colours only; no key changed)
+# ours: configs/home/.config/fedokawaii/themes/*/gdu.yaml, from tools/build-themes.py (colours only; no key changed)
 ── gdu: moving ────────────────────────────────────────────────────
 j / k                   move down / up (arrow keys too)
 l or Enter              into the folder (Right too)

@@ -28,10 +28,9 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
 | the ISO's tanuki (`TANUKI`, `TTAIL`, `SHADES` of tools/build-iso-art.py: the guard of round 28's lock, the boot's now) | the boot menu: the guard with his tail and staff in four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
-| the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `muted` (9.0:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key: the paper itself, 6.9–12.2 : 1) | the same, untyped `muted` (7.5:1); the board's dashes each paper toward a deep Wada ink of its own hue by the least step to 3 : 1 (a mark: `dash_*` in kawatype/inks.txt, tools/build-typing-inks.py; B4 G3-02, 24 Nov) |
+| the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `muted` (9.0:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key (the one keycap, §7 Keys: no fill, frame, lip and letter `muted`; the progress page's board the same keys, a key that wants work filled by how much); Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key: the paper itself, 6.9–12.2 : 1) | the same, untyped `muted` (7.5:1); the board's dashes each paper toward a deep Wada ink of its own hue by the least step to 3 : 1 (a mark: `dash_*` in kawatype/inks.txt, tools/build-typing-inks.py; B4 G3-02, 24 Nov) |
 | the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI at its one size (1 ×) on the squares' bottom line, the rank bottom left, the file bottom right, in the four grid columns every man leaves free (no man touches them, F18), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
-| the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest draw the logo instead (art/logo.txt, the penguin in its keyline: splash ×26 in tools/build-logo.py's dark inks, its beak and feet taking the accent past the half; crest ×28 in console tiles, two a cell: keyline, eyes and belly `strong`, beak and feet `accent`, the body the ground); `fetch NAME` keeps it as `skull`) | the skull (classic, filled, its sockets holes), `accent_text`; fetch's skull in vermilion `eb5324` | the same skull in the light's `accent_text` |
-| fetch's picture (no name: the logo; `fetch inventory` keeps S108's inventory) | the logo (art/logo.txt, the chick penguin) 16× with square pixels in foot, 144 × 160 px with its keyline: body `111314`, eye, belly and keyline `e7cfa1`, beak and feet `eb5324` (tools/build-logo.py's INK); the facts beside it in plain words: who@where in the accent, the system, the kernel, the uptime, the session, bash, six dots | body `122625`, eye and belly `fffbe8`, beak and feet `c8401c`, no keyline (by `~/.config/fedokawaii/current`) |
+| the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest draw the logo instead (art/logo.txt, the penguin in its keyline: splash ×26 in tools/build-logo.py's dark inks, its beak and feet taking the accent past the half; crest ×28 in console tiles, two a cell: keyline, eyes and belly `strong`, beak and feet `accent`, the body the ground)) | the skull (classic, filled, its sockets holes), `accent_text` | the same skull in the light's `accent_text` |
 
 Both quotes are proverbs about keeping words in — the right thing to read where a password is
 typed (sources: kotobank — デジタル大辞泉, 精選版 日本国語大辞典; the earliest uses 1252 and 1729).
@@ -62,11 +61,11 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `accent_lo` | `82241f` Vandyke Red | `953321` Brick Red → Vandyke Red 0.5 | dim vermilion: an unlit segment on a vermilion fill |
 | `accent_text` | `f88f70` Jasper Red → White 0.2, lifted toward White 0.138 (S225.15) | `733421` Brick Red, lifted toward Black 0.324 (S225.15) | vermilion ink: US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
-| `select` | `181715` ground (no band) | `e8e3c2` ground (no band) | what is selected where no band can be drawn (a terminal's list, a toolkit): the ground itself; the words change colour (`text_on_select`) |
+| `select` | `242321` the band (design v9) | `d9d3b1` the band (design v9) | what is selected, everywhere (S233): the panels' band, under a terminal list's chosen row too (foot's 24); its words `text_on_select`, the pointer `select_edge` |
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
 | `select_edge` | `eb5324` | `a84222` | … the one pointer in the cursor's band (the panels; a terminal list: its 2 px edge): the seal's red |
 | `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `5f3223` a84222 → 121b1b 0.47 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground and on the band (APCA Lc 60) |
-| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there): the lacquer (漆), one in both moods |
+| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the lacquer (漆), one in both moods: no longer a selection (S233: GTK, Qt, Firefox select on the band like every list) — only the words selected in the lock's own field |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
 | `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you |
 | `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a lantern's halo |
@@ -132,7 +131,7 @@ the underline in the severity's ink, the message `muted` at the line's end, `tex
 `accent_text` is `accent_hi` in the dark mood: Jasper Red toward white (the seal's own hue, lit),
 Lc ≥ 47 on every ground.
 
-The old masters' pictures and fetch's take three art tones besides the roles — `art_umber`
+The old masters' pictures take three art tones besides the roles — `art_umber`
 (`65583f`, Light Brownish Olive → Black 0.22), `art_olive` (`9a8767`, Light Brownish Olive → Ecru
 0.4), `art_kinari` (`d4bf9a`, Ecru → Ivory Buff 0.45): the dark ramp's even steps between the stone
 and the cream (tools/build-masters.py reads its ramp by name); never words.
@@ -149,8 +148,8 @@ Lc · ratio:
 | light `tile` | 85 · 8.5 | 91 · 11.0 | 96 · 14.4 | 98 · 16.0 | 85 · 8.5 | 72 · 5.3 |
 
 Ink on vermilion (`text_on_accent` on `accent`): 5.1 dark, 5.4 light — a mark's (the bar's seal), never
-a row's. What is selected changes colour and has no band: its words and picture `text_on_select` on the ground, ≥ 7 : 1 (`select` is the ground; 8.7 dark,
-7.1 light; the lacquer's, in the toolkits: 8.0, 8.5): `tools/contrast.py` measures every selected and highlighted state of every surface from
+a row's. What is selected stands on the band (`select`, S233: the panels' and every terminal list's): its words and picture `text_on_select`, ≥ 7 : 1 (on the band 8.7 dark,
+7.1 light; the toolkits, GTK and Qt, the same pair): `tools/contrast.py` measures every selected and highlighted state of every surface from
 the files the desktop ships (words ≥ 7, icons and matched letters ≥ 4.5, a large glyph or a
 meter's level or a shape ≥ 3) — and by APCA (`--apca`: the roles above, the selected states at Lc 60 for
 words and 45 for marks; the workspace seal's black numeral is measured and kept by the owner's
@@ -227,8 +226,7 @@ on the one face's grid (v9-spec 1.2, S171): 8 px a column — a letter's advance
 Sumi UI at its own 14 px, an old icon in Sumi Icons at its 14 px: each run in its own face at its own size.
 **The family** (quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no rule;
 rows 24 apart, the selected one a band 21 tall from x 21 to the box's width less 21 (214 wide: 20 px of paper from
-the hairline either side, and 20 px above the first row and under the last, from the rods' shade: the rods and their
-two rows of shade are 8 px of the box's top and of its foot (S186.2, measured to the pixel in both moods)), the one pointer (5 × 9) centred on x 29, a row's sign (9 × 9) from x 41, its label from x 61, its
+the hairline either side, and 20 px above the first row and under the last: the one spacing, S232.2), the one pointer (5 × 9) centred on x 29, a row's sign (9 × 9) from x 41, its label from x 61, its
 control ending on x 215 — 20 px before the band's right end, the mirror of the sign's 20 px after its left —,
 a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
 the right when on, hollow at the left and faint when off; on the band what is off or absent is `muted`, `faint` there being 2.8 : 1 in the light theme) with its words before it, the way on (a small
@@ -249,22 +247,21 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | row | 24 | 1 row | a list row; a line of words in a panel or a notice; a terminal line; the bar's paper |
 | words in a row | — | — | the em on the row's rows 3–16: capitals on 5–14 (5 rows of air above and below), the rule on 10 |
 | gap | 8 | 1 | between tiles and keys; an icon's column and its words; between windows; windows from the screen's edges |
-| pad | 16 | 2 | inside a panel, from its hairline to the content, all round (a terminal screen: foot's 8 + the screen's own margin of one cell) |
-| hairline | 1 | — | the frame of everything that floats (§4) |
-| shadow | 2 | — | two rows under a hairline (each a pixel further right), one column beside it (§4) |
+| pad | 20 | — | one spacing (S232.2): 20 px of paper from a frame's hairline to its content's box, all round — a panel's, a menu's, a notice's, the level display's (at the sides its words stand 28 in: a row's band reaches a cell past them); a terminal window: foot's pad 20 |
+| hairline | 1 | — | the one frame, everywhere (§4): square, the stair in its corners, nothing round it |
 | icon | 12 × 12 | — | beside words, on the em's rows 1–12 (centred on the capitals) |
 | icon alone | 14 × 14 | — | where no words follow: the layouts, an icon-only key |
 | emblem | 16 × 16 | — | the bar's workspace stamp (glyphs) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
-| right inset | 8 | 1 | a row's value, keycap, seal or dot ends this far inside the cursor's band: as its icon starts (§4) |
+| right inset | 8 | 1 | a row's value, keycap, switch or dot ends this far inside the cursor's band: as its icon starts (§4) |
 | band | 21 | — | the cursor's: from a cell left of the row to a cell right of it (8 px of paper to the hairline), the one pointer (5 × 9) centred 8 px in it, so the row's picture stands 24 px in and its name 40, as the family's |
 | indent | 8 | 1 | a heading's rows start one cell further in than the heading |
 | heading, GUI | 20 + 8 | — | its row, then 8 px of air; 20 px above it (none at the top of a panel) |
 | heading, TUI | 1 + 1 lines | — | its line, then a blank line; two blank lines above it (none at the top) |
-| content | 376 | 47 | a panel's inner width: the sound panel, a notice, the launcher (410 with pad and hairlines) |
+| content | 376 | 47 | a panel's inner width: the sound panel, a notice (434 with pad and hairlines: one column under the bar's right end) |
 | key | 24 high | 1 row | a key button: its 1 px frame inside the row |
 | keycap | 16 + 1 high | — | a key named (§4): rows 2–17 of its row, a lip on 18; 14 wide (a letter, a picture), a word its letters and 4 either side; 2 apart in a chord, 4 between two |
-| seal | 16 × 16 | 2 | a switch's state (§4): rows 2–17 of its row, at the right inset, or against the row's key, 2 px apart |
+| switch | 18 × 9 | 1 | a state on or off (§4): 6 rows into the row's band, at the right inset, or against the row's key, 2 px apart |
 | meter | 158 × 9 | 20 | quick settings' pips at length (S229.2): 32 pips 3 × 9, 5 px apart (an instrument's 318: 64); a level lights its share, half up |
 | instrument | 2 rows | 40 cells of meter | a level (§4): its picture 24 × 24 centred in the first 32 columns (x 12–35) and on its two rows (8 px above and below), its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset; two instruments 8 px apart |
 | quick row | 24 high | — | quick settings' rows (more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
@@ -275,9 +272,11 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 
 ## 4. Parts
 
+One form each, everywhere (S232, S233): docs/components.md maps every element to its one form and each app to it.
+
 - **Frame, fixed** (S221, his pick A, Sun 6 Dec 2026 11:14):
   the bar and every window, **tiled or floating** (S222, Tue 8 Dec 2026: a floating app window "is an app window, so
-  it takes A's frame"), wear one frame — a 1 px hairline round it, its corner pixels **drawn** (a square
+  it takes A's frame"), and every notice (S232, Thu 10 Dec 2026: "same everywhere"), wear one frame — a 1 px hairline round it, its corner pixels **drawn** (a square
   corner), a **stair** in each corner a pixel inside the hairline (rows of 4, 3, 2 and 1 px from 2,2 of the corner,
   mirrored), **no shadow**. The stair's ink is `yellow` (dark `e2b540`, light `986f2d`) by name everywhere it is drawn
   (waybar.css `@yellow`, dwl.colors `stair`) — never `gold`, which is the brass of art; the same on a focused window
@@ -288,14 +287,14 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   (corners, two rows under, the column right), the bar's frame, a tiled window's, a focused one's and a floating
   one's (btop over the desk) are the same.
 - **Frame, floating** — for everything of the desktop's own that floats over the desk (not an app window, S222):
-  panels, menus, the launcher, quick settings, the power menu, notices, tooltips, the level display. A 1 px hairline round it, its four corner
+  panels, menus, the launcher, quick settings, the power menu, tooltips, the level display (notices wear the fixed frame, above). A 1 px hairline round it, its four corner
   pixels left out (the corner is not a sharp square), and a shadow
   (light from the top left): under the bottom hairline two rows — the first, deeper, from a
   pixel in to under the right hairline, the second, lighter, a pixel further right — and one
   column, lighter, right of the right hairline from its second row down. The hairline's ink: dark — `text` at 50 %; light — `strong` at 84 %; the shadow's: dark —
   Black at 67 % then 31 %; light — umber at 43 % then 19 % (`KAMI` in `tools/wada-palette.py`).
-  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). App windows never do (S222): dwl draws the fixed frame's stair on every window, four 6 × 6 scene buffers over the hairline (`stair` from dwl.colors), composed once per theme; the pointer goes through them; a window unrolling or rolling up carries them on its frame, §11. Notices carry them too (mako: `kanagu-color` in the theme's mako file, four colours; src/mako/mako.patch draws the same art over the corner pixels it leaves out, notices at least 24 px tall; the critical bar passes under them; the corner pixel itself takes the desk's ground, `kanagu-color`'s fifth, so a notice lying on a window's corner shows no pixel of that window's line, 10 Dec 2026). (The bar's tiles and their 6 px variant, `KANAGU_T`, left with the bar as a window, S172: the bar wears the fixed frame above.)
-  Never rounded, never a second frame inside (no inner rule, no bevel). On panels and notices the hairline is laid opaque on the ground it frames (`solid_hair` in tools/build-themes.py: a notice's ground is the warm `surface`, so its ink is a step or two from a panel's, dark `82745c`, light `343a33`); a window's is opaque too, the thin rules' ink, the bar's own (v9-spec 2, B4 G1-03, 25 Nov 2026: dark `60281e`, light `b07864`): they hang with their right hairline on a window's, and a see-through one let the window's border draw a second line. One border per surface: `tools/border-check.py` fails a picture with a double, or with a tick: a line leaving a corner along a hairline and stopping within 40 px (a window's border cut off just past the corner) — the window's border running on past it is the window, not a tick (tests/static/test_single_border.sh); a scroll's frame (`--rods`, §11): both rods alike row by row from knob to knob, the shade rows the same beside either rod, each silk 2 px of one ink between the rods (never over a rod's ends: x02, 24 Nov), no second line past the shade rows or inside a hairline. Designed inner lines are not doubles: the power dialog's 2 px silk (the scroll's mount), the critical notice's 3 px bar.
+  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). App windows never do (S222): dwl draws the fixed frame's stair on every window, four 6 × 6 scene buffers over the hairline (`stair` from dwl.colors), composed once per theme; the pointer goes through them; a window unrolling or rolling up carries them on its frame, §11. Notices carry no kanagu and no shadow (S232): mako draws the fixed frame — the hairline round the notice with its corner pixels, in a window's unfocused ink (dwl.colors `border`: a notice never holds the keyboard, so never the accent, critical ones too), and dwl's stair in each corner (`stair-color` in the theme's mako file, dwl.colors `stair`; src/mako/mako.patch, the very `stair_art` of dwl.patch, notices at least 8 px tall); the critical bar stands between the two stairs. (The bar's tiles and their 6 px variant, `KANAGU_T`, left with the bar as a window, S172: the bar wears the fixed frame above.)
+  Never rounded, never a second frame inside (no inner rule, no bevel). On panels the hairline is laid opaque on the ground it frames (`solid_hair` in tools/build-themes.py); a window's and a notice's is opaque too, the thin rules' ink, the bar's own (v9-spec 2, B4 G1-03, 25 Nov 2026: dark `60281e`, light `b07864`): they hang with their right hairline on a window's, and a see-through one let the window's border draw a second line. One border per surface: `tools/border-check.py` fails a picture with a double, or with a tick: a line leaving a corner along a hairline and stopping within 40 px (a window's border cut off just past the corner) — the window's border running on past it is the window, not a tick (tests/static/test_single_border.sh); dwl hangs no rods round anything (S232), so it has no scroll mode. Designed inner lines are not doubles: the power dialog's 2 px silk (the scroll's mount), the critical notice's 3 px bar.
 - **Panel**: `ground` at the terminals' see-through (kawa-glass, the owner's transparency: what
   lies under it — the wallpaper, a window and its words — shows faintly, at 4 %; everything the
   panel draws is opaque), the frame, 16 px of pad, content on the grid. Sized to its content in
@@ -311,7 +310,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   with one.
 - **Row** — one grammar everywhere: its picture in the icon column at cell 1 (x 8–23, centred by its ink), its name
   in `text` from cell 4 (x 32); at the right end, ending on the right inset (8 px in from the content's edge — a row is
-  symmetric in its band), its marks (a keycap or a seal), before them a value in `muted`, right-aligned, two cells or
+  symmetric in its band), its marks (a keycap or a switch), before them a value in `muted`, right-aligned, two cells or
   more after the widest name; nothing there (§5) `faint`. A row that only shows (a week of weather, a help line) is
   never a choice: the cursor and the pointer pass it by. Pictures only where they differ: an icon repeated on every
   row is noise (the timer's lengths have none).
@@ -334,9 +333,11 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   pointer makes it `strong`.
 - **Section label**: a word in `muted` at the content's first column, 8 px of air, the rule to the content's edge — lighter
   than a heading: no icon. 8 px of air above it, none under: it belongs to the rows it heads.
-- **Seal** (a switch's state, instead of the words on and off): a hanko 16 × 16. On: inked in `accent`, a ring carved out —
-  maru, yes —, its rim chipped by one hand. Off: blank, its outline `faint`, the same chips. A word beside it only where it
-  says more ("15 min", "4000K", "games · off").
+- **Switch** (a state that is on or off) — one everywhere (S232.2, 10 Dec 2026: the family's, v9-spec 4; the hanko seal
+  that stood for it in the panels' rows is gone): an 18 × 9 outline 6 rows into the row's band, ending a cell before its
+  words' end; on, its 5 × 5 knob filled at the right in `text`; off, hollow at the left, `faint` (`muted` on the band).
+  Against a row's key it stands `CAP_GAP` before the chord, every switch in one column (kawa-panel `switch`). A word beside
+  it only where it says more ("15 min", "4000K").
 - **Key**: one row high, `key` fill, 1 px `edge` frame inside the row; its icon and name centred
   by their ink. Two or three share a row, 8 apart, the row the content's width; an icon-only key
   is 20 × 20.
@@ -359,7 +360,13 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   pip under the pointer and the air after it: the smallest level that lights it, the last pip 100, the air before the run 0.
   The level display (kawa-osd) and the timer's sand (its pips running out) draw the same; in a terminal the same pips are
   whole cells of Sumi Icons Term, two a cell (U+FF00F lit, U+FF010 not): the mixer's sliders (`text`) and peak meters (`muted`,
-  past 0 dB `strong`), its focused stream told by the cursor's 2 px edge, its default device by the chosen dot (§5).
+  past 0 dB `strong`), its focused stream told by the cursor's 2 px edge (wiremix cannot fill a stream's rows: canon 4's
+  fallback), its default device by the chosen dot (§5); its dropdown's chosen line the band and the pointer (U+FF011), its
+  dropdown and help framed square in the accent; yazi's tasks (twenty pips in ten cells under each task) and the pairing
+  window's battery (ten in five cells, then the number, `muted`) the same. The pairing window (bluetui, its patch): its
+  panes plain lines, `edge2`, the one with the keys the accent; the chosen row the band with the pointer; yes/no and on/off
+  as the switch (U+FF013–FF016, §5); its pop-ups frame A in cells (the stair beside each corner; a notice in `rule`), an
+  answer chosen as a list's row, a field what is typed and the caret.
   Where a meter is glyphs, not pixels (the ten cells of a text screen's meter: torrents), it takes no
   gold (v9 rule 3: gold is only the frame's corners; B3, F07, 23 Nov): the fill in `strong` (foot's 23), a paused or
   done one in `muted` or `faint`, the hollow in `edge2` (19); on the cursor's row it keeps its inks.
@@ -408,7 +415,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | hover (the pointer) | the cursor goes to the row under it — one light, never two | the same (a mouse click acts as Enter) | the tile lit: icon and words `accent_text`, the vermilion made for words (S115.7: no teal for an active state); a vermilion tile's fill `accent_hi` |
 | cursor (the keyboard) | §4's cursor: the band, the one pointer, the name and picture `text_on_select`, every other ink its own; the power menu opens with it on its first choice, where Enter acts at once; quick settings and the panels open without it: the first arrow, Tab or Enter puts it on the first item | the same inks, no band: the 2 px edge (fzf: bg+ 24, fg+ 25, the pointer a 2 px glyph in 16) | — |
 | chosen | the vermilion dot (§4) | `●` in `accent_text`, in the value column | — |
-| on · off | §4's seal, inked or blank; a row's icon `strong` on, `muted` off | the words `strong` "on" · `faint` "off" | — |
+| on · off | §4's switch, its knob filled right or hollow left; a row's icon `strong` on, `muted` off | the words `strong` "on" · `faint` "off" | — |
 | absent | `faint`, and the word says why ("none", "no DDC/CI") | the same | the tile is not there |
 | busy | its icon, still (§13, S225.18) | the same icon | its icon, still |
 | asking for you | — | — | the workspace's numeral `asagi`; the window's hairline `asagi` |
@@ -443,7 +450,8 @@ Motion — how any of these changes over time — is §11.
 ## 7. Text screens (terminal: foot, fzf, the TUIs)
 
 The same grammar in characters (Sumi Term, 10 × 20 cells); columns counted from the screen's
-content, inside its margin of one cell:
+content, which starts a cell after the cursor's column (the band's first cell, the pointer in it): no margin of the
+screen's own, foot's pad of 20 is the paper (S233 canon 10):
 - **Heading**: its icon (Sumi Icons Term, two cells) at column 0 in `muted`, its name from
   column 3 in `strong`, a space, then the panels' beads in `edge2` to the content's last column (S229.4: one rule;
   screen.sh `screen_rule`, the bead U+FF00E a whole cell, one every other column, the last on the content's last
@@ -453,45 +461,50 @@ content, inside its margin of one cell:
   dividers are `edge2` too, 1 px (btop's, cp4) — frames and dividers, not headings, so solid: the apps draw them from one
   repeated sign (yazi's `ui.Bar`, btop's and lazygit's boxes, fzf's borders), which cannot alternate a bead and air.
   Every heading's rule of our own is the beads: the text screens, Learn (its title's beads `accent` as far as read),
-  yazi's headings and pop-ups, the clipboard's rule over its preview. The one text-screen rule in another ink: fetch's, 14 cells in the
-  thin rules' `rule` as his approved picture draws it (bar-and-fetch.md item 2, S172; F33).
+  yazi's headings and pop-ups, the clipboard's rule over its preview.
 - **Row**: its icon at column 1, its name from column 4 in `text`; a value right-aligned a column in from the
   content's last (the cursor's band reaches a column past it: two columns from the band's end, as the icon from its
   start), `muted`.
 - **Text** under a heading (a statement, a question, a message) is a paragraph: at the heading's
   column (0). What it lists — the files it copied, the outcome's row (`✓ finished`) — is a list:
   one cell in (column 1), as rows; the key that closes or goes back, at column 0 again.
-- **Chess** (kawa-chess, minimal): no pictures beside words. Its headings are words
-  only, the name from column 1 in `strong` and the rule; no opponent's face, no "you" icon. The game's panel keeps one
+- **Chess** (kawa-chess, minimal): no pictures beside words. Its headings are the one **Heading** (S233): the sign
+  at column 0 in `muted`, the tabs' (the tab's: knight, book, storm, sheet, usage; a free game the pieces, a week the
+  calendar), the name from column 3 in `strong`, the beads to a column in from the last; no opponent's face, no "you" icon. The game's panel keeps one
   edge, column 1: the heading, the goal, the players (name and clock on a line, the level `muted` under the opponent's,
   the hourglass at the value's end while they think, one still frame), the moves, the input's chevron and the keys.
   The board does not move (S225.18): a move is in its new square at once, a capture takes the man off, the year's
   scroll is over the board whole or gone, a beaten king lies on his side from the moment the game ends.
-  Its window's paper is 12 at the sides, 26 above and 22 below (`kawa-term --pad`): on the whole screen the board's
-  frame has 33 px of air over and under it.
+  Its window's paper is 20 at the sides (every text screen's, S233), 26 above and 22 below (`kawa-term --pad`): on the
+  whole screen the board's frame has 33 px of air over and under it. Its keys three columns apart, its move's caret the
+  one caret (U+FF012), its levels (a review's, the puzzles' clock) 16 cells of pips.
 - **Facts** (a key and its value: status, the backup's and the drive's panes): the key from the
   heading's name (column 3) in `muted`, padded to the longest, two columns, the value in `text`.
   A value in parts ("1 Nov 2026 · 6 days ago"): what it is in `text`, what follows — when, how long, where to
   go — `muted` unless it asks something of you (low, restart for it, repair); the dots `faint`, two columns of air
   each side where the line fits, else one.
 - **Search line** (a list long enough to filter): the chevron in `accent_text` at the rows' icon
-  column (1), what is typed — or the ghost words saying what the list holds, `faint` — at their
-  names' (4), a column in, the terminal's cursor a thin bar before them (`screen_caret`); the count right-aligned to the last column, `muted`. A short list has none (Super+U,
-  Super+W): its letters are free for its own keys.
-- **Meter** (a quantity in a row: a torrent's progress): ten segments, a cell each
-  (Sumi Icons' `read` and `read-off`, 6 × 10 on the cell's 8 px pitch — the panel's meter in
-  characters) — done solid in `accent_text` (`muted` once complete), to do hollow in `edge2`; the
-  segment part-way (`read-1` … `read-7`) keeps `read-off`'s frame and fills by a 4 × 4 Bayer
-  matrix, a seventh more with each; the cursor's row strips the inks, the shapes still
-  say it. Nothing yet: no meter at all.
+  column (1), what is typed at their names' (4), then the caret; the count right-aligned to the last column, `muted`.
+  No ghost words (S233 canon 7): what a list holds the list says — empty, one `faint` row where a name would stand. The
+  caret (canon 7): in a field a screen draws itself (git's address, a password) the panels' 7 × 11 block, the cell
+  U+FF012 in `accent`, still, foot's own cursor hidden (screen.sh `screen_read`); in fzf's search line foot's own steady
+  block, `accent` (fzf draws the terminal's cursor and has no option for another: RELEASES.md known limits). A short
+  list has none (Super+U, Super+W, the backup's drives): its letters are free for its own keys.
+- **Meter** (a quantity in a row: a torrent's progress, a lesson stage's, the lessons' parts and belts, a picture's
+  steps, the first tour's pages): the panels' pips in characters (S233: one level, no segments) — Sumi Icons Term
+  U+FF00F lit, U+FF010 not, two pips a cell, ten cells in a row's values (a level of steps or pages: a cell each);
+  lit in the words' ink (`muted` while it rests: a paused download), not lit a `faint` dot. Nothing yet: no meter at all.
+- **Switch** (a setting that is on or off; S233 canon 6): two cells, the panels' 18 × 9 outline from x 1 of the first and
+  its 5 × 5 knob — on U+FF013 U+FF014, filled at the right, in `text`; off U+FF015 U+FF016, hollow at the left, `faint`
+  (screen.sh `screen_switch`). Never on/off, yes/no as the switch itself; words beside it only where they say more.
 - **Torrents** (`kawa-torrents`, one screen, S226.2): the **Search line** on the first row, a row of paper, the list, the
   **Footer**. Nothing else: no tabs, no pane, no headings, no sorts, no totals. The list is the downloads, newest first
   (what comes, then what rests, then what is finished), or after Enter a search's results in their place until Esc. A
   download's row: its state's sign (§5) at column 1, still (S225.18: nothing on the screen moves; it changes with the
   state — the download arrow, the hourglass while it is looked for, asked of a site or checked, the pause, ✘ in
   `strong`, the check), its name as words (a torrent's dots read as spaces, never "…"), then right-aligned, two columns
-  apart, each one edge down the list: the **Meter** (done `strong`, `muted` once finished, `faint` while paused, to do
-  `edge2`; none while nothing is known), the state in one word or the percent (`muted`: finding, asking, checking,
+  apart, each one edge down the list: the **Meter** (lit in the words' ink, `muted` while paused, the rest `faint`;
+  none while nothing is known), the state in one word or the percent (`muted`: finding, asking, checking,
   queued, paused, finished, `48%`), the speed only while bytes come; a failure says what stopped it, in words, in
   their place. Narrower, the speed goes first, then the meter. A result's row: its icon column empty until it is added
   (then its download's sign), its name, its size, the seedling (`sprout`) and how many share it; none: `faint`,
@@ -500,15 +513,24 @@ content, inside its margin of one cell:
   and does its own work; the clipboard is read that once (and on Ctrl+V), never watched. `d` asks on the row itself:
   `remove NAME?`, then the tiles `y remove` `n keep`. The footer's keys: the selected download's first (`p` pause,
   resume or try again; `d` remove), then `/` find and `ctrl+v` paste; a word said (`added: NAME`) stands there until
-  the next key. One accent (v9 rule 3; O5): the cursor's edge on the list, or the search line's chevron in
-  `accent_text` while you type there — never both. Opened again while its window stands elsewhere, the window asks
+  the next key. Its search line has no ghost words: while you type there the chevron is `accent_text` and the one caret
+  (U+FF012, `accent`, still) stands after what is typed, foot's own cursor hidden. One accent (v9 rule 3; O5): the
+  cursor's pointer on the list, or the search line's chevron and caret while you type there — never both. Opened again while its window stands elsewhere, the window asks
   for you (§5: a bell, its workspace `asagi` on the bar).
-- **Cursor**: the row's cells tinted `select` (§4) from the cursor's column to the one beyond the content; that column
-  holds its edge, a glyph of Sumi Icons Term (`band-edge`: 2 px of the cell's 8, the line's 20 rows, in `accent`: fzf's
-  pointer); its name and picture `text_on_select`, every other ink its own — a key letter, a mark, a value as at rest (fzf's `bg+ 24`, `fg+ 25`, `pointer 16`, no `:strip`; B4 G3-07: yazi, the lessons, typing, each with the edge).
-- **The editor's line** (neovim): its ground `surface`, its words `muted`, the branch and the place on `key`; the mode's tile lit
-  (`accent`) where what is pressed is written (INSERT, REPLACE, TERMINAL), `muted` for a selection, `edge2` with `strong` words else:
-  one accent; the changes' counts `muted`; only a diagnostic keeps its severity's ink. The cursor's line number `strong`.
+- **Cursor** (S233 canon 4): the row's cells on the band (`select` = `band`, foot's 24) from the cursor's column to the one
+  beyond the content; that column holds the one pointer, the panels' 5 × 9 triangle, its tip right, in a cell of Sumi
+  Icons Term (U+FF011: x 3–7, rows 6–14, in `accent`: fzf's pointer, screen.sh `screen_pointer`); its name and picture
+  `text_on_select`, every other ink its own — a key letter, a mark, a value as at rest (fzf's `bg+ 24`, `fg+ 25`, `pointer 16`, no `:strip`; B4 G3-07: yazi, the lessons, typing, each with the edge).
+- **The editor's line** (neovim; S233 canon 11, quiet): its ground `surface`, every word `muted` on it — no tile, no fill, no
+  upper case; the mode's word lower case (normal, visual, command …), in `accent_text` where what is pressed is written (insert,
+  replace, terminal); the place `top`, `end` or its percent; the changes' counts `muted`; an error's count `accent_text`, the
+  other diagnostics' `muted`. The cursor's line number `strong`, the cursor's line the band (`band`, as a chosen row).
+- **The editor's floats** (neovim): frame A in cells through `'winborder'` and `'pumborder'` (U+FF003–FF00A, eight characters:
+  no stair, see Known limits), on the ground (no `surface` halo outside the hairline); `rule` for what holds no keys (a hover,
+  a diagnostic), the accent for the completion menu and the finder (`PmenuBorder`, `SnacksPickerBorder`); the chosen row the band,
+  `text_on_select` on it; a match `accent_text` (`PmenuMatch`, `SnacksPickerMatch`; a search's matches `accent_text` on the band,
+  the one at the cursor underlined). `Title` `strong`. The first screen (snacks' dashboard): the heading's sign `muted`, its name
+  `strong`, the beads; each row's key its tile; how long the start took in lower-case words.
 - **Files** (yazi, Super+E, and the file dialog): the heading — the folder icon, the path as a
   breadcrumb, the folders above `muted`, the one you are in `strong` (the dialog: its name in `strong`,
   then the folder `muted`), the rule to its end, where what is marked or waiting to be pasted stands
@@ -516,18 +538,18 @@ content, inside its margin of one cell:
   of rows on this grid, one free column after each rail (`edge2`). In the list two columns at the
   row's end: how big, how old (min, h, d, w, mo, y), numbers tabular and right-aligned in `muted`, their units `faint`
   (a folder: how many it holds, at once, the cursor never been over it: `plugins/kawa-count.yazi`, more than ten thousand `10k+`; a list under 52 columns gives up the age, under 36 the
-  size); a name too long for its room is cut at a word's end. The cursor's row as above, with the 2 px edge (`band-edge`) in `accent` at its first column; a place in
+  size); a name too long for its room is cut at a word's end. The cursor's row as above: the band, the pointer (U+FF011) in `accent` in its first column; a place in
   another folder — the one you are in, in the parent column, and where you would land, in the
   preview's — no band, its words `strong` (sa15b). At rest a row's name is in the theme's inks alone (B3 F10:
   folders `strong`, files the words' ink, what starts with a dot `muted`, a broken link `faint` struck; never bold,
-  no colour by kind: the icon says the kind). A mark is half a cell of its ink on the rail's
-  column. The preview is never empty: a folder's rows, a text, a picture; what has no picture — a
+  no colour by kind: the icon says the kind). A mark is half a cell on the rail's column: `accent_text` for what you
+  marked, `muted` for what waits to be pasted (no green, red, cyan or yellow). The heading's folder sign `muted` (§4 Heading). The preview is never empty: a folder's rows, a text, a picture; what has no picture — a
   binary, an empty file — a card of its facts on the names' column (the name `strong`, then
   **Facts**: what, size, changed, rights). The footer: the hovered file's facts, `muted`, `faint` dots
   between them — its size (a folder: how many items), when it changed, its permissions — from
   column 0, its place in the list at the right, ending where the heading's rule does; a task
   running as a `muted` fact before it ("42 %  ·  3 left"); the mode's word only when it is not the
-  usual one; a narrow window drops the permissions, then the date, then the size. The dialog's
+  usual one, in `accent_text` (S233 canon 11: no colour a mode); a narrow window drops the permissions, then the date, then the size. The dialog's
   last line is its own keys instead. What is not there yet — an empty folder, one still being read, a
   filter that finds nothing — one word in `faint` where a row's name would stand ("empty",
   "loading", "nothing matches"), in the list and in a folder's preview; never centred. Two
@@ -536,20 +558,27 @@ content, inside its margin of one cell:
   icon `faint` and name `muted` — then two rows of paper.
 - **Pop-ups in a text screen** (yazi's: rename and the other inputs, a confirm, help, which, open with, tasks, a notice;
   `src/yazi/yazi.patch`, `yazi-fm/src/frame.rs`): §4's panel in whole cells of Sumi Icons Term (`tools/build-icons.py` CELLS, at
-  fixed places): a ring of foot's slot 33 (the hairline of what floats) on the cells' inner edges — x 7 of its left column, x 0
-  of its right, y 3 of its top row, y 16 of its bottom — its corners left out, the content 16 px clear of it on every side; inside
+  fixed places): frame A in cells (S233 canon 1) — its hairline on x 8 of its left column, x 1 of its right, y 3 of its top
+  row, y 16 of its bottom (U+FF003–FF00A), its corners square, the windows' stair 4-3-2-1 a pixel inside each corner, in the
+  cell beside it on the top and bottom rows (U+FF017–FF01A); in the accent (it holds the keys; a cell has one ink, so the
+  stair takes the line's); the content 16 px clear of it on every side; inside
   it the heading (§7, the name `strong`, nothing in the rule) and its row of paper, then the rows on this grid. It fits what it
-  says. An input's field is a row: what is typed at the names' column, the icon of what it will be at the icons'; rename's lies
-  exactly over the name it renames. A confirm says the folder once (`muted`), then the names; its choices are two **Keys**, the
+  says. An input's field is a row: what is typed at the names' column, the icon of what it will be at the icons' (else the find
+  sign, `faint`), then the caret (U+FF012, `accent`, still, a cell of its own; the terminal's cursor hidden; out of typing the
+  letter under the cursor on the band); no ghost words; rename's lies exactly over the name it renames. A notice holds no keys:
+  its frame `rule` (foot's 33). Which's words are cut at a word's end where their column ends, an aside cut open left out. A confirm says the folder once (`muted`), then the names; its choices are two **Keys**, the
   first the heading's first word ("y trash", "n keep"). No shadow: a cell has one ink, a terminal one ground.
   **Tab's card** (`plugins/kawa-card.yazi`, `M:spot`, yazi's table inside): the same frame and heading, then **Facts** — what, points
   to, size, changed, created, rights, owner — as tall as they are, 56 columns wide (a narrower window narrows it). The cursor's band
-  starts a column clear of the ring (8 px, both sides), its edge in the first cell, the words 16 px inside it: j and k move it, c c
+  starts a column clear of the ring (8 px, both sides), its pointer (U+FF011) in the first cell, the words 16 px inside it: j and k move it, c c
   copies the value it is on. Marks: "2 marked", what they are, their size together. None of yazi's rows about its own plugins.
 - **Keys** (wherever a key is named on a text screen: `screen_tile`, the patched yazi): a tile of whole cells, U+FF001, then
   U+FF000 + each letter's ASCII code, then U+FF002 — its frame, corners left out, its lip under it and its letters from Sumi UI, all
-  one ink (`muted`), no fill, 18 px tall on the cell's rows 1–18: on rows running, tiles stand 2 px apart; on any ground, a cursor's
-  too. A letter's tile is 16 px wide, 4 px of air either side; a word after it starts a column on.
+  one ink (`muted`), no fill: the panels' cap exactly (S233 canon 2) — its frame 16 rows from the cell's row 2, its lip on
+  row 18; its sides on x 7 of U+FF001 and x 2 of U+FF002, so a letter's tile is 16 px wide, 3 px of paper either side of an
+  8 px letter; Super and Shift drawn as their pictures (U+FF01B, U+FF01C: panel-art's `@key-super`, `@key-shift`), so a
+  chord is one tile; on rows running, tiles stand 3 px apart; on any ground, a cursor's too; a word after it starts a
+  column on.
 - **Options** (a setting among a few: the wallpaper picker's): a row with every value in sight — its icon at column 1, its label at
   column 4, the values from a column of their own, each in its place so the dots stand one over the other from row to row: the
   chosen one's dot (U+FF00C, 6 px round, `accent_text`) and its words `strong`, the others' ring (U+FF00D, `faint`) and their words
@@ -578,24 +607,27 @@ content, inside its margin of one cell:
   support, the count under updated; never one asking for you). A pane of several items shows two and "and N more".
 - **A picture in a screen** (Super+W's preview, its outermost pixel a `faint` hairline): centred to the pixel, both ways, between what is above and
   beside it and the window's own hairline (the pane's end, fzf's margin, foot's padding counted); the words under it each
-  centred on it, within half a cell. The terminal's cursor a thin bar where a list has a search line: it stands before a ghost's first
-  letter, never on it.
+  centred on it, within half a cell.
 - Ground: `ground` at kawa-glass's 0.99 — the wallpaper faintly through, the words never. No blur.
-- Window padding: foot's 8 px; the screen keeps one cell of margin, then the cursor's column
-  (fzf's pointer; two spaces where no fzf draws): the cursor's fill starts 16 px inside the
-  window's hairline (x 17), column 0 one cell further (x 25), rows' icons at x 33 — a panel's pad,
-  cursor and indent (§3, §4), measured in Super+U, Super+W and the job windows.
+- Window padding (S233 canon 10): foot's pad 20 × 20, the screen no margin of its own; its first column the cursor's
+  (fzf's pointer column; a space where no fzf draws): the band starts 20 px inside the window's hairline (x 21), column 0
+  of the content one cell further (x 31), rows' icons at x 41; the band ends a cell past the content's last column, 20 px
+  from the right hairline; the first row 20 px under the top one (screen.sh `screen_width`: the terminal's columns less
+  two). Measured (kit, both moods, the clipboard and git: the band x 21–900 of a 922 px window, the pointer x 24–28, rows
+  6–14 of the band). The job windows (`fedokawaii`'s own lines, also on a text console) keep their two columns in.
 - **The page** (Super+N's notes — one window, write and save: the owner, S225.13, 8 Dec 2026, "a list of notes and the page,
   nothing else"; a `kawa-term --float --once` window, so the same key closes it): portrait, 64 × 41 (odd rows: centred to the pixel). Down its left, 18 columns
-  wide, the notes numbered (a float over the one window: the page's margin begins after it): the word `notes` in `faint` on
-  a thin rule in `edge2` over it, then a slot a row — the number `faint`, the name in `text`; `notes.md` first, then the
+  wide, the notes numbered (a float over the one window: the page's margin begins after it): over it the one **Heading** (S233): the notes sign
+  `muted` over the numbers, `notes` `strong` over the names, the beads to the band's last column but one; then a slot a row — the number `faint`, the name in `text`; `notes.md` first, then the
   folder's other `.md` files by name; a name too long is cut at a word, never an ellipsis —, the open one on the family's
-  band (§3) with the pointer in `accent`, its name in `accent_text`; `+ new` in `faint` on the last row; a line in `edge2`
+  band (§3) with the one pointer (U+FF011, `accent`) in its first cell, its name in `text_on_select`; no margin cell before
+  it (foot's paper is the margin); `+ new` in `faint` on the last row; a line in `edge2`
   between the column and the page. Tab turns to the next note, Shift+Tab to the one before, a click on a slot opens it;
   Ctrl+N, or a click on `+ new`, asks a name. More notes than rows: the open one stays in sight. A window under 42
   columns has the page alone. The page is plain text, wrapped at words, four columns in past the column, exactly as typed
   (no numbers, signs, folds, spell marks or markdown styling; the editor's colours). Its name on the editor's top row
-  (the tabline) in `accent_text` with an `accent` rule under the row, running to the page's edge. At the foot, on the
+  (the tabline) as a **Heading**: the pen `muted` three columns before the words, the name `strong` over them, the beads
+  `edge2` to the last column; no underline anywhere. At the foot, on the
   window's last row, `saved`, `faint`, at the right. It opens on `notes.md` at its end, typing (the first key is a word,
   never a command). Nothing is saved by a key: every change is written at once (text changed, leaving insert, focus
   lost, the buffer left, the editor ended), and a change on disk meanwhile is read in. No swap file, no registers kept.
@@ -622,7 +654,7 @@ content, inside its margin of one cell:
   `muted`; it opens with today's pair in sight. **The words**: every term of the course, `strong` in a column
   of 20, its meaning beside it, the day that teaches it right-aligned `muted` (a term too long for its column above its
   meaning), a row of paper between two letters; a letter jumps. **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
-  `strong`), the counts `muted`; the belts as a ladder of segments lit to his, what the next asks; the badges as stars (won
+  `strong`), the counts `muted`; the belts as a level, a cell of pips a belt, lit to his, what the next asks; the badges as stars (won
   `accent_text`, to come `edge2`) and the next one to win.
   A lesson: a page of 88 columns at most, centred; its **Heading** (the part's icon, the name, the rule `accent` as far as
   you have read, `edge2` the rest, `day 4` `muted`), a row of paper that never scrolls, its sections as **Headings** with
@@ -635,14 +667,15 @@ content, inside its margin of one cell:
   cell), centred by its ink, to the pixel, over its rows, every edge on a whole pixel, strokes 2 px square-cornered, its words in Sumi Term
   at the page's size a character a cell; its inks `text`, `muted`, `faint` (boxes and lines), `accent_text` (the mark; its words `text_on_select`, ≥ 7 : 1), lines under boxes under words, what
   none covers the ground. Its steps come on `space` while it is wholly in sight, `bksp` a step back, never by themselves,
-  one frame and nothing moves; under it a piece of rule a step, 4 columns and 2 between, `accent` as far as it has come, `edge2` the rest.
+  one frame and nothing moves; under it a level (**Meter**), a cell of pips a step, lit as far as it has come.
   A window too narrow for its words at 8 px a column, or a console: its description behind the picture icon, `muted`. Paragraphs at column 0, `**strong**` in `strong`, an
   aside (`*…*`) `muted` italic, a word of code on the band (`ansi0`, §1). A box (a new word, careful): its icon
   `accent_text` at column 0, its words from 3. A list at column 1, its words from 3. Code: a rail `│` `edge2` at column 0,
   the code from 2 in bat's colours (its theme "ansi": the palette), what you type `strong` and what the computer answers
   (an example's output too) `muted`, a line too long going on under `↳` `faint`, nothing cut. A table: the head `muted`, the solid rule, columns two
   apart; too narrow for columns, each row a small block.
-  The check: Enter at the page's end. A question: the keys' line becomes the answer's (`›` `accent_text`, the cursor),
+  The check: Enter at the page's end. A question: the keys' line becomes the answer's (`›` `accent_text` at the rows' icon column, what is typed at their names', then
+  the one caret U+FF012 in `accent`, foot's own cursor hidden; the review's the same, its answer under a short run of beads),
   any case or spacing accepted. A run: in `~/dojo/FOLDER`, ten seconds at most. Wrong: a **Heading** `not yet`
   (`careful`) under the check says what you said or what it printed, nothing else changes; `s` the answer under it, its
   steps as blocks. Passed: the stamp (§11) — the mood's seal in `accent`, 56 × 56 in one ink, its halves mirrored
@@ -662,8 +695,7 @@ content, inside its margin of one cell:
 
 ## 8. The bar
 
-The bar is a window (he chose it step by step on 17 Nov 2026, S172, S173: "amazing lovely super clean"; its
-design: `bar-and-fetch.md`). Its box stands 8 px from the screen's top and sides like any window — x 8 to 1911,
+The bar is a window (he chose it step by step on 17 Nov 2026, S172, S173: "amazing lovely super clean"). Its box stands 8 px from the screen's top and sides like any window — x 8 to 1911,
 y 8 to 33 —, filled with the windows' own ground (`ground`), a 1 px border in the thin rules' ink (`rule`:
 `60281e` on the ink, `b07864` on the paper — an unfocused window's; it never takes the focus colour) and a small
 corner (`yellow`) in each corner: a stair of 4, 3, 2 and 1 px, a pixel inside the border, its corner pixels drawn,
@@ -690,10 +722,10 @@ the same way, 10 × 10 (the arrow 10 × 6). The menus keep `art/face.txt`.
 | part | look |
 |---|---|
 | a workspace | a 10 × 10 box, the first on x 21 (where a terminal's text starts), 16 from box to box: the one you are on filled in `accent`, the others a 2 px outline in `text` — with a 2 × 2 dot inside while it holds windows; one asking for you an outline in `accent` |
-| the middle ("wings") | the clock to the second, two figures each (`07:23:05`), 6 px, AM/PM in `accent`: its ink on x 923 to 996, the screen's middle, and it never moves. The date (`MON 16 NOV`, ten characters always) ends 16 px before it, the sky's sign (`accent`) starts 16 px after it, 6 px, the degrees — the date and the degrees in `muted` (words: 7 : 1, S206.3b; `faint` was 4.5 and 3.3). A click: the calendar, the timer's menu, the forecast |
+| the middle ("wings") | the clock to the second, two figures each (`07:23:05`), 6 px, AM/PM in `accent`: its ink on x 923 to 996, the screen's middle, and it never moves. The date (`MON 16 NOV`, ten characters always) ends 24 px before it, the sky's sign (`accent`) starts 24 px after it (S234.8: a little more room than the 16 between what runs, equal, no separator; measured in the kit: date ink to x 898, sky from x 1021), 6 px, the degrees — the date and the degrees in `muted` (words: 7 : 1, S206.3b; `faint` was 4.5 and 3.3). A click: the calendar, the timer's menu, the forecast |
 | the right | only the arrow (10 × 6) in `accent`, its last column on x 1898, the first box's mirror: quick settings |
 | what runs | before the arrow, only while it runs, 16 px from ink to ink (a letter ends in 2 px of air, a sign in none: the padding is 14 after a letter, 16 after a sign): what plays (its sign moving, the title, a dash, the artist), a timer (`accent`; a stopwatch `text`), recording (`accent`), the quiet bell or the sharing monitor, drives, downloads |
-| the layout | always, while there are two to switch between (S185.2a), its ink ending 16 px before the arrow's (x 1872): small letters in `muted` while Caps Lock is off (`us`), capitals in `text` while it is on (`US`); a click, the next |
+| the layout | always, while there are two to switch between (S185.2a), its ink ending 16 px before the arrow's (x 1872): small letters in `muted` while Caps Lock is off (`us`), capitals in `text` while it is on (`US`); its ink on the clock's middle (y 20.5) in both states: the capitals y 16 to 25, the small letters (the grid's rows 2 to 4) lifted 2 px to y 18 to 23 (S234.8); a click, the next |
 | what changed | sound shows there for two seconds when it changes (a volume key), memory while it is above 85 %; both live in quick settings |
 | lit | under the pointer, or while what it opened is on screen: `accent_text` |
 
@@ -703,13 +735,14 @@ accented letter in a song's name) is drawn in Sumi UI.
 
 ## 9. Notices, the level display, the lock, login, screensaver, boot
 
-- **Notice** (mako): a panel 47 cells wide (410 px), at the top right — its right hairline on
+- **Notice** (mako): a panel 47 cells wide (434 px), the sound panel's width (one column with it, S232.2), at the top right — its right hairline on
   x 1911, its top on y 42 — the next one 8 below; solid `surface`; its first row the app's icon
   (12 px, `muted`, a sign at rest; the bell for an app that sends none of ours) and the title in `text`, then the body in `muted` on 20 px lines (v9 §7: name in ink, its line muted; F26),
-  aligned with the title; both on a panel heading's columns (the icon's ink x 19–30 from the hairline, the words x 41: B4 G1-22); progress: the meter (§4). Critical — it stays until dismissed: the hairline `accent`, a 3 px bar
-  of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
-  left out), the title `text`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the scroll and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` close` `muted`
-  (`src/mako/mako.patch`: left-edge, summary-icon-seal).
+  aligned with the title; both on a panel heading's columns, inside the panels' pad of 20 above and under and 28 at the sides (S232.2; mako's padding 20,28,20,29: a 29th px on the left, as the icon glyph's ink stands a pixel into its advance; the icon's ink x 31–42 from the hairline, the words x 53); progress: the meter (§4). Its frame
+  the fixed one (§4, S232): the hairline a window's unfocused `border`, its corner pixels drawn, the stair in each corner, no shadow, no kanagu. Critical — it stays until dismissed: the same frame, a 3 px bar
+  of `accent` inside the left hairline between the two stairs (rows 7 to the 8th from the foot: a pixel of ground clear of each), the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
+  left out), the title `text`, and a last line with the key that takes it away: the one keycap (S232.2), the text screens' tile in `muted` — Sumi Icons Term's cells U+FF001 · U+FF000 + each letter · U+FF002 at its own 16 px, a pixel lowered (rise) to keep the 20 px row, the chord one tile as the text screens write it (`super+shift+n`: the tile font has cells for ASCII only, no Super or Shift sign) —, then ` close` `muted`
+  (`src/mako/mako.patch`: stair-color, left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon (`muted`, as a notice's), the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
 - **Lock** (gtklock + kawa-lockmod; design LOCK4, he approved it 19 Nov 2026, S185: `tools/build-lock4.py`).
@@ -754,23 +787,46 @@ reference, stays in the repository and has no PDF.
 animation is removed … Those all appear and disappear at once. Nothing fades.")** A window shown **unrolls** from its
 top edge; closed or put away, it **rolls back up** into it. Everything else on the screen is there or gone at once:
 a workspace, a layout change, the lock and the screensaver, a theme switch, a new ground, a menu, a panel, a notice, a
-dialog, the login's last picture, a lesson's page, a stamp, a selection, the focus and its hairline, a hover, the level
-display, a key in the lock. Nothing on the screen loops for its own sake (no flame, no creature, no moving icon): a
+dialog, the login's last picture, a lesson's page, a stamp, a selection's band, the focus and its hairline, a hover, the
+level display, a key in the lock. Nothing on the screen loops for its own sake but the selection arrow's nudge (below) (no flame, no creature, no moving icon): a
 state is drawn as it is and changes when it changes.
 
 | move | what | curve | ms (refreshes at 144 Hz) |
 |---|---|---|---|
 | an app's window opens | **unrolls** in its place from its top edge: its own frame (§12: hairline and stair, tiled or floating) is the edge, its foot travelling down; closed, the frame is its two edges one on the other (its two stairs, 12 px); the picture uncovered, never scaled | de | 180 (26) |
 | an app's window closes | **rolls up** into its top edge the same way, its last picture kept until it is gone | de | 140 (21) |
-| the desktop's own floating windows (kawa-term --float: Super+W, V, N …) shown · put away | the same, between two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end: they are scrolls | de | 180 · 140 |
 
 **The curve, p the share of the duration gone (0 … 1):** **de** (出, coming out) = 1 − (1 − p)³: it answers in the
 first refresh (11 % of the way at 144 Hz in 180 ms) and settles softly. No spring, no overshoot, no bounce, no linear
 move; a roll-up is the unroll's path played the other way with de again, never de reversed in time. Opening (180) is a
 little slower than putting away (140): something new is looked at, something dismissed is already forgotten.
 
-**A menu (kawa-panel) is framed as a scroll** while it is open: its two rods above and under, 2 px of silk along the
-paper's edges (dwl's mount, config.h `mounts`); it appears whole and goes whole.
+**Three moves, and only these** (S234.9, S235.5, S238.7, the owner, 10 Dec 2026): a window opening and closing (the
+table above), **the selection arrow's nudge**, and **the lock card's shake and turn** (§9). Nothing else moves.
+
+**The selection arrow's nudge** (S234.9: "it moves", the one exception to S225.18 beside the windows and the lock card).
+The one pointer (§4 Cursor, §7: the 5 × 9 triangle, its tip right, `select_edge`) breathes right and back by whole
+pixels, stepped — never faded, never sub-pixel — on one clock for every surface:
+
+| frame | the triangle | held (ms) |
+|---|---|---|
+| rest | in its place | 640 |
+| out | 1 px right | 100 |
+| far | 2 px right | 360 |
+| back | 1 px right | 100 |
+
+One breath is 1.2 s: slow enough to feel alive, not busy; the far end held longest, so the eye reads a nudge, not a
+shiver. A row newly reached shows the arrow at rest and the breath starts again from there. It moves **only in the
+window that holds the keyboard**: a panel (kawa-panel `NUDGE`: a timer while a panel is open, only the triangle's 7 × 9
+pixels redrawn) and the focused terminal (foot, patched: `src/foot/foot.patch` draws U+FF011 as itself, U+FF080 (1 px)
+and U+FF081 (2 px) on a one-shot timer armed only while a pointer is on screen and the window is focused — every text
+screen and TUI that draws the pointer moves with no timer of its own). An unfocused window, the locked screen (the lock
+takes the keyboard) and screens off show it at rest and wake for nothing; the idle desktop runs no timer for it.
+
+**A menu appears whole and goes whole** (S225.18; S232, 10 Dec 2026: "one frame everywhere"): a panel's menu
+(kawa-panel) and the desktop's own floating windows (app-id `float`, kawa-term --float: Super+W, V, N …: popups, menus
+in kind) are there or gone in one frame, never unrolled; dwl hangs nothing round them (no rods, no silk): the frame
+each wears is its own.
 
 **A theme switch or a new ground is instant**: the screen as it was is held (kawa-wash: dwl lays a still picture of it
 over everything), the change is made under it, then the picture is taken off in one frame — the old mood, then the
@@ -783,13 +839,13 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
 - **The frame clock.** It is stepped by the display's own refreshes, never by a timer. Its k-th frame (k = 1 at the
   first refresh after the event) shows the curve at p = min(1, k · r / D), r the refresh interval, D the duration; a
   refresh that is missed is skipped, never waited for. The last frame is exactly at rest, at k = ⌈D / r⌉.
-- **Whole pixels.** Every edge and rod stands on a whole pixel: the start plus the distance × the curve, rounded.
-- **An edge is an object**: the unroll's edge is the window's own frame, or a popup's rod.
+- **Whole pixels.** Every edge stands on a whole pixel: the start plus the distance × the curve, rounded.
+- **An edge is an object**: the unroll's edge is the window's own frame.
 - **A move met by another** goes on from where it stands: a window put away while still unrolling rolls up from how far
   it is open, in that share of the 140.
 - **Nothing holds input** (§6): keys reach the new focus at the event, the pointer the window under it from the first
   frame.
-- **Cheap.** Only scene nodes are moved and clipped and the rods' rectangles sized: nothing is composed into a buffer
+- **Cheap.** Only scene nodes are moved and clipped: nothing is composed into a buffer
   of its own, no shader runs (dwl links no GLES). A full-screen window (a game) opens and closes at once; with
   `animations` off in dwl, windows too.
 - **Proven frame by frame:** dwl's frame log through `tools/framestat.py --anim --strict` (exit 0: no refresh dropped,
@@ -870,11 +926,28 @@ numbers here against its files.
 | notes | Super+N | `bin/kawa-notes` (`kawa-term --float --once`), `configs/home/.config/fedokawaii/notes.lua` |
 | files | Super+E | yazi, built with `src/yazi/yazi.patch` (`configs/home/.config/yazi/`) |
 | the calculator | the launcher's Calculator | `bin/kawa-panel` (`Calc`), `bin/kawa-calc` |
-| the system monitor | the bar's memory, the launcher | btop (`configs/home/.config/btop/btop.conf`, its theme from `tools/build-themes.py`) |
+| the system monitor | the bar's memory, the launcher | btop, built with `src/btop/btop.patch` (its meters pips) (`configs/home/.config/btop/btop.conf`, its theme from `tools/build-themes.py`) |
 | help | Super+/ | `bin/kawa-help` |
 | torrents | the launcher, a magnet link, the bar's mark | `bin/kawa-torrents` (`.local/lib/fedokawaii/kawa-torrents`) |
 | the prompt | every terminal | `configs/home/.bashrc.d/` |
 | the lessons | Super+U → learning, the launcher | `bin/kawa-learn`, on `lib/lessons.py` and `docs/lessons/` |
+
+**The apps we only colour** (S233: one form per element, as far as each app lets us; `tools/build-themes.py` unless
+named): what is selected stands on the band (`select`), its words `text_on_select` — lazygit's row (only in the
+panel you are in), btop's process, gdu's row (`themes/*/gdu.yaml`), VisiData's row and the cursor's column name
+(`visidata/config.py`, foot's 24 and 25), nmtui's list, button and box (`NEWT_COLORS` in `dwl/autostart.sh`, slang's
+`colorN`), zathura's completion and index, mpv's console and menu, GTK's rows, default button and selected words, Qt's
+Highlight, Firefox's urlbar results, menu rows and selected words; no lacquer, no yellow, no fill of another ink. A
+mark is `accent_text`, no fill, as yazi's: lazygit's copied commit, VisiData's • (its selected rows' words `strong`). The focus is the
+accent's edge alone: lazygit's panel (searching too), nmtui's window, GTK's 1 px outline, Firefox's urlbar. Frames
+that do not hold the keys are `edge2` (lazygit, btop, VisiData's column rules); a menu or popover of GTK or Firefox
+wears the windows' frame — `rule`, square, no shadow, the stair in GTK 4's corners (GTK 3's menus none: Firefox paints
+its menus from them, the stair's yellow became their ground). A field is the `inset` with the
+`accent_lo` rule under it (GTK's entries, Firefox's urlbar, zathura's input line on the inset). Levels are quiet:
+btop's meters the pips (U+FF00F lit `text`, U+FF010 unlit `faint`), its graphs `text`; nmtui's scale `muted` on
+`edge2`. Status lines quiet: gdu's footer `muted` with its numbers `text`, VisiData's status `muted` on the ground
+(the keys pressed `accent_text`), zathura's status bar `muted` on the ground, lazygit's keys line `muted`, imv's
+overlay `muted`. What these apps cannot take is listed in `docs/RELEASES.md`, Known limits.
 
 ## 15. The grill list
 
@@ -884,7 +957,7 @@ What an exacting art director checks on every surface, in both moods, before it 
 3. Icons: 12 px beside words on one axis down a list, 14 alone, 16 the emblems; no kanji outside §13's three
    places; no two icons alike.
 4. Inks: tokens only (§1); vermilion only where §1 gives it a role; contrast as measured.
-5. Frame: one hairline (a window's square with its stair, no shadow; what floats of ours its shadow and kanagu, §4); no double frame, no inner rule, no rounded corner.
+5. Frame: one hairline (a window's and a notice's square with its stair, no shadow; what floats of ours its shadow and kanagu, §4); no double frame, no inner rule, no rounded corner.
 6. States: hover, cursor, chosen, absent, busy drawn; one light at a time; opens clean.
 7. Motion, frame by frame at 144 Hz: the timing of §11 within a frame, eased, whole pixels, no
    stray pixel, no hard edge sweeping, input never held.

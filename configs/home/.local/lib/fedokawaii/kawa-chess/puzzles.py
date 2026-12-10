@@ -162,7 +162,7 @@ class Vision(Screen):
 
     def panel(self, w, h):
         sec = int(self.left + 0.999)
-        out = [heading("the squares", w, right=f"{sec // 60}:{sec % 60:02d}"), ""]
+        out = [heading("STORM", "the squares", w, right=f"{sec // 60}:{sec % 60:02d}"), ""]
         if self.finished:
             out += [[(f"{self.right} found", STRONG), (f", {self.wrong} missed.", None)], "",
                     [(f"your best: {self.app.progress.vision_best}", MUTED)]]
@@ -428,10 +428,10 @@ class Session(Screen):
         pr = self._state()
         sec = max(0, int(min(self.left, 1e6) + 0.999))
         if self.count_limit is not None:
-            out = [heading(self.title, w, right=f"{min(self.tried + 1, self.count_limit)} of {self.count_limit}"), ""]
+            out = [heading("STORM", self.title, w, right=f"{min(self.tried + 1, self.count_limit)} of {self.count_limit}"), ""]
         else:
-            out = [heading(self.title, w, right=f"{sec // 60}:{sec % 60:02d}"), ""]
-            out.append(meter(self.left / SESSION, min(20, w)))
+            out = [heading("STORM", self.title, w, right=f"{sec // 60}:{sec % 60:02d}"), ""]
+            out.append(meter(self.left / SESSION, min(16, w - 2)))
             out.append("")
         out.append(Row("USAGE", "your rating", f"{pr.puzzle['r']:.0f}"))
         if self.d0 is not None:

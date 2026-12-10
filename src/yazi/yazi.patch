@@ -2,7 +2,9 @@ src/yazi/yazi.patch — the desktop's yazi (setup.sh: build_yazi), against YAZI_
 yazi 26.9.1 draws its pop-ups in Rust: rounded, their titles in the rule, theme.toml reaching only their colours. Here every
 one of them (rename and the other inputs, trash and the other confirms, help, which, open with, completion, tasks, notices) is
 §4's panel drawn in whole cells of Sumi Icons Term (yazi-fm/src/frame.rs), with §7's heading inside, its keys as tiles; never a
-rounded frame, from Lua either; a confirm fits what it says; its files named under their folder. `yazi --version`: Patch.
+rounded frame, from Lua either; a confirm fits what it says; its files named under their folder. The frame is S232's frame A
+(square corners, the stair in the cells beside them); a chosen row's pointer (U+FF011) and a field's caret (U+FF012, the
+terminal's cursor hidden) are the desktop's, as the panels draw them. `yazi --version`: Patch.
 Regenerate: tools/yazi-patch.sh.
 
 diff --git a/yazi-actor/src/app/quit.rs b/yazi-actor/src/app/quit.rs
@@ -40,7 +42,7 @@ index bc75ccb..e0a61be 100644
  		succ!(render!(old != confirm.offset));
  	}
 diff --git a/yazi-actor/src/help/toggle.rs b/yazi-actor/src/help/toggle.rs
-index 3311c86..05267a4 100644
+index 3311c86..d57120e 100644
 --- a/yazi-actor/src/help/toggle.rs
 +++ b/yazi-actor/src/help/toggle.rs
 @@ -1,5 +1,5 @@
@@ -59,22 +61,23 @@ index 3311c86..05267a4 100644
 +		let input_area = Rect {
 +			x:      area.x + 3 + 4,
 +			y:      area.y + 3,
-+			width:  area.width.saturating_sub(6 + 4 + 7),
++			width:  area.width.saturating_sub(6 + 4 + 7 + 1), // (+1: the caret's own cell)
 +			height: 1,
 +		};
  
  		let help = &mut cx.help;
  		help.visible = true;
 diff --git a/yazi-binding/src/elements/border.rs b/yazi-binding/src/elements/border.rs
-index cbb76a2..36a78ea 100644
+index cbb76a2..f383fb1 100644
 --- a/yazi-binding/src/elements/border.rs
 +++ b/yazi-binding/src/elements/border.rs
-@@ -5,6 +5,19 @@ use ratatui_widgets::borders::Borders;
+@@ -5,6 +5,34 @@ use ratatui_widgets::borders::Borders;
  use super::{Area, Edge};
  use crate::elements::{Line, Spatial};
  
-+/// The desktop's frame in whole terminal cells (fedokawaii, docs/design-system.md §7, Sumi Icons Term: tools/build-icons.py CELLS):
-+/// §4's hairline on the cells' inner edges, its corners left out. Every frame a plugin or a pop-up draws.
++/// The desktop's frame in whole terminal cells (fedokawaii, docs/design-system.md §4 frame A, §7; Sumi Icons Term, art/icons.txt
++/// @ring-*): the hairline 16 px clear of the content, square corners, the stair a pixel inside each (`stair`). Every frame a
++/// plugin or a pop-up draws.
 +pub const RING: ratatui_core::symbols::border::Set = ratatui_core::symbols::border::Set {
 +	top_left:          "\u{FF003}",
 +	top_right:         "\u{FF005}",
@@ -86,10 +89,24 @@ index cbb76a2..36a78ea 100644
 +	horizontal_bottom: "\u{FF009}",
 +};
 +
++/// The frame's stair (frame A): the top's and the bottom's second and last-but-one cells, U+FF017..FF01A (the line with
++/// the stair at its left or right), in the line's ink — a cell has one (the windows' yellow cannot share it).
++pub fn stair(area: ratatui_core::layout::Rect, buf: &mut ratatui_core::buffer::Buffer) {
++	if area.width < 4 || area.height < 2 {
++		return;
++	}
++	let (l, r, t, b) = (area.x + 1, area.right() - 2, area.y, area.bottom() - 1);
++	for (x, y, s) in [(l, t, "\u{FF017}"), (r, t, "\u{FF018}"), (l, b, "\u{FF019}"), (r, b, "\u{FF01A}")] {
++		if let Some(cell) = buf.cell_mut((x, y)) {
++			cell.set_symbol(s);
++		}
++	}
++}
++
  // Type
  const PLAIN: u8 = 0;
  const ROUNDED: u8 = 1;
-@@ -28,7 +41,7 @@ pub struct Border {
+@@ -28,7 +56,7 @@ pub struct Border {
  impl Border {
  	pub fn compose(lua: &Lua) -> mlua::Result<Value> {
  		let new = lua.create_function(|_, (_, edge): (Table, Edge)| {
@@ -98,17 +115,33 @@ index cbb76a2..36a78ea 100644
  		})?;
  
  		let border = lua.create_table_from([
-@@ -68,6 +81,9 @@ impl Widget for Border {
+@@ -63,11 +91,15 @@ impl Widget for Border {
+ 	where
+ 		Self: Sized,
+ 	{
++		let ring = self.r#type == ratatui_widgets::borders::BorderType::Plain && self.edge.0 == Borders::ALL;
+ 		let mut block = ratatui_widgets::block::Block::default()
+ 			.borders(self.edge.0)
  			.border_type(self.r#type)
  			.border_style(self.style)
  			.merge_borders(self.merge);
-+		if self.r#type == ratatui_widgets::borders::BorderType::Plain && self.edge.0 == Borders::ALL {
++		if ring {
 +			block = block.border_set(RING);
 +		}
  
  		for title in self.titles {
  			block = match title {
-@@ -96,7 +112,8 @@ impl UserData for Border {
+@@ -77,6 +109,9 @@ impl Widget for Border {
+ 		}
+ 
+ 		block.render(rect, buf);
++		if ring {
++			stair(rect, buf);
++		}
+ 	}
+ }
+ 
+@@ -96,7 +131,8 @@ impl UserData for Border {
  
  		methods.add_function("type", |_, (ud, value): (AnyUserData, u8)| {
  			ud.borrow_mut::<Self>()?.r#type = match value {
@@ -119,7 +152,7 @@ index cbb76a2..36a78ea 100644
  				THICK => ratatui_widgets::borders::BorderType::Thick,
  				QUADRANT_INSIDE => ratatui_widgets::borders::BorderType::QuadrantInside,
 diff --git a/yazi-binding/src/elements/table.rs b/yazi-binding/src/elements/table.rs
-index a1e1524..418fe8d 100644
+index a1e1524..6ac956c 100644
 --- a/yazi-binding/src/elements/table.rs
 +++ b/yazi-binding/src/elements/table.rs
 @@ -146,6 +146,15 @@ impl Widget for Table {
@@ -127,12 +160,12 @@ index a1e1524..418fe8d 100644
  		StatefulWidget::render(table, rect, buf, &mut state);
  		Self::render_overlays(rect, buf, &self.rows, &columns, state.offset());
 +
-+		// (fedokawaii, docs/design-system.md §1: the cursor's 2 px edge in the seal's slot, at the band's first cell)
++		// (fedokawaii, docs/design-system.md §4 Selection: the cursor's pointer, Sumi Icons Term's triangle, in the accent's slot, at the band's first cell)
 +		if let Some(i) = state.selected() {
 +			let above: u16 = self.rows[state.offset().min(i)..i].iter().map(|r| r.height_with_margin()).sum();
 +			let y = rect.y.saturating_add(above);
 +			if y < rect.bottom() && let Some(cell) = buf.cell_mut((rect.x, y)) {
-+				cell.set_symbol("\u{fe0e4}").set_fg(ratatui_core::style::Color::Indexed(16));
++				cell.set_symbol("\u{ff011}").set_fg(ratatui_core::style::Color::Indexed(16));
 +			}
 +		}
  	}
@@ -512,6 +545,22 @@ index ed32d5d..9d65ed9 100644
  
  	fn max_height(&self, len: usize) -> u16 {
  		self.open_offset.height.min(Self::BORDER.saturating_add(len as u16))
+diff --git a/yazi-core/src/core.rs b/yazi-core/src/core.rs
+index a27d5f1..1659bcd 100644
+--- a/yazi-core/src/core.rs
++++ b/yazi-core/src/core.rs
+@@ -33,6 +33,11 @@ impl Core {
+ 	}
+ 
+ 	pub fn cursor(&self) -> Option<(Position, SetCursorStyle)> {
++		// (fedokawaii, docs/design-system.md §4 Field: every field draws the desktop's caret itself — yazi-widgets'
++		// Input — and the terminal's own cursor stays hidden)
++		if self.help.visible || self.input.lock().is_some() {
++			return None;
++		}
+ 		if let Some(cursor) = self.help.cursor() {
+ 			let Rect { x, y, .. } = self.mgr.area(self.help.position).padding(self.help.padding());
+ 			return Some((Position { x: x + cursor, y }, self.help.cursor_shape()?));
 diff --git a/yazi-core/src/help/help.rs b/yazi-core/src/help/help.rs
 index 93193eb..bc7a7c7 100644
 --- a/yazi-core/src/help/help.rs
@@ -573,7 +622,7 @@ index 93193eb..bc7a7c7 100644
  
  	fn cursor_mut(&mut self) -> &mut usize { &mut self.cursor }
 diff --git a/yazi-core/src/input/input.rs b/yazi-core/src/input/input.rs
-index ae0071c..6a09e62 100644
+index ae0071c..68e38c3 100644
 --- a/yazi-core/src/input/input.rs
 +++ b/yazi-core/src/input/input.rs
 @@ -16,7 +16,9 @@ pub struct Input {
@@ -582,8 +631,8 @@ index ae0071c..6a09e62 100644
  
 -	pub fn padding(&self) -> Padding { Padding::new(1, 1, 1, 1) }
 +	// (the field of yazi-fm's Input: the ring and its paper, three columns, the row's icon, four more; under the
-+	// ring, the heading and its paper, three rows)
-+	pub fn padding(&self) -> Padding { Padding::new(7, 3, 3, 1) }
++	// ring, the heading and its paper, three rows; at its end a cell for the caret, then the paper and the ring)
++	pub fn padding(&self) -> Padding { Padding::new(7, 4, 3, 1) }
  
  	pub(crate) fn position(&self) -> Option<Position> {
  		if self.main.visible {
@@ -911,28 +960,31 @@ index 5418ac9..2855017 100644
  		list.render(inner, buf);
 diff --git a/yazi-fm/src/frame.rs b/yazi-fm/src/frame.rs
 new file mode 100644
-index 0000000..7d562b3
+index 0000000..3b25a45
 --- /dev/null
 +++ b/yazi-fm/src/frame.rs
-@@ -0,0 +1,124 @@
+@@ -0,0 +1,165 @@
 +// The desktop's pop-ups (fedokawaii, docs/design-system.md §4, §7): one frame for all of them, nothing in its
-+// rule. The ring is §4's hairline drawn in whole terminal cells of Sumi Icons Term (tools/build-icons.py, CELLS):
-+// square, its corners left out, 16 px clear of the content on every side. Inside it §7's heading — the icon in
-+// accent_text, two columns, the name in strong, a space, the rule in edge2 — and a row of paper.
++// rule. The frame is §4's (frame A) drawn in whole terminal cells of Sumi Icons Term (U+FF003..FF00A,
++// art/icons.txt): the hairline, square corners, the stair inside them — in the accent where the pop-up holds
++// the keys, `rule` where it does not (a notice: theme.toml). Inside it §7's heading — the sign in muted, two
++// columns, the name in strong, a space, the beads in edge2 — and a row of paper.
 +// The inks are foot's slots past the sixteen (tools/build-themes.py), so a pop-up follows a theme switch.
 +use ratatui_core::{buffer::Buffer, layout::Rect, style::{Color, Style}, text::{Line, Span}, widgets::Widget};
 +use ratatui_widgets::block::Block;
-+use yazi_binding::elements::RING;
++use yazi_binding::elements::{RING, stair};
 +use yazi_widgets::clear::Clear;
 +
 +const fn ink(slot: u8) -> Style { Style::new().fg(Color::Indexed(slot)) }
 +
 +pub(crate) const RULE: Style = ink(19);
-+pub(crate) const ICON: Style = ink(20);
++pub(crate) const ICON: Style = ink(21);
 +pub(crate) const MUTED: Style = ink(21);
 +pub(crate) const FAINT: Style = ink(22);
 +pub(crate) const STRONG: Style = ink(23);
 +pub(crate) const EDGE: Style = ink(16);
++/// The cursor's pointer (§4 Selection): Sumi Icons Term's 5 × 9 triangle, tip right, in the row's first cell.
++pub(crate) const POINTER: &str = "\u{FF011}";
 +
 +// Sumi Icons, as icons.sh names them (an icon's place never moves: tools/build-icons.py)
 +pub(crate) const I_CHEVRON: &str = "\u{FE027}";
@@ -951,6 +1003,7 @@ index 0000000..7d562b3
 +pub(crate) fn ring(area: Rect, buf: &mut Buffer, style: Style) -> Rect {
 +	Clear::default().render(area, buf);
 +	Block::bordered().border_set(RING).border_style(style).render(area, buf);
++	stair(area, buf);
 +	Rect {
 +		x:      area.x.saturating_add(3),
 +		y:      area.y.saturating_add(1),
@@ -1027,20 +1080,57 @@ index 0000000..7d562b3
 +	}
 +}
 +
-+/// The keys of a choice: "[y]  trash    [n]  keep".
++/// The keys of a choice: "[y] trash   [n] keep" — each a tile and its word, muted, three columns between (§7 Keys).
 +pub(crate) fn keys_line(pairs: &[(&str, &str)]) -> Line<'static> {
 +	let mut spans = Vec::with_capacity(pairs.len() * 3);
 +	for (i, (key, what)) in pairs.iter().enumerate() {
 +		if i > 0 {
-+			spans.push(Span::raw("    "));
++			spans.push(Span::raw("   "));
 +		}
-+		spans.push(Span::raw(keycap(key)));
++		spans.push(Span::styled(keycap(key), MUTED));
 +		spans.push(Span::styled(format!(" {what}"), MUTED));
 +	}
 +	Line::from(spans)
 +}
++
++/// WORDS in ROOM columns or fewer: whole words only, cut where a word ends (the desktop's rule: never "…", never a word
++/// cut in its middle); a first word longer than the room is cut at the room.
++pub(crate) fn fit_words(words: &str, room: usize) -> String {
++	let w = |s: &str| Span::raw(s).width();
++	if w(words) <= room {
++		return words.to_owned();
++	}
++	let mut out = String::new();
++	for word in words.split(' ') {
++		let next = if out.is_empty() { w(word) } else { w(&out) + 1 + w(word) };
++		if next > room {
++			break;
++		}
++		if !out.is_empty() {
++			out.push(' ');
++		}
++		out.push_str(word);
++	}
++	if out.is_empty() {
++		for c in words.chars() {
++			let mut t = out.clone();
++			t.push(c);
++			if w(&t) > room {
++				break;
++			}
++			out = t;
++		}
++	}
++	// (an aside cut open is left out whole: "go to your drives (~/Drives" → "go to your drives")
++	if out.matches('(').count() > out.matches(')').count()
++		&& let Some(i) = out.rfind('(')
++	{
++		out.truncate(i);
++	}
++	out.trim_end_matches([' ', ',', ':', '(', ';']).to_owned()
++}
 diff --git a/yazi-fm/src/help/bindings.rs b/yazi-fm/src/help/bindings.rs
-index a234040..95871fe 100644
+index a234040..89085ea 100644
 --- a/yazi-fm/src/help/bindings.rs
 +++ b/yazi-fm/src/help/bindings.rs
 @@ -1,8 +1,10 @@
@@ -1096,7 +1186,7 @@ index a234040..95871fe 100644
 +			..area
 +		});
  
-+		// The cursor's fill: a cell past the content each side (§4), its edge in the seal's red
++		// The cursor's fill: a cell past the content each side (§4), its pointer in the accent
  		let cursor = self.core.help.rel_cursor() as u16;
 -		buf.set_style(
 -			Rect { x: area.x, y: area.y + cursor, width: area.width, height: 1 },
@@ -1114,12 +1204,12 @@ index a234040..95871fe 100644
  		List::new(col2).render(chunks[1], buf);
 +		buf.set_style(band, THEME.help.hovered.get());
 +		if let Some(cell) = buf.cell_mut((band.x, band.y)) {
-+			cell.set_symbol("\u{fe0e4}").set_fg(frame::EDGE.fg.unwrap_or_default());
++			cell.set_symbol(frame::POINTER).set_fg(frame::EDGE.fg.unwrap_or_default());
 +		}
  	}
  }
 diff --git a/yazi-fm/src/help/help.rs b/yazi-fm/src/help/help.rs
-index 221481a..433986d 100644
+index 221481a..02ad686 100644
 --- a/yazi-fm/src/help/help.rs
 +++ b/yazi-fm/src/help/help.rs
 @@ -1,10 +1,9 @@
@@ -1135,7 +1225,7 @@ index 221481a..433986d 100644
  
  pub(crate) struct Help<'a> {
  	core: &'a Core,
-@@ -18,33 +17,38 @@ impl Widget for Help<'_> {
+@@ -18,33 +17,35 @@ impl Widget for Help<'_> {
  	fn render(self, _: Rect, buf: &mut Buffer) {
  		let help = &self.core.help;
  		let area = self.core.mgr.area(help.position);
@@ -1181,19 +1271,16 @@ index 221481a..433986d 100644
 +			Line::from(vec![Span::raw("keys"), Span::styled(format!("  {layer}"), frame::MUTED)]),
 +		);
 +
-+		// §7's search line: the chevron at the rows' icon column, what is typed — or its ghost, faint — at their
-+		// names', the count at the last column
++		// §7's search line: the find sign faint at the rows' icon column, what is typed at their names', then the
++		// caret (yazi-widgets' Input), no ghost words; the count at the last column
++		// (the count first: a Line's render styles its whole room, and the sign and the caret go over it)
 +		let line = frame::row(inner, 0);
-+		Line::styled(frame::I_CHEVRON, frame::ICON).render(Rect { x: line.x + 1, width: 3, ..line }, buf);
-+		let field = Rect { x: line.x + 4, width: line.width.saturating_sub(4 + 7), ..line };
-+		// (a cell past the cursor, which stands before its first letter)
-+		if help.input.value().is_empty() {
-+			Line::styled("a key or a word", frame::FAINT).render(Rect { x: field.x + 1, ..field }, buf);
-+		}
-+		help.input.render(field, buf);
 +		Line::styled(n.to_string(), frame::MUTED)
 +			.right_aligned()
 +			.render(Rect { width: line.width.saturating_sub(1), ..line }, buf);
++		Line::styled(frame::I_CHEVRON, frame::FAINT).render(Rect { x: line.x + 1, width: 3, ..line }, buf);
++		let field = Rect { x: line.x + 4, width: line.width.saturating_sub(4 + 7), ..line };
++		help.input.render(field, buf);
 +
 +		// Bindings: under a row of paper
 +		Bindings::new(self.core).render(
@@ -1203,7 +1290,7 @@ index 221481a..433986d 100644
  	}
  }
 diff --git a/yazi-fm/src/input/input.rs b/yazi-fm/src/input/input.rs
-index 6a0b211..a1cd60b 100644
+index 6a0b211..44765e8 100644
 --- a/yazi-fm/src/input/input.rs
 +++ b/yazi-fm/src/input/input.rs
 @@ -1,12 +1,13 @@
@@ -1222,7 +1309,7 @@ index 6a0b211..a1cd60b 100644
  pub(crate) struct Input<'a> {
  	core: &'a mut Core,
  }
-@@ -44,20 +45,31 @@ impl<'a> Input<'a> {
+@@ -44,20 +45,32 @@ impl<'a> Input<'a> {
  impl Widget for Input<'_> {
  	fn render(self, _: Rect, buf: &mut Buffer) {
  		let outer = self.core.mgr.area(self.core.input.main.position);
@@ -1253,7 +1340,7 @@ index 6a0b211..a1cd60b 100644
 +		let field = Rect { x: inner.x.saturating_add(4), width: inner.width.saturating_sub(4), height: 1, ..inner };
 +		match self.icon() {
 +			Some(i) => Line::raw(i.text.clone()).style(i.style),
-+			None => Line::styled(frame::I_CHEVRON, frame::ICON),
++			None => Line::styled(frame::I_CHEVRON, frame::FAINT),
  		}
 -		block.render(outer, buf);
 +		.render(Rect { x: inner.x.saturating_add(1), width: 3, height: 1, ..inner }, buf);
@@ -1261,7 +1348,8 @@ index 6a0b211..a1cd60b 100644
 -		let inner = outer.inner(Margin::new(1, 1));
 -		self.core.input.main.repos(inner);
 -		self.core.input.main.render(inner, buf);
-+		self.core.input.main.repos(field);
++		// (a cell short: the caret takes one of its own, yazi-widgets' Input)
++		self.core.input.main.repos(Rect { width: field.width.saturating_sub(1), ..field });
 +		self.core.input.main.render(field, buf);
  	}
  }
@@ -1321,7 +1409,7 @@ index 8e25037..9404b22 100644
  	}
  }
 diff --git a/yazi-fm/src/pick/list.rs b/yazi-fm/src/pick/list.rs
-index 6704d2a..836aaa8 100644
+index 6704d2a..124988c 100644
 --- a/yazi-fm/src/pick/list.rs
 +++ b/yazi-fm/src/pick/list.rs
 @@ -1,9 +1,11 @@
@@ -1365,7 +1453,7 @@ index 6704d2a..836aaa8 100644
 -				ListItem::new(format!(" {v}")).style(THEME.pick.active.get())
 -			} else {
 -				ListItem::new(format!("  {v}")).style(THEME.pick.inactive.get())
-+		// Rows at §7's names' column; the cursor's fill a cell past the content each side, its edge in the seal's red
++		// Rows at §7's names' column; the cursor's fill a cell past the content each side, its pointer in the accent
 +		let mut band = None;
 +		let items = pick
 +			.window()
@@ -1388,7 +1476,7 @@ index 6704d2a..836aaa8 100644
 +		if let Some(band) = band {
 +			buf.set_style(band, THEME.pick.active.get());
 +			if let Some(cell) = buf.cell_mut((band.x, band.y)) {
-+				cell.set_symbol("\u{fe0e4}").set_fg(frame::EDGE.fg.unwrap_or_default());
++				cell.set_symbol(frame::POINTER).set_fg(frame::EDGE.fg.unwrap_or_default());
  			}
 -		});
 -		Widget::render(ratatui_widgets::list::List::new(items), inner, buf);
@@ -1509,7 +1597,7 @@ index 3b60adc..f1878b4 100644
  	}
  }
 diff --git a/yazi-fm/src/which/cand.rs b/yazi-fm/src/which/cand.rs
-index f6db60c..bc06a82 100644
+index f6db60c..2621718 100644
 --- a/yazi-fm/src/which/cand.rs
 +++ b/yazi-fm/src/which/cand.rs
 @@ -1,6 +1,8 @@
@@ -1521,7 +1609,7 @@ index f6db60c..bc06a82 100644
  pub(super) struct Cand<'a> {
  	cand:  &'a Chord,
  	times: usize,
-@@ -17,23 +19,17 @@ impl<'a> Cand<'a> {
+@@ -17,23 +19,22 @@ impl<'a> Cand<'a> {
  impl Widget for Cand<'_> {
  	fn render(self, area: Rect, buf: &mut Buffer) {
  		let keys = self.keys();
@@ -1549,7 +1637,12 @@ index f6db60c..bc06a82 100644
 -
 -		// Description
 -		spans.push(Span::styled(self.cand.desc_or_run(), THEME.which.desc.get()));
-+		spans.push(Span::styled(frame::lower_first(&self.cand.desc_or_run()), THEME.which.desc.get()));
++		// (what it does, cut at a word's end where its column ends, a column of paper kept before the next — never a
++		// word cut in its middle, never "…": the desktop's rule)
++		let used: usize = spans.iter().map(|s| s.width()).sum();
++		let desc = frame::lower_first(&self.cand.desc_or_run());
++		let room = (area.width as usize).saturating_sub(used + 1);
++		spans.push(Span::styled(frame::fit_words(&desc, room), THEME.which.desc.get()));
  
  		Line::from(spans).render(area, buf);
  	}
@@ -1678,3 +1771,70 @@ index 3473a31..c9444dd 100644
  	writeln!(s, "    Debug  : {}", cfg!(debug_assertions)).ok();
  	#[rustfmt::skip]
  	writeln!(s, "    Triple : {} ({OS}-{ARCH})", env!("VERGEN_RUSTC_HOST_TRIPLE")).ok();
+diff --git a/yazi-widgets/src/input/widget.rs b/yazi-widgets/src/input/widget.rs
+index 134520a..005a831 100644
+--- a/yazi-widgets/src/input/widget.rs
++++ b/yazi-widgets/src/input/widget.rs
+@@ -1,8 +1,15 @@
+ use std::ops::Range;
+ 
+-use ratatui_core::{buffer::Buffer, layout::Rect, text::Line, widgets::Widget};
++use ratatui_core::{buffer::Buffer, layout::Rect, style::{Color, Style}, text::Line, widgets::Widget};
++use unicode_width::UnicodeWidthChar;
+ 
+-use super::Input;
++use super::{Input, InputMode};
++
++// (fedokawaii, docs/design-system.md §4 Field: the caret is the desktop's, never the terminal's — Sumi Icons Term's
++// U+FF012, a still 7 × 11 block in the accent (foot's slot 16), in a cell of its own between what is before it and
++// what is after it; yazi-core's Core::cursor shows no terminal cursor. Out of typing (vi's normal mode) the letter
++// under the cursor stands on the band, in text_on_select (slots 24, 25), as a chosen row does; no letter, nothing.)
++const CARET: &str = "\u{FF012}";
+ 
+ impl Widget for &Input {
+ 	fn render(self, area: Rect, buf: &mut Buffer)
+@@ -13,7 +20,29 @@ impl Widget for &Input {
+ 		let selected = self.styles.selected.unwrap_or_default();
+ 
+ 		buf.set_style(area, normal);
+-		Line::styled(self.display(), normal).render(area, buf);
++		let shown = self.display();
++		let at = self.cursor().min(area.width.saturating_sub(1));
++		let typed: u16 = shown.chars().map(|c| c.width().unwrap_or(0) as u16).sum();
++
++		if self.mode() == InputMode::Insert {
++			// the words before the caret, the caret, the words after it a cell on
++			let (mut w, mut split) = (0u16, shown.len());
++			for (i, c) in shown.char_indices() {
++				if w >= at {
++					split = i;
++					break;
++				}
++				w += c.width().unwrap_or(0) as u16;
++			}
++			Line::styled(&shown[..split], normal).render(area, buf);
++			if let Some(cell) = buf.cell_mut((area.x + at, area.y)) {
++				cell.set_symbol(CARET).set_style(normal).set_fg(Color::Indexed(16));
++			}
++			let after = Rect { x: area.x + at + 1, width: area.width.saturating_sub(at + 1), ..area };
++			Line::styled(&shown[split..], normal).render(after, buf);
++		} else {
++			Line::styled(shown, normal).render(area, buf);
++		}
+ 
+ 		if let Some(Range { start, end }) = self.selected() {
+ 			let s = start.min(area.width);
+@@ -27,5 +56,13 @@ impl Widget for &Input {
+ 				selected,
+ 			);
+ 		}
++
++		// (on a letter only: an empty field out of typing shows nothing — help's search line before a key is typed)
++		if self.mode() != InputMode::Insert
++			&& at < typed
++			&& let Some(cell) = buf.cell_mut((area.x + at, area.y))
++		{
++			cell.set_style(Style::new().bg(Color::Indexed(24)).fg(Color::Indexed(25)));
++		}
+ 	}
+ }

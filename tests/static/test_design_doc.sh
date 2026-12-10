@@ -107,7 +107,7 @@ built_term-face() {   # §2: Sumi Term as the doc's table gives it — in foot, 
   eq "$px|$cell|$line" "16 px|10 × 20|20" "the doc's row (size, cell, line)"
   local ini=$REPO/configs/home/.config/foot/foot.ini
   has "$(cat "$ini")" "font=Sumi Term:pixelsize=${px% px},"; has "$(cat "$ini")" "line-height=${line}px"
-  has "$(cat "$ini")" "pad=12x12" "foot's pad: 12 (S172.4: the fetch on the cells)"
+  has "$(cat "$ini")" "pad=20x20" "foot's pad: 20 (S233 canon 10: one spacing, a panel's pad)"
   has "$(cat "$REPO/configs/setup/60-fedokawaii-pixel.conf")" "<family>Sumi Term</family>
     <prefer><family>JetBrainsMono Nerd Font</family></prefer>" "the alias"
   eq "$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${TERM_FACE_FILES[@]}" | cut -d'|' -f1 | paste -sd ' ')" \
@@ -123,15 +123,15 @@ grid = open(sys.argv[2], encoding="utf-8").read().split("## 3. Grid")[1].split("
 def row(name):
     m = re.search(r"^\| " + re.escape(name) + r" \| ([^|]+) \|", grid, re.M)
     return m.group(1).strip() if m else None
-got = {"cell": f"{kp.CELL} × {kp.ROW}", "row": str(kp.ROW), "pad": str(kp.PAD), "hairline": str(kp.HAIR),
-       "shadow": str(kp.SHADOW_B), "icon column": str(kp.GLYPH_COL), "content": str(kp.INNER),
+got = {"cell": f"{kp.CELL} × {kp.ROW}", "row": str(kp.ROW), "pad": str(kp.PAD_Y), "hairline": str(kp.HAIR),
+       "icon column": str(kp.GLYPH_COL), "content": str(kp.INNER),
        "key": f"{kp.KEY_H} high", "meter": f"{kp.run_w()} × {kp.PIP_H}",
        "gap": str(kp.GAP)}
 bad = [f"{k}: doc {row(k)}, kawa-panel {v}" for k, v in got.items() if row(k) != v]
-print(bad, kp.SEGS, kp.SEG_W, kp.DOT, kp.SHADOW_R, kp.NAME_X // kp.CELL, kp.HEAD_X // kp.CELL)
+print(bad, kp.SEGS, kp.SEG_W, kp.DOT, kp.PAD_X - kp.PAD_Y == kp.BAND_OUT, hasattr(kp, "SHADOW_R"), kp.NAME_X // kp.CELL, kp.HEAD_X // kp.CELL)
 PY
-)" "[] 20 6 6 1 4 3" "the doc's grid (§3) in kawa-panel: cell, row, pad, hairline, shadow, icon column, content, key, meter, gap; 20 segments of 6; the dot 6; the shadow's column 1; a row's name at cell 4, a heading's at cell 3"
-  has "$(cat "$REPO/configs/home/.config/mako/config")" "width=410" "a notice as wide as the sound panel (§3: 410 with pad and hairlines)"
+)" "[] 20 6 6 True False 4 3" "the doc's grid (§3) in kawa-panel: cell, row, pad (20: one spacing, S232.2; at the sides the band's cell more), hairline, icon column, content, key, meter, gap; 20 segments of 6; the dot 6; no shadow; a row's name at cell 4, a heading's at cell 3"
+  has "$(cat "$REPO/configs/home/.config/mako/config")" "width=434" "a notice as wide as the sound panel (S232.2: 434 with pad and hairlines)"
   lacks "$(grep -n 'part[^a-z]*[一-龯]' "$REPO"/bin/kawa-* 2>/dev/null)" "part" "no kanji heading in any menu (§13)"
 }
 built_bar() {   # §3, §8, §12: the bar's rows and spacing — the doc's numbers in waybar's config and its style
@@ -161,7 +161,8 @@ built_windows() {   # §4, §12: the windows' frame — the doc's numbers in dwl
   has "$ch" "gappx            = 8;" "8 px between windows"
   has "$ch" "outergappx       = 8;" "8 px to the screen's edges and the bar's hairline"
   for t in dark light; do
-    eq "$(grep -cE '^(focus|border|urgent|shadow1|shadow2) [0-9a-f]{8}$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" 5 "$t: the three hairlines and the rods' two shade inks, RRGGBBAA"
+    eq "$(grep -cE '^(focus|border|urgent) [0-9a-f]{8}$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" 3 "$t: the three hairlines, RRGGBBAA"
+    eq "$(grep -cE '^(shadow1|shadow2|ink|lacquer) ' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" 0 "$t: the rods' inks gone (S232)"
   done
   has "$doc" "the fixed frame (the bar's: square corners, the \`yellow\` stair, no shadow), tiled or floating" "§12: one frame, tiled or floating (S222)"
   has "$(cat "$REPO/src/dwl/dwl.patch")" "+framelayout(int w, int h, int o, struct wlr_box r[4])" "four hairlines, no shadow piece (S222)"
@@ -169,17 +170,21 @@ built_windows() {   # §4, §12: the windows' frame — the doc's numbers in dwl
 built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, the frame in the desktop's mako
   local doc cfg
   doc=$(cat "$DOC"); cfg=$(cat "$REPO/configs/home/.config/mako/config")
-  has "$doc" "a panel 47 cells wide (410 px)" "the doc's width"
-  has "$cfg" $'\nwidth=410\n' "410 wide"; has "$cfg" $'\nborder-size=1\n' "a 1 px hairline"
-  has "$cfg" $'\npadding=16,16,16,17\n' "16 px of pad, and its icon's 12 px centred in the icon column's 16 as a panel heading's (x 19 to 30: B4 G1-22)"; has "$cfg" $'\nmargin=0,1,8,0\n' "8 px to the next, the shadow's column in the surface"
-  # (x02: the surface is the frame, its shadow's column and two rows — what dwl hangs a scroll's rods on (layerroll: W − 1,
-  # H − 2); the 8 px to the bar and the screen's edge outside it, a layer-shell margin: margin=8 inside it hung the rods
-  # 8 px out from the notice on each side, the right knob off the screen)
-  has "$cfg" $'\nouter-margin=8,7,0,0\n' "8 px to the bar and the edge (7 + the shadow's column)"
-  has "$cfg" $'\nhanging-indent=23\n' "the body under the title's words (the icon's 13 px, 10 of air: x 41, a panel heading's name)"
-  eq "$(( $(sed -n 's/^height=//p' <<<"$cfg") - 2 - 32 ))" 140 "whole rows: seven of 20"
+  has "$doc" "a panel 47 cells wide (434 px)" "the doc's width"
+  has "$cfg" $'\nwidth=434\n' "434 wide"; has "$cfg" $'\nborder-size=1\n' "a 1 px hairline"
+  has "$cfg" $'\npadding=20,28,20,29\n' "the panels' pad (S232.2: 20 above and under, 28 at the sides), and its icon's 12 px centred in the icon column's 16 as a panel heading's (x 31 to 42)"; has "$cfg" $'\nmargin=0,0,8,0\n' "8 px to the next, nothing else in the surface (S232: no shadow)"
+  # (x02: the surface is the frame and nothing more; the 8 px to the bar and the screen's edge outside it, a layer-shell
+  # margin: margin=8 inside it hung a scroll's rods 8 px out from the notice on each side, the right knob off the screen)
+  has "$cfg" $'\nouter-margin=8,8,0,0\n' "8 px to the bar and the edge: the right hairline on x 1911, a window's"
+  has "$cfg" $'\nhanging-indent=23\n' "the body under the title's words (the icon's 13 px, 10 of air: x 53, a panel heading's name)"
+  eq "$(( $(sed -n 's/^height=//p' <<<"$cfg") - 2 - 40 ))" 140 "whole rows: seven of 20"
   for t in dark light; do
-    has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "shadow-color=#" "$t: the frame's shadow"
+    # (S232: the frame of the bar and every window — the hairline in a window's unfocused border, never the accent: a
+    # notice never holds the keyboard; the stair in dwl's own ink; no shadow, no brass, critical ones too)
+    tm=$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako") dc=$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")
+    eq "$(grep '^border-color=' <<<"$tm")" "border-color=#$(sed -n 's/^border //p' <<<"$dc")" "$t: the hairline in dwl.colors' border, the one border-color"
+    eq "$(grep '^stair-color=' <<<"$tm")" "stair-color=#$(sed -n 's/^stair //p' <<<"$dc")" "$t: the stair in dwl.colors' stair"
+    lacks "$tm" "shadow-color" "$t: no shadow"; lacks "$tm" "kanagu-color" "$t: no brass in the notice's corners"
     has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "summary-icon-color=#" "$t: the title's icon in its own ink"
     # (v9 §7, F26/F11: the name in ink, its line and the sign muted — no accent at rest; the critical one's seal is its accent)
     m=$(sed -n 's/^C_MUTED=\([0-9a-f]*\).*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/colors.sh")
@@ -187,8 +192,9 @@ built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, 
     eq "$(sed -n 's/^\(text-color\|summary-icon-color\)=#//p' "$REPO/configs/home/.config/fedokawaii/themes/$t/mako" | head -2 | tr '\n' ' ')" "$m $m " "$t: the body and the sign muted"
     eq "$(grep -c '^format=<span foreground="#'"$x"'"' "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" 4 "$t: every title in text"
   done
-  for t in dark light; do has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "kanagu-color=#" "$t: kanagu in the notice's corners"; done
-  has "$(cat "$REPO/src/mako/mako.patch")" "shadow-color" "the desktop's mako draws them (src/mako/mako.patch)"
+  has "$(cat "$REPO/src/mako/mako.patch")" '{ "......", "......", "..yyyy", "..yyy.", "..yy..", "..y..." }' "the desktop's mako draws dwl's stair (src/mako/mako.patch)"
+  has "$(cat "$REPO/src/dwl/dwl.patch")" 'stair_art[STAIR_N] = { "......", "......", "..yyyy", "..yyy.", "..yy..", "..y..." }' "… the very one dwl draws"
+  lacks "$(cat "$REPO/src/mako/mako.patch")" "shadow-color" "the desktop's mako has no shadow"; lacks "$(cat "$REPO/src/mako/mako.patch")" "kanagu" "… and no brass"
 }
 built_lessons() {   # §7: the page's 88 columns, the pane's 50 (Super+U's), the seal 56 × 56 mirrored, the star a cell
   local k=$REPO/bin/kawa-learn

@@ -1,14 +1,17 @@
 # ~/.config/fedokawaii/themes/light/lazygit.yml — lazygit's config for one mood, written by tools/build-themes.py from tools/lazygit.yml;
 # LG_CONFIG_FILE (/etc/profile.d/fedokawaii-home.sh) names ~/.config/fedokawaii/current/lazygit.yml, so a
-# lazygit started after a theme switch takes the new mood. Colours by ANSI name → foot's palette, and
-# one hex: the frames (S223, docs/design-system.md): the panel you are in has a vermilion frame, like the
-# focused window; the others the mood's quiet edge2, their titles too.
+# lazygit started after a theme switch takes the new mood. Colours by ANSI name → foot's palette (red is the
+# accent, slot 1), and the mood's hex where no name reaches (docs/design-system.md, S223, S233): the panel you
+# are in has a vermilion frame, like the focused window, searching too; the others the mood's quiet edge2,
+# their titles too; the row under the cursor on the menus' band (only in the panel you are in: one cursor);
+# a mark (a commit copied, the base of a rebase) in accent_text words, no fill; the keys' line muted.
 gui:
   nerdFontsVersion: ""          # (no file icons: the Nerd Font's would stand among the pixel ones)
   border: single
   showRandomTip: false          # (a quiet start: no tip of the day under the panels)
   showBottomLine: false         # (no "Donate · Ask Question · version" line: ? lists the keys)
   showCommandLog: false         # (no log of git's commands under the panels: @ shows it)
+  showPanelJumps: false         # (a panel's title its name alone, no "[1]-": 1 … 5 jump all the same)
   # A tall, narrow window (84 columns or fewer: a tile half the screen wide or less) shows
   # the panels above the diff rather than beside it, both the window's full width — chosen
   # again whenever the window changes size. lazygit's own threshold for that is 46 rows,
@@ -20,9 +23,14 @@ gui:
   theme:
     activeBorderColor: [red, bold]
     inactiveBorderColor: ["#d7bc8c"]
-    searchingActiveBorderColor: [yellow, bold]
-    optionsTextColor: [blue]
-    selectedLineBgColor: [black]
+    searchingActiveBorderColor: [red, bold]
+    optionsTextColor: ["#293936"]
+    selectedLineBgColor: ["#d9d3b1"]
+    inactiveViewSelectedLineBgColor: ["#d9d3b1"]   # (the list's row while a filter line has the keys: the same band)
+    cherryPickedCommitFgColor: ["#733421"]
+    cherryPickedCommitBgColor: [default]
+    markedBaseCommitFgColor: ["#733421"]
+    markedBaseCommitBgColor: [default]
     unstagedChangesColor: [red]
     defaultFgColor: [default]
 git:

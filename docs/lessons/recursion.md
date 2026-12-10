@@ -53,7 +53,7 @@ Before the base case, every call must make the problem smaller: n - 1 moves towa
 ## exercise
 Warm-up: Predict first. What does countdown(2) print? Four lines or three?
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim countdown.py and press [[Enter]], then i: INSERT shows at the bottom. Type the example line by line. After each line ending in a colon, press [[Enter]]: nvim indents the next one. After return, press [[Backspace]] once: four spaces go. After the last line inside the function, press [[Backspace]] once more. Leave an empty line before the last line. Press [[Esc]], type :wq and press [[Enter]]. Type python3 countdown.py and press [[Enter]]. Four lines: 3, 2, 1, go?
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim countdown.py and press [[Enter]], then i: insert shows at the bottom. Type the example line by line. After each line ending in a colon, press [[Enter]]: nvim indents the next one. After return, press [[Backspace]] once: four spaces go. After the last line inside the function, press [[Backspace]] once more. Leave an empty line before the last line. Press [[Esc]], type :wq and press [[Enter]]. Type python3 countdown.py and press [[Enter]]. Four lines: 3, 2, 1, go?
 
 Stretch: Break it on purpose. Type nvim countdown.py and press [[Enter]]. Type /n - 1 and press [[Enter]]: the cursor is on the n of n - 1. Type c$, then n) and press [[Esc]]: the call is now countdown(n). Type :wq and press [[Enter]]. Type python3 countdown.py 2>&1 | tail -n 1 and press [[Enter]]. Read the last line. Put n - 1 back the same way, then :wq.
 

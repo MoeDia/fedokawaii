@@ -12,6 +12,12 @@ render.c read them from [colors-dark] whichever theme was active (upstream maste
 codeberg.org/dnkl/foot, still does), so the light mood drew them in the dark mood's inks; now from the
 active theme (term_theme_get, as terminal.c does).
 
+And the selection pointer's nudge (S234.9, 10 Dec 2026): U+FF011, the desktop's one pointer (Sumi Icons Term), is drawn
+stepped through its frames — itself, U+FF080 one pixel right, U+FF081 two, U+FF080 — held 640, 100, 360 and 100 ms, the
+same as kawa-panel's NUDGE: every program that draws the pointer (fzf, the text screens, yazi, neovim …) moves with no
+timer of its own. Only while the window holds the keyboard and a pointer is on screen: a one-shot timerfd per frame,
+modelled on foot's own blink timer; focus lost (another window, the lock) puts it back at rest and stops it.
+
 diff --git a/osc.c b/osc.c
 index 05281d0e..e92f6041 100644
 --- a/osc.c
@@ -36,7 +42,7 @@ index 05281d0e..e92f6041 100644
          /*
           * OSC 777 is an URxvt generic escape used to send commands to
 diff --git a/render.c b/render.c
-index 2bc44146..a9069281 100644
+index 2bc44146..cfaeacb4 100644
 --- a/render.c
 +++ b/render.c
 @@ -784,7 +784,7 @@ render_cell(struct terminal *term, pixman_image_t *pix,
@@ -48,7 +54,22 @@ index 2bc44146..a9069281 100644
              case ALPHA_MODE_DEFAULT: {
                  if (cell->attrs.bg_src == COLOR_DEFAULT) {
                      alpha = term->colors.alpha;
-@@ -1183,8 +1183,8 @@ render_cell(struct terminal *term, pixman_image_t *pix,
+@@ -867,6 +867,14 @@ render_cell(struct terminal *term, pixman_image_t *pix,
+     char32_t base = cell->wc;
+     int cell_cols = 1;
+ 
++    /* fedokawaii (S234.9): the selection pointer in its nudge's frame while the window holds the keyboard
++       (terminal.c term_nudge_frames) */
++    if (unlikely(base == 0xFF011) && term->kbd_focus) {
++        if (term->nudge.fd < 0)
++            term_arm_nudge_timer(term);
++        base = term_nudge_frames[term->nudge.at];
++    }
++
+     if (base != 0) {
+         if (unlikely(
+                 /* Classic box drawings */
+@@ -1183,8 +1191,8 @@ render_cell(struct terminal *term, pixman_image_t *pix,
  
      if (unlikely(cell->attrs.url && term->conf->url.style != UNDERLINE_NONE)) {
          pixman_color_t url_color = color_hex_to_pixman(
@@ -59,7 +80,7 @@ index 2bc44146..a9069281 100644
              : term->colors.table[3],
              gamma_correct);
  
-@@ -3128,9 +3128,9 @@ render_scrollback_position(struct terminal *term)
+@@ -3128,9 +3136,9 @@ render_scrollback_position(struct terminal *term)
  
      uint32_t fg = term->colors.table[0];
      uint32_t bg = term->colors.table[8 + 4];
@@ -72,7 +93,7 @@ index 2bc44146..a9069281 100644
      }
  
      render_osd(
-@@ -3807,18 +3807,18 @@ render_search_box(struct terminal *term)
+@@ -3807,18 +3815,18 @@ render_search_box(struct terminal *term)
  
      const bool is_match = term->search.match_len == text_len;
      const bool custom_colors = is_match
@@ -95,7 +116,7 @@ index 2bc44146..a9069281 100644
             : term->colors.table[1]),
          gamma_correct);
  
-@@ -3840,8 +3840,8 @@ render_search_box(struct terminal *term)
+@@ -3840,8 +3848,8 @@ render_search_box(struct terminal *term)
      pixman_color_t fg = color_hex_to_pixman(
          custom_colors
          ? (is_match
@@ -106,7 +127,7 @@ index 2bc44146..a9069281 100644
          : term->colors.table[0],
          gamma_correct);
  
-@@ -4262,11 +4262,11 @@ render_urls(struct terminal *term)
+@@ -4262,11 +4270,11 @@ render_urls(struct terminal *term)
      struct buffer *bufs[render_count];
      shm_get_many(chain, render_count, widths, heights, bufs);
  
@@ -123,10 +144,142 @@ index 2bc44146..a9069281 100644
  
      for (size_t i = 0; i < render_count; i++) {
 diff --git a/terminal.c b/terminal.c
-index beee1f9f..19db86a5 100644
+index beee1f9f..fb1de957 100644
 --- a/terminal.c
 +++ b/terminal.c
-@@ -2351,6 +2351,31 @@ term_font_size_reset(struct terminal *term)
+@@ -482,6 +482,7 @@ fdm_blink(struct fdm *fdm, int fd, int events, void *data)
+ 
+         term->blink.state = BLINK_ON;
+         fdm_del(term->fdm, term->blink.fd);
++    fdm_del(term->fdm, term->nudge.fd);
+         term->blink.fd = -1;
+     } else
+         render_refresh(term);
+@@ -520,6 +521,115 @@ term_arm_blink_timer(struct terminal *term)
+     term->blink.fd = fd;
+ }
+ 
++/*
++ * fedokawaii (S234.9): the one selection pointer, U+FF011 (Sumi Icons Term: the panels' 5 x 9 triangle), nudged right
++ * and back by whole pixels while the window holds the keyboard — its frames are glyphs of their own (U+FF080: 1 px,
++ * U+FF081: 2 px), drawn in its place by render_cell. Stepped, never eased: the same frames and holds as kawa-panel's
++ * NUDGE. A one-shot timer per frame, armed only while a pointer is on screen and the window is focused: a window
++ * without one, an unfocused one or a locked screen (the lock takes the keyboard) wakes for nothing.
++ */
++const char32_t term_nudge_frames[4] = {0xFF011, 0xFF080, 0xFF081, 0xFF080};
++static const int nudge_ms[4] = {640, 100, 360, 100};
++
++static bool
++nudge_mark(struct terminal *term)
++{
++    bool any = false;
++    for (int r = 0; r < term->rows; r++) {
++        struct row *row = grid_row_in_view(term->grid, r);
++        for (int col = 0; col < term->cols; col++) {
++            struct cell *cell = &row->cells[col];
++            if (cell->wc == 0xFF011) {
++                cell->attrs.clean = 0;
++                row->dirty = true;
++                any = true;
++            }
++        }
++    }
++    return any;
++}
++
++static bool
++nudge_set(struct terminal *term)
++{
++    struct itimerspec alarm = {
++        .it_value = {.tv_sec = 0, .tv_nsec = (long)nudge_ms[term->nudge.at] * 1000000},
++    };
++    return timerfd_settime(term->nudge.fd, 0, &alarm, NULL) == 0;
++}
++
++static void
++nudge_disarm(struct terminal *term)
++{
++    if (term->nudge.fd >= 0) {
++        fdm_del(term->fdm, term->nudge.fd);
++        term->nudge.fd = -1;
++    }
++    term->nudge.at = 0;
++}
++
++static bool
++fdm_nudge(struct fdm *fdm, int fd, int events, void *data)
++{
++    if (events & EPOLLHUP)
++        return false;
++
++    struct terminal *term = data;
++    uint64_t expiration_count;
++    ssize_t ret = read(term->nudge.fd, &expiration_count, sizeof(expiration_count));
++    if (ret < 0) {
++        if (errno == EAGAIN)
++            return true;
++        LOG_ERRNO("failed to read the nudge timer");
++        return false;
++    }
++
++    if (!term->kbd_focus) {
++        term_nudge_rest(term);
++        return true;
++    }
++    term->nudge.at = (term->nudge.at + 1) % 4;
++    if (!nudge_mark(term)) {
++        nudge_disarm(term);
++        return true;
++    }
++    if (!nudge_set(term))
++        nudge_disarm(term);
++    render_refresh(term);
++    return true;
++}
++
++void
++term_arm_nudge_timer(struct terminal *term)
++{
++    if (term->nudge.fd >= 0 || !term->kbd_focus)
++        return;
++
++    int fd = timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC | TFD_NONBLOCK);
++    if (fd < 0) {
++        LOG_ERRNO("failed to create the nudge timer FD");
++        return;
++    }
++    if (!fdm_add(term->fdm, fd, EPOLLIN, &fdm_nudge, term)) {
++        close(fd);
++        return;
++    }
++    term->nudge.fd = fd;
++    term->nudge.at = 0;
++    if (!nudge_set(term))
++        nudge_disarm(term);
++}
++
++/* the pointer back at rest and still (the keyboard gone elsewhere) */
++void
++term_nudge_rest(struct terminal *term)
++{
++    bool moved = term->nudge.at != 0;
++    nudge_disarm(term);
++    if (moved && nudge_mark(term))
++        render_refresh(term);
++}
++
+ static void
+ cursor_refresh(struct terminal *term)
+ {
+@@ -1309,6 +1419,7 @@ term_init(const struct config *conf, struct fdm *fdm, struct reaper *reaper,
+         .scale_before_unmap = -1,
+         .flash = {.fd = flash_fd},
+         .blink = {.fd = -1},
++        .nudge = {.fd = -1},
+         .vt = {
+             .state = 0,  /* STATE_GROUND */
+         },
+@@ -2351,6 +2462,31 @@ term_font_size_reset(struct terminal *term)
      return load_fonts_from_conf(term);
  }
  
@@ -158,11 +311,40 @@ index beee1f9f..19db86a5 100644
  bool
  term_fractional_scaling(const struct terminal *term)
  {
+@@ -3338,6 +3474,7 @@ term_kbd_focus_in(struct terminal *term)
+     }
+ 
+     cursor_refresh(term);
++    term_arm_nudge_timer(term);   /* (fedokawaii: a pointer on screen comes alive; none: the first tick disarms it) */
+ 
+     if (term->focus_events)
+         term_to_slave(term, "\033[I", 3);
+@@ -3360,6 +3497,7 @@ term_kbd_focus_out(struct terminal *term)
+ 
+     term->kbd_focus = false;
+     cursor_refresh(term);
++    term_nudge_rest(term);        /* (fedokawaii: the pointer back at rest, still) */
+ 
+     if (term->focus_events)
+         term_to_slave(term, "\033[O", 3);
 diff --git a/terminal.h b/terminal.h
-index 32145cac..420250c9 100644
+index 32145cac..93e4ee96 100644
 --- a/terminal.h
 +++ b/terminal.h
-@@ -863,6 +863,7 @@ bool term_update_scale(struct terminal *term);
+@@ -568,6 +568,12 @@ struct terminal {
+         int fd;
+     } blink;
+ 
++    /* fedokawaii: the selection pointer's nudge (U+FF011 stepped through its frames while the window has the keyboard) */
++    struct {
++        int fd;   /* its one-shot timer, -1 while it is still */
++        int at;   /* the frame shown: an index into render.c's nudge frames */
++    } nudge;
++
+     float scale;
+     float scale_before_unmap;  /* Last scaling factor used */
+     int width;  /* pixels */
+@@ -863,6 +869,7 @@ bool term_update_scale(struct terminal *term);
  bool term_font_size_increase(struct terminal *term);
  bool term_font_size_decrease(struct terminal *term);
  bool term_font_size_reset(struct terminal *term);
@@ -170,3 +352,13 @@ index 32145cac..420250c9 100644
  bool term_font_dpi_changed(struct terminal *term, float old_scale);
  void term_font_subpixel_changed(struct terminal *term);
  int term_font_baseline(const struct terminal *term);
+@@ -924,6 +931,9 @@ void term_linefeed(struct terminal *term);
+ void term_reverse_index(struct terminal *term);
+ 
+ void term_arm_blink_timer(struct terminal *term);
++extern const char32_t term_nudge_frames[4];
++void term_arm_nudge_timer(struct terminal *term);
++void term_nudge_rest(struct terminal *term);
+ 
+ void term_save_cursor(struct terminal *term);
+ void term_restore_cursor(struct terminal *term, const struct cursor *cursor);

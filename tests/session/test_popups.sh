@@ -28,16 +28,15 @@ case_ "a menu of the panel's taking the keyboard: every popup closed — only th
 f=$(hunks arrangelayers)
 has "$f" '+			if (l != exclusive_focus && ispanel(l))'; has "$f" '+				closepopups(NULL);'
 has "$(fn ispanel)" '!strcmp(l->layer_surface->namespace, "kawa-panel")' '!strcmp(l->layer_surface->namespace, "kawa-dialog")'
-has "$(cat "$REPO/bin/kawa-panel")" 'def build_window(name="kawa-panel"):' 'GtkLayerShell.set_namespace(win, name)' 'win, area = build_window("kawa-dialog")' "(the names dwl knows the panel by: a menu, a dialog)"
+has "$(cat "$REPO/bin/kawa-panel")" 'def build_window():' 'GtkLayerShell.set_namespace(win, "kawa-panel")' "(the name dwl knows every panel and menu by; no dialog of its own since S232)"
 
-case_ "s12d: a menu stays a scroll while open (its rods and silk round it, mounted), a dialog draws its own; both shown and gone at once (S225.18)"
-has "$(sed -n '/^static const Mount mounts\[\] = {/,/^};/p' "$REPO/src/dwl/config.h")" '{ "kawa-panel" },'
-lacks "$(sed -n '/^static const Mount mounts\[\] = {/,/^};/p' "$REPO/src/dwl/config.h")" 'kawa-dialog' "a dialog mounted"
-f=$(fn layermount)
-has "$f" 'if (!l->mounted || !l->mapped' 'rodsend(&l->mount);' 'box.width - 1, box.height - 2, 1.0, 1.0);'
-has "$(hunks commitlayersurfacenotify)" "+	layermount(l);"
-has "$(cat "$P")" '+	rodsend(&l->mount);               /* (gone at once, its frame with it) */'
-has "$(hunks destroylayersurfacenotify)" 'rodsend(&l->mount);'
+case_ "S232: a menu and a dialog draw their own frame — dwl hangs nothing round a layer surface (no mounts, no rods, no silk); both shown and gone at once (S225.18)"
+lacks "$(cat "$REPO/src/dwl/config.h")" 'mounts[]' "config.h: a menu still mounted"
+lacks "$(cat "$REPO/src/dwl/config.h")" 'Mount' "config.h: the Mount type still used"
+for w in layermount ismount 'l->mounted' 'l->mount' scrollrods rodsend rodpart Rods; do
+  lacks "$(cat "$P")" "$w" "dwl.patch still has $w"
+done
+eq "$(hunks destroylayersurfacenotify)" "" "dwl.patch still changes destroylayersurfacenotify (it put the rods away)"
 
 case_ "a layer surface's commit (mapped, gone, moved): the pointer re-checked once the commit is done"
 f=$(hunks commitlayersurfacenotify)

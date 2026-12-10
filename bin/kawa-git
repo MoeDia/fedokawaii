@@ -11,8 +11,8 @@
 #                     its own: kawa-term, app-id kawa-git)
 #   kawa-git --list   the repositories, one folder a line, the last used first
 #   kawa-git --rows list|none [W] · --heading list|none [W]
-#                     the picker's rows and heading, W columns wide (the terminal's, less two
-#                     each side): fzf asks for them as it starts and at every resize, so a
+#                     the picker's rows and heading, W columns wide (the terminal's, less the
+#                     cursor's column each side: screen.sh screen_width): fzf asks for them as it starts and at every resize, so a
 #                     tiled window that changes size is laid out again
 #
 # Exit: 0 lazygit opened, or Esc · 1 no terminal, or git/lazygit/fd missing · 2 misuse.
@@ -65,7 +65,7 @@ rows() {
 heading() {   # heading KIND W
   screen_heading "$ICON_BRANCH" repositories "$2"
   if [[ $1 == none ]]; then
-    printf '\n\n  no repositories yet: none in %s or your home.\n  get one, and lazygit opens in it.' "$SHOWN"
+    printf '\n\nno repositories yet: none in %s or your home.\nget one, and lazygit opens in it.' "$SHOWN"
   fi
   printf '\n '
 }
@@ -91,17 +91,19 @@ pick() {
 open() { cd -- "$1" && printf '\e[H\e[2J' && exec lazygit; }
 
 # ── with none: how to get one ────────────────────────────────────────────────────────────
-# ask WHAT HINT — a line typed under the heading, printed (Enter takes it; empty: back). The
-# screen goes to the terminal itself: what is printed is the answer alone
+# ask WHAT HINT — a line typed under the heading, printed (Enter takes it; empty or Esc: back). The
+# screen goes to the terminal itself: what is printed is the answer alone. The columns as fzf's (screen.sh): the
+# heading and the hint at the content's first (1), the chevron at the icons' (2), what is typed at the names' (5),
+# then the caret (screen_read)
 ask() {
   local v
-  { printf '\e[H\e[2J\n  %s\n\n' "$(screen_heading "$ICON_BRANCH" "$1" "$W")"
-    printf '    %s%s%s\n\n    %s%s%s  ' "$INK_MUTED" "$2" "$INK_OFF" "$INK_ACCENT_TEXT" "$ICON_CHEVRON_RIGHT" "$INK_OFF"; } >/dev/tty
-  IFS= read -re v </dev/tty 2>/dev/tty || return 1
+  { printf '\e[H\e[2J %s\n\n' "$(screen_heading "$ICON_BRANCH" "$1" "$W")"
+    printf ' %s%s%s\n\n  %s%s%s  ' "$INK_MUTED" "$2" "$INK_OFF" "$INK_ACCENT_TEXT" "$ICON_CHEVRON_RIGHT" "$INK_OFF"; } >/dev/tty
+  screen_read v || return 1
   [[ -n $v ]] || return 1
   printf '%s' "$v"
 }
-said() { printf '\n    %s%s%s  %s\n\n    %sany key: back%s' "$INK_ACCENT_TEXT" "$ICON_CROSS" "$INK_OFF" "$1" "$INK_MUTED" "$INK_OFF"; read -rsn1 </dev/tty; }
+said() { printf '\n\n  %s%s%s  %s\n\n %sany key: back%s' "$INK_ACCENT_TEXT" "$ICON_CROSS" "$INK_OFF" "$1" "$INK_MUTED" "$INK_OFF"; read -rsn1 </dev/tty; }
 clone() {
   local url name
   url=$(ask "clone a repository" "its address, as its page shows it: https://github.com/someone/project") || return 0
@@ -133,6 +135,5 @@ none() {
 
 KAWA_GIT_REPOS=$(dojo); export KAWA_GIT_REPOS        # (found once: each resize lays them out again)
 [[ -n $KAWA_GIT_REPOS ]] || none
-screen_caret
-got=$(pick list --ghost=" type to filter") || exit 0
+got=$(pick list) || exit 0
 open "${got%%$'\t'*}"

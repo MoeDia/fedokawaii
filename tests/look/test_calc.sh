@@ -144,8 +144,8 @@ case_ "B4 G1-01: the launcher hangs by its top, so the line you type on never mo
 eq "$(lp 'print(p.mode, p.what)')" "menu launcher"
 src=$(sed -n '/    def make_window():/,/        area.set_size_request/p' "$REPO/bin/kawa-panel")
 has "$src" 'if panel.what == "launcher":'; lacks "$src" 'panel.mode == "launcher"'
-eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 275" "hung where its eight rows are centred: the frame 275 tall, its window 277 with its shadow's rows (the scroll y 402 to 677 on 1080, as dwl centres it, the odd row under it)"
-has "$src" 'full = launch_h(LAUNCH_ROWS) + SHADOW_B'; has "$src" '(mon.get_geometry().height - full + 1) // 2'
+eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 261" "hung where its eight rows are centred: the frame 261 tall, its window the frame (S232: nothing round it), y 410 to 671 on 1080, as dwl centres it, the odd row under it"
+has "$src" 'full = launch_h(LAUNCH_ROWS)  '; lacks "$src" 'SHADOW'; has "$src" '(mon.get_geometry().height - full + 1) // 2'
 case_ "misuse is 2"
 rc 2 kawa-calc --frob
 case_ "without qalc: said, exit 1"

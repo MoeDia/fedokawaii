@@ -18,7 +18,7 @@ EDITOR=true; export EDITOR
 yesterday=$(date -d yesterday +%F)
 
 case_ "nothing is done: the review says nothing is due, the day's line says so"
-s=$(pty 118x40 '!dump' r '!dump' | screens); has "$s" "nothing due"; has "$s" "Nothing is due"
+s=$(pty 118x40 '!dump' r '!dump' | screens); has "$s" "nothing due"; has "$s" "nothing is due"
 
 case_ "a lesson done yesterday: its card is due; you type, Enter shows the answer; y writes right into the record"
 for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"
@@ -83,7 +83,7 @@ P
 )
 eq "$faint" "" "faint words: $(head -3 <<<"$faint")"
 
-case_ "the review's line you type on is every field's (the chevron in the words' vermilion, the caret 2 px in the accent, two columns from it whatever the wrap does: §7), its picture its own (the quiz's speech, not the seal of a day done)"
+case_ "the review's line you type on is every field's (the chevron in the words' vermilion at the rows' icon column, the one caret U+FF012 in the accent after what is typed, two columns from it whatever the wrap does: §7), its picture its own (the quiz's speech, not the seal of a day done)"
 got=$(KAWA_LEARN=$REPO/docs/lessons python3 -B -I - "$REPO" <<'P'
 import sys, importlib.machinery, importlib.util
 repo = sys.argv[1]
@@ -95,7 +95,7 @@ for shown in (False, True):
     app.rv = {"cards": [next(iter(app.course.deck))], "i": 0, "shown": shown, "typed": "logo", "right": 0, "wrong": 0}
     icon, _, _, body = app.aside_lines(88)
     line = next(r for r in body if any(t == "logo" for t, _ in r))
-    print(icon, line == [(app.icon("CHEVRON_RIGHT"), m.ACCENT_TEXT), ("\u00a0\u00a0", ""), ("logo", "")] + ([] if shown else [(app.icon("BAND_EDGE"), m.ACCENT)]))
+    print(icon, line == [("\u00a0", ""), (app.icon("CHEVRON_RIGHT"), m.ACCENT_TEXT), ("\u00a0\u00a0", ""), ("logo", "")] + ([] if shown else [("\U000FF012", m.ACCENT)]))
 P
 )
 eq "$got" $'SPEECH True\nSPEECH True'

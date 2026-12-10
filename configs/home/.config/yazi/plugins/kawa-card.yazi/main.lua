@@ -93,7 +93,7 @@ local function draw(job, first, icon, title, rows)
 	local name = wrap(title, inner - 3 - 3)[1] or ""
 	local n = math.max(0, inner - 3 - ui.width(name) - 1)   -- (the rule: the panels' beads, one every other column, S229.4)
 	local heading = ui.Line {
-		ui.Span(icon):fg("20"),
+		ui.Span(icon):fg("21"),   -- (a heading's sign muted, S232 canon 8)
 		"  ",
 		ui.Span(name):fg("23"),
 		" ",

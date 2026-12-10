@@ -468,7 +468,7 @@ built() {
   install -m 0755 "$REPO/configs/setup/kawa-greet" "$W/usr/local/bin/kawa-greet"
   for t in dark light; do   # the login screen's look, as greetd_config installs it
     mkdir -p "$W/usr/local/share/fedokawaii/greeter/$t"
-    cp "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png \
+    cp "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png \
       "$REPO/configs/home/.local/share/fonts/SumiFace.ttf" \
       "$W/usr/local/share/fedokawaii/greeter/$t/"
   done
@@ -532,7 +532,7 @@ built() {
   # the notices' mako, as build_mako leaves it: the binary (its options' names in it), the
   # unit's drop-in, the record of what it was built from (the pins and the patch)
   mkdir -p "$W/usr/local/bin" "$W/usr/local/lib/systemd/user/mako.service.d"
-  printf '#!/bin/sh\n# shadow-color summary-icon-color hanging-indent\necho "Usage: mako [options...]"\n' >"$W/usr/local/bin/mako"
+  printf '#!/bin/sh\n# stair-color summary-icon-color hanging-indent\necho "Usage: mako [options...]"\n' >"$W/usr/local/bin/mako"
   chmod 755 "$W/usr/local/bin/mako"
   printf '%s\n' "[Service]" "ExecStart=" "ExecStart=/usr/local/bin/mako" >"$W/usr/local/lib/systemd/user/mako.service.d/fedokawaii.conf"
   { printf '%s\n' "$(conf_val MAKO_TAG)" "$(conf_val MAKO_COMMIT)"; cat "$REPO/src/mako/mako.patch"; } | sha256sum | cut -d' ' -f1 >"$W/usr/local/bin/mako.built"

@@ -192,9 +192,11 @@ if [[ ${1:-} == --list ]]; then
   if locked "$f" "$k"; then
     say="its password, to see its contents (hidden as you type)"
     while :; do                                 # (a wrong one said here, and asked again)
-      printf '\e[H\e[2J\n  %s\n\n    %s%s%s\n\n    %s%s%s  ' "$(screen_heading "$ICON_FILE" "$name" "$W")" \
+      # (fzf's columns, screen.sh: the heading and the words at the content's first, the chevron at the icons', the
+      # caret at the names' — nothing shows as you type)
+      printf '\e[H\e[2J %s\n\n %s%s%s\n\n  %s%s%s  ' "$(screen_heading "$ICON_FILE" "$name" "$W")" \
         "$INK_MUTED" "$say" "$INK_OFF" "$INK_ACCENT_TEXT" "$ICON_CHEVRON_RIGHT" "$INK_OFF" >/dev/tty
-      IFS= read -rs PW </dev/tty || exit 0
+      screen_read PW hidden || exit 0
       [[ -n $PW ]] || exit 0
       printf '%s' "$PW" | arc_pw_ok "$f" "$k" >/dev/null 2>&1 && break
       say="wrong password · again (hidden as you type)"
@@ -209,9 +211,8 @@ if [[ ${1:-} == --list ]]; then
   done)
   [[ -n $rows ]] || rows=$'-\t'"$(screen_row "$ICON_CROSS" "nothing to show: a wrong password, or it is damaged" "" "$W")"
   export FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts; unset FZF_DEFAULT_OPTS
-  screen_caret
   # (--no-clear: the window ends here, and rolls up with its words, never as a blank page: tools/regress/float-exit.sh)
-  fzf --ansi --no-sort --height=100% --no-clear --delimiter=$'\t' --with-nth=2 --ghost=" type to filter" \
+  fzf --ansi --no-sort --height=100% --no-clear --delimiter=$'\t' --with-nth=2 \
     --header="$(screen_heading "$ICON_FILE" "$name" "$W"; printf '\n ')" <<<"$rows" >/dev/null
   exit 0
 fi

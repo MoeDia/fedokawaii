@@ -25,12 +25,8 @@ root = pathlib.Path(sys.argv[1])
 files = [p for p in (root / "bin").iterdir() if p.is_file()]
 for d in ("waybar", "fuzzel", "mako"):
     files += [p for p in (root / "configs/home/.config" / d).rglob("*") if p.is_file()]
-# (pixel art drawn with dots: fetch's pictures, not text)
-SKIP = {"fetch"}
 dots = re.compile(r"…|\.\.\.")
 for p in sorted(files):
-    if p.name in SKIP:
-        continue
     try:
         lines = p.read_text(encoding="utf-8").splitlines()
     except UnicodeDecodeError:

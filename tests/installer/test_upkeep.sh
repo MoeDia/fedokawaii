@@ -134,7 +134,11 @@ case_ "btop's patch: a memory row's value and a disk's size written whole over t
 grep -qx -- '-.*: trans(humanized))' "$REPO/src/btop/btop.patch" && _ok || _no "the patch does not take trans(humanized) out"
 grep -qx -- '+.*: humanized)' "$REPO/src/btop/btop.patch" && _ok || _no "the patch does not write humanized whole"
 grep -qx -- '+.*+ total + Fx::ub;' "$REPO/src/btop/btop.patch" && grep -qx -- '+.*+ human_total + Fx::ub + .*' "$REPO/src/btop/btop.patch" && _ok || _no "a disk's size still through its divider"
-eq "$(grep -c '^[-+][^-+]' "$REPO/src/btop/btop.patch")" 6 "three lines changed, nothing else"
+case_ "btop's patch: its meters are the desktop's pips (S233) — U+FF00F lit, U+FF010 the unlit dots in meter_bg — and nothing else changed"
+grep -qxF -- $'+\tconst string meter = "\\U000FF00F";' "$REPO/src/btop/btop.patch" && _ok || _no "the lit cell is not the pip U+FF00F"
+grep -qxF -- $'+\tconst string meter_off = "\\U000FF010";' "$REPO/src/btop/btop.patch" && _ok || _no "no unlit pip U+FF010"
+grep -qx -- '+.*Theme::c("meter_bg") + Symbols::meter_off \* (width + 1 - i);' "$REPO/src/btop/btop.patch" && _ok || _no "the unlit cells are not drawn with meter_off"
+eq "$(grep -c '^[-+][^-+]' "$REPO/src/btop/btop.patch")" 11 "three lines for the values, five for the meter, nothing else"
 ( . "$REPO/lib/manifest.sh"; printf '%s\n' "${FORBIDDEN_PKGS[@]}" ) | grep -qx btop && _ok || _no "Fedora's btop is not forbidden"
 case_ "a machine where lpf built Spotify's app: verify says so; the update hands lpf, the recipe and the app to dnf's clean-up, then takes lpf's account and folder"
 back built; fk bash -c '. /usr/local/bin/_lib.sh; fake_lpf_era'

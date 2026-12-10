@@ -18,12 +18,14 @@ import time
 
 import common
 from common import cells, cut, reading, size, speed
-from term import ACCENT, ACCENT_TEXT, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, STRONG, Term
+from term import ACCENT, ACCENT_TEXT, FAINT, MUTED, ON_SELECT, SELECT, STRONG, Term
 
 TOP = 2                                            # the list's first line: the search line, then a row of paper
 METER_W, STATE_W, SPEED_W = 10, 8, 9               # a row's values, right to left: the speed, the state, the meter
 _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
 STATE = {"done": "finished", "downloading": "finding"}   # the words a row's state is said in (else the engine's own)
+POINTER, CARET = "\U000ff011", "\U000ff012"           # the one pointer and the one caret (§7), in the accent
+PIP_ON, PIP_OFF = "\U000ff00f", "\U000ff010"           # a level's pips (§4 Meter), two a cell
 
 
 def load_icons():
@@ -459,7 +461,8 @@ class App:
         t.draw(frame)
 
     def search_line(self, w):
-        """The chevron at the rows' icon column (the accent's while you type there), the words at their names', how many
+        """The chevron at the rows' icon column (the accent's while you type there), the words at their names' and the one
+        caret after them (§7: U+FF012 in the accent, still; foot's own cursor hidden; no ghost words), how many
         were found at the end. While the sites are asked, the hourglass stands in the chevron's place (nothing moves:
         S225.18)."""
         count = f"{len(self.results)} found" if self.view == "results" and self.results and not self.pending else ""
@@ -471,14 +474,22 @@ class App:
         else:
             mark = (self.icon("CHEVRON_RIGHT"), ACCENT_TEXT if self.on_line else MUTED)
         spans = [" ", " ", mark, "  "]
-        if self.query.text and room > 0:
-            text, at = self.query.view(room)
-            spans.append(text)
-        else:   # (foot's bar is drawn at its cell's left edge: the ghost stands a column in, never in the bar's own cell, B4 G2-14)
-            text, at = cut(" what to find", room), 0
-            spans.append((text, FAINT))
-        if self.on_line:
-            self.t.cursor = (0, 5 + at)
+        text = ""
+        if self.query.text and room > 1:
+            text, at = self.query.view(room - 1)
+            if self.on_line:          # (the caret where the next letter goes: between two letters when you walk back)
+                head, used = "", 0
+                for c in text:
+                    if used >= at:
+                        break
+                    head, used = head + c, used + common.width_of(c)
+                spans += [head, (CARET, ACCENT), text[len(head):]]
+                text += " "
+            else:
+                spans.append(text)
+        elif self.on_line and room > 0:
+            spans.append((CARET, ACCENT))
+            text = " "
         spans.append(" " * max(0, room - cells(text)))
         if count:
             spans += ["  ", (count, MUTED)]
@@ -486,11 +497,10 @@ class App:
 
     def laid(self, spans, selected):
         """A row laid on the window, from the cursor's column to the one beyond the content. Under the cursor (§4, §7) that
-        column holds its edge (Sumi Icons Term's band-edge, 2 px of the cell's 8, in the accent: fzf's and yazi's), every
-        cell the tint, words with no ink of their own the strongest, a value `text` (muted is 4.1 : 1 on the light
-        tint), every other ink its own."""
+        column holds the one pointer (U+FF011 in the accent), every cell the band, words with no ink of their own
+        text_on_select, every other ink its own."""
         if selected:
-            return [(self.icon("BAND_EDGE"), ACCENT, SELECT), *map(on_tint, spans), (" ", ON_SELECT, SELECT)]
+            return [(POINTER, ACCENT, SELECT), *map(on_tint, spans), (" ", ON_SELECT, SELECT)]
         return [" ", *spans]
 
     def item_line(self, it, w):
@@ -522,19 +532,11 @@ class App:
             return "PAUSE", MUTED
         return "CHECK", MUTED
 
-    def segment(self, level):
-        """A meter's square by how much of it is here, 0 … 8: read-off, read-1 … read-7, read."""
-        return self.icon("READ_OFF" if level <= 0 else "READ" if level >= 8 else f"READ_{level}")
-
-    def meter(self, fraction, ink):
-        """Ten segments: those done solid in INK, the next part-way (its inside coming in as a dissolve does), the rest hollow."""
-        tenths = max(0.0, min(1.0, fraction)) * 10
-        done = int(tenths)
-        spans = [(self.segment(8) * done, ink)]
-        if done < 10:
-            part = int((tenths - done) * 8)
-            spans += [(self.segment(part), ink if part else EDGE2), (self.segment(0) * (9 - done), EDGE2)]
-        return spans
+    @staticmethod
+    def meter(fraction, ink):
+        """A level (§4 Meter): ten cells of pips, two a cell, those done lit in INK, the rest faint."""
+        done = int(max(0.0, min(1.0, fraction)) * 10)
+        return [(PIP_ON * done, ink), (PIP_OFF * (10 - done), FAINT)]
 
     @staticmethod
     def columns(w):
@@ -559,7 +561,7 @@ class App:
             out.append("  ")
             if c == "meter":
                 if r["total"] and word not in ("finding", "asking"):
-                    ink = MUTED if word == "done" else FAINT if word == "paused" else STRONG
+                    ink = MUTED if word == "paused" else None       # (lit in the words' ink; muted while paused)
                     out += self.meter(r["done"] / r["total"], ink)
                 else:
                     out.append(" " * METER_W)
@@ -811,9 +813,10 @@ def keys_spans(keys, w):
 
 
 def on_tint(s):
+    """A span on the band (§7 Cursor): words with no ink of their own text_on_select, every other ink its own."""
     if isinstance(s, str):
         return (s, ON_SELECT, SELECT)
-    return (s[0], None if s[1] == MUTED else s[1] or ON_SELECT, SELECT)
+    return (s[0], s[1] or ON_SELECT, SELECT)
 
 
 def hold_window():

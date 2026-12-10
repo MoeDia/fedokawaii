@@ -109,13 +109,13 @@ start() { if ((${#film[@]})); then exec syncplay --no-gui -- "${film[0]}"; fi; e
 [[ -t 0 ]] || start                      # no terminal: no form, syncplay.ini as it is
 
 # ── the form ─────────────────────────────────────────────────────────────────────────────
-# say TEXT — why there is no form, set in by two columns as every line here, its lines broken
+# say TEXT — why there is no form, set in by a column as every line here (the cursor's, screen.sh), its lines broken
 # at the words to fit the window (the terminal's own wrap would start them at its edge)
 say() {
   local w
   read -r _ w < <(stty size </dev/tty)
-  printf '\n' >&2; fold -s -w $((w - 4)) <<<"$1" | sed 's/^ *//; s/ *$//; s/^/  /' >&2
-  printf '\n  any key closes this window ' >&2; read -rsn1; exit 1
+  printf '\n' >&2; fold -s -w $((w - 2)) <<<"$1" | sed 's/^ *//; s/ *$//; s/^/ /' >&2
+  printf '\n any key closes this window ' >&2; read -rsn1; exit 1
 }
 
 # Syncplay's settings as Syncplay reads them (a doubled %% is one %; "None" is what it writes
@@ -237,14 +237,14 @@ rows() {
   else line film "$ICON_FILE" film "mpv finds it by its name"; fi
 }
 
-# choose KIND NOW WHAT — a value from that list, or a new one typed (printed); 1: Esc
+# choose KIND NOW WHAT — a value from that list, or a new one typed (printed); 1: Esc. WHAT: what to type, a line
+# under the heading in muted (§7: text under a heading, at its column; no ghost words in the field)
 choose() {
   local got
   width
-  screen_caret
   got=$(TOGETHER_NOW=$2 TOGETHER_PUBLIC=$PUBLIC TOGETHER_PORT=$TOGETHER_PORT \
         fzf --ansi --no-sort --no-extended --height=100% --delimiter=$'\t' --with-nth=3 \
-          --header="$(heading "$3")" --ghost=" ${4:-pick one, or type a new one}" \
+          --header="$(heading "$3"; printf '%s%s%s\n ' "$INK_MUTED" "${4:-pick one, or type a new one}" "$INK_OFF")" \
           --bind="start:reload-sync($self --list $1 '')" --bind="change:reload-sync($self --list $1 {q})" \
           --bind='enter:transform:[ {1} = bad ] || echo accept' </dev/null) || return 1
   got=${got#*$'\t'}; printf '%s' "${got%%$'\t'*}"
@@ -253,10 +253,13 @@ choose() {
 ask_pw() {
   local p
   width
-  printf '\e[H\e[2J\n  %s\n\n' "$(screen_heading "$ICON_TOGETHER" password "$W")"
-  printf '    %s%s%s\n\n' "$INK_MUTED" "$1" "$INK_OFF"
-  printf '    the password for this server — Enter alone if it has none\n    (nothing shows as you type)\n\n    %s%s%s  ' "$INK_ACCENT_TEXT" "$ICON_CHEVRON_RIGHT" "$INK_OFF"
-  IFS= read -rs p || return 0
+  # (fzf's columns, screen.sh: the heading and the words at the content's first, the chevron at the icons', the caret
+  # at the names'; the key a tile, §7 Keys)
+  printf '\e[H\e[2J %s\n\n' "$(screen_heading "$ICON_TOGETHER" password "$W")"
+  printf ' %s%s%s\n\n' "$INK_MUTED" "$1" "$INK_OFF"
+  printf ' the password for this server, nothing shows as you type · %s alone: it has none\n\n  %s%s%s  ' \
+    "$(screen_tile enter)" "$INK_ACCENT_TEXT" "$ICON_CHEVRON_RIGHT" "$INK_OFF"
+  screen_read p hidden || return 0
   PW[$1]=$p
 }
 # the file dialog (kawa-pick, as every program's Open): the film, or none when cancelled

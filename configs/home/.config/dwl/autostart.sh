@@ -129,9 +129,14 @@ if grep -qw 'systemd.volatile=overlay' /proc/cmdline; then
   else t="the system and your files as they were — nothing done here is kept"; fi
   notify-send -a desktop -u critical -- "$ICON_CAMERA  a snapshot" "$t. Super+U → undo last update to restore it" 2>/dev/null &
 fi
-# nmtui (quick settings → network) and other newt dialogs in the terminal's own 16 colours,
-# so they follow the theme like everything in foot; every terminal inherits it from here
-export NEWT_COLORS='root=lightgray,default;border=gray,default;window=lightgray,default;shadow=default,default;title=white,default;button=lightgray,black;actbutton=black,red;compactbutton=lightgray,default;checkbox=lightgray,default;actcheckbox=black,brightcyan;entry=white,black;disentry=gray,black;label=lightgray,default;listbox=lightgray,default;actlistbox=white,black;sellistbox=lightgray,black;actsellistbox=black,red;textbox=lightgray,default;acttextbox=white,black;helpline=gray,default;roottext=gray,default;emptyscale=,black;fullscale=,red'
+# nmtui (quick settings → network) and other newt dialogs in the terminal's own colours — the
+# desktop's slots past the sixteen (foot.ini: 16 accent, 18 edge, 19 edge2, 21 muted, 22 faint,
+# 23 strong, 24 the menus' band, 25 the words on it), which slang takes as colorN (slang 2.3.3,
+# measured 10 Dec 2026: nmtui wrote 38:5:19 for color19), so they follow the theme like
+# everything in foot (S233): its window framed in the accent (it holds the keys), the title
+# strong, words muted, what the keys are on on the band in text_on_select (lists, buttons,
+# boxes alike: no fill of another ink), a field on the edge's fill; every terminal inherits it
+export NEWT_COLORS='root=color21,default;border=color16,default;window=color21,default;shadow=default,default;title=color23,default;button=color21,default;actbutton=color25,color24;compactbutton=color21,default;checkbox=color21,default;actcheckbox=color25,color24;entry=color23,color18;disentry=color22,color18;label=color21,default;listbox=color21,default;actlistbox=color23,default;sellistbox=color23,default;actsellistbox=color25,color24;textbox=color21,default;acttextbox=color23,default;helpline=color22,default;roottext=color22,default;emptyscale=,color19;fullscale=,color21'
 keep foot --server </dev/null &                    # Super+Return → footclient (instant)
 QT_NO_XDG_DESKTOP_PORTAL=1 keep /usr/libexec/lxqt-policykit-agent </dev/null &   # auth dialogs (an app asking for your password;
                                                    # Fedora keeps it out of PATH, in libexec). No portal for it: it needs

@@ -2,13 +2,34 @@ src/btop/btop.patch — the desktop's btop (setup.sh: build_btop), against BTOP_
 btop 1.4.7 draws the memory box's divider (a line of ─ across the row) under each row's title and value when the box has
 graphs, and writes the value with trans(), which turns its spaces into cursor moves: the line shows through the gap,
 "7.50─GiB" (cp4's separator sheet, F31). The disks under it (d) the same with a disk's size. Here each value is written
-whole, its space a space. Fedora's btop is forbidden (lib/manifest.sh): this one is the only btop.
+whole, its space a space. Its meters (CPU, memory, disks, battery: a run of ■, Symbols::meter) are the desktop's level
+(S233, docs/design-system.md: pips): each cell two pips, Sumi Icons Term's U+FF00F lit in the meter's ink, U+FF010 the
+unlit dots in meter_bg (the theme's faint). Fedora's btop is forbidden (lib/manifest.sh): this one is the only btop.
 
 diff --git a/src/btop_draw.cpp b/src/btop_draw.cpp
-index fbc99c0..5b236bb 100644
+index fbc99c0..7e8694f 100644
 --- a/src/btop_draw.cpp
 +++ b/src/btop_draw.cpp
-@@ -1347,7 +1347,7 @@ namespace Mem {
+@@ -55,7 +55,8 @@ using namespace std::literals; // for operator""s
+ namespace rng = std::ranges;
+ 
+ namespace Symbols {
+-	const string meter = "■";
++	const string meter = "\U000FF00F";
++	const string meter_off = "\U000FF010";
+ 
+ 	const array<string, 10> superscript = { "⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹" };
+ 
+@@ -383,7 +384,7 @@ namespace Draw {
+ 			if (value >= y)
+ 				out += Theme::g(color_gradient).at(invert ? 100 - y : y) + Symbols::meter;
+ 			else {
+-				out += Theme::c("meter_bg") + Symbols::meter * (width + 1 - i);
++				out += Theme::c("meter_bg") + Symbols::meter_off * (width + 1 - i);
+ 				break;
+ 			}
+ 		}
+@@ -1347,7 +1348,7 @@ namespace Mem {
  				: "");
  			if (mem_size > 2) {
  				out += Mv::to(y+1+cy, x+1+cx) + divider + title.substr(0, big_mem ? 10 : 5) + ":"
@@ -17,7 +38,7 @@ index fbc99c0..5b236bb 100644
  					+ Mv::to(y+2+cy, x+cx + (graph_height >= 2 ? 0 : 1)) + graphics + up + rjust(to_string(safeVal(mem.percent, name).back()) + "%", 4);
  				cy += (graph_height == 0 ? 2 : graph_height + 1);
  			}
-@@ -1375,7 +1375,7 @@ namespace Mem {
+@@ -1375,7 +1376,7 @@ namespace Mem {
  					if (disk.io_read.empty()) continue;
  					const string total = floating_humanizer(disk.total, not big_disk);
  					out += Mv::to(y+1+cy, x+1+cx) + divider + Theme::c("title") + Fx::b + uresize(disk.name, disks_width - 8) + Mv::to(y+1+cy, x+cx + disks_width - total.size())
@@ -26,7 +47,7 @@ index fbc99c0..5b236bb 100644
  					if (big_disk) {
  						const string used_percent = to_string(disk.used_percent);
  						out += Mv::to(y+1+cy, x+1+cx + round((double)disks_width / 2) - round((double)used_percent.size() / 2) - 1) + hu_div + used_percent + '%' + hu_div;
-@@ -1421,7 +1421,7 @@ namespace Mem {
+@@ -1421,7 +1422,7 @@ namespace Mem {
  					const string human_free = floating_humanizer(disk.free, not big_disk);
  
  					out += Mv::to(y+1+cy, x+1+cx) + divider + Theme::c("title") + Fx::b + uresize(disk.name, disks_width - 8) + Mv::to(y+1+cy, x+cx + disks_width - human_total.size())

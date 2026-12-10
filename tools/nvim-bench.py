@@ -771,7 +771,7 @@ def cmd_check(args):
     r = one_start(root, variant, "txt", raw=raw)
     fr = frames_of(raw)
     text = next((i for i, f in enumerate(fr) if b"prose" in f), -1)
-    line = next((i for i, f in enumerate(fr) if b"NORMAL" in f), -2)
+    line = next((i for i, f in enumerate(fr) if b" normal " in f), -2)
     say(text == line, f"a file's first frame has its status line ({text}, {line})")
     say(not any(r["plugins"].get(p) for p in ("mason.nvim", "nvim-dap")),
         "a text file loads no server and no Mason")

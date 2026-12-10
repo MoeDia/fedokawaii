@@ -76,7 +76,6 @@ Source: **F** Fedora · **RF** RPM Fusion · **V** vendor repo (signed) · **C**
 | Disk usage | gdu | F | `gdu ~`: what fills a folder, largest first; **d** deletes |
 | Search / view | ripgrep · fd-find · bat | F | rg and fd also power neovim's finder |
 | Performance | tuned | F | the `fedokawaii` profile: throughput-performance for an always-plugged desktop |
-| Fetch | `fetch` (own, pure bash) | repo | ten pixel pictures; replaces fastfetch |
 | Snapshots | snapper · grub-btrfs | F + C | Timeshift can't use Fedora's subvolume names; grub-btrfs (COPR `zzahkaboom24/grub-btrfs`, 4.14 for Fedora 45 — Fedora has no package; kylegospo's COPR has had no build since 2022) lists the newest ten "before" snapshots in the boot menu, made again by `kawa-snap boot` (no grub-btrfsd daemon); `kawa-snap restore` swaps one in as the system |
 | Backups | restic · fuse3 | F | your home to a USB drive, an external disk or a restic address, deduplicated and encrypted; `kawa-backup` runs it (quick settings → backup) — nothing on a timer, the drive may not be plugged in; Super+U → restore opens a backup read-only (`restic mount`: fuse3) to pick files from it, or puts all of it back after a new disk |
 | Containers | podman | F | the dojo (the learning sandbox: `dojo`) and Prowlarr |
@@ -99,7 +98,7 @@ Editors other than neovim (nano, nano-default-editor, vim-minimal, vim-enhanced,
 konsole, gnome-terminal, rofi, wofi, wmenu, bemenu) · second polkit agents and tray NM
 (polkit-gnome, hyprpolkitagent, network-manager-applet) · snapd, PackageKit,
 gnome-software · ffmpeg-free · tuigreet, gtkgreet, wlogout, fastfetch, neofetch (replaced by
-kawa-greet, kawa-menu's menus and the own `fetch`) · swaylock (the lock: gtklock only) · pavucontrol, blueman (replaced by wiremix and bluetui, in
+kawa-greet and kawa-menu's menus) · swaylock (the lock: gtklock only) · pavucontrol, blueman (replaced by wiremix and bluetui, in
 terminal windows) · Fedora's btop (replaced by the desktop's own build of it, `build_btop`) · second notification daemons (dunst, SwayNotificationCenter: swaync) ·
 power-profiles-daemon (tuned only) · other login managers (gdm, sddm, lightdm, lxdm) ·
 AbiWord, Gnumeric, sc-im (replaced by LibreOffice) · systemd-oomd-defaults (systemd-oomd's rules: its out-of-memory killer acts on whole cgroups, so
@@ -115,7 +114,7 @@ before setup started plus the manifest — anything else is reported by name.
 | Removed | Why |
 |---|---|
 | a separate clock script | waybar's own clock module shows seconds and wakes on the second by itself |
-| tuigreet, wlogout, fastfetch | kawa-greet (the login screen), a power menu of its own (`kawa-power`), the own `fetch` |
+| tuigreet, wlogout, fastfetch | kawa-greet (the login screen), a power menu of its own (`kawa-power`) |
 | npm for Claude Code | Claude Code now ships an official signed dnf repo (Node.js and npm are back, for yt-dlp and Mason — see below) |
 | openssl/alsa/dbus devel, cmake | bluetui's and yazi's builds (Rust + cargo, kept: update rebuilds them) need none of them (bluetui's dbus is vendored in its crates) |
 | GStreamer plugins + `@multimedia` group | nothing installed uses GStreamer (mpv = ffmpeg; Firefox decodes with its own FFmpeg libraries) |

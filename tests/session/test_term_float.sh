@@ -193,7 +193,7 @@ from fontTools.ttLib import TTFont
 f = TTFont(sys.argv[1]); print(math.ceil(f["hmtx"][f.getBestCmap()[ord("M")]][0] / f["head"].unitsPerEm * int(sys.argv[2])))' "$face" \
   "$(sed -n 's/^font=Sumi Term:pixelsize=\([0-9]*\).*/\1/p' "$REPO/configs/home/.config/foot/foot.ini")")
 pad=$(sed -n 's/^pad=\([0-9]*\)x.*/\1/p' "$REPO/configs/home/.config/foot/foot.ini")
-eq "$cell $pad" "10 12" "the cell and the pad, read from the face and foot.ini"
+eq "$cell $pad" "10 20" "the cell and the pad (20: S233 canon 10), read from the face and foot.ini"
 while IFS= read -r ln; do
   sz=$(grep -oE '\b[0-9]+x[0-9]+\b' <<<"$ln" | head -n1)
   [[ $sz =~ ^([0-9]+)x([0-9]+)$ ]] || continue

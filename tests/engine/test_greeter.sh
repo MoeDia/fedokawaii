@@ -243,11 +243,11 @@ grep -qF 'command = \"env \$(/usr/local/bin/start-dwl --gpu) \\\"XCURSOR_THEME=S
 
 case_ "its look: every file it loads is one setup installs (both themes), and a scene of before is taken away"
 for t in dark light; do
-  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png "$REPO/configs/home/.local/share/fonts/SumiFace.ttf"; do
+  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png "$REPO/configs/home/.local/share/fonts/SumiFace.ttf"; do
     [[ -s $f ]] && _ok || _no "no $f"
   done
   while IFS= read -r u; do
-    [[ $u == lock-scroll.png || $u == lock-fibre.png ]] && _ok || _no "$t gtklock.css names $u: not installed beside it by setup.sh"
+    [[ $u == stair-[tb][lr].png ]] && _ok || _no "$t gtklock.css names $u: not installed beside it by setup.sh"
   done < <(grep -o 'url("[^"]*")' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" | sed 's/url("//; s/")//')
 done
 fn=$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")

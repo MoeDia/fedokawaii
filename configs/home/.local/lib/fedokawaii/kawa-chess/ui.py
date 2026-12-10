@@ -8,6 +8,10 @@ import re
 from term import ACCENT, ACCENT_TEXT, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, STRONG
 
 PIECE_MIN_ROWS = 18        # 320 px + the frame: the smallest board
+POINTER = "\U000ff011"     # the one pointer (§7 Cursor): the row's first cell, in the accent
+CARET = "\U000ff012"       # the one caret (§7 Field): a still block in the accent, after what is typed
+BEAD = "\U000ff00e"        # a heading's rule (§7): a bead every other column, the last on the rule's last
+PIP_ON, PIP_OFF = "\U000ff00f", "\U000ff010"   # a level (§4 Meter): the panels' pips, two a cell
 _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
 ICONS = {}
 
@@ -47,18 +51,24 @@ def wrap(text, width):
     return out
 
 
-def heading(name, w, right=None):
-    """Words only (S99): its name from column 1, the rows' column, a space, the rule to the last column; a value
-    (muted) may stand at the rule's end."""
-    name = _cut(name, max(0, w - 1))
-    used = 1 + len(name)
-    spans = [" ", (name, STRONG)]
+def beads(n):
+    """A rule n columns long (§7, screen.sh screen_rule): a bead every other column, the last on its last column."""
+    return "".join(BEAD if (n - 1 - i) % 2 == 0 else " " for i in range(n))
+
+
+def heading(ic, name, w, right=None):
+    """A heading (§7): its sign at column 0, the tabs' (muted, a cell out from the rows' icons), its name from column 3
+    (strong), a space, the beads (edge2) to a column in from the content's last, where the rows' values end; a value
+    (muted) may stand at the beads' end."""
+    name = _cut(name, max(0, w - 3))
+    used = 3 + len(name)
+    spans = [(icon(ic), MUTED), "  ", (name, STRONG)]
     room = w - used
     if right and room >= len(right) + 5:      # (a column in from the content's last: over the rows' values, §7)
         rule = room - len(right) - 3
-        spans += [" ", ("─" * rule, EDGE2), " ", (right, MUTED), " "]
-    elif room >= 2:
-        spans += [" ", ("─" * (room - 1), EDGE2)]
+        spans += [" ", (beads(rule), EDGE2), " ", (right, MUTED), " "]
+    elif room >= 3:
+        spans += [" ", (beads(room - 2), EDGE2), " "]
     return spans
 
 
@@ -124,19 +134,19 @@ class Hits(list):
 
 
 def keys_line(w, *pairs, lead=0):
-    """A screen's own keys on its last line (§7): the key a tile, what it does muted, its state strong, two cells
+    """A screen's own keys on its last line (§7): the key a tile, what it does muted, its state strong, three cells
     between them; as many of them, the first ones, as the panel has room for. Each is its key or a click: the tile and
     its words; "< >" a half for each way. lead: columns before the first (the game's panel: 1, its words' edge)."""
     out, used = Hits(), lead
     if lead:
         out.append(" " * lead)
     for p in pairs:
-        need = len(p[0]) + 3 + len(p[1]) + (2 + len(p[2]) if len(p) > 2 else 0) + (2 if len(out) > bool(lead) else 0)
+        need = len(p[0]) + 3 + len(p[1]) + (2 + len(p[2]) if len(p) > 2 else 0) + (3 if len(out) > bool(lead) else 0)
         if used + need > w:
             break
-        at = used + 2 if len(out) > bool(lead) else used
+        at = used + 3 if len(out) > bool(lead) else used
         if len(out) > bool(lead):
-            out.append("  ")
+            out.append("   ")
         out += [tile(p[0]), " ", (p[1], MUTED)]
         if len(p) > 2:
             out += ["  ", (p[2], STRONG)]
@@ -156,10 +166,11 @@ def footed(lines, h, keys):
     return lines + [""] * (h - 1 - len(lines)) + [keys]
 
 
-def meter(fraction, cells=20):
-    """Ten or twenty segments, a cell each (Sumi Icons' read and read-off, §7): done solid, to do hollow."""
+def meter(fraction, cells=16):
+    """A level (§4 Meter) at the rows' icon column: CELLS cells of pips, two a cell (16: the panels' 32), those done lit
+    in the words' ink, the rest faint."""
     done = round(max(0.0, min(1.0, fraction)) * cells)
-    return [(icon("READ") * done, ACCENT_TEXT), (icon("READ_OFF") * (cells - done), EDGE2)]
+    return [" ", (PIP_ON * done, None), (PIP_OFF * (cells - done), FAINT)]
 
 
 def window(lines, top, room):

@@ -42,7 +42,7 @@ Neovim's resting mode: each key is a command (move, delete, save), nothing is ty
 the mode where keys type text into the file; i enters it, Esc leaves it
 ```
 
-The status line's tile says the mode: NORMAL or INSERT. When lost, press [[Esc]] twice. You are back in normal mode, and every way out starts there.
+The status line says the mode at its left: normal or insert. When lost, press [[Esc]] twice. You are back in normal mode, and every way out starts there.
 
 A colon opens the command line at the bottom. :w saves. :q leaves. :wq does both. :q! leaves and throws your changes away.
 
@@ -53,7 +53,7 @@ Your config adds two kindnesses. [[Ctrl+S]] saves in normal, insert or selection
 ## exercise
 Warm-up: Predict first. You are in insert mode and type :q. Does Neovim close? Press [[Super+Return]]: a terminal opens. Type nvim scratch.txt and press [[Enter]]. Press i, then type :q and press [[Enter]]. Look at the file. Now press [[Esc]], type :q! and press [[Enter]].
 
-Real: Type mkdir -p ~/dojo/nv and press [[Enter]], then cd ~/dojo/nv and [[Enter]]. Type nvim notes.txt and press [[Enter]]. Press i: the tile says INSERT. Type one, press [[Enter]], type two, [[Enter]], type three. Press [[Ctrl+S]]: the tile says NORMAL, and the file is saved. Type :q and press [[Enter]]. Type cat notes.txt and press [[Enter]]: three lines.
+Real: Type mkdir -p ~/dojo/nv and press [[Enter]], then cd ~/dojo/nv and [[Enter]]. Type nvim notes.txt and press [[Enter]]. Press i: the status line says insert. Type one, press [[Enter]], type two, [[Enter]], type three. Press [[Ctrl+S]]: it says normal, and the file is saved. Type :q and press [[Enter]]. Type cat notes.txt and press [[Enter]]: three lines.
 
 Stretch: Find it, then choose. Type nvim notes.txt, [[Enter]], and press [[Space]]. Wait, and read the menu. Which key opens the quit group, and which key in it quits everything? Press [[Esc]] to close the menu. Then think: you edited for ten minutes and made a mess. You want the file as it was last saved. Which ways out give you that, and why not the others?
 
@@ -87,8 +87,8 @@ Why modes? Neovim comes from Vi, an older editor, and keeps its idea: most of yo
 
 ```picture
 <svg viewBox="0 0 400 88" role="img" aria-label="i goes from normal mode to insert mode, Esc comes back, the colon opens the command line">
-<g data-step="1"><text class="mark" x="8" y="16">NORMAL</text><text class="soft" x="120" y="16">keys are commands</text></g>
-<g data-step="2"><text class="soft" x="8" y="46">i</text><text class="mark" x="56" y="46">INSERT</text><text class="soft" x="168" y="46">Esc goes back</text></g>
+<g data-step="1"><text class="mark" x="8" y="16">normal</text><text class="soft" x="120" y="16">keys are commands</text></g>
+<g data-step="2"><text class="soft" x="8" y="46">i</text><text class="mark" x="56" y="46">insert</text><text class="soft" x="168" y="46">Esc goes back</text></g>
 <g data-step="3"><text class="soft" x="8" y="76">:</text><text class="mark" x="56" y="76">command line</text><text class="soft" x="168" y="76">w save, q leave</text></g>
 </svg>
 ```

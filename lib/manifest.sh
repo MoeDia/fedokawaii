@@ -223,7 +223,7 @@ FORBIDDEN_PKGS=(
   chromium brave-browser brave-origin brave-keyring helium-bin                 # browsers: Firefox only
   alacritty kitty xterm konsole gnome-terminal                                 # terminals: foot only
   rofi wofi wmenu bemenu                                                       # launchers: kawa-panel's only
-  tuigreet gtkgreet wlogout fastfetch neofetch                                 # replaced: kawa-greet, kawa-panel menus, own fetch
+  tuigreet gtkgreet wlogout fastfetch neofetch                                 # replaced: kawa-greet, kawa-panel menus
   swaylock                                                                     # the lock: gtklock only
   pavucontrol blueman                                                          # replaced: wiremix, bluetui (terminal windows)
   btop                                                                         # replaced: the desktop's btop (setup.sh, build_btop)

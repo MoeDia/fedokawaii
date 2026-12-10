@@ -4,7 +4,7 @@
 # panels' parts in characters.
 # shellcheck shell=bash disable=SC2034
 #
-#   󾂁  system · · · · · · · · · · · · · · ·    a heading: its icon (the accent's ink), two
+#   󾂁  system · · · · · · · · · · · · · · ·    a heading: its icon (muted), two
 #    󾀼  verify                     passed      columns, the name (strong), a space, the rule
 #    󾀜  update                 in 44 days      (edge2) to the edge: the panels' beads (S229.4)
 #                                              a row: a column in, its icon, two columns, the
@@ -13,17 +13,23 @@
 #                                              as its icon from the left (§4: two columns)
 #    r  change every 4 h  on                   a screen's own key, on its last line: a keycap
 #
+# Columns (S233 canon 10): foot's pad is the paper (20 px); a screen keeps no margin of its own. Its first column is
+# the cursor's (the band's first cell, the pointer in it: fzf's pointer column); its content from the next one, so its
+# words stand 20 px + that cell from the window's hairline, and its last column is the band's again (screen_width).
 # The inks are foot's palette past the sixteen (tools/build-themes.py writes them for both
 # themes), so a screen follows a theme switch as every other line in the terminal does; the
 # words themselves are the terminal's own foreground (text).
-INK_ACCENT_TEXT=$'\e[38;5;20m'  # accent_text: a heading's icon; a value that needs you ("due")
-INK_ACCENT=$'\e[38;5;16m'       # accent: the line under the tab shown (Super+U)
+INK_ACCENT_TEXT=$'\e[38;5;20m'  # accent_text: a value that needs you ("due"), a search's matched letters
+INK_ACCENT=$'\e[38;5;16m'       # accent (select_edge): the pointer, the caret — where the keys go
 INK_MUTED=$'\e[38;5;21m'        # muted: a value, a glyph at rest, a key's name, the footer
 INK_FAINT=$'\e[38;5;22m'        # faint: what is not there yet ("none"); the footer's dots
 INK_STRONG=$'\e[38;5;23m'       # strong: emphasis
 INK_STITCH=$'\e[38;5;19m'       # edge2: a heading's rule
 INK_OFF=$'\e[0m'                # back to the words' own ink (text)
 STITCH=$'\xf3\xbf\x80\x8e'      # a rule's bead (Sumi Icons Term U+FF00E, a whole cell: 3 px on the line's row 10)
+POINTER=$'\xf3\xbf\x80\x91'     # the cursor's pointer (U+FF011: the panels' 5 × 9 triangle, its tip right; fzf.opts too)
+CARET=$'\xf3\xbf\x80\x92'       # a field's caret (U+FF012: the panels' 7 × 11 block, still)
+PIP_ON=$'\xf3\xbf\x80\x8f' PIP_OFF=$'\xf3\xbf\x80\x90'   # two pips a cell, lit and not (U+FF00F, FF010)
 
 # screen_rule N — a rule N columns long: a bead every other column, the last one on its last column (where the values
 # below end); the panels' heading rule, one rule in both (S229.4)
@@ -38,16 +44,67 @@ screen_cols() {
   while [[ $t =~ $'\e'\[[0-9\;]*m ]]; do t=${t//"${BASH_REMATCH[0]}"/}; done
   LC_ALL=C.UTF-8 wc -L <<<"$t"
 }
-# screen_heading ICON NAME W — a part's heading, W columns wide (the rule runs to the last;
-# at least two columns of it, whatever the name)
+# screen_heading ICON NAME W — a part's heading, W columns wide: its sign muted, its name strong, the rule
+# (S233 canon 8) runs to the last column; at least two columns of it, whatever the name
 screen_heading() {
   local n
   n=$(( $3 - $(screen_cols "$1") - 3 - $(screen_cols "$2") )); ((n < 2)) && n=2
-  printf '%s%s%s  %s%s%s %s' "$INK_ACCENT_TEXT" "$1" "$INK_OFF" "$INK_STRONG" "$2" "$INK_OFF" "$(screen_rule "$n")"
+  printf '%s%s%s  %s%s%s %s' "$INK_MUTED" "$1" "$INK_OFF" "$INK_STRONG" "$2" "$INK_OFF" "$(screen_rule "$n")"
 }
-# screen_caret — before a search line: the terminal's cursor a thin bar, not foot's block, so it stands before the ghost's
-# first letter and never over it (the ghost starts a column in: its first letter has no air of its own to its left)
-screen_caret() { { printf '\e[6 q' >/dev/tty; } 2>/dev/null; return 0; }
+# screen_pointer — the cursor's pointer in its row's first cell (a screen that draws its own cursor; fzf draws its own
+# from fzf.opts --pointer): U+FF011 in the accent; the row's cells on the band (foot's 24), its words text_on_select (25)
+screen_pointer() { printf '%s%s%s' "$INK_ACCENT" "$POINTER" "$INK_OFF"; }
+# screen_caret — a field's caret where what is typed ends (S233 canon 7): U+FF012 in the accent, still. A screen that
+# draws it hides foot's own cursor (screen_read does both); fzf's search line keeps foot's: fzf has no other
+screen_caret() { printf '%s%s%s' "$INK_ACCENT" "$CARET" "$INK_OFF"; }
+# screen_read VAR [hidden] — a line typed in a field the screen draws (the chevron and its two columns printed
+# before): what is typed, then the caret; foot's cursor hidden meanwhile. Enter takes it, Backspace and Ctrl+U take
+# letters back, Esc and Ctrl+D leave it (1). hidden: nothing shows as you type (a password), the caret stays put
+screen_read() {
+  local _v="" _c _r _rest
+  { printf '\e[?25l\e7%s\e[K' "$(screen_caret)" >/dev/tty; } 2>/dev/null
+  while :; do
+    IFS= read -rsn1 -d '' _c </dev/tty || { _r=1; break; }
+    case $_c in
+      $'\n'|$'\r') _r=0; break ;;
+      $'\x04') _r=1; break ;;
+      $'\e') # (Esc alone leaves; a key's sequence — an arrow, ESC [ … final — is read whole and does nothing)
+              _rest=""; IFS= read -rsn1 -t 0.03 _rest </dev/tty
+              [[ -z $_rest ]] && { _r=1; break; }
+              if [[ $_rest == [[O] ]]; then
+                while IFS= read -rsn1 -t 0.03 _rest </dev/tty && [[ $_rest != [@-~] ]]; do :; done
+              fi
+              continue ;;
+      $'\x7f'|$'\b') _v=${_v%?} ;;
+      $'\x15') _v="" ;;
+      [[:cntrl:]]) continue ;;
+      *) _v+=$_c ;;
+    esac
+    [[ ${2:-} == hidden ]] && continue
+    { printf '\e8%s%s\e[K' "$_v" "$(screen_caret)" >/dev/tty; } 2>/dev/null
+  done
+  # (done: the caret goes, what was typed stays; foot's cursor back)
+  if [[ ${2:-} == hidden ]]; then { printf '\e8\e[K\e[?25h' >/dev/tty; } 2>/dev/null
+  else { printf '\e8%s\e[K\e[?25h' "$_v" >/dev/tty; } 2>/dev/null; fi
+  printf -v "$1" '%s' "$_v"
+  return "$_r"
+}
+# screen_switch on|off — the switch (S233 canon 6): two cells, the panels' 18 × 9 outline and 5 × 5 knob — on, filled at
+# the right in the words' ink (text); off, hollow at the left, faint. Words beside it only where they say more
+screen_switch() {
+  if [[ $1 == on ]]; then printf '\xf3\xbf\x80\x93\xf3\xbf\x80\x94'
+  else printf '%s\xf3\xbf\x80\x95\xf3\xbf\x80\x96%s' "$INK_FAINT" "$INK_OFF"; fi
+}
+# screen_pips CELLS LIT [INK] — a level (S233 canon 5): CELLS cells of two pips each, LIT of them lit in INK (default
+# the words' own, text; muted while muted), the rest a faint dot at each pip's heart (a cell has one ink: whole cells)
+screen_pips() {
+  local n=$1 lit=$2 out=${3:-} i
+  ((lit > n)) && lit=$n; ((lit < 0)) && lit=0
+  for ((i = 0; i < lit; i++)); do out+=$PIP_ON; done
+  out+=$INK_OFF$INK_FAINT
+  for (( ; i < n; i++)); do out+=$PIP_OFF; done
+  printf '%s%s' "$out" "$INK_OFF"
+}
 # screen_row GLYPH NAME VALUE W — a row, W columns wide: VALUE right-aligned a column in from the
 # last (the cursor's band reaches a column past W: the value as far from its end as the icon from
 # its start), in muted unless it carries an ink of its own (a value that needs you: INK_ACCENT_TEXT)
@@ -77,6 +134,9 @@ screen_keys() {
 # so tiles on rows running never touch. Three columns for a letter, a column more for each letter after it
 screen_tile() {
   local k=$1 out=$'\xf3\xbf\x80\x81' n i b
+  # (super and shift as the panels draw them in a cap: their pictures, U+FF01B and U+FF01C — "super+z" is one tile)
+  [[ $k == super || $k == super+* ]] && { out+=$'\xf3\xbf\x80\x9b'; k=${k#super}; }
+  [[ $k == shift || $k == shift+* || $k == +shift || $k == +shift+* ]] && { [[ $k == +* ]] && out+=$'\xf3\xbf\x80\xab'; k=${k#+}; out+=$'\xf3\xbf\x80\x9c'; k=${k#shift}; }
   for ((i = 0; i < ${#k}; i++)); do
     printf -v n '%d' "'${k:i:1}"
     printf -v b '\\xf3\\xbf\\x%02x\\x%02x' $((0x80 + (n >> 6))) $((0x80 + (n & 63)))
@@ -85,11 +145,11 @@ screen_tile() {
   done
   printf '%s%s\xf3\xbf\x80\x82%s' "${2:-$INK_MUTED}" "$out" "$INK_OFF"
 }
-# screen_width — the width a screen's lines have: the terminal's, less two columns of paper each
-# side (in fzf: its margin of one and its pointer's column; outside fzf, two spaces). Fails
-# without a terminal: a screen is drawn only in one
+# screen_width — the width a screen's lines have: the terminal's, less the cursor's column at each side (in fzf: its
+# pointer's column, and the band's last cell; outside fzf, a space before every line). No margin of its own (S233
+# canon 10: foot's pad is the paper). Fails without a terminal: a screen is drawn only in one
 screen_width() {
   local c
   c=$(stty size 2>/dev/null </dev/tty) && c=${c#* } && [[ $c =~ ^[0-9]+$ ]] || return 1
-  printf '%s\n' $((c - 4))
+  printf '%s\n' $((c - 2))
 }

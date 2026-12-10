@@ -132,7 +132,7 @@ local function cut(s, max)
 	return table.concat(keep)
 end
 
--- A drive as §7's row: its picture at column 1 (accent_text while open), the label at column 4, its size, file system and
+-- A drive as §7's row: its picture at column 1 (strong while open, muted when not: S232 canon 8), the label at column 4, its size, file system and
 -- state at the row's end, a column in, the inks of a value (muted, faint; open in strong)
 local function row_line(r, width)
 	local state = r.dir ~= "" and "open" or "closed"
@@ -141,7 +141,7 @@ local function row_line(r, width)
 	local gap = math.max(1, width - 4 - ui.Line(label):width() - ui.Line(tail):width())
 	return {
 		ui.Span(" "),
-		ui.Span(ICON_DRIVE):fg(r.dir ~= "" and "20" or "21"),
+		ui.Span(ICON_DRIVE):fg(r.dir ~= "" and "23" or "21"),
 		ui.Span("  " .. label .. string.rep(" ", gap)),
 		ui.Span(string.format("%7s  ", r.size)):fg("21"),
 		ui.Span(string.format("%-6s ", r.fs:sub(1, 6))):fg("22"),
@@ -152,7 +152,7 @@ end
 function M:reflow() return { self } end
 
 -- The pop-up as every other (the patched yazi's frame.rs, §7): the ring — ui.Border's plain one —, the heading inside it (the
--- icon in accent_text, two columns, the name in strong, the rule), a row of paper, the rows, a row of paper, its key
+-- sign in muted, two columns, the name in strong, the beads), a row of paper, the rows, a row of paper, its key
 function M:redraw()
 	local a = self._area
 	local inner = a:pad(ui.Pad(1, 3, 1, 3))
@@ -163,16 +163,16 @@ function M:redraw()
 	local function row(y, line) out[#out + 1] = line:area(inner { y = inner.y + y, h = 1 }) end
 	local n = math.max(0, inner.w - 3 - 6 - 1)   -- (the rule: the panels' beads, one every other column, S229.4)
 	local rule = (n % 2 == 1 and "\243\191\128\142" or "") .. string.rep(" \243\191\128\142", n // 2)
-	row(0, ui.Line { ui.Span(ICON_DRIVE):fg("20"), ui.Span("  "), ui.Span("drives"):fg("23"), ui.Span(" "), ui.Span(rule):fg("19") })
+	row(0, ui.Line { ui.Span(ICON_DRIVE):fg("21"), ui.Span("  "), ui.Span("drives"):fg("23"), ui.Span(" "), ui.Span(rule):fg("19") })
 	local rows = self.rows or {}
 	if #rows == 0 then
 		row(2, ui.Line(ui.Span("    " .. (self.busy or "none")):fg("22")))
 	end
 	for i, r in ipairs(rows) do
 		if i - 1 == self.cursor then
-			-- (the cursor's fill a cell past the content each side, its edge in the seal's red, every ink its own)
+			-- (the band a cell past the content each side, its pointer — U+FF011 — in the accent, every ink its own: S232 canon 4)
 			local spans = row_line(r, inner.w)
-			table.insert(spans, 1, ui.Span("\u{FE0E4}"):fg("16"))
+			table.insert(spans, 1, ui.Span("\u{FF011}"):fg("16"))
 			spans[#spans + 1] = ui.Span(" ")
 			out[#out + 1] = ui.Line(spans):style(th.cmp.active):area(inner { x = inner.x - 1, w = inner.w + 2, y = inner.y + 1 + i, h = 1 })
 		else

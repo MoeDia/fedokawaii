@@ -76,7 +76,9 @@ ASIDES = ("review", "map", "words", "about", "badges", "progress")   # the room'
 # the inks: foot's palette past the sixteen (screen.sh), so a theme switch reaches every open page
 ACCENT, ON_ACCENT, EDGE2, ACCENT_TEXT, MUTED, FAINT, STRONG, SELECT, ON_SELECT = \
     "38;5;16", "38;5;17", "38;5;19", "38;5;20", "38;5;21", "38;5;22", "38;5;23", "48;5;24", "38;5;25"
-FACE = "48;5;19"    # edge2 as a ground: a tour's key's face
+POINTER = "\U000FF011"   # the one pointer (§7 Cursor): the panels' 5 × 9 triangle in a cell, the row's first, in the accent
+CARET = "\U000FF012"     # the one caret (§7 Field): a 7 × 11 block, still, in the accent; foot's own cursor hidden
+PIP_ON, PIP_OFF = "\U000FF00F", "\U000FF010"   # a level (§4 Meter): the panels' pips, two a cell; lit text, unlit faint
 BAND = "48;5;0"     # the terminal's black: what a code word lies on (§1: it carries text, strong)
 PART_ICON = {1: "TERMINAL", 2: "CODE", 3: "CODE"}
 PART_NAME = {1: "system", 2: "coding", 3: "harmony"}
@@ -131,9 +133,14 @@ def ansi(runs):
     return "".join(out)
 
 
+def pips(n, total):
+    """a level (§4 Meter) as runs: TOTAL cells of pips, two a cell, N of them lit (the words' ink), the rest faint"""
+    return [(PIP_ON * n, ""), (PIP_OFF * (total - n), FAINT)]
+
+
 def lit(edge, runs, words):
-    """the cursor's row (§7 Cursor): its edge (EDGE, the 2 px glyph in the accent) in the cursor's column, every run on the
-    select tint, its name and picture (the runs at WORDS) text_on_select, every other ink its own (a key letter, a mark,
+    """the cursor's row (§7 Cursor): its pointer (EDGE, U+FF011 in the accent) in the cursor's column, every run on the
+    band, its name and picture (the runs at WORDS) text_on_select, every other ink its own (a key letter, a mark,
     a value: B4 G3-07)"""
     runs = [(runs[0][0][1:], runs[0][1]), *runs[1:]]
     return [(edge, mix(SELECT, ACCENT))] + [(t, mix(SELECT, ON_SELECT if i in words else ink)) for i, (t, ink) in enumerate(runs)]
@@ -174,14 +181,18 @@ TOKEN = re.compile(r"(`+)(.+?)\1|\[\[([^\]\s]+)\]\]|\*\*(.+?)\*\*|(?<![\w*])\*(?
 
 
 CHORD = re.compile(r"\b((?:(?:Super|Shift|Ctrl|Alt)\+)+(?:[A-Z][a-z]+|[A-Za-z0-9]|F\d+))(?![\w+])")
+KEY_BOLD = re.compile(r"\*\*((?:(?:Super|Shift|Ctrl|Alt)\+)*(?:Super|Esc|Escape|Enter|Return|Tab|Space|[A-Z/]))\*\*")
 CAP_NAME = {"escape": "esc", "return": "enter", "backspace": "bksp", "delete": "del"}
 
 
 def tiles(chord):
     """a chord's keys (Super+Shift+Print, Enter, +) as keycap tiles of Sumi Icons Term"""
     out = ""
-    for k in (chord.split("+") if chord != "+" else ["+"]):
-        k = k.lower() if len(k) > 1 else k
+    keys = chord.split("+") if chord != "+" else ["+"]
+    shifted = any(k.lower() == "shift" for k in keys)
+    for k in keys:
+        # (a key's name lower case; a letter as it is typed: "Super+Q" is super and q, a capital only with Shift held)
+        k = k.lower() if len(k) > 1 or (len(keys) > 1 and not shifted) else k
         out += "\U000FF001" + "".join(chr(0xFF000 + ord(c)) for c in CAP_NAME.get(k, k)) + "\U000FF002"
     return out
 
@@ -295,7 +306,6 @@ HEADING_ICON = {"remember": "HOURGLASS", "example": "BRUSH", "idea": "LANTERN", 
 PICTURE_UNIT = 8    # a lesson picture's own column: its words stand 8 units apart, the terminal's a cell
 PICTURE_INK = {"ink": "text", "soft": "muted", "line": "faint", "mark": "accent_text"}   # its classes' inks (§1)
 PICTURE_MARK = "text_on_select"     # a marked word's: accent_text is for pictures, a word wants 7 : 1
-SEGMENT = 4         # a picture's step in the line under it, columns (as the heading's rule: seen accent)
 BAT_LANG = {"python": "python", "rust": "rust", "sh": "bash", "bash": "bash", "lua": "lua", "c": "c", "html": "html",
             "css": "css", "js": "js", "sql": "sql", "json": "json", "toml": "toml", "markdown": "markdown"}
 
@@ -622,15 +632,13 @@ class Page:
         lines[-1].fig = (name, 0, indent + off)
         lines.extend(Line([], self.block, fig=(name, k, indent + off)) for k in range(1, rows))
         self.put(lines, [], indent)
-        self.step_lines[name] = (lines[-1], indent + max(0, (width - indent - (p.steps * (SEGMENT + 2) - 2)) // 2))
+        self.step_lines[name] = (lines[-1], indent + max(0, (width - indent - p.steps) // 2))
         self.gap(1)
 
     def stepped(self, name, step):
-        """the line under a picture: a piece of rule a step, the steps seen accent"""
+        """the line under a picture: a level (§4 Meter), a cell of pips a step, those seen lit"""
         line, left = self.step_lines[name]
-        line.runs = [(" " * left, "")]
-        for n in range(1, self.pictures[name].steps + 1):
-            line.runs += [("  ", "")] * (n > 1) + [("─" * SEGMENT, ACCENT if n <= step else EDGE2)]
+        line.runs = [(" " * left, "")] + pips(min(step, self.pictures[name].steps), self.pictures[name].steps)
 
     def item(self, lines, text, indent, width):
         m = re.match(r"^([-*]|\d+\.) (.*)$", text)
@@ -1239,7 +1247,9 @@ class Term:
             self.frame = [None] * len(lines)
         for i, s in enumerate(lines):
             if self.frame[i] != s:
-                out.append(f"\x1b[{i + 1};1H{s}\x1b[K")
+                # (the row erased first, then written: a cursor's band reaching the last column keeps its last cell —
+                # an erase after it, the cursor standing there, took that cell)
+                out.append(f"\x1b[{i + 1};1H\x1b[0m\x1b[K{s}")
                 self.frame[i] = s
         out.append(after)
         out.append("\x1b[?2026l")
@@ -1363,11 +1373,11 @@ class App:
 
     def shape(self):
         """columns: (left of the block, the pair's width, the pane's, or 0) for this window"""
-        room = self.term.cols - 4
+        room = self.term.cols - 2      # (no margin of its own: foot's paper is the margin, the cursor's column the first, §7)
         if room >= LIST_MIN + 3 + PANE:
             block = min(room, BLOCK)
-            return 2 + (room - block) // 2, block - PANE - 3, PANE
-        return 2, max(8, room), 0
+            return 1 + (room - block) // 2, block - PANE - 3, PANE
+        return 1, max(8, room), 0
 
     def draw_day(self):
         rows = self.term.rows
@@ -1449,13 +1459,10 @@ class App:
         return out
 
     def meter_runs(self, name, done, total):
-        """a **Meter** (§4) as runs: the name in 10 columns, ten segments, how many"""
+        """a **Meter** (§4) as runs: the name in 10 columns, ten cells of pips, how many"""
         n = (done * 10 + total - 1) // total if total else 0
-        whole = done == total and total
-        lit, off = self.icon("READ"), self.icon("READ_OFF")
         # (no-break spaces: the page's wrap keeps the columns)
-        return [(name + "\u00a0" * max(1, 10 - cols(name)), MUTED), (lit * n, MUTED if whole else ACCENT_TEXT),
-                (off * (10 - n), EDGE2), (f"\u00a0\u00a0{done} of {total}", MUTED)]
+        return [(name + "\u00a0" * max(1, 10 - cols(name)), MUTED), *pips(n, 10), (f"\u00a0\u00a0{done} of {total}", MUTED)]
 
     def heading_row(self, put, r, x, w, icon, name, value):
         """a **Heading** (§3): the icon, the name, the rule as far as the value, the value muted"""
@@ -1483,7 +1490,7 @@ class App:
         title = plain(wrap([(le["title"], "")], max(1, room))[0]) if cols(le["title"]) > room else le["title"]
         pad = " " * max(2, lw - 9 - cols(title) - cols(value))
         if le is self.cursor:
-            return lit(self.icon("BAND_EDGE"), [("  ", ""), (mark, ink), ("    ", ""), (part, MUTED if done else ACCENT_TEXT), ("  ", ""), (title, ""),
+            return lit(POINTER, [("  ", ""), (mark, ink), ("    ", ""), (part, MUTED if done else ACCENT_TEXT), ("  ", ""), (title, ""),
                         (pad, ""), (value, FAINT if done else MUTED), (" ", "")], {3, 5})
         if quiet:
             return [("      ", ""), (part, FAINT), ("  ", ""), (title, MUTED), (pad, ""), (value, FAINT)]
@@ -1539,9 +1546,7 @@ class App:
     def meter(self, put, r, x, name, done, total):
         n = (done * 10 + total - 1) // total if total else 0
         put(r, x + 3, [(name, MUTED)])
-        whole = done == total and total
-        lit, off = self.icon("READ"), self.icon("READ_OFF")
-        put(r, x + 3 + 9, [(lit * n, MUTED if whole else ACCENT_TEXT), (off * (10 - n), EDGE2), (f"  {done} of {total}", MUTED)])
+        put(r, x + 3 + 9, [*pips(n, 10), (f"  {done} of {total}", MUTED)])
 
     def key_day(self, k):
         if isinstance(k, tuple):
@@ -1607,9 +1612,9 @@ class App:
 
     # ── a lesson ──────────────────────────────────────────────────────────────────────────
     def page_shape(self):
-        room = self.term.cols - 4
+        room = self.term.cols - 2
         w = max(8, min(room, MEASURE))
-        return 2 + (room - w) // 2, w
+        return 1 + (room - w) // 2, w
 
     def open_lesson(self, le, at_block=None):
         self.lesson = le
@@ -1828,8 +1833,6 @@ class App:
             return
         if rows > 4:
             lines[rows - 2] = margin + ansi(self.footer(w))
-            if self.asking is not None:
-                tail = f"\x1b[{rows - 1};{x0 + 4 + cols(self.typed(w))}H\x1b[?25h"
         self.show(lines, self.seal_at_page(x0, view), le["id"] in self.course.done, self.figures_paint(lines, x0, view) + tail)
 
     def show(self, lines, pos, done, tail=""):
@@ -1877,13 +1880,13 @@ class App:
     def typed(self, w):
         """what was typed, its end when it is longer than the line"""
         s = self.asking
-        while cols(s) > max(1, w - 4):
+        while cols(s) > max(1, w - 5):
             s = s[1:]
         return s
 
     def footer(self, w):
         if self.asking is not None:
-            return [(self.icon("CHEVRON_RIGHT"), ACCENT_TEXT), ("  ", ""), (self.typed(w), "")]
+            return [(" ", ""), (self.icon("CHEVRON_RIGHT"), ACCENT_TEXT), ("  ", ""), (self.typed(w), ""), (CARET, ACCENT)]
         le = self.lesson
         done = le["id"] in self.course.done
         pairs = []
@@ -2126,8 +2129,8 @@ class App:
 
     def draw_home(self):
         rows = self.term.rows
-        w = min(ROOM_W, self.term.cols - 4)
-        x0 = 2 + (self.term.cols - 4 - w) // 2
+        w = min(ROOM_W, self.term.cols - 2)
+        x0 = 1 + (self.term.cols - 2 - w) // 2
         lines = [[] for _ in range(rows)]
 
         def put(r, col, runs):
@@ -2158,7 +2161,7 @@ class App:
             value = plain(wrap([(value, "")], max(1, room))[0]) if cols(value) > room else value
             pad = " " * max(2, w - 4 - cols(name) - cols(value))   # (to the heading's last column)
             if i == self.at:
-                put(r, x0 - 1, lit(self.icon("BAND_EDGE"), [("  ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
+                put(r, x0 - 1, lit(POINTER, [("  ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
                                     (pad, ""), (value, MUTED), (" ", "")], {1, 3}))
             else:
                 # (a row's sign muted at rest, as every menu's: design-system's app icon, S114.9, F11; its letter
@@ -2286,17 +2289,17 @@ class App:
         if self.screen == "review":
             rv = self.rv
             if not rv["cards"]:
-                return ("SPEECH", "review", "", wrap([("Nothing is due. Come back tomorrow: a day missed costs nothing.", MUTED)], w))
+                return ("SPEECH", "review", "", wrap([("nothing is due. come back tomorrow: a day missed costs nothing.", MUTED)], w))
             if rv["i"] >= len(rv["cards"]):
                 body = [[(f"{rv['right']} right, {rv['wrong']} to see again soon.", "")], [],
-                        [("A wrong one comes back tomorrow; a right one waits longer each time.", MUTED)]]
+                        [("a wrong one comes back tomorrow; a right one waits longer each time.", MUTED)]]
                 return ("SPEECH", "review", "done", body)
             q, a, lid = c.deck[rv["cards"][rv["i"]]]
             body = [[(c.by_id[lid]["title"], MUTED)], []] + wrap(inline(q), w)
-            body += [[], [(self.icon("CHEVRON_RIGHT"), ACCENT_TEXT), ("\u00a0\u00a0", ""), (rv["typed"], "")]
-                         + ([] if rv["shown"] else [(self.icon("BAND_EDGE"), ACCENT)])]    # (the bar of every field: 2 px)
+            body += [[], [("\u00a0", ""), (self.icon("CHEVRON_RIGHT"), ACCENT_TEXT), ("\u00a0\u00a0", ""), (rv["typed"], "")]
+                         + ([] if rv["shown"] else [(CARET, ACCENT)])]    # (the one caret, §7)
             if rv["shown"]:
-                body += [[], [("─" * min(w, 24), EDGE2)], []] + wrap(inline(a), w)
+                body += [[], [(beads(min(w, 24)), EDGE2)], []] + wrap(inline(a), w)
             return ("SPEECH", "review", f"{rv['i'] + 1} of {len(rv['cards'])}", body)
         if self.screen == "map":
             st = review.concepts(c.deck, c.done, rows)
@@ -2365,13 +2368,13 @@ class App:
         body = self.week_cal(review.week(c.done, rows, today), today) + [[],
                 [(f"{wk['lessons']} lessons  ·  {wk['right']} right  ·  {wk['wrong']} to see again", MUTED)], [],
                 [("belt", STRONG)]]
-        # (the belts as a ladder of segments, one a belt, lit to his; then what the next asks)
+        # (the belts as a level, a cell of pips a belt, lit to his (§4 Meter); then what the next asks)
         at = [name for _, name in review.RANKS].index(belt)
         nxt = review.RANKS[at + 1] if at + 1 < len(review.RANKS) else None
-        body.append([(self.icon("READ") * (at + 1), ACCENT_TEXT), (self.icon("READ_OFF") * (len(review.RANKS) - at - 1), EDGE2),
+        body.append([*pips(at + 1, len(review.RANKS)),
                      ("\u00a0\u00a0", ""), (belt, ""),
                      (f"\u00a0\u00a0{pts} points" + (f", {nxt[0] - pts} to the {nxt[1]}" if nxt else ""), MUTED)])
-        body += [[("a lesson five points, a right answer one. It only grows.", MUTED)], [], [("badges", STRONG)]]
+        body += [[("a lesson five points, a right answer one. it only grows.", MUTED)], [], [("badges", STRONG)]]
         bs = self.badges()
         got = sum(1 for _, far, asks in bs if far >= asks)
         stars = []
@@ -2403,7 +2406,7 @@ class App:
         return [[(top, EDGE2)], mid, [(bot, EDGE2)], names]
 
     def draw_aside(self):
-        rows, w = self.term.rows, max(1, min(MEASURE, self.term.cols - 4))
+        rows, w = self.term.rows, max(1, min(MEASURE, self.term.cols - 2))
         x0 = max(1, (self.term.cols - w) // 2)
         icon, name, value, body = self.aside_lines(w)
         if self.screen not in ("words", "map"):     # (their lines are laid out whole)
@@ -2554,8 +2557,8 @@ class App:
     def draw_handbook(self):
         g = self.handbook()
         rows = self.term.rows
-        w = min(ROOM_W, self.term.cols - 4)
-        x0 = 2 + (self.term.cols - 4 - w) // 2
+        w = min(ROOM_W, self.term.cols - 2)
+        x0 = 1 + (self.term.cols - 2 - w) // 2
         lines = [[] for _ in range(rows)]
 
         def put(r, col, runs):
@@ -2565,7 +2568,7 @@ class App:
 
         self.heading_row(put, 1, x0, w, "PAGES", "handbook", f"{len(self.gs['read'] & {c['name'] for c in g})} of {sum(1 for c in g if c['text'])} read")
         if not g:
-            put(3, x0, wrap([(f"The handbook cannot be read ({GUIDE}): fedokawaii repair puts it back.", MUTED)], w)[0])
+            put(3, x0, wrap([(f"the handbook cannot be read ({GUIDE}): fedokawaii repair puts it back.", MUTED)], w)[0])
         show = self.hb_rows()
         fit = max(1, rows - 6)
         cur = show.index(self.hb_at) if self.hb_at in show else 0
@@ -2587,7 +2590,7 @@ class App:
             ink = STRONG if c["part"] else ""
             if i == self.hb_at:
                 runs = [(" ", "")] + lead_runs + [(name, ""), (pad, "")] + mark + [(" ", "")]
-                put(r, x0 - 1, lit(self.icon("BAND_EDGE"), runs, {len(lead_runs) + 1}))
+                put(r, x0 - 1, lit(POINTER, runs, {len(lead_runs) + 1}))
             else:
                 put(r, x0, lead_runs + [(name, ink if c["text"] else MUTED), (pad, "")] + mark)
         self.term.write("\x1b[?1000;1003;1006l")
@@ -2687,42 +2690,25 @@ class App:
         self.term.write("\x1b[?1000;1003;1006l\x1b]2;first tour\x1b\\")
 
     def big_caps(self, combos, w, down):
-        """the page's keys as solid pixel keys (§4's keycap, grown): a face of edge2 a cell and a half high, the
-        name on it in strong, a lip of vermilion lacquer under it; pressed, the face sinks a row onto its lip.
-        A + between a chord's keys, a · between chords; too wide, a chord a line"""
-        groups = []
+        """the page's keys (§7 Keys): each chord its tiles, as every screen draws a key (down: the same tiles: a text
+        tile has no pressed face), the chords a column of air, a dot and a column apart; too wide, a chord a line"""
+        out, line = [], []
         for combo in combos:
-            keys = combo.split("+") if combo != "+" else ["+"]
-            rows = [[], [], []]
-            for j, key in enumerate(keys):
-                if j:
-                    for r, t in enumerate(("   ", " + ", "   ")):
-                        rows[r].append((t, MUTED))
-                n = cols(key) + 4
-                if down:
-                    rows[0].append((" " * n, ""))
-                    rows[1].append(("▄" * n, EDGE2))
-                    rows[2].append(("  " + key + "  ", mix(FACE, STRONG)))
-                else:
-                    rows[0].append(("▄" * n, EDGE2))
-                    rows[1].append(("  " + key + "  ", mix(FACE, STRONG)))
-                    rows[2].append(("▀" * n, ACCENT))
-            groups.append(rows)
-        out, line = [], None
-        for rows in groups:
-            if line and run_cols(line[0]) + 5 + run_cols(rows[0]) <= w:
-                for r, t in enumerate(("     ", "  ·  ", "     ")):
-                    line[r] += [(t, MUTED)] + rows[r]
+            t = (tiles(combo), MUTED)
+            if line and run_cols(line) + 3 + cols(t[0]) <= w:
+                line += [(" · ", FAINT), t]
             else:
                 if line:
                     out.append(line)
-                line = [list(r) for r in rows]
+                line = [t]
         if line:
             out.append(line)
-        lines = []
-        for rows in out:
-            lines += rows
-        return lines
+        return out
+
+    @staticmethod
+    def tour_keys(text):
+        """the handbook's keys in bold (**Esc**, **Super+Q**) as keys (§7 Keys: a tile, never a bare word)"""
+        return KEY_BOLD.sub(r"[[\1]]", text)
 
     def draw_tour(self):
         rows = self.term.rows
@@ -2736,35 +2722,32 @@ class App:
         down = False
         value = f"{i + 1} of {n}"
         rule = w - 3 - cols("first tour") - 1 - cols(value) - 1
-        head = [(self.icon("KAKEJIKU"), ACCENT_TEXT), ("  ", ""), ("first tour", STRONG)]
+        head = [(self.icon("KAKEJIKU"), MUTED), ("  ", ""), ("first tour", STRONG)]
         if rule >= 1:
-            head += [(" ", ""), ("─" * rule, EDGE2), (" ", ""), (value, MUTED)]
+            head += [(" ", ""), (beads(rule), EDGE2), (" ", ""), (value, MUTED)]
         lines[1] = margin + ansi(head)
         body = []
         if not t:
-            body = wrap([(f"The tour cannot be read ({GUIDE}): fedokawaii repair puts it back.", MUTED)], w)
+            body = wrap([(f"the tour cannot be read ({GUIDE}): fedokawaii repair puts it back.", MUTED)], w)
         elif i == 0:
-            body = self.big_caps(["Super"], w, down) + [[]] + wrap(inline(t["first"]), w)
+            body = self.big_caps(["Super"], w, down) + [[]] + wrap(inline(self.tour_keys(t["first"])), w)
         else:
             p = pages[i - 1]
             body = self.big_caps(p["combos"], w, down)
             if p["or"]:
                 body += wrap([("or " + p["or"], MUTED)], w)
-            body += [[]] + wrap(inline(p["get"], STRONG), w) + [[]]
+            body += [[]] + wrap(inline(self.tour_keys(p["get"]), STRONG), w) + [[]]
             label = 15
             for name, text in (("you see", p["see"]), ("close it with", p["close"])):
                 if text:
-                    for k, ln in enumerate(wrap(inline(text), max(1, w - label))):
+                    for k, ln in enumerate(wrap(inline(self.tour_keys(text)), max(1, w - label))):
                         body.append(([(name.ljust(label), MUTED)] if k == 0 else [(" " * label, "")]) + ln)
             if i == n - 1 and t["end"]:
                 body += [[]] + wrap([(t["end"], MUTED)], w)
         for k, runs in enumerate(body[:max(0, rows - 7)]):
             lines[3 + k] = margin + ansi(runs)
-        if rows > 6:       # (the pages as beads: the one open in vermilion, those seen in ink)
-            pips = []
-            for k in range(n):
-                pips += [(self.icon("SEG") if k <= i else self.icon("SEG_HOLLOW"), ACCENT if k == i else (MUTED if k < i else FAINT)), (" ", "")]
-            lines[rows - 4] = margin + ansi(pips[:-1])
+        if rows > 6:       # (how far through the pages: a level, a cell of pips a page, lit as far as the one open)
+            lines[rows - 4] = margin + ansi(pips(i + 1, n))
         on = []
         if i < n - 1:
             on = [("enter", "next")]

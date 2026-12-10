@@ -15,7 +15,7 @@ chmod 700 "$W/run"
 art=$repo/configs/home/.local/share/fedokawaii/$mood
 since=$(date +%s)
 cp "$art"/lock-* "$W/art/"
-cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$W/"
+cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$W/"
 make -s -C "$repo/src/kawa-lockmod" O="$W/mod" CFLAGS="-O2 -pipe"
 cat >"$W/mod/pam.c" <<'PAM_EOF'
 #include <stdlib.h>

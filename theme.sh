@@ -24,7 +24,7 @@
 #  wallpaper pack                  →  fetched once, kept as it came (WALLPAPER_PACK), then
 #                                     drawn ahead for the monitor (~/.cache/fedokawaii)
 #  configs/system/ mirrors /       →  /etc/dconf (GTK and LibreOffice defaults, root)
-#  bin/*                           →  ~/.local/bin (menus, bar helpers, fetch)
+#  bin/*                           →  ~/.local/bin (menus, bar helpers)
 #  src/dwl/config.h + dwl.patch    →  ~/.local/src/dwl, dwl rebuilt only if it changed
 #  boot + console                  →  the GRUB menu's pixel theme, the text console's 16
 #                                     colours (kernel command line) and its font
@@ -215,6 +215,7 @@ fi
 LINKS=("../fedokawaii/current/qt6ct.conf:.config/qt6ct/qt6ct.conf"
        "../fedokawaii/current/imv:.config/imv/config"
        "../fedokawaii/current/wiremix.toml:.config/wiremix/wiremix.toml"
+       "../fedokawaii/current/gdu.yaml:.config/gdu/gdu.yaml"
        "../../fedokawaii/current/btop.theme:.config/btop/themes/fedokawaii.theme")
 for l in "${LINKS[@]}"; do
   target=${l%%:*} link=$TARGET_HOME/${l#*:}
@@ -297,6 +298,9 @@ retire .config/fedokawaii/keys/sketch.txt 'FireAlpaca'
 #   one transition now (design-system §11)
 retire .local/bin/kawa-veil 'usage: kawa-veil'
 retire .local/state/fedokawaii/kawa-veil.sha256 ''
+#   ~/.local/bin/fetch — the system summary with a pixel picture: taken out at the owner's word (S234.1,
+#   2026-12-10), nothing replaces it; a copy of another make is left alone
+retire .local/bin/fetch 'a small, cute system summary'
 #   presenterm, sc-im and spotify_player — slides, sheets and Spotify are LibreOffice's and
 #   Spotify's web player now: presenterm's link into the theme, the others' settings
 retire .config/presenterm/config.yaml 'fedokawaii/current/'

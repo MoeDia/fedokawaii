@@ -96,7 +96,7 @@ overwrite_title  = "overwrite?"
 overwrite_body   = "this one is there already:"
 overwrite_offset = [ 0, 0, 76, 13 ]
 quit_title       = "quit?"
-quit_body        = "tasks are still running (w shows them)"
+quit_body        = "tasks are still running   \U000FF001\U000FF077\U000FF002 shows them"   # (w as §7 draws a key: its tile)
 quit_offset      = [ 0, 0, 76, 18 ]
 
 [pick]

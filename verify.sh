@@ -424,7 +424,7 @@ check "a login screen that cannot start is said on tty1, not a black screen (gre
 check "the health report (fedokawaii-report) is the toolkit's" cmp -s "$TK/configs/setup/fedokawaii-report" /usr/local/bin/fedokawaii-report
 ((PRE)) || check "the health report runs once, on the first start"  systemctl is-enabled --quiet fedokawaii-report.service   # (finalize enables it)
 check "the login screen (kawa-greet) installed"          test -x /usr/local/bin/kawa-greet
-check "the login screen's look, both themes (/usr/local/share/fedokawaii/greeter)" bash -c 'for t in dark light; do d=/usr/local/share/fedokawaii/greeter/$t; for f in gtklock.css SumiFace.ttf lock-{scroll,fibre,ground,box,flower,flower-new,caret}.png; do [[ -s $d/$f ]] || exit 1; done; done'
+check "the login screen's look, both themes (/usr/local/share/fedokawaii/greeter)" bash -c 'for t in dark light; do d=/usr/local/share/fedokawaii/greeter/$t; for f in gtklock.css SumiFace.ttf stair-{tl,tr,bl,br}.png lock-{ground,box,flower,flower-new,caret}.png; do [[ -s $d/$f ]] || exit 1; done; done'
 check "the login screen follows your theme (/var/lib/fedokawaii-greeter is yours)" test "$(stat -c %U /var/lib/fedokawaii-greeter 2>/dev/null)" = "$TARGET_USER"
 check "the pixel font crisp for every account (/etc/fonts/conf.d)" test -s /etc/fonts/conf.d/60-fedokawaii-pixel.conf
 check "the lock says a wrong password in about 0.3 s (/etc/pam.d/gtklock)" cmp -s "$REPO_DIR/configs/setup/gtklock.pam" /etc/pam.d/gtklock
@@ -435,7 +435,7 @@ mk=/usr/local/bin/mako
 if [[ ! -x $mk ]]; then
   fail "the desktop's mako not built: no notices can show (its config needs it)" "update or repair builds it"
 else
-  check "notices: the desktop's mako ${MAKO_TAG:-?} (src/mako/mako.patch) runs" U bash -c '"$1" --help >/dev/null 2>&1 && grep -q shadow-color "$1"' _ "$mk"
+  check "notices: the desktop's mako ${MAKO_TAG:-?} (src/mako/mako.patch) runs" U bash -c '"$1" --help >/dev/null 2>&1 && grep -q stair-color "$1"' _ "$mk"
   check "mako.service starts the desktop's mako (its drop-in)" grep -qx "ExecStart=$mk" /usr/local/lib/systemd/user/mako.service.d/fedokawaii.conf
 fi
 # the terminal: the desktop's foot (setup.sh: build_foot — src/foot/foot.patch, the pinned tag)

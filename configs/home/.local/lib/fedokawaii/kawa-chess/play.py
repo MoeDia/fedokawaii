@@ -10,7 +10,7 @@ import board as B
 from app import Screen
 from engine import analysis_request, choose_weak, play_request
 from term import ACCENT, ACCENT_TEXT, FAINT, MUTED, STRONG
-from ui import Row, heading, icon, keys_line, span_len, wrap
+from ui import CARET, Row, heading, icon, keys_line, span_len, wrap
 
 ALLOWED = set("abcdefghABCDEFGHxXNRQKnrqkO0o-=+#12345678")
 
@@ -221,8 +221,8 @@ def side_line(name, value, w, ink, value_ink, hg=None):
 
 def hand_line(hand, w, caret=True):
     """The input line, as §7's search line: the chevron at the rows' icon column, then what is typed, or why it is no
-    move, or what is asked, at their names' (a narrow panel drops the words, the mark says it). The caret, a block of the
-    seal's ink as foot's own cursor is, says whose move it is."""
+    move, or what is asked, at their names' (a narrow panel drops the words, the mark says it). The caret (§7: the one
+    caret, U+FF012 in the accent, still) says whose move it is."""
     line = [" ", (icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  "]
     room = w - 4
     if hand.promo:
@@ -239,7 +239,7 @@ def hand_line(hand, w, caret=True):
         if hand.typed:
             line.append((hand.typed, STRONG))
         if caret:
-            line.append((" ", None, ACCENT))
+            line.append((CARET, ACCENT))
     return line
 
 
@@ -356,7 +356,7 @@ class Game(Screen):
         spec = self.spec
         # (a narrow panel: "game 57", no dangling "of")
         title = spec["title"] if len(spec["title"]) <= w - 3 else spec["title"].split(" of ")[0]
-        top = [heading(title, w), ""] if h > 8 else []
+        top = [heading("KNIGHT", title, w), ""] if h > 8 else []
         # (every line from column 1, the names' and the moves' column: one edge for the panel's words, S99)
         goal = wrap(spec.get("goal") or "", w - 2) if spec.get("goal") and h >= 24 else []
         if goal:

@@ -3,13 +3,13 @@ window { background-color: #e8e3c2; }
 * { font-family: "Sumi UI"; font-size: 14px; color: #122625; box-shadow: none;
   text-shadow: none; outline: none; -gtk-icon-shadow: none; transition: none; }
 /* (no transitions: nothing on the lock moves through GTK — a style eased in shows for frames) */
-/* without a scene — the scroll: the bar's clock, twice its size — 24 px of its picture at the top
-   and the foot (hairline, paper, rule), 32 at the sides (the rods, the paper, the rule); 40 px of
-   paper inside the rule to the line, 32 above and below it */
+/* without a scene — a box in the windows' frame: the hairline (the accent: it holds the keys), the stair a pixel
+   inside it in each corner; 40 px of paper to the line, 32 above and below it */
 #window-box {
-  border-style: solid; border-color: transparent; border-width: 12px 16px;
-  border-image: url("lock-scroll.png") 12 16 12 16 stretch;
-  background-color: #f9f5de; background-image: url("lock-fibre.png"); background-repeat: repeat;
+  border: 1px solid #a84222; border-radius: 0;
+  background-color: #e8e3c2;
+  background-image: url("stair-tl.png"), url("stair-tr.png"), url("stair-bl.png"), url("stair-br.png");
+  background-position: left top, right top, left bottom, right bottom; background-repeat: no-repeat;
   background-clip: padding-box; background-origin: padding-box;
   padding: 32px 40px 28px; min-width: 400px;
 }
@@ -29,7 +29,7 @@ window { background-color: #e8e3c2; }
 #input-field selection { background-color: #82241f; color: #f8f3d8; }
 /* the scene (window.kawa): gtklock's line takes the keys, unseen — no scroll, no words, nothing
    typed shows here: the scene draws the marks and the caret */
-window.kawa #window-box { border-image: none; border-width: 0; background: none; padding: 0; min-width: 0; }
+window.kawa #window-box { border: none; background: none; padding: 0; min-width: 0; }
 window.kawa #messages { opacity: 0; }
 window.kawa #input-field { min-width: 1px; min-height: 1px; font-size: 1px; letter-spacing: 0; padding: 0;
   color: transparent; caret-color: transparent; border: none; }

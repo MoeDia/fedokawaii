@@ -180,17 +180,29 @@ case_ "bluetui's config: TOML, Esc quits (its own key q does too); its colours a
 f=$REPO/configs/home/.config/bluetui/config.toml
 eq "$(python3 -I -c 'import sys, tomllib; c = tomllib.load(open(sys.argv[1], "rb")); print(c.get("esc_quit"), sorted(c))' "$f")" "True ['esc_quit']"
 lacks "$(cat "$f")" "#[0-9a-f]"
-case_ "the pairing window's panes framed as windows (S223): one plain line, the pane with the keys in the focused window's edge (foot's 16 = dwl's focus, both themes), the others edge2 (19); heads muted (21), the band the menus' (36, the panels' band), only the chosen row's name on it in 25; the pop-ups one line in the accent edge"
+case_ "the pairing window's panes framed as windows (S223): one plain line, the pane with the keys in the focused window's edge (foot's 16 = dwl's focus, both themes), the others edge2 (19); heads muted (21), the band (24 = the panels' band, S232 canon 4) with the pointer (U+FF011, 16), only the chosen row's name on it in 25"
 pt=$REPO/src/bluetui/bluetui.patch
 has "$(cat "$pt")" "+    Style::default().fg(Color::Indexed(if focused { 16 } else { 19 }))"
-eq "$(grep -c '^+.*\.border_type(BorderType::Plain)' "$pt")" 11 "the three panes, the unpair question and the seven pop-ups (rename, PIN, passkey, confirm, notices), plain"
-eq "$(grep -c '^+.*\.border_style(\(crate::app::\)\?fk_edge(' "$pt")" 11 "their edges by focus"
+eq "$(grep -c '^+.*\.border_type(BorderType::Plain)' "$pt")" 3 "the three panes, plain"
+eq "$(grep -c '^+.*\.border_style(fk_edge(' "$pt")" 3 "their edges by focus"
 eq "$(grep -c '^-.*BorderType::Thick' "$pt")" 11 "bluetui's thick frames out"
 lacks "$(grep '^+' "$pt")" "BorderType::Thick"
-has "$(cat "$pt")" "+    if focused { Style::default().bg(Color::Indexed(36)) } else { Style::default() }"
+has "$(cat "$pt")" "+    if focused { Style::default().bg(Color::Indexed(24)) } else { Style::default() }"
+eq "$(grep -c '^+.*\.highlight_symbol(fk_pointer(' "$pt")" 3 "each pane's chosen row its pointer"
+has "$(cat "$pt")" '+    if focused { Span::styled("\u{FF011}", Style::default().fg(Color::Indexed(16))) } else { Span::raw(" ") }'
 has "$(cat "$pt")" "+        if on && k == name { c.style(Style::default().fg(Color::Indexed(25))) } else { c }"
 eq "$(grep -c '^+.*fk_row(vec!\[' "$pt")" 3 "the adapter's, the paired and the found devices' rows: only the chosen one's name in 25, a value as at rest"
 lacks "$(grep '^+' "$pt")" ".green()"; lacks "$(grep '^+' "$pt")" ".yellow()"
+case_ "S232/S233 canon in the pairing window: its pop-ups frame A in cells (U+FF003.., the stair beside each corner), the accent where they hold the keys, rule (33) for a notice; switches, not yes/no or on/off; a level as pips; the caret; no other fill, no bold"
+eq "$(grep -c '^+.*fk_popup(frame, [a-z_]*, true)' "$pt")" 7 "the unpair question and the six pop-ups with keys (rename, PIN, passkey, confirm, the two shown codes)"
+eq "$(grep -c '^+.*fk_popup(frame, area, false)' "$pt")" 1 "a notice: no keys"
+has "$(cat "$pt")" '+        .border_style(Style::default().fg(Color::Indexed(if keys { 16 } else { 33 })));'
+for c in FF017 FF018 FF019 FF01A FF013 FF014 FF015 FF016 FF00F FF010 FF012; do has "$(grep '^+' "$pt")" "\\u{$c}" "U+$c drawn"; done
+eq "$(grep -c '^+.*fk_switch(' "$pt")" 6 "power, pairable, discoverable, trusted, connected: switches (and the helper)"
+for w in '"yes"' '"no"' '"on"' '"off"' 'DarkGray' 'on_dark_gray' 'Color::Blue' '.bold()' '.red()' 'Color::Red' 'Color::Green' 'Color::Yellow' '"Enter the new' 'Are you sure'; do lacks "$(grep '^+' "$pt")" "$w" "no $w"; done
+for m in dark light; do
+  eq "$(sed -n "/^\[colors-$m\]/,/^\[/p" "$REPO/configs/home/.config/foot/foot.ini" | sed -n 's/^33=//p')ff" "$(sed -n 's/^border //p' "$REPO/configs/home/.config/fedokawaii/themes/$m/dwl.colors")" "$m: foot's 33 is rule, an unfocused window's hairline"
+done
 for m in dark light; do
   ft=$(sed -n "/^\[colors-$m\]/,/^\[/p" "$REPO/configs/home/.config/foot/foot.ini")
   eq "$(sed -n 's/^16=//p' <<<"$ft")ff" "$(sed -n 's/^focus //p' "$REPO/configs/home/.config/fedokawaii/themes/$m/dwl.colors")" "$m: foot's 16 is the focused window's edge"

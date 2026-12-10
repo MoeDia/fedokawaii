@@ -42,8 +42,8 @@ binary | python3 -I "$C/fake_cliphist.py" store
 raw=$(kawa-clip --list); out=$(rows <<<"$raw")
 case_ "the list: newest first, each row its cliphist id, a tab, and what it shows"
 eq "$(cut -f1 <<<"$out" | tr '\n' ' ')" "6 5 4 3 2 1 "
-case_ "a row as every text screen's (screen.sh): a space, the glyph in muted, two spaces, the name; a value right-aligned at the window's 83rd column (a column inside the band, as the glyph is), muted"
-eq "$(grep $'^4\t' <<<"$raw" | cut -f2 | sed -e $'s/\e\\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 83
+case_ "a row as every text screen's (screen.sh): a space, the glyph in muted, two spaces, the name; a value right-aligned at the content's 85th column (a column in from its last, the 86th: 88 less the cursor's column each side, S233), muted"
+eq "$(grep $'^4\t' <<<"$raw" | cut -f2 | sed -e $'s/\e\\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 85
 has "$raw" $'4\t \e[38;5;21m'"$ICON_PICTURE"$'\e[0m  png picture  '
 grep -Eqa $'^3\t {1,2}\e\\[38;5;21m'"$ICON_CLIPBOARD"$'\e\\[0m  日本語' <<<"$raw" && _ok || _no "a text row: its glyph in muted, two spaces, the text — in $(grep -a '^3' <<<"$raw")"
 eq "$(FZF_COLUMNS=60 kawa-clip --list | grep $'^4\t' | cut -f2 | sed -e $'s/\e\\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 57 "a reload: fzf's width less a column each side, and the value's own inset"
@@ -72,13 +72,14 @@ eq "$(prev 1)" $'     red ^[[31mtext^[[0m, a clear ^[[2J and a bell \a'
 put 'one\r\ntwo\tcolumns\r\n'
 eq "$(prev 3)" $'     one\n     two\tcolumns'
 
-case_ "an empty history: no rows, no error"
+case_ "an empty history: one row says so where a name stands, faint (no ghost words: S233 canon 7), its id - (nothing to preview, copy or forget); no error"
 setup
-eq "$(kawa-clip --list 2>&1)" ""; rc 0 kawa-clip --list
+eq "$(kawa-clip --list 2>&1)" $'-\t    \e[38;5;22mnothing copied yet\e[0m'; rc 0 kawa-clip --list
 
-case_ "cliphist missing: no rows, no error"
+case_ "cliphist missing: one row says so (the cross muted, the words faint); no error"
 setup
-eq "$(PATH=$(without cliphist) kawa-clip --list 2>&1)" ""
+eq "$(PATH=$(without cliphist) kawa-clip --list 2>&1)" $'-\t \e[38;5;21m'"$ICON_CROSS"$'\e[0m  \e[38;5;22mcliphist is missing — fedokawaii repair puts it back\e[0m'
+eq "$(PATH=$(without cliphist) kawa-clip --preview - 2>&1)" "" "its id has no preview"
 
 # ── the preview: text ────────────────────────────────────────────────────────
 case_ "text: the whole of it, two columns in, tabs and lines kept"
@@ -109,9 +110,9 @@ eq "$(prev "$(newest)")" "  $ICON_BOX_OFF application/octet-stream, 3000 bytes"
 head -c 100 /dev/zero | python3 -I "$C/fake_cliphist.py" store
 eq "$(prev "$(newest)")" "  $ICON_BOX_OFF application/octet-stream, 100 bytes" "zero bytes"
 
-case_ "the preview's first line: the rule under the list, from the content's first column to its last as the heading's (fzf's border ran a column past each end — T19m pass 1); held as the text scrolls; the text under the list's names"
-first=$(FZF_PREVIEW_COLUMNS=86 FZF_PREVIEW_LINES=10 KAWA_CELL=9x21 kawa-clip --preview 1 | head -n1)
-eq "$(sed 's/\x1b\[[0-9;]*m//g' <<<"$first")" " $(printf '\xf3\xbf\x80\x8e')$(printf ' \xf3\xbf\x80\x8e%.0s' {1..41})" "(a space, then 83 columns of the heading's 84 — its beads, one every other column, one on the first and one on the last, S229.4)"
+case_ "the preview's first line: the rule under the list, over the content's columns as the heading's rule, its beads in the same columns (fzf's border ran a column past each end — T19m pass 1); held as the text scrolls; the text under the list's names"
+first=$(FZF_PREVIEW_COLUMNS=88 FZF_PREVIEW_LINES=10 KAWA_CELL=9x21 kawa-clip --preview 1 | head -n1)
+eq "$(sed 's/\x1b\[[0-9;]*m//g' <<<"$first")" " $(printf ' \xf3\xbf\x80\x8e%.0s' {1..43})" "(the cursor's column, then the heading's 86 columns — its beads every other column, the last on the last, in the heading's columns: S229.4, S233 canon 3)"
 has "$first" $'\e[38;5;19m' "(in the rule's ink, edge2)"
 case_ "no XDG_RUNTIME_DIR (a shell outside the session): the preview and the copy still work"
 eq "$(env -u XDG_RUNTIME_DIR FZF_PREVIEW_COLUMNS=74 FZF_PREVIEW_LINES=10 kawa-clip --preview 1 2>&1 | sed 1d)" $'     line one\n     \tline two\twith tab\n     line three'
@@ -368,7 +369,7 @@ has "$out" "forget all 2 entries, and empty the clipboard?"; eq "$(kawa-clip --l
 python3 -I "$REPO/tests/lib/pty_run.py" --answer '[y/N] ' '\r' -- kawa-clip --wipe >/dev/null
 eq "$(kawa-clip --list | wc -l)" 2 "Enter (any other key) keeps them"
 python3 -I "$REPO/tests/lib/pty_run.py" --answer '[y/N] ' 'Y' -- kawa-clip --wipe >/dev/null
-eq "$(kawa-clip --list | wc -l)" 0
+eq "$(kawa-clip --list | grep -c $'^[0-9]')" 0
 called "^wl-copy --clear$"
 case_ "ctrl+x with nothing to forget: no question"
 out=$(python3 -I "$REPO/tests/lib/pty_run.py" -- kawa-clip --wipe); r=$?
@@ -392,20 +393,21 @@ eq "$(cat "$FZF_IN")" "$(kawa-clip --list)"
 has "$(cat "$FZF_ENV")" "FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts"
 lacks "$(cat "$FZF_ENV")" "FZF_DEFAULT_OPTS=" "a FZF_DEFAULT_OPTS of the user's own is not mixed in"
 has "$(cat "$FZF_ENV")" "KAWA_CELL=18x42"
-has "$(cat "$FZF_ARGS")" "newest first"
+lacks "$(cat "$FZF_ARGS")" "--ghost" "no ghost words in the field (S233 canon 7)"
 case_ "inside: the terminal does not say its cell size → the window ends (no guessed size)"
 stub kawa-cell 'exit 1'; rm -f "$FZF_ENV"; rc 1 kawa-clip --tui; [[ ! -e $FZF_ENV ]] && _ok || _no "fzf ran with a guessed cell"
-case_ "a search line's ghost: every screen with one calls screen_caret (a thin bar) before it, and its words start a column in: the caret stands before the first letter, never on it"
-for f in kawa-clip kawa-git kawa-file kawa-together; do
-  grep -q '^ *screen_caret$' "$REPO/bin/$f" && _ok || _no "$f: no screen_caret"
+case_ "a field (S233 canon 7): no ghost words in any screen's field; a field a screen draws itself takes its line with screen_read (the caret U+FF012, foot's cursor hidden), never read -e or foot's block"
+x=$(grep -n -- "--ghost" "$REPO"/bin/kawa-{clip,git,file,together,backup}); [[ -z $x ]] && _ok || _no "a ghost: $x"
+for f in kawa-git kawa-file kawa-together; do
+  grep -q 'screen_read ' "$REPO/bin/$f" && _ok || _no "$f: its own field without screen_read"
+  lacks "$(cat "$REPO/bin/$f")" "read -re" "$f: readline's line, foot's cursor"
 done
-x=$(grep -nE -- "--ghost=[\"'][^ \"'$]|ghost=['\"][^ '\"$]" "$REPO"/bin/kawa-{clip,git,file,together}); [[ -z $x ]] && _ok || _no "a ghost that starts under the caret: $x"
-case_ "inside, nothing copied yet: the title says so"
+case_ "inside, nothing copied yet: the list says so"
 setup; kawa-clip --tui
-has "$(cat "$FZF_ARGS")" "nothing copied yet"
-case_ "inside, cliphist missing: the title says that instead"
+has "$(cat "$FZF_IN")" "nothing copied yet"
+case_ "inside, cliphist missing: the list says that instead"
 PATH=$(without cliphist) kawa-clip --tui
-has "$(cat "$FZF_ARGS")" "cliphist is missing"
+has "$(cat "$FZF_IN")" "cliphist is missing"
 
 case_ "a home with a space, an accent and a quote: every key's command still finds the script"
 setup; odd_home kawa-clip
@@ -517,5 +519,25 @@ case_ "a long text row is cut at a word to the list's columns (never fzf's mid-w
 put 'then the bridge: the rook can go to d7 and the king is lost for good because of the pin'
 row=$(FZF_COLUMNS=60 kawa-clip --list | head -1 | cut -f2 | sed -e $'s/\e\\[[0-9;]*m//g')
 eq "${row:4}" "then the bridge: the rook can go to d7 and the king is"
+
+case_ "screen.sh, the shared grammar (S233 canon): the heading's sign muted; a key tile (super and shift their pictures U+FF01B, U+FF01C, one tile a chord); the pointer U+FF011 and the caret U+FF012 in the accent; the switch two cells (on in the words' ink, off faint); the pips whole cells; no margin (the width the terminal's less the cursor's column each side)"
+SC=$REPO/configs/home/.config/fedokawaii/screen.sh
+sc() { bash -c '. "$1"; shift; "$@"' _ "$SC" "$@"; }
+has "$(sc screen_heading X name 20)" $'\e[38;5;21mX\e[0m  \e[38;5;23mname\e[0m '
+eq "$(sc screen_tile super+shift+s)" $'\e[38;5;21m\U000FF001\U000FF01B\U000FF02B\U000FF01C\U000FF02B\U000FF073\U000FF002\e[0m'
+eq "$(sc screen_tile enter)" $'\e[38;5;21m\U000FF001\U000FF065\U000FF06E\U000FF074\U000FF065\U000FF072\U000FF002\e[0m'
+eq "$(sc screen_pointer)" $'\e[38;5;16m\U000FF011\e[0m'
+eq "$(sc screen_caret)" $'\e[38;5;16m\U000FF012\e[0m'
+eq "$(sc screen_switch on)" $'\U000FF013\U000FF014'
+eq "$(sc screen_switch off)" $'\e[38;5;22m\U000FF015\U000FF016\e[0m'
+eq "$(sc screen_pips 4 1)" $'\U000FF00F\e[0m\e[38;5;22m\U000FF010\U000FF010\U000FF010\e[0m'
+eq "$(python3 -I "$REPO/tests/lib/pty_run.py" --cols 50 --rows 5 -- bash -c '. "$1"; screen_width' _ "$SC" | tr -d '\r')" 48
+case_ "screen_read: the field's line — typed letters with the caret after them, foot's cursor hidden then back; Backspace takes one, an arrow's sequence does nothing, Enter takes it; Esc leaves (1); hidden: nothing shown"
+out=$(python3 -I "$REPO/tests/lib/pty_run.py" --cols 60 --rows 5 --send 0.5 'abX\x7fc\x1b[Dd\r' -- bash -c '. "$1"; screen_read v; echo "rc=$? [$v]"' _ "$SC")
+has "$out" "rc=0 [abcd]"; has "$out" $'\e[?25l'; has "$out" $'\e[?25h'; has "$out" $'abcd\e[38;5;16m\U000FF012'
+out=$(python3 -I "$REPO/tests/lib/pty_run.py" --cols 60 --rows 5 --send 0.5 'ab\x1b' -- bash -c '. "$1"; screen_read v; echo "rc=$? [$v]"' _ "$SC")
+has "$out" "rc=1"
+out=$(python3 -I "$REPO/tests/lib/pty_run.py" --cols 60 --rows 5 --send 0.5 'secret\r' -- bash -c '. "$1"; screen_read v hidden; echo "rc=$? [${#v}]"' _ "$SC")
+has "$out" "rc=0 [6]"; lacks "$out" "secret" "a hidden line shown"
 
 done_

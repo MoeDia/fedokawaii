@@ -45,10 +45,12 @@ end
 -- yazi that renumbers them moves this cell (test_yazi's frame case would see the column move)
 Entity:children_add(function() return " " end, 1500)
 
--- The cursor's row (§5): a 2 px edge in the seal's red, the fill and its ink yazi's own (theme.toml's [indicator])
+-- The cursor's row (§4 Selection): the pointer (Sumi Icons Term U+FF011, the panels' triangle) in its first cell in the
+-- accent, on the band; the band and its words yazi's own (theme.toml's [indicator]: slots 24, 25)
+local POINTER = "\u{FF011}"
 local entity_padding = Entity.padding
 function Entity:padding()
-	if self._file.is_hovered and self._file.in_current then return ui.Span("\u{FE0E4}"):fg("16") end
+	if self._file.is_hovered and self._file.in_current then return ui.Span(POINTER):fg("16") end
 	return entity_padding(self)
 end
 
@@ -141,9 +143,9 @@ end
 function Current:empty()
 	return { nothing(self._area, self._folder), table.unpack(Dnd:new(self._area):redraw()) }
 end
--- The heading: the folder icon in accent_text, two columns, the path as a breadcrumb — the folders above in
+-- The heading (§4 Heading): the folder sign in muted, two columns, the path as a breadcrumb — the folders above in
 -- muted, the one you are in in strong, what narrows it (a filter, a search) muted after it — then, the file
--- dialog's, NAME in strong and the folder it is in, muted — a space and the rule (─, edge2) to its end. A folder
+-- dialog's, NAME in strong and the folder it is in, muted — a space and the beads (edge2) to its end. A folder
 -- too long loses its start, nothing in its place; two stitches at least stay.
 local FOLDER = "\243\190\128\177" -- Sumi Icons: folder (U+FE031), as in icons.sh
 local function crumbs(path, flags, max)
@@ -154,7 +156,7 @@ local function crumbs(path, flags, max)
 end
 local function heading(self, name, place, flags)
 	local room = self._area.w - (self._right_width or 0)
-	local head = ui.Line { ui.Span(FOLDER):fg("20"), ui.Span("  ") }
+	local head = ui.Line { ui.Span(FOLDER):fg("21"), ui.Span("  ") }
 	local tail = place and cut(place, math.max(0, room - head:width() - ui.Line { name }:width() - 5), true)
 	if place then
 		head = ui.Line { head, ui.Span(name):fg("23"), ui.Span("  " .. tail .. " "):fg("21") }
@@ -334,12 +336,13 @@ function Progress:redraw()
 end
 
 -- The task window's rows (the frame and its heading: the patched yazi): §7's row — the kind's icon at column 1, what it
--- is at column 4, how far at the last column — with a meter of ten segments under it, a row of paper after each
+-- is at column 4, how far at the last column — with its level under it as pips (§4 Level: two a cell, twenty in ten
+-- cells, lit in the words' ink, unlit a faint dot), a row of paper after each
 local TASK = {
 	FileCopy = "\u{FE03D}", FileMove = "\u{FE031}", FileDelete = "\u{FF00B}",
 	FileDownload = "\u{FE042}", FileUpload = "\u{FE0A8}",
 }
-local LIT, OFF = "\u{FE0BF}", "\u{FE0C0}" -- Sumi Icons: read, read-off (a meter's segments, §7)
+local LIT, OFF = "\u{FF00F}", "\u{FF010}" -- Sumi Icons Term: pip-on, pip-off (two pips a cell, §4 Level)
 function Tasks:layout() self._area = self._area end
 function Tasks:redraw()
 	local out, a = {}, self._area
@@ -354,14 +357,15 @@ function Tasks:redraw()
 		local row = ui.Line { " ", ui.Span(TASK[snap.prog.kind] or "\u{FE030}"):fg("21"), "  ", title }
 		local here = i == cx.tasks.cursor + 1
 		if here then
-			out[#out + 1] = ui.Bar(ui.Edge.LEFT):area(a { x = a.x - 1, y = y, w = 1, h = 1 }):symbol("\u{FE0E4}"):style(ui.Style():fg("16"):bg("24"))
+			out[#out + 1] = ui.Bar(ui.Edge.LEFT):area(a { x = a.x - 1, y = y, w = 1, h = 1 }):symbol(POINTER):style(ui.Style():fg("16"):bg("24"))
 			row = row:style(th.tasks.hovered)
 		end
 		out[#out + 1] = row:area(a { y = y, h = 1 })
 		out[#out + 1] = ui.Line(ui.Span(right):fg(failed and "20" or "21")):area(a { y = y, h = 1 }):align(ui.Align.RIGHT)
 		if label then
-			local lit = math.floor((snap.percent or 0) / 10 + 0.5)
-			out[#out + 1] = ui.Line { "    ", ui.Span(string.rep(LIT, lit)):fg(failed and "20" or "21"), ui.Span(string.rep(OFF, 10 - lit)):fg("19") }:area(a { y = y + 1, h = 1 })
+			-- (twenty pips: a lit cell two, a half-lit level rounds down to the cell before it)
+			local lit = math.floor((snap.percent or 0) / 10)
+			out[#out + 1] = ui.Line { "    ", ui.Span(string.rep(LIT, lit)), ui.Span(string.rep(OFF, 10 - lit)):fg("22") }:area(a { y = y + 1, h = 1 })
 		end
 	end
 	return out
@@ -369,8 +373,8 @@ end
 
 -- ── the file dialog: kawa-pick starts yazi with KAWA_PICK=<mode> ─────────────────────
 -- Dressed like the other text screens (docs/design-system.md §7): along the top a heading —
--- the folder icon in vermilion, two columns, the dialog's name, then the folder it is in,
--- muted, and the rule (─) to the edge; on the last line its own keys (never the obvious:
+-- the folder sign in muted, two columns, the dialog's name, then the folder it is in,
+-- muted, and the beads to the edge; on the last line its own keys (never the obvious:
 -- Enter, Esc — Super+/ has those), each key a tile and what it does muted, three columns
 -- apart; the count at the right.
 local PICK = {

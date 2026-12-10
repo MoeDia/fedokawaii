@@ -215,6 +215,21 @@ assert r[3][0] == "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "super")
 assert ("[[ -n $x ]]", l.mix("", l.BAND)) in r and not any("[[" in t for t, _ in r if "$" not in t), r
 ' "$REPO/bin/kawa-learn" && _ok || _no "the chord's caps"
 
+case_ "one form each (S233): a letter in a chord as it is typed (Super+Q is q, a capital with Shift alone); the cursor's row the one pointer U+FF011; a level ten cells of pips (U+FF00F lit in the words' ink, U+FF010 faint), no segments"
+python3 -B -c '
+import importlib.machinery, importlib.util, sys
+ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
+t = lambda k: "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in k) + "\U000ff002"
+assert l.tiles("Super+Q") == t("super") + t("q"), l.tiles("Super+Q")
+assert l.tiles("Super+Shift+Q") == t("super") + t("shift") + t("Q"), l.tiles("Super+Shift+Q")
+assert l.tiles("G") == t("G") and l.tiles("Return") == t("enter")
+r = l.lit(l.POINTER, [("  ", ""), ("x", l.MUTED)], {1})
+assert r[0] == ("\U000ff011", l.mix(l.SELECT, l.ACCENT)), r
+assert l.pips(3, 10) == [("\U000ff00f" * 3, ""), ("\U000ff010" * 7, l.FAINT)]
+src = open(sys.argv[1]).read()
+assert "READ_OFF" not in src and "BAND_EDGE" not in src and "(\"\u2500\" *" not in src.split("def item(")[1] and "▄" not in src
+' "$REPO/bin/kawa-learn" && _ok || _no "one form each"
+
 case_ "the room (S63.A.1): every part in one list, a letter goes there, Esc comes back, Super+Q resumes, too small says so"
 clean; s=$(pty 118x40 '!dump' | screens)
 for w in learning start lessons review progress handbook "first tour" "0 of 3 days" "the panel"; do has "$s" "$w"; done
@@ -245,12 +260,12 @@ rc 2 kawa-learn --part nonsense </dev/null
 clean
 tile() { python3 -I -c 'import sys; print("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in sys.argv[1]) + "\U000ff002", end="")' "$1"; }   # (a key as §7 draws it)
 cur() { pty 118x40 "$@" '!wait' 0.3 '!dump' | sed -n '/^--- cursor/{n;p}'; }
-e=$'\U000fe0e4':16                           # (the edge, §7: 2 px of the accent in the cursor's column)
+e=$'\U000ff011':16                           # (the one pointer, §7: U+FF011 in the accent, the cursor's column)
 eq "$(cur)" "$e 󾀻  start:25" "the room's cursor row (its value is the card's title, said once: B4 G3-28)"
 eq "$(cur l)" "$e 󾃻:20 󾀯  the panel:25 10 min:21" "a lesson's cursor row (the next one: its seal in accent_text)"
 eq "$(cur h j j)" "$e 1:22 What this is:25" "the handbook's cursor row (a chapter: its number faint)"
 # (s61e4: the first tour, a page per key from the handbook's §6.3, Enter on into ch. 7; the handbook's chapters, a reader on the lesson's layout)
-clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "Super is the Windows key"; has "$s" "$(tile enter) next"
+clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "$(tile super) is the Windows key" "the handbook's keys in bold drawn as keys (§7 Keys)"; has "$s" "$(tile enter) next"
 s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the arrow at the right end of the bar"; has "$s" "close it with"
 s=$(pty 118x40 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "7 of 7"; has "$s" "next: Windows, workspaces and keys"; has "$s" "ch. 7"; has "$s" "Tiling, in pictures"
 grep -qx toured "$ST/learn.guide" && _ok || _no "the tour's end not kept"

@@ -8,7 +8,7 @@ countdown meson && { echo "meson: ERROR: Dependency \"inih\" not found" >&2; exi
 # desktop's options' names in it, as src/mako/mako.patch adds them)
 [[ $1 == setup ]] && mkdir -p "$2"
 if [[ $1 == compile && $3 == */mako/build ]]; then
-  printf '#!/bin/sh\n# shadow-color summary-icon-color hanging-indent\necho "Usage: mako [options...]"\n' >"$3/mako"
+  printf '#!/bin/sh\n# stair-color summary-icon-color hanging-indent\necho "Usage: mako [options...]"\n' >"$3/mako"
   chmod 755 "$3/mako"
 fi
 if [[ $1 == compile && $3 == */foot/build ]]; then
