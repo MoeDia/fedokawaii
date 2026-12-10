@@ -30,3 +30,25 @@ agents window (herdr is installed at setup, not in the tree's kit), the dojo (a 
 desk's own colour: nothing to see).
 
 fk-f (the push) waits for "final sheets approved" in steer.md.
+
+## Again, after your review of Thu 10 Dec 12:05 (S229)
+
+Re-shot from the tree with the four fixed (`quick*`, `menus*`, `notices`, `system`, `apps*`, `learning*`,
+`components.png`, `index.png`; the other sheets did not change). Before | after, both moods, 2×: `fix-s229.png`.
+1. **The mixer**: no teal, no green. Its sliders and peak meters are now the panels' pips as crisp terminal cells
+   (two 3 × 9 pips a cell), lit in ink (the slider `text`, the meter `muted`, past 0 dB `strong`), unlit a `faint` dot.
+   The focused stream is told by the 2 px vermilion edge alone, the default device by the chosen dot. Tabs: the shown
+   one `strong`, the others `faint`, no brackets. Their names stay wiremix's Title Case: its config has no key for
+   them (its own wiremix.toml, 0.11.0, read 10 Dec; in docs/RELEASES.md's known limits). The meter's two gaps are
+   wiremix's stereo layout (left, live, right), not settable.
+2. **The level bars** (brightness, sound, the level display, the timer's sand) are quick settings' pips at length:
+   `text` lit, a `faint` dot unlit. No gold, no brass ends, no red past 80 %.
+3. **The panels' heading rule** is `edge2` in both moods: no brass.
+4. **One rule**: beads every 20 px, a 3 px cross on the rule's row, `edge2`, everywhere: panels (headings and
+   section labels), the text screens, Learn (its title's beads vermilion as far as read), yazi's headings and
+   pop-ups, the clipboard's rule over its preview. In a terminal the bead is a cell of our icon font, one every other
+   column. Every rule ends on its content's right edge, so the rules of one panel end in one column. Kept solid: the
+   apps' own frames and pane dividers (btop, lazygit, yazi's split), which repeat a single sign; and the
+   `fedokawaii` command's headings on a text console, which has no icon font.
+A reviewer who did not make the fix checked these at the pixel, both moods, twice; its findings (rule ends out of
+step, a dashed mixer rail, soft meter bars, a heavy default mark, stale design lines) are fixed in these sheets.
