@@ -1508,7 +1508,7 @@ def layout_calc(m):
     y = y0 = BORDER + PAD_Y
     heads = [("calc", "calculator", x0, y)]
     y += HEAD_H
-    marks = [("input", x0, y, w, KEY_H, "equals\t", m.query, "")]
+    marks = [("input", x0, y, w, KEY_H, "equals\t", m.query)]
     y += KEY_H + GAP
     ans = m.answer_now() or (m.copied or "")
     marks.append(("answer", x0, y, w, CALC_ANSWER_H, ans, m.copied, not ans and bool(m.query) and m.none == m.query))

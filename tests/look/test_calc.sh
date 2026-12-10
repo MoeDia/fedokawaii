@@ -76,6 +76,8 @@ case_ "a sum typed: asked of qalc as it is typed, the line and the answer in the
 eq "$(pc 'typed("5 ft to cm"); print([c for c in u.calls if c.startswith("calc")][-1]); s0 = p.size; ans("5 ft to cm", "152.4 cm")
 print([m[5] for m in p.marks if m[0] == "answer"], [m[6] for m in p.marks if m[0] == "input"], p.size == s0)')" \
   "$(printf '%s\n' 'calc 5 ft to cm' "['152.4 cm'] ['5 ft to cm'] True")"
+case_ "the input mark is the seven fields mark_ draws (an eighth stopped the panel's draw: no frame, no field, found on the 11 Dec sheets)"
+eq "$(pc 'typed("5 ft"); print([len(m) for m in p.marks if m[0] == "input"])')" "[7]"
 case_ "an answer's figures: all of them while the row holds them (2^64's twenty), past that the power of ten, a unit kept, never a number cut; the panel's qalc asked for every figure"
 eq "$(pc 'for a in ("18446744073709551616", "152.4 cm", "AED 440.70", "0xFF", "2/3", "1000000000000000000000000000000000 g", "-2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376", "0.00000000003333333333"): print(kp.figures(a))')" \
   "$(printf '%s\n' 18446744073709551616 '152.4 cm' 'AED 440.70' 0xFF 2/3 '1E33 g' -2.037035976E90 3.333333333E-11)"
