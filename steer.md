@@ -3212,3 +3212,18 @@ The proof and the hold are as before. fk-f stays held.
    - **Making the wallpaper:** keep the artwork itself untouched. Scale it, at an integer factor where it can be, and centre it on the desk colour of each theme, at the screen's size. Do not repaint, recolour or redraw it.
    - **How many:** 6 to 10, a mix of tarot and joker, with the short funny names and the one-slot picker from S234 item 7.
 3. **Proof:** the picker sheet showing each of them in both themes, and CREDITS.md in the final tree. fk-f stays held.
+
+## S243: every wallpaper gets a new name, and his asks since 20:05 in one checklist (owner, Thu 10 Dec 21:14 Dubai)
+
+1. **Names are for every wallpaper**, not only the card ones. Every wallpaper in the system gets a short, slightly funny name: the existing pack, the plain desk colour, and the new joker and tarot ones. No categories anywhere, and the picker shows one slot that changes in place.
+2. **His asks since the slideshow**, all of which must be in the final build and on a sheet. Tick each one on pulse.md as it lands:
+   - [ ] fetch and the penguin are gone, and there is no logo or mascot anywhere, the ISO's tanuki included (S234.1, S242.1)
+   - [ ] torrents: roomier, fewer things on screen, every column aligned, every function kept (S234.2)
+   - [ ] notes: the beaded rule (S234.3)
+   - [ ] typing, chess and lessons: one Start screen showing only "Day N of T"; the run decides everything; no briefing; no metrics on screen; less clutter (S234.4)
+   - [ ] wallpapers: real public-domain joker and tarot images with CREDITS.md; the one-slot picker; new names for all (S242.2, S234.7, this block)
+   - [ ] the bar: the US/AR tag centred with Caps Lock on and off; slightly more, equal space between date, time and weather, with no separator; measured (S234.8)
+   - [ ] the ▶ selection arrow, animated, everywhere (S234.9)
+   - [ ] one frame on everything, apps included (S232, S233)
+   - [ ] the lock and the login: his card (S239 `face.png` and `back-red.png`), the box with no fill, the shake when wrong, the turn when right (S239, S241.1)
+3. **Speed as in S241:** three lanes, cap 95 %, starting with your next sitting.
