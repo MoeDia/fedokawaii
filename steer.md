@@ -3227,3 +3227,25 @@ The proof and the hold are as before. fk-f stays held.
    - [ ] one frame on everything, apps included (S232, S233)
    - [ ] the lock and the login: his card (S239 `face.png` and `back-red.png`), the box with no fill, the shake when wrong, the turn when right (S239, S241.1)
 3. **Speed as in S241:** three lanes, cap 95 %, starting with your next sitting.
+
+## S244: cap back to 90 %; spend what's left wisely (owner, Thu 10 Dec 21:17 Dubai). This replaces S241 item 2 and S243 item 3.
+
+He said: "keep the cap at 90% only. You can do it with the usage that's left. Be intelligent and efficient and produce good results."
+
+At 62 % this leaves about 28 % of the week. Plan it like this:
+
+1. **The weekly cap is 90 %**, as S225 set it.
+2. **Two lanes, not three.**
+   - **Lane A (Opus): the judgement work.** s232* and s233* (one frame, apps unified), the arrow, the bar, the torrents layout, the learning apps' Start screen, the lock card.
+   - **Lane B (Sonnet): the mechanical work.** Removing fetch and every logo, sourcing the wallpapers with CREDITS.md and the names, the notes rule, the doc updates.
+   - No third lane, no overseer, and no idle passes.
+3. **Make each sitting count.**
+   - Read only the docs and files a row touches, not the whole design system each time.
+   - Batch related rows into one sitting.
+   - Keep pulse.md short.
+   - Run the whole sheet set **once** at the end. Until then, shoot only the surface a row changed, to check it.
+4. **Budget the finish.**
+   - Hold back about **8 %** for the end: the final sheets, the two ISO builds, the VM proof from the ISO, then fk-f and fk-g.
+   - Order the rows by S243's checklist.
+   - If the week reaches about 82 % with rows still open, do not start new rows. Finish the row in hand, then write on pulse.md's first line what is left, and wait. If 90 % arrives, wait for Tue 15 Dec 00:00.
+   - Never push an unfinished FK1.0, and never drop an ask to fit the budget.
