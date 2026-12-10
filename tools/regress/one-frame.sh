@@ -8,7 +8,8 @@
 #   · in each corner, a pixel inside the hairline, the stair: rows of 4, 3, 2 and 1 px in `yellow`, mirrored
 #   · nothing round it: the row under its bottom hairline and the column past its right one are the desk (no shadow,
 #     no rods, no brass) — where it stands on the bare desk
-#   · the corners of every frame the same, pixel for pixel, once the hairline's ink is named
+#   · the corners of every frame the same, pixel for pixel, once the hairline's ink is named: each frame's four 8 × 8
+#     corners read from the shot and compared across the bar, the notice, the level display, the windows and the panel (s232c)
 #   · two tiled windows' outer hairlines on x 8 and 1911 (the bar's), 8 px between them (r27-15, the 1 px off gaps)
 #   bash tools/regress/one-frame.sh [KIT OPTION…]   (e.g. --bin bin --repo-art before an apply)
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
@@ -115,6 +116,29 @@ for shot, inks in want.items():
         ws = sorted(f for f in fs if f[1] > 30)
         if len(ws) == 2 and not (ws[0][0] == 8 and ws[1][2] == 1911 and ws[1][0] - ws[0][2] - 1 == 8):
             bad.append(f"windows: hairlines on x {ws[0][0]}, {ws[0][2]} | {ws[1][0]}, {ws[1][2]}: not 8 and 1911, 8 px apart")
+# (S232.3, s232c: one frame, pixel for pixel — every frame's four 8 × 8 corners, the real pixels, compared across the
+# bar, the notice, the level display, the windows and the panel: those of one hairline ink identical, and the accent's
+# and the rule's the same pixels but for the hairline's own)
+def corners(f, x0, y0, x1, y1):
+    im = Image.open(f).convert("RGB")
+    out = []
+    for cx in (0, 1):
+        for cy in (0, 1):
+            out.append(tuple(im.getpixel((x1 - i if cx else x0 + i, y1 - j if cy else y0 + j)) for j in range(8) for i in range(8)))
+    return out
+seen = {}
+for shot in want:
+    _, fs = frames(f"{d}/{shot}.png")
+    for x0, y0, x1, y1, hair in fs:
+        if x1 - x0 < 20 or y1 - y0 < 20:
+            continue
+        c = corners(f"{d}/{shot}.png", x0, y0, x1, y1)
+        flat = [tuple("H" if p == hair else p for p in k) for k in c]   # (the hairline's ink named: accent and rule compared)
+        # (inside the stair the frame's own ground: a window's, a notice's, a panel's may differ — only H and the stair)
+        flat = [tuple(p if p == "H" or p == STAIR else "." for p in k) for k in flat]
+        seen.setdefault(tuple(flat), []).append(f"{shot} {x0},{y0} {NAME.get(hair, hair)}")
+if len(seen) != 1:
+    bad.append("the frames' corners differ pixel for pixel: " + " | ".join("; ".join(v) for v in seen.values()))
 if bad:
     print("\n".join(f"one-frame ({th}): {b}" for b in bad), file=sys.stderr)
     sys.exit(1)
