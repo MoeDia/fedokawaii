@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 45 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 04:45, its last action: Thu 10 Dec 03:55 lane A was idle with work waiting (inbox): started
+week 45 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 04:49, its last action: Thu 10 Dec 03:55 lane A was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Thu 10 Dec 04:45): 2 plan rows open: lane A 2 (pf2 pf3). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 132k / 415k / 40.5M, since the start 5.7M / 17.0M / 2003.9M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Thu 10 Dec 04:50): 2 plan rows open: lane A 2 (pf2 pf3). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 153k / 463k / 51.5M, since the start 5.7M / 17.1M / 2014.9M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -380,7 +380,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Thu 10 Dec 04:45 Dubai
+# Round 29 pulse, Thu 10 Dec 04:50 Dubai
 
 Plan: 41 cut, 227 done, 1 now, 1 todo, 3 wait
 
@@ -642,6 +642,7 @@ Plan: 41 cut, 227 done, 1 now, 1 todo, 3 wait
 ## Last commits
 
 ```
+7ea5f19c Thu 04:46 r29 A: pf1: the lights proven on this PC's hardware (S228.1), and the cooler's 99 fixed at its root. The vendor's own software (JL DGT 1.0.0, device_hid.js: a frame every 200 ms, no off report) shows why the display fell back to its firmware's 99: kawa-rgb told it once a second, and nothing for ~3 s while the lights' memories were written. The display now has its own thread at the vendor's 200 ms, woken at once by the switch; at()'s buffers are per thread; the memory writes' pauses yield to a switch (the K617's reads, the card's zones; the K617's last second sends its frame again after). kawa-cooler-test and the suspend/deauthorize paths are gone: their /sys writes could never run under the unit's ProtectKernelTunables. Guide and lesson lights-and-cooler say five times a second. Each new case seen red first (HEAD: 1003 ms and 2529 ms without a frame, a switch answered after 1445 ms); test_rgb 192/0, lesson wording 12/0, page 42/0, versions 18/0, sete 4/0. On the hardware (usbmon, the unit's own sandbox): 20 on/off cycles, every device and the display 6-109 ms after the switch, the keyboard dark in one 382-byte frame, the display never more than 210 ms without a frame, every write acknowledged, idle 0.23 % of a core and 1.2 MB.
 debb5565 Thu 01:34 r29 A: fk-e: wait on after7 on e63fbb0 (461dde05's re-cut): the ISO proof first, then all ten steps; the suite on 461dde05 beside it; fk-f takes e63fbb0
 461dde05 Thu 01:31 r29 A: fk-e: after6 on 7920308: ISO proof green and byte-identical (0dcf04f5…), nine of ten steps green; two reds, both harness and fixture, no product change. (1) update-button: the presses' wait was 15 min and the real update (430 packages, plus the boot images made again once by greetd_config's move) ran past it, so the state was read in dracut, the report was not yet there and the stopped-run check only followed the running update (its rc 0); the wait is an hour now. (2) the suite's test_upkeep 352/2: an empty configs/home/.config/lazygit left in the dojo since 85ef7e71; the fixture tars the working tree, git keeps no empty folder, so the clone 'differed from the toolkit' (diff -rq read in the case); the fixture drops empty folders as git does. test_upkeep 354/0 with an empty folder planted, test_vm_tools 20/0, test_hygiene 66/0
 127e9c27 Wed 17:27 r29 A: fk-e: wait on after6 on 7920308 (00c8a4fd's re-cut): the ISO proof first, then the whole chain; 6357c0a's proof was red on two boot messages (fixed in 00c8a4fd), proof.sh now says PROOF RED on a red iso-final; fk-f takes 7920308
@@ -656,7 +657,6 @@ d423cfd8 Wed 12:00 r29 A: fk-e: after4's four reds on 20616a1 were the harness's
 66f7fd5e Wed 07:21 r29 A: fk-e: the row (the three desktop-check fixes held under pixman, the VM's renderer, with the tree's dwl)
 416eb939 Wed 07:13 r29 A: fk-e: the row and the ledger (the three blind desktop checks fixed; after3 queued)
 07fb43eb Wed 07:11 r29 A: fk-e: the update's other two desktop checks were red on every install, so blind too (each run on the GPU before and after): bar-geometry measured the corner stair in 'gold', the design draws it in 'yellow' by name (shots.py; the bar's stair is 4·3·2·1 in e2b540, read off the kit's shot); lock-start wanted lock-scene.png/.txt, which theme.sh retires since LOCK4: it now compares the ground with lock-box.png at 780,520 (the box's inside aside), and pins the lock's mood to the kit's (a kawa-sun stand-in: the lock goes by the clock), so both moods are proven at any hour. bar-geometry held both themes, lock-start held (dark 137 ms, light 136 ms), session-start held; guard.sh's comment no longer names the warm windows; test_update_flow 415/0, test_bargaps 9/0
-5b0d1d5d Wed 06:57 r29 A: fk-d done, fk-e now: the plan and the ledger (the two VM-found faults fixed, the re-runs queued)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
