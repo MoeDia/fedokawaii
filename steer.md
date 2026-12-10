@@ -3127,3 +3127,26 @@ Move the generators into tools/, keep the PNGs as their output, and record the r
    - The lock and the login in both themes, from the final ISO in the VM: idle, typing, the shake's frames, the turn's frames, and the face.
    - Then my review with the S232 to S234 sheets.
    - fk-f stays held.
+
+## S239: the lock card is the owner's own design (Thu 10 Dec 20:56 Dubai). This replaces S238's art; S238's behaviour stands.
+
+He made the card himself, the face and the back, and said: "just change its color and pixelate it a bit more and remove the 2 stars on the left and right of the joker face. KEEP IT intact, don't mess it up."
+
+Done. Everything is in `ref/s239/`:
+- His originals, cropped: `face-src.png` and `back-src.png`.
+- My conversion, `gem.py`. It resamples his drawing on its own pixel grid at 70 × 101 (face) and 71 × 101 (back), maps every ink to ours, removes the two sparkles and nothing else, and cleans the blur out of "JOKER".
+- The art: `face.png`, `back.png` (warm black and gold), and `back-red.png` (red and gold). They have transparent corners, which the desk shows through.
+- The screen: `lockG.py`, which uses `lockcards.py`.
+- The previews: `lock-back-*.gif`.
+- Ink mapping: his navy goes to our ink `1c1916`, his white to cream `f4ecd4`, his gold to `b8862f` on the face and `e2b540` on the back, his red to the accent `eb5324`, and his skin to `dcc59a`.
+
+1. **Keep his drawing exactly as `face.png` and `back.png`.** No redraw and no "improvement". Copy `gem.py` and the source crops into tools/ so it can be rebuilt. The back's colour is **warm black and gold** unless my next steer names red.
+2. **On screen:**
+   - The card is shown at **4 screen px per art pixel**: 280 × 404 for the face, 284 × 404 for the back. It is centred, with its top at y 230 on 1080.
+   - **The card keeps its own drawn border and rounded pixel corners, with no frame A round it.** It is his drawing, so write this down as the card's one exception in the design system.
+   - The box sits 32 px below the card and is the back's width. Frame A only, on the desk colour, with no fill. The dots and the caret are as before.
+3. **Behaviour,** as in S238:
+   - Wrong password: the card shakes and stays face down.
+   - Right password: authentication succeeds first, then the card turns in 6 + 6 steps, with columns sampled nearest so the pixels stay whole. The face holds for 1.2 s, then the desktop appears at once.
+   - The login draws the same card. The motion rule is unchanged.
+4. **Proof and hold** as in S238. fk-f stays held.
