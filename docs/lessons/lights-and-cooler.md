@@ -49,7 +49,7 @@ The lights follow what you do. You never touch them.
 
 The switch turns them all off or on: quick settings, more, lights. It is kept across restarts, and in each device's own memory, so off stays off from power-on.
 
-The cooler on the processor has a small display. kawa-rgb sends it the CPU's temperature once a second, and puts it out with the lights.
+The cooler on the processor has a small display. kawa-rgb sends it the CPU's temperature five times a second, as its maker's own program does. Left alone, the display shows a 99 of its own. With the lights, it goes dark.
 
 ## exercise
 Warm-up: Predict first. The lights are switched off, and you lock the screen. What does kawa-rgb status say on its first line?
@@ -83,7 +83,7 @@ proof: grep -qx 'dim 30' configs/system/etc/fedokawaii/rgb.conf
 ```
 
 ## behind
-kawa-rgb looks at the screens and the switch ten times a second. While nothing changes, it sends the devices nothing: their own memory holds the red. Only the cooler's display is told its number every second.
+kawa-rgb looks at the screens and the switch ten times a second. While nothing changes, it sends the devices nothing: their own memory holds the red. Only the cooler's display is told its number, five times a second, by a part of kawa-rgb that nothing else can hold up.
 
 The service runs with no network and almost no rights, in 8 MB of memory at most.
 
@@ -124,5 +124,5 @@ Next: Firefox from the keyboard alone, without the mouse.
 
 ## checked
 - The fedokawaii Guide §21.2, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
-- kawa-rgb's source (src/kawa-rgb/kawa-rgb.c, kawa-rgb.service, rgb.conf; read 2026-12-09), 1: https://github.com/MoeDia/FK1.0/blob/main/src/kawa-rgb/kawa-rgb.c
+- kawa-rgb's source (src/kawa-rgb/kawa-rgb.c, kawa-rgb.service, rgb.conf; read 2026-12-10), 1: https://github.com/MoeDia/FK1.0/blob/main/src/kawa-rgb/kawa-rgb.c
 - LACT README, latest release, and lact cli --help (Fedora 45 build from its COPR; read 2026-12-09), 0.10.1: https://github.com/ilya-zlobintsev/LACT

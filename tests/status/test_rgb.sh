@@ -37,10 +37,6 @@ EOF
   echo 61375 >"$M/sys/class/hwmon/hwmon4/temp1_input"
   echo connected >"$M/sys/class/drm/card0-HDMI-A-1/status"
   echo On >"$M/sys/class/drm/card0-HDMI-A-1/dpms"
-  mkdir -p "$M/sys/bus/usb/devices/1-12/power" "$M/sys/bus/usb/devices/1-12:1.1"   # the display's USB device, and one of its interfaces
-  echo 1a2c >"$M/sys/bus/usb/devices/1-12/idVendor"; echo 4184 >"$M/sys/bus/usb/devices/1-12/idProduct"
-  echo 1 >"$M/sys/bus/usb/devices/1-12/authorized"; echo on >"$M/sys/bus/usb/devices/1-12/power/control"
-  echo 2000 >"$M/sys/bus/usb/devices/1-12/power/autosuspend_delay_ms"
 }
 hid() {   # hid NODE VID PID PHYS
   mkdir -p "$M/sys/class/hidraw/$1/device"
@@ -163,26 +159,58 @@ a=$(sizes); d=$(size hidraw6); secs 1.5; eq "$(sizes)" "$a" "off: nothing sent t
 eq "$(tail -c 64 "$M/dev/hidraw6" | head -c 6 | od -An -tx1 | tr -d ' \n')" 07ffff0a0a0a "the display out: digits it does not know"
 eq "$(tail -c 64 "$M/dev/i2c-6" | od -An -tx1 -j 2 -N 1 | tr -d ' \n')" 00 "the card's own off mode"
 eq "$(tail -c 185 "$M/dev/hidraw4" | od -An -tx1 -j 1 -N 1 | tr -d ' \n')" 00 "the board's own off effect"
-secs 9; n=$((($(size hidraw6) - d) / 64)); ((n >= 9 && n <= 12)) && _ok || _no "the display told $n times in 10.5 s, not once a second"
-eq "$(tail -c $((64 * n)) "$M/dev/hidraw6" | od -An -v -tx1 -w64 | cut -c1-18 | tr -d ' ' | sort -u)" 07ffff0a0a0a "out, every one of them (left alone, its firmware blinks a 99)"
+secs 9; n=$((($(size hidraw6) - d) / 64)); ((n >= 45 && n <= 54)) && _ok || _no "the display told $n times in 10.5 s, not every 200 ms (its vendor's pace)"
+eq "$(tail -c $((64 * n)) "$M/dev/hidraw6" | od -An -v -tx1 -w64 | cut -c1-18 | tr -d ' ' | sort -u)" 07ffff0a0a0a "out, every one of them (left alone, its firmware shows a 99)"
 K lock; echo On >"$M/sys/class/drm/card0-HDMI-A-1/dpms"; secs 2; eq "$(now_of keyboard)" 18,0,0 "lit on the lock: dim"
 eq "$(tail -c 64 "$M/dev/hidraw6" | head -c 6 | od -An -tx1 | tr -d ' \n')" 07ffff000601 "the display back at once, on the lock too"
 K unlock; echo disconnected >"$M/sys/class/drm/card0-HDMI-A-1/status"; secs 2.5; eq "$(now_of keyboard)" 0,0,0 "the monitor gone from the cable: off"
 stop
 
-case_ "the cooler's off found by eyes (kawa-cooler-test): suspend, or off on the bus; back: on again, digits"
-U=sys/bus/usb/devices/1-12
-for how in suspend authorized; do
-  machine; echo "$how" >"$M/var/lib/fedokawaii-greeter/cooler-off"; start; secs 2; K off; secs 2.5
-  if [[ $how == suspend ]]; then eq "$(cat "$M/$U/power/control")" auto "$how: the device asleep"; eq "$(cat "$M/$U/power/autosuspend_delay_ms")" 0 "$how: at once"
-  else eq "$(cat "$M/$U/authorized")" 0 "$how: off on the bus"; fi
-  d=$(size hidraw6); secs 2.5; eq "$(size hidraw6)" "$d" "$how: nothing sent to it"
-  K on; secs 3; eq "$(cat "$M/$U/authorized")" 1 "$how: on the bus again"; eq "$(cat "$M/$U/power/control")" on "$how: awake"
-  eq "$(tail -c 64 "$M/dev/hidraw6" | head -c 3 | od -An -tx1 | tr -d ' \n')" 07ffff "$how: the digits back"
-  K off; secs 2.5; stop; eq "$(cat "$M/$U/authorized")$(cat "$M/$U/power/control")" 1on "$how: the service stopped, the display left usable"
+case_ "the display told every 200 ms, never left alone, also while the memories are written (S186: a 99 between)"
+gaps() {   # the longest time in ms, over SECS, that the display got nothing (its file looked at every 20 ms)
+  python3 -I - "$M/dev/hidraw6" "$1" <<'PY'
+import os, sys, time
+f, end = sys.argv[1], time.monotonic() + float(sys.argv[2])
+was, at, worst = os.stat(f).st_size, time.monotonic(), 0.0
+while time.monotonic() < end:
+    time.sleep(0.02); n = os.stat(f).st_size; t = time.monotonic()
+    if n != was:
+        worst, was, at = max(worst, t - at), n, t
+print(round(max(worst, time.monotonic() - at) * 1000))
+PY
+}
+machine; start; secs 2.5; g=$(gaps 3); ((g <= 300)) && _ok || _no "the temperature: $g ms without a frame"
+K off; g=$(gaps 4); ((g <= 300)) && _ok || _no "switched off, its memories written: $g ms without a frame"
+K on; g=$(gaps 4); ((g <= 300)) && _ok || _no "switched on, its memories written: $g ms without a frame"
+stop; K on
+
+case_ "the switch: the display out and back within 150 ms, as the lights (S186: to the last device)"
+last6() { tail -c 64 "$M/dev/hidraw6" | head -c 6 | od -An -tx1 | tr -d ' \n'; }
+till() {   # till HEX6 — ms until the display's last frame is HEX6, at most 2 s
+  local t0; t0=$(date +%s%N)
+  while [[ $(last6) != "$1" ]] && (($(date +%s%N) - t0 < 2000000000)); do /bin/sleep 0.005; done
+  echo $((($(date +%s%N) - t0) / 1000000))
+}
+machine; start; secs 3.3
+for i in 1 2 3; do
+  K off; ms=$(till 07ffff0a0a0a); ((ms <= 150)) && _ok || _no "out after $ms ms"
+  secs 3.1; K on; ms=$(till 07ffff000601); ((ms <= 150)) && _ok || _no "back after $ms ms"
+  secs 3.1
 done
-machine; echo 'report 0000' >"$M/var/lib/fedokawaii-greeter/cooler-off"; start; secs 2; K off; secs 2.5; stop
-eq "$(tail -c 64 "$M/dev/hidraw6" | head -c 6 | od -An -tx1 | tr -d ' \n')" 0700000a0a0a "the other bytes before the digits"
+stop; K on
+
+case_ "a switch while the memories are written: answered at once, the memories written again after (S228)"
+upto() {   # upto KEYBOARD CARD — ms until the trace shows both, at most 3 s
+  local t0 n; t0=$(date +%s%N)
+  while [[ $(now_of keyboard) != "$1" || $(now_of card) != "$2" ]] && (($(date +%s%N) - t0 < 3000000000)); do /bin/sleep 0.01; done
+  echo $((($(date +%s%N) - t0) / 1000000))
+}
+machine; start; secs 2.5; K off; secs 1.25; K on; ms=$(upto 255,0,0 240,0,20)
+((ms <= 300)) && _ok || _no "on after $ms ms (the memories of off were being written)"
+secs 1.3; K off; ms=$(upto 0,0,0 0,0,0); ((ms <= 300)) && _ok || _no "off after $ms ms (the memories of on were being written)"
+secs 4; eq "$(cat "$M/var/lib/kawa-rgb/card")" 000000 "then the card's memory written as the switch is"
+eq "$(tail -c 382 "$M/dev/hidraw1" | head -c 4 | od -An -tx1 | tr -d ' \n')$(now_of keyboard)" 080a7a010,0,0 "the keyboard's last word its live frame, dark"
+stop; K on
 
 case_ "the monitor switched off: out quickly (the owner, 19:26: a delay): a look ten times a second, 250 ms to be sure, two steps"
 machine; start; secs 2; echo Off >"$M/sys/class/drm/card0-HDMI-A-1/dpms"; t0=$(date +%s%N)

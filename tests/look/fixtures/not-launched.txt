@@ -205,7 +205,6 @@ kawa-calendar                   a menu: the bar's date (Super+C)
 kawa-cell                       a part of the windows' pictures
 kawa-clipfiles                  files on the clipboard: yazi's Ctrl+C / Ctrl+V
 kawa-config                     a menu: Super+Shift+U, "change the desktop" in fedokawaii
-kawa-cooler-test                a test run by hand in a terminal: which command darkens the cooler's display
 kawa-crashnote                  at login: says when the desktop crashed (autostart.sh)
 kawa-display                    the outputs' modes, at login
 kawa-downloads                  a menu: the bar's download mark

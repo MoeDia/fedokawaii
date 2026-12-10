@@ -1,8 +1,8 @@
-# tests/static/sete.waive — the functions our errexit scripts (setup.sh, theme.sh, fedokawaii.sh,
-# bin/kawa-cooler-test) call in a condition (if, while, &&, ||, !, $( )), where bash turns
-# set -e off for the whole call (ShellCheck SC2310/SC2311, -o check-set-e-suppressed). Each was
-# read on 11 Nov 2026 (r28-s60b3) and judged; tests/static/test_sete.sh fails on any function not
-# listed here, and on any name listed that no condition calls any more.
+# tests/static/sete.waive — the functions our errexit scripts (setup.sh, theme.sh, fedokawaii.sh)
+# call in a condition (if, while, &&, ||, !, $( )), where bash turns set -e off for the whole call
+# (ShellCheck SC2310/SC2311, -o check-set-e-suppressed). Each was read on 11 Nov 2026 (r28-s60b3)
+# and judged; tests/static/test_sete.sh fails on any function not listed here, and on any name
+# listed that no condition calls any more.
 #   one:     one command or test: its status is the function's status, nothing runs after a failure
 #   guarded: every step that matters ends in `|| return`, die or halt; what is left unchecked is
 #            a clean-up, a log line or a cache warm-up that may fail without harm
@@ -15,10 +15,10 @@ one: online on_the_system phase phase_rec pkg_installed pkg_provided R record re
 one: modprobe smart_said snapper_has ssh_wanted syncplay_current systemctl tfc_current
 one: third_party tidy_duplicates timedatectl tool_current tool_dest torrents_cmd U user_put waiting
 one: wlr_home wlr_kept bluetui_bin bluetui_current bluetui_record bluetui_sum btop_bin btop_current btop_record btop_sum yazi_bin yazi_current yazi_record yazi_sum
-guarded: act ask as_user clean_caches clone_done conf_base copr_all copr_on dev_mason dnf dnf_detached
+guarded: act as_user clean_caches clone_done conf_base copr_all copr_on dev_mason dnf dnf_detached
 guarded: dnf_do dnf_install dnf_unneeded_out do_after_dnf dry_run dwl_starts install_blesh install_faces
 guarded: install_localsend install_syncplay install_term_face install_upstream_bin
-guarded: libs_for lpf_leftovers_out mako_current node pace_fstab prowlarr_key pw_steady
+guarded: libs_for lpf_leftovers_out mako_current pace_fstab prowlarr_key pw_steady
 guarded: retire_upstream retry rf_behind rf_get rf_pair rpmfusion_release rpmfusion_signed run same
 guarded: scrub_said s_dev s_hardware s_layout snapper_configs snapper_limits snapshot_before take_built
 guarded: u_check u_fetch up_complete up_never_began u_replay vt_in_sync vulkan_fedora waiting_pkgs

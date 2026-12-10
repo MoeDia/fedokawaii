@@ -28,9 +28,13 @@
  * away is closed and looked for again, so a replug and a resume just work.
  *
  * The cooler's display (1a2c:4184, the "SEMICO keyboard", no keys of its own) shows the CPU's
- * temperature: the report its vendor's software sends (07 ff ff, then the digits), once a second,
- * the one thing sent while nothing else changes. Off with the lights: digits it does not know, at
- * the same rate (left alone between them, its firmware blinks a 99 of its own: the owner, 6 Nov).
+ * temperature: the report its vendor's software sends (07 ff ff, then the digits), the one thing
+ * sent while nothing else changes, at the vendor's own pace: every 200 ms, without a pause (JL DGT
+ * 1.0.0, main/_baseClass/device_hid.js: getSendIntervalTime() returns 200, and "if it is closed
+ * the screen flashes"). Left alone longer its firmware shows a 99 of its own: the owner saw it
+ * when this sent once a second, and while the lights' memories were written (S186, 19 Nov). So the
+ * display has a thread of its own that nothing here holds up. Off with the lights: digits it does
+ * not know (0a), at the same pace; the owner saw that dark (4 Nov, 19:33, sent four times a second).
  *
  * Protocol facts, none of their code: OpenRGB (the MSI and Gigabyte controllers), fizzctl (K617),
  * JL DGT 1.0.0 (the display). KAWA_RGB_ROOT prefixes every path, and regular files take the
@@ -45,6 +49,8 @@
 #include <linux/i2c-dev.h>
 #include <linux/i2c.h>
 #include <math.h>
+#include <pthread.h>
+#include <stdatomic.h>
 #include <signal.h>
 #include <stdarg.h>
 #include <stdbool.h>
@@ -63,13 +69,14 @@
 #define OFF_HOLD 0.25               /* off this long counts: a modeset says off for a moment */
 #define VT_HOLD 2.0                 /* …and for this long after the console in front changed: 120 to 380 ms */
 #define GAMMA 2.2                   /* LEDs are linear, the eye is not: a level is what it looks */
+#define DISP_MS 200                 /* the cooler's display, told this often (its vendor's pace) */
 
 /* ── the machine's paths ─────────────────────────────────────────────────────────── */
 static const char *root = "";
 static char *at(const char *fmt, ...)
 {
-    static char buf[4][512];
-    static int i;
+    static _Thread_local char buf[4][512];     /* (each thread its own: the display has one) */
+    static _Thread_local int i;
     char *b = buf[i = (i + 1) % 4], tail[448];
     va_list ap;
     va_start(ap, fmt);
@@ -84,7 +91,6 @@ static const char *LOCKED = "/var/lib/fedokawaii-greeter/rgb-locked";
 static const char *STATUS = "/run/kawa-rgb/status";
 static const char *SLEEPING = "/run/kawa-rgb/sleeping";
 static const char *BASE_MARK = "/var/lib/kawa-rgb/card";
-static const char *COOLER_OFF = "/var/lib/fedokawaii-greeter/cooler-off";   /* what kawa-cooler-test found */
 
 static int slurp(const char *path, char *out, size_t n)
 {
@@ -102,6 +108,25 @@ static void ms(long n)
 {
     struct timespec t = {n / 1000, (n % 1000) * 1000000L};
     nanosleep(&t, NULL);
+}
+static double clock_s(clockid_t c)
+{
+    struct timespec t;
+    clock_gettime(c, &t);
+    return (double)t.tv_sec + (double)t.tv_nsec / 1e9;
+}
+/* A pause while a device's memory is written, cut short when the switch moves: the switch is
+ * answered at once (S228: off at once), that memory written again once things are steady */
+static bool switched_on(void);
+static bool remembering_on;         /* the switch as it was when the memory began to be written */
+static bool nap(long n)
+{
+    for (; n > 0; n -= 20) {
+        ms(n < 20 ? n : 20);
+        if (switched_on() != remembering_on)
+            return true;
+    }
+    return false;
 }
 
 /* ── the transports: real ioctls, or plain writes into a test's files ────────────── */
@@ -190,9 +215,10 @@ struct light {
     bool remembered;        /* its own memory looked at, for the switch as it is */
     int sent[3];            /* the last colour it took */
     double sent_at;         /* when (the monotonic clock) */
+    double again_at;        /* its live frame sent again then (its memory's new effect may have eaten it) */
     int (*open)(struct light *);
     int (*send)(struct light *, const uint8_t rgb[3]);
-    int (*remember)(struct light *, const uint8_t rgb[3]);   /* 0 as it was · 1 written · -1 not so */
+    int (*remember)(struct light *, const uint8_t rgb[3]);   /* 0 as it was · 1 written · -1 not so · -2 cut short */
 };
 
 /* Mystic Light, 185-byte feature report 0x52, zone-based on this board: one colour per zone, so a
@@ -292,17 +318,18 @@ static int k617_read(int fd, uint8_t blocks[2][K617_BLOCK])
         memset(blocks[i], 0, K617_BLOCK);
         memcpy(blocks[i], raw, (size_t)n);
         memcpy(blocks[i], K617_HEADS[i], 5);
-        ms(60);
+        if (nap(60))
+            return -2;      /* (only read so far: nothing to undo) */
     }
-    ms(100);
-    return 0;
+    return nap(100) ? -2 : 0;
 }
 static int k617_remember(struct light *l, const uint8_t rgb[3])
 {
     static uint8_t now[2][K617_BLOCK], want[2][K617_BLOCK];
     bool lit = rgb[0] || rgb[1] || rgb[2];
-    if (k617_read(l->fd, now))
-        return -1;
+    int got = k617_read(l->fd, now);
+    if (got)
+        return got;
     memcpy(want, now, sizeof want);
     uint8_t *mode = want[K617_MODE], *ex = want[K617_EXEC];
     if (memcmp(ex + 14, "\x5a\xa5", 2) || memcmp(ex + 137, "\x5a\xa5", 2))  /* (its commit marks: else no block we know) */
@@ -325,8 +352,9 @@ static int k617_remember(struct light *l, const uint8_t rgb[3])
         r = feature_set(l->fd, want[i], K617_BLOCK);
         ms(100);
     }
-    if (!regular(l->fd))
-        ms(1000);           /* (a live frame too soon is lost to its new effect) */
+    /* (a live frame too soon is lost to its new effect: cut short, it is sent again when that is past) */
+    if (!r && !regular(l->fd) && nap(1000))
+        l->again_at = clock_s(CLOCK_MONOTONIC) + 1.0;
     return r ? -1 : 1;
 }
 
@@ -403,7 +431,8 @@ static int gpu_remember(struct light *l, const uint8_t rgb[3])
     int r = 0;
     for (uint8_t z = 0; z < GPU_ZONES && !r; z++) {      /* (all six, as Gigabyte's own software does) */
         r = gpu_zone(l->fd, z, rgb);
-        ms(120);
+        if (!r && nap(120))
+            return -2;      /* (no save, no mark: all six again later) */
     }
     uint8_t save[] = {GPU_REG_SAVE, 0x01};
     r |= gpu_write(l->fd, save, sizeof save);
@@ -461,10 +490,14 @@ static void conf_load(void)
     }
 }
 
-/* ── the cooler's display: the CPU's temperature, its own report, once a second ──── */
+/* ── the cooler's display: the CPU's temperature, its own report, its own thread ──── */
 #define DISP_NONE 0x0a
-static int disp_fd = -1, temp_fd = -1, disp_shown = -1;
-static double disp_look, disp_again;     /* when it is next looked for; next told it is out */
+static int disp_want = -1;              /* the service's word: 1 the temperature, 0 out, -1 not yet */
+static pthread_mutex_t disp_mu = PTHREAD_MUTEX_INITIALIZER;   /* (guards disp_want; the word wakes it) */
+static pthread_cond_t disp_cv;
+static _Atomic int disp_fd = -1, disp_shown = -1;
+static volatile sig_atomic_t stopping;   /* (the service stopped: the display out, it would hold its number) */
+static int temp_fd = -1;
 static double temp_avg = -1000;
 static void temp_find(void)
 {
@@ -480,126 +513,74 @@ static void temp_find(void)
     }
     closedir(d);
 }
-static bool disp_open(double now)
+/* the temperature as it shows, read once a second (Tctl jumps: a few seconds' average); -1 unknown */
+static int temp_now(void)
 {
-    if (disp_fd >= 0 && !alive(disp_fd)) {
-        close(disp_fd);
-        disp_fd = -1;
-        disp_again = 0;
-    }
-    if (disp_fd < 0 && now >= disp_look) {
-        disp_look = now + 2;
-        disp_fd = hidraw_find(0x1A2C, 0x4184, 1);
-    }
-    return disp_fd >= 0;
+    char buf[32];
+    if (temp_fd < 0)
+        temp_find();
+    if (temp_fd < 0)
+        return -1;
+    ssize_t r = pread(temp_fd, buf, sizeof buf - 1, 0);
+    if (r <= 0)
+        return -1;
+    buf[r] = 0;
+    double t = (double)strtol(buf, NULL, 10) / 1000.0;
+    temp_avg = temp_avg < -999 ? t : temp_avg + (t - temp_avg) * 0.25;
+    int v = (int)lround(temp_avg);
+    return v < 0 ? 0 : v > 999 ? 999 : v;
 }
-static uint8_t disp_head[2] = {0xff, 0xff};   /* the report's two bytes before the digits */
 static void disp_send(uint8_t a, uint8_t b, uint8_t c)
 {
-    uint8_t rep[64] = {0x07, disp_head[0], disp_head[1], a, b, c};
+    uint8_t rep[64] = {0x07, 0xff, 0xff, a, b, c};
     if (report_out(disp_fd, rep, sizeof rep)) {
         close(disp_fd);
         disp_fd = -1;
     }
 }
-/* its USB device (not an interface): the one directory whose ids are the display's */
-static char *disp_usb(void)
+static void *display(void *unused)
 {
-    static char path[300];
-    char buf[16];
-    DIR *d = opendir(at("/sys/bus/usb/devices"));
-    path[0] = 0;
-    for (struct dirent *e; d && !path[0] && (e = readdir(d));) {
-        if (e->d_name[0] == '.' || strchr(e->d_name, ':'))
-            continue;
-        if (slurp(at("/sys/bus/usb/devices/%s/idVendor", e->d_name), buf, sizeof buf) > 0 && !strncmp(buf, "1a2c", 4) &&
-            slurp(at("/sys/bus/usb/devices/%s/idProduct", e->d_name), buf, sizeof buf) > 0 && !strncmp(buf, "4184", 4))
-            snprintf(path, sizeof path, "/sys/bus/usb/devices/%s", e->d_name);
-    }
-    if (d)
-        closedir(d);
-    return path;
-}
-static void usb_put(const char *dir, const char *file, const char *v)
-{
-    int fd = open(at("%s/%s", dir, file), O_WRONLY | O_TRUNC | O_CLOEXEC);
-    if (fd >= 0) {
-        if (write(fd, v, strlen(v)) < 0)
-            fprintf(stderr, "kawa-rgb: %s/%s: %s\n", dir, file, strerror(errno));
-        close(fd);
-    }
-}
-/* how the display goes dark, as the owner's eyes found (kawa-cooler-test): "suspend" (its USB device
- * asleep), "authorized" (switched off on the bus), "report HHHH" (the two bytes before the digits),
- * or nothing: digits it does not know (its firmware shows a 99 for them: 7 Nov) */
-static char disp_how[32];
-static bool disp_parked;
-static void disp_unpark(void)
-{
-    if (!disp_parked)
-        return;
-    char *dir = disp_usb();
-    if (dir[0]) {
-        usb_put(dir, "authorized", "1");
-        usb_put(dir, "power/control", "on");
-    }
-    disp_parked = false;
-    disp_look = 0;
-}
-static void disp_tick(double now)
-{
-    char buf[32];
-    disp_unpark();
-    disp_how[0] = 0;
-    disp_head[0] = disp_head[1] = 0xff;
-    if (!disp_open(now))
-        return;
-    if (temp_fd < 0)
-        temp_find();
-    if (temp_fd < 0)
-        return;
-    ssize_t r = pread(temp_fd, buf, sizeof buf - 1, 0);
-    if (r <= 0)
-        return;
-    buf[r] = 0;
-    double t = (double)strtol(buf, NULL, 10) / 1000.0;
-    temp_avg = temp_avg < -999 ? t : temp_avg + (t - temp_avg) * 0.25;   /* Tctl jumps: a few seconds' average */
-    int v = (int)lround(temp_avg);
-    v = v < 0 ? 0 : v > 999 ? 999 : v;
-    disp_shown = v;
-    disp_again = 0;
-    disp_send((uint8_t)(v / 100), (uint8_t)(v / 10 % 10), (uint8_t)(v % 10));
-}
-static void disp_out(double now)
-{
-    if (!disp_how[0] && slurp(at("%s", COOLER_OFF), disp_how, sizeof disp_how) <= 0)
-        strcpy(disp_how, "none");
-    unsigned h;
-    if (!strncmp(disp_how, "suspend", 7) || !strncmp(disp_how, "authorized", 10)) {
-        char *dir = disp_usb();
-        if (disp_parked || !dir[0])
-            return;
-        if (disp_fd >= 0)
+    (void)unused;
+    double look = 0, read_at = 0;
+    int shown = -1;
+    while (!stopping) {
+        double now = clock_s(CLOCK_MONOTONIC);
+        if (disp_fd >= 0 && !alive(disp_fd)) {      /* gone (a replug, a resume): looked for again */
             close(disp_fd);
-        disp_fd = -1;
-        if (disp_how[0] == 's') {
-            usb_put(dir, "power/autosuspend_delay_ms", "0");
-            usb_put(dir, "power/control", "auto");
-        } else
-            usb_put(dir, "authorized", "0");
-        disp_parked = true;
-        return;
+            disp_fd = -1;
+        }
+        if (disp_fd < 0 && now >= look) {
+            look = now + 2;
+            disp_fd = hidraw_find(0x1A2C, 0x4184, 1);
+        }
+        pthread_mutex_lock(&disp_mu);
+        int want = disp_want;
+        pthread_mutex_unlock(&disp_mu);
+        if (want == 1 && now >= read_at) {
+            read_at = now + 1;
+            shown = temp_now();
+        }
+        if (want == 0)
+            read_at = 0;            /* (back on: the temperature at once) */
+        if (disp_fd >= 0 && want == 1 && shown >= 0)
+            disp_send((uint8_t)(shown / 100), (uint8_t)(shown / 10 % 10), (uint8_t)(shown % 10));
+        else if (disp_fd >= 0 && want == 0)
+            disp_send(DISP_NONE, DISP_NONE, DISP_NONE);
+        disp_shown = disp_fd >= 0 && want == 1 ? shown : -1;
+        /* the next frame in DISP_MS, or at once when the word changes (S186: the last device under 150 ms) */
+        struct timespec until;
+        clock_gettime(CLOCK_MONOTONIC, &until);
+        until.tv_nsec += DISP_MS * 1000000L;
+        until.tv_sec += until.tv_nsec / 1000000000L;
+        until.tv_nsec %= 1000000000L;
+        pthread_mutex_lock(&disp_mu);
+        while (disp_want == want && !stopping && pthread_cond_timedwait(&disp_cv, &disp_mu, &until) == 0)
+            ;
+        pthread_mutex_unlock(&disp_mu);
     }
-    if (!strncmp(disp_how, "report", 6) && sscanf(disp_how + 6, "%4x", &h) == 1) {
-        disp_head[0] = (uint8_t)(h >> 8);
-        disp_head[1] = (uint8_t)h;
-    }
-    /* told once a second, as the digits are, or its firmware takes over and blinks (a write that
-     * fails, a replug: at once) */
-    if (disp_open(now) && now >= disp_again) {
+    if (disp_fd >= 0)
         disp_send(DISP_NONE, DISP_NONE, DISP_NONE);
-        disp_again = disp_fd >= 0 ? now + 1 : 0;
-    }
+    return NULL;
 }
 
 /* ── what decides ────────────────────────────────────────────────────────────────── */
@@ -661,12 +642,6 @@ static bool vt_changed(void)
     memcpy(was, now, sizeof was);
     return changed;
 }
-static double clock_s(clockid_t c)
-{
-    struct timespec t;
-    clock_gettime(c, &t);
-    return (double)t.tv_sec + (double)t.tv_nsec / 1e9;
-}
 static bool switched_on(void)
 {
     char buf[8];
@@ -716,7 +691,6 @@ static void status_write(const char *word)
 }
 
 /* ── the service ─────────────────────────────────────────────────────────────────── */
-static volatile sig_atomic_t stopping;   /* (the service stopped: the display out, it would hold its number) */
 static void on_term(int s) { (void)s; stopping = 1; }
 
 static void let_go(struct light *l)
@@ -739,7 +713,7 @@ static int run(const char *trace_path)
     sigaction(SIGINT, &sa, NULL);
 
     double slept = clock_s(CLOCK_BOOTTIME) - clock_s(CLOCK_MONOTONIC);
-    double next_display = 0, next_check = 0, next_scan = 0;
+    double next_check = 0, next_scan = 0;
     bool on = switched_on(), was_on = on;
     double level = -1;              /* where the fade is: at the first look, it goes there at once */
     double off_since = -1;          /* since when no screen has been on */
@@ -749,6 +723,15 @@ static int run(const char *trace_path)
     screens_find();
     for (size_t i = 0; i < NLIGHTS; i++)
         lights[i].dirty = true;
+    pthread_condattr_t ca;
+    pthread_condattr_init(&ca);
+    pthread_condattr_setclock(&ca, CLOCK_MONOTONIC);
+    pthread_cond_init(&disp_cv, &ca);
+    pthread_t shown_by;
+    if (pthread_create(&shown_by, NULL, display, NULL)) {
+        fprintf(stderr, "kawa-rgb: no thread for the display\n");
+        return 1;
+    }
     while (!stopping) {
         double now = clock_s(CLOCK_MONOTONIC);
         /* a suspend passed: everything's state may be gone (and USB devices renumbered) */
@@ -758,11 +741,6 @@ static int run(const char *trace_path)
                 let_go(&lights[i]);
                 lights[i].dirty = true;
             }
-            if (disp_fd >= 0)
-                close(disp_fd);
-            disp_fd = -1;
-            disp_parked = false;
-            disp_look = disp_again = 0;
             next_scan = 0;
         }
         slept = away;
@@ -786,6 +764,13 @@ static int run(const char *trace_path)
             level = target;
         else
             level += target > level ? step : -step;
+
+        pthread_mutex_lock(&disp_mu);   /* (the display first: its thread does not wait for the lights) */
+        if (disp_want != (target > 0)) {
+            disp_want = target > 0;
+            pthread_cond_signal(&disp_cv);
+        }
+        pthread_mutex_unlock(&disp_mu);
 
         if (on != was_on)
             for (size_t i = 0; i < NLIGHTS; i++)
@@ -818,15 +803,21 @@ static int run(const char *trace_path)
              * sent again */
             uint8_t c[3];
             paint(l, level, c);
-            if (!l->remembered && level == target && (l->dirty || (c[0] == l->sent[0] && c[1] == l->sent[1] && c[2] == l->sent[2])) && now - l->sent_at >= 1.0) {
+            if (!l->remembered && level == target && (l->dirty || (c[0] == l->sent[0] && c[1] == l->sent[1] && c[2] == l->sent[2])) && now - l->sent_at >= 1.0
+                    && switched_on() == on) {
                 uint8_t full[3];
                 paint(l, on ? 1 : 0, full);
+                remembering_on = on;
                 int w = l->remember(l, full);
-                if (w < 0)
+                if (w == -1)
                     fprintf(stderr, "kawa-rgb: %s's memory: not as it should be\n", l->name);
-                l->remembered = true;
+                l->remembered = w != -2;     /* (cut short: the next look sends the new colour, then again) */
                 if (w > 0)
                     l->dirty = true;
+            }
+            if (l->again_at > 0 && now >= l->again_at) {
+                l->again_at = 0;
+                l->dirty = true;
             }
             if (l->dirty || c[0] != l->sent[0] || c[1] != l->sent[1] || c[2] != l->sent[2]) {
                 if (l->send(l, c) < 0) {
@@ -848,12 +839,6 @@ static int run(const char *trace_path)
                 }
             }
         }
-        if (target == 0)
-            disp_out(now);
-        else if (now >= next_display || disp_again > 0) {
-            next_display = now + 1;
-            disp_tick(now);
-        }
         status_write(word);
         if (trace) {
             fprintf(trace, "%.3f %s", now, word);
@@ -864,9 +849,7 @@ static int run(const char *trace_path)
         }
         ms(level != target || card_todo > 0 ? FADE_MS : IDLE_MS);
     }
-    if (disp_fd >= 0)
-        disp_send(DISP_NONE, DISP_NONE, DISP_NONE);
-    disp_unpark();   /* never leave it unusable */
+    pthread_join(shown_by, NULL);       /* (its last word: out) */
     if (trace)
         fclose(trace);
     return 0;

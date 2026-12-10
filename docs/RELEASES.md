@@ -63,3 +63,11 @@ install over a finished one. On a test machine with this code, the update's fail
 power, a full disk, a bad package, a broken library, a refused config the local fixer mends or holds, the undo).
 The numbers of each step, the ISO's sha256 among them (an ISO cannot hold its own), are on the release page:
 [github.com/MoeDia/FK1.0/releases/tag/v1.0](https://github.com/MoeDia/FK1.0/releases/tag/v1.0).
+
+**The lights, on the owner's own PC** (10 Dec 2026, this release's `kawa-rgb` under its own service's sandbox): 20
+times on and off, every transfer to the devices read back from the USB (usbmon) and the card's I2C in the service's
+trace. From the switch to the last device: 6 to 109 ms, every time. The keyboard goes dark in one 382-byte frame, all
+96 keys at once. The cooler's display is told every 200 ms, its maker's own pace (left alone longer it shows a 99 of its
+own): 1 592 frames, never more than 210 ms apart, its digits following the CPU (48 to 52 shown, 47.5 to 50.5 °C read).
+Every write was acknowledged by its device. A switch made while a device's memory is being written is answered within
+0.24 s. At rest the service uses 0.23 % of one core, the display's five frames a second, and 1.2 MB.

@@ -100,7 +100,7 @@ PROPER = re.compile(r"^(Fedora|Bluetooth|Firefox|Steam|Prowlarr|Prowlarr's|Postg
                     r"PDF|AES-256|Xournal\+\+|LG|Lua|Programming in Lua|Esc|Enter|Tab|Super|Ctrl|Shift|Alt|Print|"
                     r"Volume|Mute|Mic|Sleep|Okakura|SNAPSHOT|SELECT|META-INF|Content-Type|Timeout was|"
                     r"Signature Validation)(?!\w)")
-READING = ("bin/kawa-learn", "kawa-chess/", "bin/kawa-cooler-test", "bin/dojo")   # (sentences: the lessons, a test's steps)
+READING = ("bin/kawa-learn", "kawa-chess/", "bin/dojo")   # (sentences: the lessons, a test's steps)
 
 
 def capitals(words):
