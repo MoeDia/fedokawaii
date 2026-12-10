@@ -3088,3 +3088,9 @@ I drew it from scratch in that style. Everything is in `ref/s236/`. Use this art
    - **What stays from S235:** the shake, the turn's steps and timings, the login screen showing the same card, the motion rule, and the proof.
 2. **The card's inks are the art's own**, like the chess men's: an aged paper, a dark double rule, and a darker motley. Record them with the chess inks, exempt from the palette check. Only the J appears on the card, never the word.
 3. **Proof and hold** as in S235. fk-f stays held.
+
+## S237: no joker (owner, Thu 10 Dec 20:45 Dubai). S235 and S236 are withdrawn.
+
+He said: "ditch the whole joker idea, think of a way simpler nice idea that utilizes the playing cards." So drop the joker art and generators: do not build anything from `ref/s235/` or `ref/s236/`, and undo any part of the lock already changed for them.
+
+I've shown him three plain-card designs: one ace, a royal flush turned one card at a time, and a card dealt face down for every key. They are plain faces with ranks and suit pips only, and a red lattice back with one spade. His pick comes next as S238, with the art. Until then, leave the lock alone and carry on with S232 to S234. The box rule from S236 stands for every design: frame A only, on the desk's own colour, with no fill. fk-f stays held.
