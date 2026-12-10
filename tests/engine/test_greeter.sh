@@ -178,7 +178,7 @@ eq "$(field ok <<<"$out")" false
 eq "$(field said <<<"$out")" '["could not start"]'
 has "$(field asked <<<"$out")" '{"type": "cancel_session"}'
 
-case_ "its theme: the clock's mood (kawa-sun: light from sunrise to sunset in Sharjah); no answer, dark"
+case_ "its theme: the clock's mood (kawa-sun: light from sunrise to sunset where the PC is); no answer, dark"
 th() { python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" theme; }
 rm -f "$TMP/theme"; eq "$(th)" dark "kawa-sun missing: dark"
 printf '#!/bin/sh\necho light\n' >"$TMP/theme"; chmod +x "$TMP/theme"; eq "$(th)" light

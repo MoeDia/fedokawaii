@@ -20,7 +20,7 @@ There is one person on this computer, so there is no user name to type: setup wr
 into greetd's settings (/etc/greetd/fedokawaii.toml), which hand it to this program.
 
 Its look: /usr/local/share/fedokawaii/greeter/<theme>/ (gtklock.css, the lock's pictures and the words' face, both themes:
-setup copies the desktop's own), dark or light as the clock says (kawa-sun: light from sunrise to sunset in Sharjah,
+setup copies the desktop's own), dark or light as the clock says (kawa-sun: light from sunrise to sunset where the PC is,
 offline; /usr/local/bin/kawa-sun).
 
 greetd's protocol: JSON messages over the socket in $GREETD_SOCK, each after its length
@@ -95,7 +95,7 @@ class Greetd:
 
 
 def theme():
-    """The clock's mood (kawa-sun: light from sunrise to sunset in Sharjah, offline), else dark."""
+    """The clock's mood (kawa-sun: light from sunrise to sunset where the PC is, offline), else dark."""
     try:
         name = subprocess.run([SUN], capture_output=True, text=True, timeout=5).stdout.strip()
     except (OSError, subprocess.SubprocessError):

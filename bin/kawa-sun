@@ -1,23 +1,41 @@
 #!/usr/bin/env python3
-"""kawa-sun — the mood of the clock: "light" from sunrise to sunset in Sharjah, "dark" otherwise.
+"""kawa-sun — the mood of the clock: "light" from sunrise to sunset where this PC is, "dark" otherwise.
 
 The lock screen and the login screen wear it (kawa-lock, kawa-greet). Worked out here, offline,
 with the NOAA solar formulas (https://gml.noaa.gov/grad/solcalc/calcdetails.html: the zenith of
-sunrise and sunset is 90.833 degrees, the sun's disc and the air's bend), for Sharjah, 25.35 N
-55.39 E, on the day of that place (UTC+4, no summer time). No network, no files.
+sunrise and sunset is 90.833 degrees, the sun's disc and the air's bend), for the place in
+/etc/fedokawaii/place (latitude:longitude, fedokawaii.conf's NIGHT_LIGHT: theme.sh writes it), on
+the day of the system's clock (its zone, summer time too). No network.
 
   kawa-sun            the mood now
-  kawa-sun --times    today's sunrise and sunset, "HH:MM HH:MM" (Sharjah time)
+  kawa-sun --times    today's sunrise and sunset, "HH:MM HH:MM" (local time)
   kawa-sun --at SECS  the mood (or, with --times, the day's times) at that Unix time (tests)
+
+No place, or not one: "dark", the reason on stderr, status 1 (the login screen's pointer is named by
+its word: a word is always said). KAWA_SUN_PLACE names another file (tests).
 """
 import math
+import os
 import sys
 import time
 
-LAT, LON, ZONE = 25.35, 55.39, 4.0     # north, east (degrees); hours ahead of UTC
+PLACE = os.environ.get("KAWA_SUN_PLACE", "/etc/fedokawaii/place")
 
 
-def sun_minutes(day, rising):
+def place():
+    """(latitude, longitude) from PLACE's first line that is not a comment."""
+    with open(PLACE, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#"):
+                lat, lon = (float(v) for v in line.split(":"))
+                if -90 <= lat <= 90 and -180 <= lon <= 180:
+                    return lat, lon
+                break
+    raise ValueError(f"{PLACE} has no latitude:longitude")
+
+
+def sun_minutes(day, rising, lat, lon):
     """Minutes after midnight UTC of the sun's crossing of the horizon, on this Julian day number (noon UTC)."""
     t = (day - 2451545.0) / 36525.0
     l0 = math.radians((280.46646 + t * (36000.76983 + t * 0.0003032)) % 360)
@@ -35,23 +53,23 @@ def sun_minutes(day, rising):
     eqtime = 4 * math.degrees(y * math.sin(2 * l0) - 2 * e * math.sin(m)
                               + 4 * e * y * math.sin(m) * math.cos(2 * l0)
                               - 0.5 * y * y * math.sin(4 * l0) - 1.25 * e * e * math.sin(2 * m))
-    lat = math.radians(LAT)
-    ha = math.acos(math.cos(math.radians(90.833)) / (math.cos(lat) * math.cos(decl))
-                   - math.tan(lat) * math.tan(decl))
+    lat = math.radians(lat)
+    ha = math.acos(max(-1.0, min(1.0, math.cos(math.radians(90.833)) / (math.cos(lat) * math.cos(decl))
+                                 - math.tan(lat) * math.tan(decl))))   # (past the polar circles: no rise, no set)
     ha = math.degrees(ha) if rising else -math.degrees(ha)
-    return 720 - 4 * (LON + ha) - eqtime
+    return 720 - 4 * (lon + ha) - eqtime
 
 
-def day_times(secs):
-    """(sunrise, sunset) as Unix times, for the Sharjah day that holds `secs`."""
-    local = secs + ZONE * 3600
-    midnight_utc = local // 86400 * 86400                      # (UTC midnight of the Sharjah date: the formulas count from it)
+def day_times(secs, lat, lon):
+    """(sunrise, sunset) as Unix times, for the local day that holds `secs`."""
+    local = secs + time.localtime(secs).tm_gmtoff
+    midnight_utc = local // 86400 * 86400                      # (UTC midnight of the local date: the formulas count from it)
     jd = (midnight_utc + 43200) / 86400 + 2440587.5            # (noon: the formulas' day)
-    return (midnight_utc + sun_minutes(jd, True) * 60, midnight_utc + sun_minutes(jd, False) * 60)
+    return (midnight_utc + sun_minutes(jd, True, lat, lon) * 60, midnight_utc + sun_minutes(jd, False, lat, lon) * 60)
 
 
-def mood(secs):
-    rise, sset = day_times(secs)
+def mood(secs, lat, lon):
+    rise, sset = day_times(secs, lat, lon)
     return "light" if rise <= secs < sset else "dark"
 
 
@@ -67,10 +85,16 @@ def main(argv):
         else:
             print(__doc__, file=sys.stderr)
             return 2
+    try:
+        lat, lon = place()
+    except (OSError, ValueError) as e:
+        print(f"kawa-sun: no place ({e}): dark", file=sys.stderr)
+        print("dark")
+        return 1
     if times:
-        print(" ".join(time.strftime("%H:%M", time.gmtime(s + ZONE * 3600)) for s in day_times(now)))
+        print(" ".join(time.strftime("%H:%M", time.localtime(s)) for s in day_times(now, lat, lon)))
     else:
-        print(mood(now))
+        print(mood(now, lat, lon))
     return 0
 
 

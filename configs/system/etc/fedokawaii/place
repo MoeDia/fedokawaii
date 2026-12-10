@@ -1,0 +1,4 @@
+# /etc/fedokawaii/place — where this PC is, latitude:longitude: fedokawaii.conf's NIGHT_LIGHT (the installer's
+# city page sets it), written here by theme.sh. kawa-sun reads it for the lock's and the login screen's mood (light
+# from sunrise to sunset), which come before anyone logs in and cannot read a home.
+@NIGHT_LIGHT@
