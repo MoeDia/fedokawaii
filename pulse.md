@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 63 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 21:29, its last action: Thu 10 Dec 21:01 lane A sitting ended its turn, next one started
+week 63 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 21:34, its last action: Thu 10 Dec 21:01 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Thu 10 Dec 21:30): 17 plan rows open: lane A 17 (s232a s232b s233a s232c s233b s232d s232e s234a s234b s234c s234d s234e s234f s234g s234h s238a s234i). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 231k / 701k / 109.7M, since the start 6.3M / 18.8M / 2361.6M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Thu 10 Dec 21:35): 18 plan rows open: lane A 14 (s232a s232b s233a s232c s233b s232d s234a s234b s234d s234f s234g s234h s238a s234i); lane B 4 (s232e s234c s242a s242b). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 244k / 733k / 118.1M, since the start 6.3M / 18.9M / 2369.9M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -391,9 +391,9 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Thu 10 Dec 21:30 Dubai
+# Round 29 pulse, Thu 10 Dec 21:35 Dubai
 
-Plan: 41 cut, 235 done, 1 now, 16 todo, 2 wait
+Plan: 42 cut, 235 done, 1 now, 17 todo, 2 wait
 
 - **now** lane A s232a: S232.1 ONE FRAME everywhere: frame A (1 px hairline, square drawn corners, the yellow stair 4..1 in each corner, no shadow) on the bar, every window, every notice (mako), the launcher, quick settings, power, Super+U, every menu and picker (calendar, timer, drives, downloads, record, weather, help, wallpaper, file picker), the level display, the lock box, the login, every dialog; the brass kanagu, its shadow and the lacquer rods removed; one line width, one corner art, one set of colours per state (unfocused edge, the accent for the focused or active one) exactly as on windows (Thu 10 Dec 19:38 (lane A): from S232/S233 (owner, Thu 10 Dec 19:22-19:23, steer 19:25) | Thu 10 Dec 20:00: in work: kawa-panel draws the windows' frame (window_frame: square hairline, the stair, hair_focus on panels, hair on the level display; no shadow, kanagu, rods, ox/oy, mount), panel.conf hair/hair_focus/stair; the tooltip and the lock's no-scene box by CSS + stair-*.png (kami-tip, lock-scroll, lock-fibre gone); the lock box's hairline the accent; subagents: dwl (layermount, popup rods gone), mako (stair-color, square, no shadow); tools/regress/one-frame.sh written (replaces window-frame.sh); test_panel 871/0)
 
@@ -661,6 +661,7 @@ Plan: 41 cut, 235 done, 1 now, 16 todo, 2 wait
 ## Last commits
 
 ```
+7eae6e095 Thu 21:33 r29 A: S239-S244 read: the lock is his own card (S239 face, back-red; s238a), lane B on Sonnet for the mechanical rows (s242a no logo or mascot, s242b public-domain card wallpapers with CREDITS and names for all, s234c, s232e), s234e cut; cap 90 %, the finish budget on s234i
 d29f6c0c2 Thu 21:04 r29 A: S234-S238 read (no fetch, torrents room, notes rule, one Start screen for typing/chess/lessons, card wallpapers, one-slot picker, the bar's tag and gaps, one animated selection arrow; the joker dropped, the lock's design A card): rows s234a-i, s238a; fk-f held
 3c0a42a60 Thu 19:40 r29 A: S231-S233 read (one frame and one form of everything, everywhere, apps included): rows s232a-d, s233a-b; fk-f held; the final cut's red ISO proof and its fix cbc1c29b on fk-f's row
 cbc1c29bc Thu 19:37 r29 A: fk-f: a step's record waits for what it wrote to reach the disk (lib/common.sh step: sync before the mark). The final cut's ISO proof (b36d55a) went red: the install over a finished disk, the power pulled a minute into phase 2, stopped at s_gpu 'no match for argument: lact'; on the VM both COPR .repo files were 0 bytes (dnf copr enable wrote them 19:20:47 unsynced, the reset 19:21:34), the record of 2.1 stood, so the resume skipped it. New case in test_common red on the old step, 149/0 now; test_setup 241/0, test_torture 220/0. An install already hit is healed by update and repair (copr_all re-enables a COPR with no repo)
@@ -675,7 +676,6 @@ efda965db Thu 13:13 r29 A: s229e: the affected sheets re-shot both moods, review
 bc53c772e Thu 12:00 r29 A: fk-f: the tree pushed is 2ca78cb (dojo 91d55976), cut by final-cut.sh: after8's chain stands for it (only docs/performance.md, docs/RELEASES.md, tests/content/test_configs.sh differ), its ISO proof and the whole suite on 91d55976 running; the go conditions and the three commands on the row
 91d559767 Thu 11:41 r29 A: pf2: the performance proof done (S228.2). In a VM installed from the final ISO (7754f5f), 5 cold boots: kernel 0.61 s, initrd 1.25 s, userspace 2.59 s (27 Oct: 1.7, 3.5, 2.6), login to bar 0.53 s (budget 1.5); 10 min idle: 0.2 % CPU, 10.2 wake-ups/s, the desktop 199 MiB, 59 of them llvmpipe in dwl (LLVM and gallium read in the VM's own smaps: virtio has no 3D), 140 without, under the 160 budget; the update 432 packages in 557 s. With the headless numbers on the PC's card into docs/RELEASES.md's proof section; docs/performance.md gets the VM's first baselines. fk-e done: after8 on 7754f5f all green, the ISO proof included.
 3abc36eff Thu 06:26 r29 A: pf2: the VM numbers scripted (~/.local/share/r29/pf2/vm-iso-perf.sh on the ISO-installed disk: cold boots by systemd-analyze, login to bar from the Enter's evdev stamp, 10 min idle) and queued after after8; the RELEASES.md paragraph drafted with the measured parts
-f4a0cdfba Thu 06:17 r29 A: S228: rows pf1 (done), pf2 (headless idle and frames measured; the VM numbers wait for after8), pf3 (sheets published, waits for his approval); fk-e waits on after8 (7754f5f), fk-f's conditions written
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
