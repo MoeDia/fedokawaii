@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 48 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 11:39, its last action: Thu 10 Dec 11:16 lane A sitting ended its turn, next one started
+week 48 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 11:45, its last action: Thu 10 Dec 11:16 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Thu 10 Dec 11:40): 0 plan rows open: . Settled in the last 6 h: 2 (0.3/h); at that pace the plan is finished Thu 10 Dec 11:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 94k / 294k / 56.9M, since the start 5.9M / 17.7M / 2175.7M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Thu 10 Dec 11:45): 0 plan rows open: . Settled in the last 6 h: 2 (0.3/h); at that pace the plan is finished Thu 10 Dec 11:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 99k / 304k / 58.0M, since the start 5.9M / 17.7M / 2177.5M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -17,6 +17,8 @@ TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the sta
 **FINAL SHEETS READY** (S228.3, 10 Dec): every surface and state, dark | light at 1:1 from the final tree, on this branch in img/final/ (start with img/final/index.md; components.png puts keycaps, separators, frames, bands and focus edges side by side). Five findings of my own pass are fixed in them (listed in index.md). The push (fk-f) waits for your "final sheets approved"; name any finding and I fix it and push the sheets again.
 
 **PROOF: lights green** (S228.1, 10 Dec 04:43): 20 on/off cycles on your PC's devices, every device dark or lit 6-109 ms after the switch, the cooler's display fed every 200 ms (never more than 210 ms apart: no 99), the keyboard in one frame; numbers in docs/RELEASES.md. **What you should see after the install:** Super+X, more, lights (g): the keyboard, the case, the card's logo and the cooler's digits go dark together, the cooler blank with no 99; g again: all red at once, and the cooler shows the CPU's temperature, changing as it warms.
+
+**PROOF: performance green** (S228.2, 10 Dec 11:41): from the final ISO in a VM, five cold boots: the system up in 4.5 s (kernel 0.61, start image 1.25, the rest 2.59), your Enter to the bar 0.53 s; at rest 0.2 % of one core and 10 wake-ups a second; the update 432 packages in 9 min 17 s. On your card: window open and close 20 of 20 runs with every frame drawn, none twice, a frame built in 0.47 ms (99 in 100); the desktop 127 MiB at rest against 132 before. Numbers and the one budget the VM misses (its software renderer, 59 MiB a PC with a graphics card never loads) in docs/RELEASES.md.
 
 # For your look (each: one picture or one action; nothing of the run waits on it; your no reopens the row)
 
@@ -385,7 +387,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Thu 10 Dec 11:40 Dubai
+# Round 29 pulse, Thu 10 Dec 11:45 Dubai
 
 Plan: 41 cut, 229 done, 3 wait
 
@@ -648,6 +650,7 @@ Plan: 41 cut, 229 done, 3 wait
 ## Last commits
 
 ```
+91d559767 Thu 11:41 r29 A: pf2: the performance proof done (S228.2). In a VM installed from the final ISO (7754f5f), 5 cold boots: kernel 0.61 s, initrd 1.25 s, userspace 2.59 s (27 Oct: 1.7, 3.5, 2.6), login to bar 0.53 s (budget 1.5); 10 min idle: 0.2 % CPU, 10.2 wake-ups/s, the desktop 199 MiB, 59 of them llvmpipe in dwl (LLVM and gallium read in the VM's own smaps: virtio has no 3D), 140 without, under the 160 budget; the update 432 packages in 557 s. With the headless numbers on the PC's card into docs/RELEASES.md's proof section; docs/performance.md gets the VM's first baselines. fk-e done: after8 on 7754f5f all green, the ISO proof included.
 3abc36eff Thu 06:26 r29 A: pf2: the VM numbers scripted (~/.local/share/r29/pf2/vm-iso-perf.sh on the ISO-installed disk: cold boots by systemd-analyze, login to bar from the Enter's evdev stamp, 10 min idle) and queued after after8; the RELEASES.md paragraph drafted with the measured parts
 f4a0cdfba Thu 06:17 r29 A: S228: rows pf1 (done), pf2 (headless idle and frames measured; the VM numbers wait for after8), pf3 (sheets published, waits for his approval); fk-e waits on after8 (7754f5f), fk-f's conditions written
 6439742ae Thu 06:14 r29 A: pf3: test_configs follows the design proof's config changes: VisiData's config keeps its two lines that drop vd's own version and sponsors message from the statuses box (the check allows those two by name, the readability check reads only the options lines), and gdu's footer may take 'default', the terminal's own colour (tcell's GetColor gives Default for it and Color.String() writes Default so: github.com/gdamore/tcell color/color.go, read 10 Dec 2026). test_configs 392/0 (3 red before).
@@ -662,7 +665,6 @@ debb5565d Thu 01:34 r29 A: fk-e: wait on after7 on e63fbb0 (461dde05's re-cut): 
 473cd614c Wed 12:49 r29 A: fk-e: on 6357c0a update-green, f45-checks and split-cut green; the rest of the chain and the proof run
 829d94642 Wed 12:09 r29 A: fk-e: wait on after5 on 6357c0a (the whole chain, then the proof); fk-f takes 6357c0a
 dc8913b91 Wed 12:07 r29 A: fk-e: the ISO proof types the password at the lock and the login as LOCK4 has them, with no gate: vm-iso-test still pressed the retired gate's Tab first (LOCK4, 6f85178a, came after the last green ISO run, 9108d71 at 14:44 on 19 Nov), and neither kawa-lockmod nor kawa-greet handles Tab, so GTK would move the focus off the password's line and the password would go nowhere; the lock's typed row is shot before Enter. The facts' lock line counts LOCK4's ground and box (lock-scene.png is retired). test_iso_tools 82/0, test_vm_tools 20/0
-93359e880 Wed 12:02 r29 A: fk-e: wait on after5 (the chain on c036aad, then the proof); fk-f takes c036aad
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
