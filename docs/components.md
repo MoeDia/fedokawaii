@@ -39,7 +39,7 @@ docs/RELEASES.md "Known limits", with its reason and the vendor's own document.
 | yazi | pop-ups frame A in cells (the stair cells beside the corners), accent | band + pointer (files, help, open with, the card, tasks, drives) | tasks: pips | tiles 3 apart; the field's U+FF012, no ghost | muted signs; the mode word `accent_text`, the rest muted |
 | neovim | floats and completion in frame A's line (`winborder`, `pumborder`): `rule`, the accent where they hold the keys | band, `text_on_select` | — | dashboard keys tiles | dashboard: muted sign, strong name, beads; status line lower case, quiet |
 | bluetui | panes `edge2`, the focused one's line the accent; pop-ups frame A in cells | band + pointer | battery pips; switch cells for yes/no, on/off | the field's caret | lower case |
-| wiremix | dropdown and help square, the accent | the dropdown's band + pointer; the focused stream's 2 px edge | pips | — | — |
+| wiremix | dropdown and help square, the accent | the dropdown's band + pointer; the focused stream's arrow (no band) | pips | — | — |
 | lazygit | `edge2`, the focused pane's line the accent | band | — | the keys line muted | panel titles without numbers |
 | btop | `edge2` | band, `text_on_select` | pips (src/btop/btop.patch) | — | graphs in `text` |
 | gdu | — | band | — | — | footer muted |

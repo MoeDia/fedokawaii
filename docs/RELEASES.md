@@ -74,9 +74,18 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
   stair, which needs the cell beside each corner, is left out, and the left hairline stands 2 px from the text because
   a float has no padding. The completion menu's chosen row is on the band with no pointer, because the menu has no
   column for one (`:help 'winborder'`, `'pumborder'`, `hl-PmenuSel`, Neovim 0.12.6, read 10 Dec 2026).
+- The one selection arrow is drawn wherever a list lets something be drawn before its row: the panels, every list in
+  the terminal (fzf), the files, the pairing window, VisiData, the mixer. Git (lazygit 0.66.3), the system monitor
+  (btop 1.4.7), disk usage (gdu 5.32.0), the network (nmtui, newt 0.52.25) and the GTK dialogs mark the row you are
+  on with the band alone, because their settings take only the selected row's colours: lazygit's
+  `gui.theme.selectedLineBgColor` (docs/Config.md at v0.66.3), btop's theme keys `selected_bg` and `selected_fg`
+  (src/btop_theme.cpp at v1.4.7), gdu's `style.selected-row` (configuration.md at v5.32.0), newt's `NEWT_COLORS`
+  pairs (newt.c and listbox.c at r0-52-25), and GTK 4's CSS has no `content` property
+  (docs.gtk.org/gtk4/css-properties.html). All of these were read 11 Dec 2026. Firefox's menus and address-bar
+  results also use the band alone in this release: its own chrome could draw the arrow, but it is not drawn yet.
 - The mixer's dropdown and help are framed square in the accent, but not with the cells' frame or its stair: wiremix
   only takes one of its named borders ("Plain", "Rounded" …). Its help lists its own words for its actions, in Title
-  Case. A focused stream is marked by the 2 px edge instead of the band, because no style fills a stream's rows
+  Case. A focused stream is marked by the arrow alone, with no band under it, because no style fills a stream's rows
   (`/usr/share/doc/wiremix/wiremix.toml`, wiremix 0.11.0, read 10 Dec 2026).
 
 ## The proof
