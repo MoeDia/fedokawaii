@@ -52,3 +52,46 @@ Re-shot from the tree with the four fixed (`quick*`, `menus*`, `notices`, `syste
    `fedokawaii` command's headings on a text console, which has no icon font.
 A reviewer who did not make the fix checked these at the pixel, both moods, twice; its findings (rule ends out of
 step, a dashed mixer rail, soft meter bars, a heavy default mark, stale design lines) are fixed in these sheets.
+
+## Again, after S232 to S244 (Thu 10 Dec 19:22 to 21:20): the sheets for your review
+
+Every sheet is shot again from the tree as a fresh install has it (a kit tree, both moods, 1:1): `desktop*`, `launcher`,
+`quick*`, `menus*`, `notices`, `system`, `apps*`, `figure`, `torrents*`, `learning*`, `lock*`, `index.png`. The new ones:
+
+1. **Torrents, before and after** (S234.2): `s234b-before-after.png`. More air, fewer things on screen, one grid for
+   the whole list: the pips 4 columns after the longest name, the state one aligned column after the pips. Every
+   function is kept.
+2. **The three Start screens** (S234.4): `learning.png`, `learning-2.png`. Typing, chess and the lessons each open
+   on `day N of T` and the Start key, and nothing else. The key is centred and the line sits on its axis (the nearest
+   cell, 4 px at most). Start begins what the run chooses. No metric is shown anywhere; the record is kept and
+   chooses the next session. A session ends with one quiet line, then the Start screen.
+3. **The wallpaper picker** (S234.7): `s234f-picker.png`. One slot: the picture as your screen will show it (at half
+   size, 960 × 540), its name under it, ‹ and › at the sides. → and ← (the wheel, a click on either half) change it in
+   place, round from the last to the first. No list, no grid, no categories. The one you have now has a dot before
+   its name. The last line is its one setting, change by itself.
+4. **The bar with Caps Lock off and on** (S234.8): `bar-caps.png`, measured: the layout tag's ink centred on y 20.5,
+   the clock's centre, in both states (capitals y 16 to 25, small letters y 18 to 23). The date, the clock and the
+   weather are 24 px apart on each side (they were 16), with no separator.
+5. **The selection arrow's nudge** (S234.9): `arrow-frames.png`, four frames ×8, measured on this PC's GPU in foot and
+   in the panels, both moods: rest 640 ms, then +1 px for 100 ms, +2 px for 360 ms, +1 px for 100 ms. It moves only
+   in the window that has the keys. With nothing open, foot and the panel wake 0 times in 10 s. The mixer and VisiData
+   now draw it too. The programs whose settings take only colours (lazygit, btop, gdu, nmtui, GTK dialogs) keep the
+   band, named with their own docs in RELEASES' known limits.
+
+Fixed from what the sheets showed: the lessons still taught the old lock (squares, the box that shakes) and the old
+wallpaper list; they now tell your card (a dot a character, the card shakes, then turns over), the slot, and Super+U
+as it is.
+
+The agents window and the dojo are drawn too now (`apps-agents-dojo.png`, lane B: the real herdr, and a login shell in the box's place); the screensaver is the desk's own colour, nothing to see. The sheets of S229 are in `s229/`.
+The lock and the login from the final ISO in the VM (S238.8) are taken in the proof chain after your approval,
+together with the release's ISO.
+
+Two things for your eye, left as they are:
+- In the light mood your card's cream rim (`f4ecd4`) sits on the light desk (`f1ebd7`) at about 1.02 : 1, so the card
+  reads 12 px narrower each side than the box under it, which is the card's full width (284 px). In dark the rim shows
+  and the two match. Say if the box should follow the card's visible width in light.
+- Chess's Start block stands 6 px lower than the lessons': its window keeps a top pad of 26 px for the board, the
+  others 20. The terminal's rows cannot move by less than a row.
+
+A reviewer who did not make these checked every sheet at the pixel; its findings are fixed in these sheets
+(961df9e0, 485dba51) or named above. fk-f waits for your "final sheets approved".
