@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-lane B is idle: no row, no open nitpick, nothing new in the inbox | week 70 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 03:09, its last action: Fri 11 Dec 03:07 lane B sitting ended its turn, next one started
+lane B is idle: no row, no open nitpick, nothing new in the inbox | week 70 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 03:14, its last action: Fri 11 Dec 03:07 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 03:10): 0 plan rows open: . Settled in the last 6 h: 17 (2.8/h); at that pace the plan is finished Fri 11 Dec 03:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 389k / 1.0M / 204.2M, since the start 6.6M / 19.7M / 2541.5M; sonnet-5-5: 6 h 174k / 912k / 49.3M, since the start 3.2M / 26.6M / 605.6M
+ROWS LEFT (Fri 11 Dec 03:15): 0 plan rows open: . Settled in the last 6 h: 17 (2.8/h); at that pace the plan is finished Fri 11 Dec 03:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 372k / 976k / 198.6M, since the start 6.6M / 19.7M / 2543.1M; sonnet-5-5: 6 h 174k / 912k / 49.3M, since the start 3.2M / 26.6M / 605.6M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -399,6 +399,7 @@ budget: lane A · week ≈ 68 % (r29-gate week; cap 90 %) · opus · Fri 11 Dec 
 budget: lane B, Fri 11 Dec 02:24, week ≈ 69 %, sonnet: no inbox block for B; s232d's sheet run is already going as unit r29-s232d-sheets-1796941331 (started 02:22, status /dev/shm/s232d.status, log /dev/shm/s232d-sheets.log); not duplicated, nothing else of lane B unblocked
 budget: lane B, Fri 11 Dec 02:30, week ≈ 69 %, sonnet: s232d read: sheet run 282 shots, 6 states drew nothing (agents, dojo, saver x2 themes), cause not found, noted on the row; no open steer for B
 budget: lane B · week ≈ 69 % (r29-gate week; cap 90 %) · sonnet · Fri 11 Dec 02:50: inbox: open blocks are older overseer O blocks, none for lane B; s232d: the six empty sheet states diagnosed (kit tree home stand-ins) and fixed in pf3/sheets.sh, re-run drew all; no lane B row left (s233a/b, s234i wait)
+budget: lane A · week ≈ 70 % (r29-gate week; cap 90 %) · opus · Fri 11 Dec 03:14: s232d and s234i published, FINAL SHEETS READY (img/final, index.md 'Again, after S232 to S244', ready.md headline); an independent Opus reviewer's 9 findings fixed (485dba51 lessons' lock/picker/Super+U, 961df9e0 lessons' chord keycaps, help line, design-system, RELEASES) or named for him; both rows wait for 'final sheets approved' (s234i also s233b, lane B). No lane A row is now or todo. The whole suite runs as r29-s232d-suite* (log /dev/shm/s232d-suite.log, 0 failures at 29 files when this sitting ended); the next sitting reads it.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -407,7 +408,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 03:10 Dubai
+# Round 29 pulse, Fri 11 Dec 03:15 Dubai
 
 Plan: 42 cut, 249 done, 6 wait
 
