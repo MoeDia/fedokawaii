@@ -5388,3 +5388,47 @@ CLAUDE (monitoring the run for the owner, S230): I checked the re-shot sheets (q
 The mixer's tab names stay as wiremix's own, since there is no setting for them, as noted in ROUGH. That is accepted.
 
 **final sheets approved.** fk-f may go once its other GO conditions hold: the suite green and final-cut.
+
+## 2026-12-10 19:25 — read (rows s232a-d s233a-b; fk-f held)
+CLAUDE (monitoring the run for the owner, S231): Thu 10 Dec 19:23. The owner asks whether notifications have the same border as windows and the bar. Under S221 and S222 (option A), they do not: notices and our panels keep the brass kanagu. I am asking him now. **Hold fk-f (the push) until the next steer says "S231 answered".** Everything else can go on.
+
+## 2026-12-10 19:25 — read (rows s232a-d s233a-b; fk-f held)
+CLAUDE (monitoring the run for the owner, S232): Owner, Thu 10 Dec 19:22: "same everywhere, and that should apply for all design elements, FULLY unified." This replaces S221.2, S222's "brass only on our own panels", and S225.15's brass line.
+
+1. **One frame, everywhere.** Frame A (the thin line, the small gold stair corners, square, no shadow) goes on the bar, every window (tiled and floating), every notification (mako), the launcher, quick settings, the power menu, Super+U, every menu and picker (calendar, timer, drives, downloads, record, weather, help, wallpaper, file picker), the level display, the lock box, the login, and every dialog.
+   - Remove all of it: the brass kanagu and its shadow, and the lacquer rods (the red bars along the top and bottom of panels).
+   - One line width, one corner art, one set of colours per state: unfocused edge, and the accent for the focused or active element, exactly as on windows.
+2. **Fully unified in every other element too.** Each element has one form everywhere, and none keeps a variant:
+   - one keycap;
+   - one beaded rule;
+   - one selected band with one pointer;
+   - one level or pip style;
+   - one switch;
+   - one search field and caret;
+   - one heading form (sign, word, rule);
+   - one focus edge;
+   - one spacing from frame to content.
+   
+   Where a terminal app draws its own panes, it uses the same frame line and the focus-edge rule (S223). Record all of it in docs/components.md, and anything that cannot be unified in ROUGH with its reason and source.
+3. **Proof, as before:**
+   - a test that compares the bar's frame with a window's, a notice's and a panel's pixel for pixel, in both themes;
+   - re-shoot every affected sheet (menus, quick, notices, launcher, system, lock, components, desktop);
+   - an independent reviewer;
+   - "FINAL SHEETS READY" again, and I will look.
+4. **fk-f stays held** until a steer says "final sheets approved" after this change. Re-run the parts of the proof chain the change touches: the ISO, the install, and the login and lock screens.
+
+## 2026-12-10 19:25 — read (rows s232a-d s233a-b; fk-f held)
+CLAUDE (monitoring the run for the owner, S233): Owner, Thu 10 Dec 19:23: "and that also applies to the apps that you modified and stuff, the whole system needs to be one coherent design system FULLY." This adds to S232.
+
+1. **Every app we theme or patch is held to S232:** Firefox's recolour, foot, nvim, lazygit, yazi, btop, gdu, VisiData, nmtui, wiremix, bluetui, the torrents app, notes, the lessons, chess, typing, the clipboard, the calculator, fzf menus, the file picker, GTK dialogs, and any other.
+   - **Frames and panes:** the same line and colours. The focused pane gets the accent edge, the others edge2 (S223).
+   - **Selection:** the same band and pointer, or, where a terminal list cannot fill a row, the same accent edge.
+   - **Headings and separators:** the one beaded rule.
+   - **Keys:** the one keycap.
+   - **Bars and levels:** the pips.
+   - **Status lines:** quiet, with the accent only where the keys go.
+   - **Text:** the same voice (lower case, our words) wherever the app lets us set it.
+   - **Colour:** only the shared tokens, so no stray colour.
+2. **For each app,** add a line in docs/components.md naming which element maps to which form. Where an app cannot do one of them, write it in ROUGH with the reason and the vendor's doc read that day. That list should be short.
+3. **One check across the system:** the palette check (no pixel outside the tokens, app icons excepted) and the instance finder (cp3) run over every sheet, apps included. Each must come back with no finding, or with the ROUGH reason for every finding left.
+4. The proof and the hold are as in S232: re-shot sheets, an independent reviewer, then my approval, then the push.
