@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 66 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 22:19, its last action: Thu 10 Dec 21:01 lane A sitting ended its turn, next one started
+usage limit since Thu 10 Dec 22:24 (You've hit your session limit · resets 12:20am (Asia/Dubai)), the next start Fri 11 Dec 00:21 | week 66 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 22:24, its last action: Thu 10 Dec 22:24 lane B met a usage limit (You've hit your session limit · resets 12:20am (Asia/Dubai)): it waits at the gate
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Thu 10 Dec 22:20): 11 plan rows open: lane A 8 (s232b s233a s233b s232d s234b s234d s234h s234i); lane B 3 (s232e s234c s242b). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 322k / 947k / 167.5M, since the start 6.4M / 19.1M / 2419.4M; sonnet-5-5: 6 h 81k / 284k / 27.7M, since the start 3.1M / 26.0M / 584.0M
+ROWS LEFT (Thu 10 Dec 22:25): 11 plan rows open: lane A 8 (s232b s233a s233b s232d s234b s234d s234h s234i); lane B 3 (s232e s234c s242b). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 323k / 949k / 168.0M, since the start 6.4M / 19.1M / 2419.8M; sonnet-5-5: 6 h 82k / 285k / 28.0M, since the start 3.1M / 26.0M / 584.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -393,7 +393,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Thu 10 Dec 22:20 Dubai
+# Round 29 pulse, Thu 10 Dec 22:25 Dubai
 
 Plan: 42 cut, 241 done, 2 now, 9 todo, 3 wait
 
@@ -670,6 +670,7 @@ Plan: 42 cut, 241 done, 2 now, 9 todo, 3 wait
 ## Last commits
 
 ```
+6de4d5b11 Thu 22:20 r29 A: s234b, s234d, s234h: state at the usage limit (what is in the tree uncommitted, what is verified, what is left)
 6adbf1c6d Thu 22:16 r29 A: s233b prepared (the judges restored outside the tree), s234f waits on s242b
 ffa97987f Thu 22:13 r29 A: s232c: one-frame.sh compares every frame's corners pixel for pixel across the bar, a notice, the level display, the windows and a panel, both themes (green on the tree's build); s238a done
 a0d3b1942 Thu 22:08 r29 A: s238a: the lock and the login are his card (S239, S241.1): his drawing (tools/card/gem.py, face and the red-gold back) at 4 px an art px, its top at y 230, its own border (the design system's one exception to frame A), the box under it frame A on the desk with no fill, an 8 px accent dot a key and the caret; a wrong password shakes the card (-10 10 -8 8 -5 5 -2 0 px, 40 ms a step) and the dots clear; the right one turns it only after PAM's yes (a hook on gtklock's shutdown, before its unlock; the greeter after greetd's yes): 6 + 6 steps of 34 ms, nearest columns, the face 1.2 s, the desktop at once. Verified frame by frame in the real gtklock in a headless dwl and in the greeter's proof, both moods (widths, steps and holds measured); test_lock 207/0, test_greeter 107/0, test_generated 256/0, test_saver 94/0, test_design_doc 81/0
@@ -684,7 +685,6 @@ cbc1c29bc Thu 19:37 r29 A: fk-f: a step's record waits for what it wrote to reac
 24d3b1ef8 Thu 19:24 r29 A: fk-f: S230 read (final sheets approved): s229e and pf3 done; fk-f waits only on the final cut b36d55a's ISO proof (the suite on bfc7dc3c exit 0, AFTER9 DONE 12d6f54)
 33e29fc92 Thu 13:48 r29 A: fk-f: the row and the ledger: test_yazi's gate, the suite on bfc7dc3c, final-cut's narrow harness allowance
 bfc7dc3c0 Thu 13:44 r29 A: fk-f: test_yazi's pop-up cases (the yazi binary's own headings) run on the build of S229.4's patch only (the binary carries the bead), as the card's cases do: his installed yazi (8 Dec) still draws the solid rule, 208/6 against it, which an apply's rebuild ends. Proven both ways: the installed yazi 190/0 with the skip said; yazi v26.9.1 built from the tree's src/yazi/yazi.patch (/var/tmp/c-yazi/tree) 214/0
-e57ae4bf1 Thu 13:29 r29 A: fk-f: the ledger line for 58f39b32
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
