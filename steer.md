@@ -3174,3 +3174,23 @@ Copy all of it into tools/ so it can be rebuilt.
 **Inks:** `d24a22` (the lattice) and the face's `b8862f` and `dcc59a` are art inks. Record them with the chess inks.
 
 The proof and the hold are as before. fk-f stays held.
+
+## S241: finish today (owner, Thu 10 Dec 21:07 Dubai). This replaces S240 and adds to S225.
+
+1. **The card:** use S239's art as it is. That is `ref/s239/face.png`, plus `ref/s239/back-red.png` as the back (deep red and gold), built by `ref/s239/gem.py`. S240's refined back is withdrawn. Layout and behaviour are as in S239.
+2. **Speed.** He said: "we gotta finish this project today, work faster, use more limit, it's fine, finish up."
+   - **The weekly cap is now 95 %** (S225 said 90).
+   - **Run up to three Opus lanes in parallel**, on rows that do not touch the same files:
+     - A: frames and forms (s232*, s233*);
+     - B: the slideshow items (s234*);
+     - C: the lock card, then the final sheets.
+   - Merge the lanes on main as each row lands.
+   - No idle passes. Batch what can be batched.
+   - Start the final ISO builds as soon as the last row lands, not after a separate pass.
+3. **Nothing he asked for is dropped,** and the proofs stay. In one go, give me:
+   - the re-shot sheets;
+   - the palette check and the instance finder;
+   - the arrow's frames;
+   - the bar's measurements;
+   - the lock's frames.
+   Write "FINAL SHEETS READY" on pulse.md's first line. I'll review that same hour, then fk-f and fk-g.
