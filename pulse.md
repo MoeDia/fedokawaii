@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 68 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 02:05, its last action: Fri 11 Dec 02:01 lane B sitting ended its turn, next one started
+week 68 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 02:09, its last action: Fri 11 Dec 02:07 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 02:05): 2 plan rows open: lane A 2 (s234f s234i). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Fri 11 Dec 04:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 362k / 1.1M / 176.7M, since the start 6.6M / 19.6M / 2476.9M; sonnet-5-5: 6 h 143k / 707k / 43.0M, since the start 3.2M / 26.4M / 599.3M
+ROWS LEFT (Fri 11 Dec 02:10): 1 plan rows open: lane A 1 (s234f). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Fri 11 Dec 03:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 352k / 1.0M / 171.6M, since the start 6.6M / 19.6M / 2485.3M; sonnet-5-5: 6 h 146k / 748k / 43.5M, since the start 3.2M / 26.5M / 599.8M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -394,6 +394,7 @@ budget: lane B, sitting Fri 11 Dec 01:04, week ≈ 67 %, sonnet: s233a docs side
 budget: lane B, sitting Fri 11 Dec 01:13, week ≈ 67 %, sonnet: inbox no open block for B; s233a docs done, set wait (his monitor is off, grim has no output); no lane B row left
 budget: lane B, week ≈ 68 %, sonnet, s233b sitting 01:15-02:10 (no inbox block for lane B; none opened)
 budget: lane B, Fri 11 Dec 02:04, week ≈ 68 %, sonnet: s232d closed superseded (sheets.sh cut in 0c0101c2e, no reviewer rounds S225/S244, proof chain is fk-f lane A); no lane B row left, no open steer for B
+budget: lane B, week ≈ 68 %, sonnet: s234i set wait (needs lane A's s234f/s234e first, sheets shot once at the end); nothing else of lane B unblocked; no O block answered
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -402,9 +403,9 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 02:05 Dubai
+# Round 29 pulse, Fri 11 Dec 02:10 Dubai
 
-Plan: 42 cut, 249 done, 1 now, 1 todo, 4 wait
+Plan: 42 cut, 249 done, 1 now, 5 wait
 
 - **now** lane A s234f: S234.7 the wallpaper picker: one slot changing in place (button, left and right), no grid, no categories; short funny names; on the grid in frame A (Thu 10 Dec 21:03 (lane A): from S234-S238 (owner, Thu 10 Dec 20:15-20:55) | Thu 10 Dec 22:13 (lane A): wait: lane B's s242b is in bin/kawa-wallpaper now (names, the card pictures); the picker after it lands | Fri 11 Dec 01:47 (lane A): now: s242b done (c62bc2b1, e9871662), the picker is free)
 
@@ -686,6 +687,7 @@ Plan: 42 cut, 249 done, 1 now, 1 todo, 4 wait
 ## Last commits
 
 ```
+fce92987f Fri 02:09 r29 B: s234i wait: the final sheet set waits for lane A's s234f and s234e (shot once at the end, S241.3)
 a3e8de65b Fri 02:03 r29 B: s232d closed as superseded: the sheet shooter left the tree in fk-e, S225/S244 end reviewer rounds; the proof chain is fk-f (lane A)
 e44f3bfbd Fri 01:57 r29 B: s233b in part: palette check 0 of 228 shots, instance finder retargeted to the S232 canon, findings and their dispositions in s233b-findings.md; row set wait over the open vendor findings
 e1fc387ea Fri 01:55 r29 B: s233b: the instance finder found the calculator drawn without frame or field: kawa-panel's Calc input mark had an eighth field after the placeholder words went (mark_ unpacks seven), so its draw raised; fixed, test_calc 55/0 (red before), shot in the kit light: hairline a84222 on all four sides, field, answer and sums
@@ -700,7 +702,6 @@ c49256eb4 Fri 00:42 r29 B: s234c done (code audit of every heading rule; shots w
 af4fff11d Fri 00:40 r29 B: s232e done: the Guide tells of the notices as the one frame; s234c now
 d78e9b72a Fri 00:38 r29 B: s232e in part: the Guide's lock and login told as his card (face down, dots, the shake, the turn); design_doc 81/0, system 33/0
 38b9e5735 Fri 00:36 r29 A: s234b: torrents given room (S234.2): the heading (magnet, torrents, the beads), the search line only while finding, a row and a line of air each, one grid for the whole list from its longest name: the pips 4 columns after it, the state one left-aligned column 3 after the pips (the speed while bytes come, the percent left to the pips, failures in words), results' size in the pips' column and seeds in the state's; every S226 function kept. Verified: test_torrents 47/0; sheets.sh torrents 9 states x 2 themes shot and looked at (pips at x 729 = longest name's end + 4 cells, state at x 859 on every row); before and after ~/.local/share/r29/s234b-before-after.png
-6ad80391e Fri 00:35 r29 B: s232e in part: the Guide's bar section and launcher tell of the bar as a window (no washi, scroll or rods), the pack's new names; test_system 33/0, design_doc 81/0, lessons 78/0, wording 12/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
