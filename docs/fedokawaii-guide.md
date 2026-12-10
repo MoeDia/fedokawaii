@@ -1621,50 +1621,39 @@ Five words come up on every page from here on.
 
 ## 6.5 The bar
 
-The bar runs across the top of every screen, and it is not a bar: it is *kami* (紙, paper) —
-tiles of *washi*, Japanese paper, laid along the top of the wallpaper, 31 pixels high. Each
-theme has its own paper: on the dark theme paper dyed in ink (*sumizome*, 墨染め) with pale
-words, on the light theme the paper as it comes (*kinari*, 生成り) with words in sumi. Every
-tile has a printer's rule a pixel inside its edge, a hairline round it and a soft shadow
-under it, so it stands out on any wallpaper, bright or dark. The spacing is the same
-everywhere: 8 pixels from the paper's edge to the words on both sides, 4 between the tiles
-of a group, 10 between groups. The clock hangs in the middle as a scroll between two
-lacquered rods with gold caps, centred on the screen. Point at
-anything on the bar and its icon and words turn asagi (a pale teal) — no box is drawn behind
-them; on a vermilion tile they turn the other ink instead. Whatever a click opened keeps its
-button lit while it is on screen. Here it is at twice its size, in three pieces; the table below
-walks along it from left to right.
+The bar runs across the top of every screen, and it is a window: a box 8 pixels from the top and the
+sides of the screen, filled with the same ground as every window, with the same one-pixel border and
+the same small stepped corners — no shadow, no strip under it, nothing laid behind its letters. It
+has its own small pixel letters, 10 pixels tall, so it stays thin. Point at anything on it and
+it turns pale teal (*asagi*) — no box is drawn behind it; whatever a click opened keeps its
+button lit while it is on screen. Here it is at twice its size, in three pieces; the table
+below walks along it from left to right.
 
 <!-- fig:bar | The bar, dark and light, at twice its size: the left end, the middle, the right end — the workspaces as three boxes (the one you are on filled), the date and the clock with its seconds and the weather, and the arrow that opens quick settings. -->
 
 | # | Part | What it shows | Click |
 |---|---|---|---|
-| 1 | **scroll key** | the hanging scroll, on a vermilion tile at the far left | opens the launcher |
-| 2 | **workspaces** | kanji numerals: 一 二 三 (1, 2, 3), always there. Each is a tile of its own: its numeral faint = empty; in ink = windows on it; stamped with a vermilion seal, its numeral pale = the one you are on; asagi = something there wants attention | goes to it |
-| 3 | **layout icon** | spiral (the default), columns or floating — §7.1 | spiral ⇄ columns (from floating: spiral · right: columns) |
-| 4 | **title** | the focused window | |
-| 5 | **date and time** | `Thu 12 Nov  12:35:48 PM` in the middle, on the hanging scroll: the date in a quieter ink, the time to the second, AM or PM in mauve (asagi while you point at it or the calendar is open). While a timer runs, a tile of its own on the right: the hourglass and what is left (`24:59`, vermilion) — a stopwatch's time gone by in asagi | date: the calendar · time: the timer — 5, 10, 25, 45 or 60 minutes, or a stopwatch; when a timer ends, a notice with the bell that stays, and a short chime |
-| 6 | **now playing** | the first tile on the right: a still picture, the cassette for sound or a television for a video (it never moves, playing or paused), then the title and, quieter, the artist; there is no meter | play/pause · right: next · middle: previous |
-| 7 | **mode** | a bell with a line through it while do-not-disturb holds notices back, and a monitor while the screen is being shared; nothing otherwise | quick settings |
-| 8 | **drive mark** | the drive icon while a USB stick, disk or SD card is plugged in: quiet, then lit once one of them is open; a number beside it for two or more | the drives menu: open or eject (ch. 13) |
-| 10 | **US / AR** | the keyboard layout, only when you have more than one (vermilion while it is not the first) | |
-| 11 | **memory** | the chip icon and how much memory the programs hold (`5.2G`), counted as btop and Windows count it — not the files Linux keeps in spare memory; vermilion past 85 % | opens btop |
-| 12 | **volume** | the speaker, its waves showing the level (none at 0, then one to four as it rises), and the number; *off* with the speaker crossed out (as the level display says) | the sound panel, right under it (§8.1): the volume, mute, the outputs and inputs · right: mute · scroll: ±2 % |
-| 13 | **brightness** | a sun from the desktop's Sumi Icons and the monitor's brightness in percent (`☼ 70%`). The sun grows with the level in five steps, as the speaker's waves do: a hollow disc when dim, then fuller, up to the whole sun with its rays when bright; there only while a monitor answers over DDC/CI (§8.1) | the brightness slider, right under it (§8.1) · scroll: ±10 %, as **Super+]** / **Super+[** |
-| 14 | **weather** | the sky's icon and the temperature now (`☼ 31°`) where you are (`NIGHT_LIGHT`'s place, from Open-Meteo); point at it for the city and the sky in words — and, once the reading is over an hour old, how old and why (`offline · 3 h old`) | the week, dropping down under it: 天 and your city, then today and the six days after it — the sky, the weekday, how the day feels and its mean temperature (below) |
-| 15 | **the arrow** | quick settings' button: a small vermilion arrow pointing down; it lights up while quick settings are open | quick settings |
+| 1 | **workspaces** | three small boxes, always there: the one you are on filled in vermilion, the others an outline, with a dot inside while windows are on it; an outline in vermilion = something there wants attention | goes to it |
+| 2 | **date, time, weather** | in the middle, the clock to the second with AM or PM in vermilion, always exactly in the middle of the screen; the date (`MON 16 NOV`) quietly to its left, the sky's sign and the temperature (`31°`) to its right, the same space each side and no line between | date: the calendar · time: the timer — 5, 10, 25, 45 or 60 minutes, or a stopwatch; when a timer ends, a notice with the bell that stays, and a short chime · weather: the week, dropping down under it |
+| 3 | **what is running** | at the right, only while it lasts: the song playing (a small moving sign, the title, the artist), a timer or stopwatch, a recording, the bell with a line through it while do-not-disturb holds notices back, the monitor while the screen is shared, the drive mark while a stick or disk is plugged in, downloads | each its menu or panel: play/pause · right: next · middle: previous |
+| 4 | **US / AR** | the keyboard layout, only when you have more than one: small letters, and capitals while Caps Lock is on | the next layout |
+| 5 | **the arrow** | quick settings' button at the far right: a small vermilion arrow pointing down; it lights up while quick settings are open | quick settings |
+
+Volume and memory are not on the bar any more: the volume shows for two seconds when you change it
+(the volume keys), and memory when it runs above 85 %; both always live in quick settings. The
+launcher has no button (**Super+Space**), and the window's name and the layout icon are not on the
+bar either.
 
 There is no tray: the few programs that would put an icon there either have a place of their
-own on the bar or a key. How busy the processor is shows in btop (a click on
-the memory).
+own on the bar or a key. How busy the processor is shows in btop (from the launcher).
 
-**Try this.** Click the date (5): the calendar drops down; **Esc** closes it. Click the
+**Try this.** Click the date (2): the calendar drops down; **Esc** closes it. Click the
 time and pick *5 min*: the hourglass counts down beside it (pick *cancel* from the
-same menu to stop it; a restart of the bar keeps it, `kawa-timer --help` says more). Point at the
-volume (12) and turn the mouse wheel: the number moves 2 at a time. Click the arrow (15): quick
+same menu to stop it; a restart of the bar keeps it, `kawa-timer --help` says more). Press a volume
+key: the level shows for two seconds. Click the arrow (5): quick
 settings, and the arrow lights up; **Esc** again.
 
-**The week.** Click the weather (14) and the week drops down under it, drawn as every
+**The week.** Click the weather (2) and the week drops down under it, drawn as every
 dropdown is: the seal 天 (*ten*, the sky — 天気 is the weather) and your city, then a row a
 day, today first — the sky, the weekday and date, how the day feels, and the temperature on
 the right:
@@ -2134,7 +2123,7 @@ day, the time, the weather, the volume's and the brightness's numbers). From the
 
 - **two meters**: 明 *brightness* (the monitor's real backlight, over DDC/CI) and 音 *sound*,
   a slider each — a thin track, the level filled in asagi, an ink knob at its end, a tick at
-  each quarter — with no number beside it: both numbers are on the bar (§6.5). Click or drag
+  each quarter — with no number beside it: a key press shows the level for two seconds (§6.5). Click or drag
   on the slider to set the level there (the knob follows the pointer to the pixel), or turn
   the wheel over it (5 % a step). *no DDC/CI* or *muted* stands in place of the slider when
   there is no level to show. **Enter** on *sound* (or a click on its
@@ -2489,7 +2478,7 @@ crests rise; both windows are light now, and so is the bar. Press it again for t
 
 ## 9.2 Wallpapers
 
-<!-- fig:pack | One place by night and by day, the pack's own pair: lantern-lake-night on the dark theme, lantern-lake-day on the light. The desktop starts on the desk's one colour. -->
+<!-- fig:pack | One place by night and by day, the pack's own pair: lights-out-lake on the dark theme, lights-on-lake on the light. The desktop starts on the desk's one colour. -->
 
 **Super+W** (or *wallpaper* in quick settings) opens the picker: a small window, 80
 columns by 37 rows (the clipboard window's width), with the current theme's wallpapers listed
@@ -2521,8 +2510,8 @@ and watch it dissolve in over the old one.
 Each theme remembers its own wallpaper. The choices:
 
 * **default** — the theme's own picture from the pack, one place by night and by day:
-  **ink-ridges-night** on the dark theme (layers of ink-wash ridges under a pale moon) and
-  **ink-ridges** on the light one (the same ridges on paper, under a vermilion sun) — quiet,
+  **night-shift** on the dark theme (layers of ink-wash ridges under a pale moon) and
+  **day-shift** on the light one (the same ridges on paper, under a vermilion sun) — quiet,
   sparing, in the themes' own ink, paper and vermilion. Before the pack is
   fetched — or with `WALLPAPER_PACK="no"` — the screen shows the theme's plain ground.
 * **the pack** (`WALLPAPER_PACK="yes"`) — 216 pictures (106 for the dark theme, 110 for the
@@ -4404,9 +4393,9 @@ setting in a call that decides what the others hear.
 
 ## 14.1 The launcher
 
-<!-- fig:launcher | The launcher (Super+Space): under its scroll, the line you type on, then each entry's icon — a window program's own, or the desktop's seal — and its name, on both themes. -->
+<!-- fig:launcher | The launcher (Super+Space): the line you type on, then each entry's icon — a window program's own, or the desktop's seal — and its name, on both themes. -->
 
-**Super+Space**, or the scroll key at the left of the bar. Type part of a name, Enter starts
+**Super+Space**. Type part of a name, Enter starts
 it, Esc closes.
 
 > **On Windows.** This is the Start menu's search box: press the key, type, Enter. It looks
@@ -4416,7 +4405,7 @@ it, Esc closes.
 remember it.
 
 1. Press **Super+Space**. A panel opens in the middle of the screen, drawn as every menu is:
-   its heading — the hanging scroll and *launcher* —, the line you type on, and programs below, ten
+   the line you type on, and programs below, ten
    rows of them (more scroll). It keeps its size while you type, so nothing jumps.
 2. Type `fil`. The list shrinks to the names that match, **Files** among them; move to it with
    **↓** if it is not the first.
@@ -4499,7 +4488,7 @@ remember it.
 | Up · Down · Tab | move in the list (the first one lands on the first row) |
 | Enter | start the highlighted program, or the first when none is highlighted; on the answer's row, copy it |
 | the mouse | the row under the pointer lights at once; a click starts it, the wheel scrolls |
-| Esc · Super+Space · the scroll | close |
+| Esc · Super+Space | close |
 
 **Read more:** the launcher is part of the desktop's own panel, `bin/kawa-panel` (its
 heading comment says how entries are ranked); the entries are the `.desktop` files of
@@ -9495,8 +9484,7 @@ CPU, memory and network above the process list.
 
 <!-- fig:app-btop | btop: CPU, memory, network and the process list, in the palette. -->
 
-Click the **memory** in the bar (the chip icon and a figure such as `5.2G`): btop opens in a
-floating window, and a second click closes it. Or type `btop`.
+Start **btop** from the launcher (Super+Space): it opens in a floating window. Or type `btop`.
 
 | Keys | Does |
 |---|---|
