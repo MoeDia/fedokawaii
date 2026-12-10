@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 69 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 02:55, its last action: Fri 11 Dec 02:36 1 commits GitHub had not: pushed
+lane B is idle: no row, no open nitpick, nothing new in the inbox | week 69 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 02:59, its last action: Fri 11 Dec 02:56 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 02:55): 0 plan rows open: . Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Fri 11 Dec 02:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 399k / 1.1M / 205.7M, since the start 6.6M / 19.7M / 2534.3M; sonnet-5-5: 6 h 174k / 912k / 49.3M, since the start 3.2M / 26.6M / 605.6M
+ROWS LEFT (Fri 11 Dec 03:00): 0 plan rows open: . Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Fri 11 Dec 03:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 398k / 1.1M / 204.1M, since the start 6.6M / 19.7M / 2537.9M; sonnet-5-5: 6 h 174k / 912k / 49.3M, since the start 3.2M / 26.6M / 605.6M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -407,7 +407,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 02:55 Dubai
+# Round 29 pulse, Fri 11 Dec 03:00 Dubai
 
 Plan: 42 cut, 249 done, 6 wait
 
@@ -690,6 +690,7 @@ Plan: 42 cut, 249 done, 6 wait
 ## Last commits
 
 ```
+961df9e01 Fri 02:59 r29 A: s232d, the independent reviewer's findings fixed: the lessons draw a chord as one keycap with Super and Shift as their pictures, as screen_tile and design-system §7 Keys (they wrote 'super' in its own cap); the help sheet's Super+W line tells the slot (not r, o, s); design-system: no typing board or progress page (S234.4), Super+U without play, no power-dialog silk; RELEASES: the programs that keep their own words (gdu's header and footer, nmtui's, VisiData's messages box, Firefox's page words and tab fade), sources read 11 Dec. Verified: test_learn 213/0 (learn_walk reads the pictures back), help 141/0, panel 869/0, lesson_page 44/0, learn_review 57/0, design_doc 81/0
 8d4507e9d Fri 02:52 r29 B: s232d: the six empty sheet states drawn (cause: the kit tree home's stand-ins for kawa-saver, herdr, dojo; round tooling uses the real ones); ledger, plan
 485dba512 Fri 02:36 r29 A: s232d, the sheets judged (pf3 sheets.sh --tree on a kit tree, 129 states x 2 moods): the lessons taught screens that are gone: lock-screen and login-and-screen now tell the card lock (a dot a character, the card shakes on a wrong password and turns over on the right one; design-system §9), theme-and-wallpapers the one-slot picker (→ ← in place) and the instant theme switch (no circle), menus-all-together Super+U as it is (update, undo, learn, typing, chess; the launcher in the wallpapers' place: every menu there a list). The wallpaper slot with one picture shows no ‹ ›. Verified: test_lessons 78/0, lesson_wording 12/0, lesson_versions 18/0, lesson_page 44/0, learn 213/0, lessons_course 12/0, wallpaper 334/0
 99ec0cba6 Fri 02:32 r29 B: s232d: the sheet run's six empty states (agents, dojo, saver) noted on the row, cause open
@@ -704,7 +705,6 @@ f945aecbe Fri 01:49 r29 A: s234d and s234h done (ledger lines, plan notes); s234
 eb5d74937 Fri 01:43 r29 A: s234h: the one selection arrow in VisiData (its row draw wrapped: U+FF011 in the cursor row's first cell, no option for a mark, VisiData 3.3 read 11 Dec) and the mixer (wiremix's selector char set: U+FF011 on the focused stream's name line, nothing under it; the 2 px edge gone); test_configs: a vd case in a pty and the gdu case's silent crash fixed (stderr now compared). Verified: test_configs 406/0, test_panes 32/0, test_audio 121/0; wiremix and vd run in a pty with the arrow drawn
 8338d1284 Fri 01:10 r29 B: s233a wait: docs done, live per-app shots need his monitor (off)
 36ca2d9e5 Fri 01:04 r29 B: s233a: components.md wiremix focus told as the arrow alone; RELEASES known limits for the selection arrow (lazygit, btop, gdu, nmtui, GTK, Firefox) with vendor docs read 11 Dec; design_doc 81/0
-e5ebb51e3 Fri 00:59 r29 B: s233a in part: components.md gets the three missing app lines (foot, calculator, file picker) from the design-system and the scripts' own headers; design_doc 81/0; per-app live shots still to take
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
