@@ -1,9 +1,8 @@
-# wallpaper (Super+W): the picker — the wallpapers, the one under the cursor shown below
-# source: bin/kawa-wallpaper (its fzf, no field to type in: r, o, s and a click on a setting's row go round its values)
+# wallpaper (Super+W): the picker — one slot, the picture as the screen will show it (S234.7)
+# source: bin/kawa-wallpaper (its --tui: one ring, no list; r and a click on its line go round the setting)
 ── wallpaper: Super+W ─────────────────────────────────────────────
-↑ / ↓                   the one before / after (shown below)
-Enter                   make it the wallpaper (it washes in)
+→ / ←                   the next / the one before, in the same place
+l / h, ↓ / ↑, the wheel the same; a click on either half too
+Enter                   make it the wallpaper (at once)
 r                       change by itself: off, 1 h, 4 h, daily (a click too)
-o                       the order: in turn, shuffle (a click too)
-s                       from which: old masters, scenes, both (a click too)
 Esc / Super+W           away, as it was

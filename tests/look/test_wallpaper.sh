@@ -551,145 +551,121 @@ kawa-wallpaper --cache >/dev/null 2>&1
 lacks "$(cat "$CACHE/wallpaper-sums")" "mine.png" "a deleted picture is forgotten"
 
 # ── the picker ───────────────────────────────────────────────────────────────
-# fzf: keeps the rows and its options, then answers as FZF_PICK says (a row's first field,
-# or "esc"); the picker's window (kawa-term --float) runs its command in place
+# One slot (S234.7): --tui reads its keys from what it is given (here a pipe: printf'd keys, the mouse's SGR words) and
+# draws to its output; no terminal, so the window's own size, 98 x 33 (the slot 96 x 28, the name on line 31, the
+# setting on 33). The picker's window (kawa-term --float) runs its command in place
 picker() {
-  argv fzf 'cat >"$FAKE_TMP/rows"
-case ${FZF_PICK:-esc} in esc) exit 130 ;; esac
-grep -m1 -F "$FZF_PICK	" "$FAKE_TMP/rows" || exit 1'
   stub kawa-term 'while [ "$1" != "--" ]; do shift; done; shift; "$@"'
   stub kawa-cell 'echo 12x24'
 }
-rows() { cat "$TMP/rows"; }
-nrows() { wc -l <"$TMP/rows"; }
-pics() { grep -av '^§' "$TMP/rows"; }                               # the pictures, the sections' labels left out
-plain() { pics | cut -f3 | sed 's/\x1b\[[0-9;]*m//g'; }              # the rows as they read
+tui() { rm -f "$TMP/out"; printf '%b' "${1:-}" | kawa-wallpaper --tui "$TMP/out" >"$TMP/screen" 2>"$TMP/err"; }   # tui KEYS
+names() {   # the names the slot showed, in order (its name line's middle, the inks gone)
+  python3 -I - "$TMP/screen" <<'PY'
+import re, sys
+s = open(sys.argv[1], encoding="utf8", errors="replace").read()
+for m in re.finditer(r"\x1b\[31;(\d+)H((?:\x1b\[[0-9;]*m|[^\x1b])*)", s):
+    if m.group(1) not in ("1", "2", "96"):
+        print(re.sub(r"\x1b\[[0-9;]*m", "", m.group(2)))
+PY
+}
+picked() { cat "$TMP/out" 2>/dev/null; }
+D=$'\U000FF00C'   # (the chosen dot: the one up now)
 setup; picker
-case_ "before the pack, nothing of your own: the default alone (the desk's solid colour)"
-kawa-wallpaper --tui "$TMP/out"
-eq "$(nrows)" 1
-eq "$(cut -f1,2 "$TMP/rows")" "default	desk-$DD"
-case_ "one picture of your own: listed (its key not known until it is first read)"
+case_ "before the pack, nothing of your own: the desk's colour alone, its name 'clean desk', the one up now"
+tui; eq "$(names)" "$D clean desk"
+tui '\r'; eq "$(picked)" default "Enter: the one shown"
+case_ "one picture of your own: in the ring after the desk (its key not known until it is first read)"
 photo "$WP/only one.png"
-kawa-wallpaper --tui "$TMP/out"
-eq "$(cut -f1,2 "$TMP/rows" | tail -n1)" "$WP/only one.png	"
-eq "$(plain | tail -n1)" " $ICON_FOLDER  only one.png"
+tui 'l'; eq "$(names | tail -n1)" "only one" "its file's name, the folder and extension left out"
+tui 'l\r'; eq "$(picked)" "$WP/only one.png"
 rm "$WP/only one.png"
 
-case_ "the pack and your own: the default first, the pack in list order, then yours"
-# (the pack has one pair, the woven ground's: two more, of different lengths, for the ◐ column)
+case_ "the ring: the desk first, the pack in the list's order (its sections never shown), then yours; round from the last to the first both ways; the other theme's not offered"
 list_add quay-night; list_add old-pier-at-night
 sed -i 's/^dark  quay-night  -/dark  quay-night  quay-day/; s/^dark  old-pier-at-night  -/dark  old-pier-at-night  old-pier/' "$SHARE/wallpapers.list"
 art "$PACK/dark/ink-and-insomnia.src" 64x40; art "$PACK/dark/lone-ride.src" 64x40; art "$PACK/dark/slow-train-by-sea.src" 64x40
 art "$PACK/dark/soft-focus.src" 64x40; art "$PACK/dark/quay-night.src" 64x40; art "$PACK/dark/old-pier-at-night.src" 64x40; art "$PACK/light/fuji-blushes.src" 64x40
 photo "$WP/b.png"; photo "$WP/a.jpg"; photo "$WP/sub dir/c.webp"
-kawa-wallpaper --tui "$TMP/out"
-eq "$(pics | cut -f1,2 | head -n1)" "default	desk-$DD" "the default, with its key"
-eq "$(pics | cut -f1 | tr '\n' ' ')" "default pack:lone-ride pack:ink-and-insomnia pack:soft-focus pack:slow-train-by-sea pack:quay-night pack:old-pier-at-night $WP/a.jpg $WP/b.png $WP/sub dir/c.webp "
-has "$(plain)" " $ICON_FOLDER  sub dir/c.webp"
-lacks "$(rows)" fuji-blushes "the other theme's pictures are not offered"
+ring=$(awk '$1 == "dark" { print $2 }' "$SHARE/wallpapers.list" | while read -r n; do [[ -s $PACK/dark/$n.src ]] && printf '%s|' "${n//-/ }"; done)
+P1=${ring%%|*} P2=${ring#*|}; P2=${P2%%|*}
+eq "$(tr -cd '|' <<<"$ring" | wc -c)" 6 "(the six fetched)"
+tui 'llllllllll'
+eq "$(names | tr '\n' '|')" "$D clean desk|${ring}a|b|c|$D clean desk|" "ten steps: the ring once round, the pack in the list's order"
+lacks "$(names)" "fuji" "the other theme's pictures are not offered"
+lacks "$(sed 's/\x1b\[[0-9;]*m//g' "$TMP/screen")" "ink and brush" "no section's label"
+tui 'h'; eq "$(names | tail -n1)" "c" "back from the first: the last"
+tui 'hh\r'; eq "$(picked)" "$WP/b.png"
 
-case_ "the rows (design system §7): a column in, the glyph, two columns, the name; the value right-aligned in muted"
-d=$(plain | head -n1)
-eq "$d" " $ICON_KAKEJIKU  clean-desk$(printf '%*s' $((86 - 5 - 10 - 17)) '')current · default" "the default, shown now: 'current · default' a column in from the last"
-eq "$(plain | grep -F "$ICON_THEME" | while IFS= read -r l; do printf '%s\n' "$(LC_ALL=C.UTF-8 wc -L <<<"$l")"; done | sort -u)" 85 "the ◐ marks: a column in from the last"
-eq "$(grep -cF "$ICON_THEME" "$TMP/rows")" 3 "ink-and-insomnia, quay-night and old-pier-at-night have a pair"
-has "$(pics | sed -n 1p)" $'\e[38;5;21mcurrent · default' "the value in muted (palette 21)"
-has "$(pics | sed -n 1p)" $'\e[38;5;21m'"$ICON_KAKEJIKU" "the glyph in muted"
-case_ "the sections: each under a label of its own — its words muted at the icons' column, the rule, how many; the default first on its own (no label), the old masters next, the rest in the list's order; a label the cursor passes by, nothing picked from it"
-lab=$(grep -a '^§' "$TMP/rows" | cut -f3 | sed 's/\x1b\[[0-9;]*m//g')
-bead=$'\xf3\xbf\x80\x8e'   # (the rule's bead: screen.sh STITCH)
-eq "$(sed -E "s/ ( ?$bead)+ / /" <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' ink and brush 1' ' woven ground 1')" "(the fetched ones' sections, counted)"
-eq "$(sed -n 2p "$TMP/rows" | cut -f1)" "§" "the default's row stands over the first label"
-eq "$(grep -a '^§' "$TMP/rows" | cut -f3 | head -n1 | sed 's/\x1b\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 85 "a label's count on the values' column"
-has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mink and brush' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m' "the rule's ink"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\xf3\xbf\x80\x8e' "its beads (S229.4)"
-a=$(args_of fzf "$(ncalls fzf)")
-has "$a" 'down:down+transform:[[ {1} == § ]] && echo down'; has "$a" 'up:up+transform:[[ {1} == § ]] && echo up'; has "$a" 'focus:transform:[[ {1} == § ]] && echo down' "whatever moved the cursor there"
-out_of_label=$(FZF_PICK=§ kawa-wallpaper --tui "$TMP/out2"; cat "$TMP/out2" 2>/dev/null)
-eq "$out_of_label" "" "a label is no choice"
-case_ "the one shown now says so: 'current' (a pair's ◐ after it); the woven ground chosen is a pack picture like any other, not the default"
-eq "$(plain | grep -c 'current')" 1 "nothing chosen yet: the default, current"
-has "$(plain | head -n1)" "current · default"
-choose ink-and-insomnia; kawa-wallpaper --tui "$TMP/out"
-eq "$(plain | grep -c 'current')" 1; eq "$(plain | grep 'current' | sed 's/.*ink-and-insomnia *//')" "current  $ICON_THEME" "ink-and-insomnia: current, its ◐ after it"
-eq "$(plain | head -n1 | sed 's/.*clean-desk *//')" "default" "the default, not current"
-has "$(args_of fzf "$(ncalls fzf)")" "load:pos(5)+" "the cursor on it (the default, a label, lone-ride, its section's label, it)"
-echo pack:quay-night >"$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
-eq "$(plain | grep 'current' | sed 's/.*quay-night *//')" "current  $ICON_THEME" "a pack with a pair: current, its ◐ after it"
-lacks "$(plain | head -n1)" "current"
-rm -f "$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
-case_ "the window (§7): the heading (its picture muted, S233 canon 8; wallpaper, the rule in edge2), the settings under the list as options, each its key's tile at its row's end, nothing obvious (enter, esc), no input line, no pointer glyph of its own"
-a=$(args_of fzf "$(ncalls fzf)")
-has "$a" $'\e[38;5;21m'"$ICON_PICTURE"$'\e[0m  \e[38;5;23mwallpaper'; has "$a" "wallpaper"$'\e[0m \e[38;5;19m'; has "$a" $'\xf3\xbf\x80\x8e'
-lacks "$a" "╌"; lacks "$a" "壁" "no kanji (§13)"
-lacks "$a" "--pointer"; lacks "$a" "--border-label"
-has "$a" "--footer="$'\n'" "$'\e[38;5;21m'"$ICON_HOURGLASS" "the settings under a blank row, each a row"
-has "$a" $'\e[38;5;20m\U000FF00C\e[0m \e[38;5;23moff' "off is chosen: its dot, its words strong"
-has "$a" $'\e[38;5;22m\U000FF00D\e[0m \e[38;5;21m1 h' "the others' ring, their words muted"
-lacks "$a" "enter set"; lacks "$a" "esc close"
-has "$a" "--no-input" "nothing to type: r is the key's"
-has "$a" "--with-nth=3.."
+case_ "the one up now: the slot opens on it, the chosen dot (accent_text) before its name; a pack picture like any other"
+choose ink-and-insomnia; tui
+eq "$(names)" "$D ink and insomnia"
+has "$(cat "$TMP/screen")" $'\e[38;5;20m\U000FF00C\e[0m \e[38;5;23mink and insomnia' "the dot accent_text, the name strong"
+nx=${ring#*ink and insomnia|}; tui 'l'; eq "$(names | tail -n1)" "${nx%%|*}" "the next: no dot"
+echo pack:quay-night >"$STATE/wallpaper-dark"; tui; eq "$(names)" "$D quay night"
+rm -f "$STATE/wallpaper-dark"
 
-case_ "your own pictures with odd names: listed with their full path; tab and line break left out"
+case_ "the window (§7): the heading (its picture muted, wallpaper strong, the rule in edge2 beads), ‹ and › muted at the slot's edges (columns 2 and 96), the setting on the last line; no list, no fzf, no kanji"
+tui
+s=$(cat "$TMP/screen")
+has "$s" $'\e[38;5;21m'"$ICON_PICTURE"$'\e[0m  \e[38;5;23mwallpaper'; has "$s" "wallpaper"$'\e[0m \e[38;5;19m'; has "$s" $'\xf3\xbf\x80\x8e'
+has "$s" $'\e[31;2H\e[38;5;21m'"$ICON_CHEVRON_LEFT"; has "$s" $'\e[31;96H\e[38;5;21m'"$ICON_CHEVRON_RIGHT"
+has "$s" $'\e[33;1H\e[2K '; lacks "$s" "壁" "no kanji (§13)"
+not_called '^fzf'
+has "$s" $'\e[?2026h' "drawn in one frame (synchronized)"
+has "$s" $'\e[?1003h\e[?1006h' "the mouse: its moves too (‹ › under the pointer)"; has "$s" $'\e[?1003l\e[?1006l\e[?25h' "…given back on the way out"
+
+case_ "keys: → l ↓ j the next, ← h ↑ k the one before; the wheel; a click on the slot's or the name line's right half the next, its left half the one before; Enter picks; Esc and q leave as it was"
+tui '\e[C\e[B\e[D'; eq "$(names | tr '\n' '|')" "$D clean desk|$P1|$P2|$P1|"
+tui 'jk'; eq "$(names | tr '\n' '|')" "$D clean desk|$P1|$D clean desk|"
+tui '\e[<65;50;10M\e[<65;50;10M\e[<64;50;10M'; eq "$(names | tail -n1)" "$P1" "the wheel down twice, up once"
+tui '\e[<0;80;10M\e[<0;80;10m'; eq "$(names | tail -n1)" "$P1" "a click on the slot's right half"
+tui '\e[<0;10;10M'; eq "$(names | tail -n1)" "c" "on its left half"
+tui '\e[<0;96;31M'; eq "$(names | tail -n1)" "$P1" "on ›"
+tui '\e[<0;50;1M\e[<0;50;32M\e[<2;80;10M'; eq "$(names | wc -l)" 1 "the heading, the air, a right click: nothing"
+tui 'l\e'; eq "$(picked)" "" "Esc: nothing picked"
+tui 'lq'; eq "$(picked)" "" "q: nothing picked"
+tui 'xyz?\t '; eq "$(names | wc -l)" 1 "any other key: nothing"
+case_ "‹ and › strong under the pointer, muted again when it leaves"
+tui '\e[<35;2;31M'; has "$(cat "$TMP/screen")" $'\e[31;2H\e[38;5;23m'"$ICON_CHEVRON_LEFT"
+tui '\e[<35;97;31M\e[<35;50;20M'; has "$(cat "$TMP/screen")" $'\e[31;96H\e[38;5;23m'"$ICON_CHEVRON_RIGHT"
+eq "$(grep -ao $'\e\[31;96H\e\[38;5;2[13]m' "$TMP/screen" | tail -n1)" $'\e[31;96H\e[38;5;21m' "left: muted again"
+
+case_ "your own pictures with odd names: in the ring by their file's name; tab and line break left out; no name runs"
 setup; picker
 for n in "my photo.png" "ü日本 العربية.jpg" "it's \"quoted\".png" '$(touch pwned).png' '`touch pwned2`.png' \
          "-leading.png" "UPPER.PNG" $'tab\there.png' $'new\nline.png' "notes.txt" "no-ext"; do
   photo "$WP/$n" 2>/dev/null || { mkdir -p "$WP"; echo x >"$WP/$n"; }
 done
-kawa-wallpaper --tui "$TMP/out"
-for n in "my photo.png" "ü日本 العربية.jpg" "it's \"quoted\".png" '$(touch pwned).png' '`touch pwned2`.png' "-leading.png" "UPPER.PNG"; do
-  has "$(cut -f1 "$TMP/rows")" "$WP/$n"
-  has "$(plain)" " $ICON_FOLDER  $n"
-done
-lacks "$(rows)" "tab"; lacks "$(rows)" "line.png"; lacks "$(rows)" "notes.txt"; lacks "$(rows)" "no-ext"
-eq "$(nrows)" 8 "the default and the seven"
+tui 'llllllll'
+for n in "my photo" "ü日本 العربية" "it's \"quoted\"" '$(touch pwned)' '`touch pwned2`' "leading" "UPPER"; do has "$(names)" "$n"; done
+lacks "$(names)" "tab"; lacks "$(names)" "line"; lacks "$(names)" "notes"; lacks "$(names)" "no ext"
+eq "$(names | sort -u | wc -l)" 8 "the desk and the seven"
 [[ ! -e $TMP/pwned && ! -e pwned && ! -e $TMP/pwned2 ]] && _ok || _no "a file name ran as a command"
+case_ "a name's hyphens are spaces: '-leading' reads ' leading'"
+has "$(names)" " leading"
 
-case_ "1000 pictures of your own: all listed, quickly"
+case_ "1000 pictures of your own: the ring holds them all, the slot opens quickly"
 setup; picker
 mkdir -p "$WP"; photo "$TMP/one.png"
 for i in $(seq -w 1 1000); do ln "$TMP/one.png" "$WP/p$i.png"; done
 start=$(date +%s%N)
-kawa-wallpaper --tui "$TMP/out"
+tui 'h\r'
 ms=$(( ($(date +%s%N) - start) / 1000000 ))
-eq "$(nrows)" 1001 "the default and the thousand"
-((ms < 10000)) && _ok || _no "the list took $ms ms"
-eq "$(sed -n '1001p' "$TMP/rows" | cut -f1)" "$WP/p1000.png"
-
-case_ "the cursor starts on the current choice"
-FZF_PICK=esc kawa-wallpaper --tui "$TMP/out"
+eq "$(picked)" "$WP/p1000.png" "back from the desk: the thousandth"
+((ms < 10000)) && _ok || _no "it took $ms ms"
+case_ "the slot opens on the current choice, your own too"
 echo "$WP/p0500.png" >"$STATE/wallpaper-dark"
-kawa-wallpaper --tui "$TMP/out"
-has "$(args_of fzf "$(ncalls fzf)")" "load:pos(501)+unbind(load)" "(once the list has arrived, once only)"
-lacks "$(args_of fzf "$(ncalls fzf)")" "start:pos(" "(start comes before the list: the cursor would land short)"
-case_ "your own picture, shown now: 'current'"
-eq "$(plain | grep -c 'current')" 1 "one row: $(plain | grep 'current')"
-has "$(plain | grep 'current')" "p0500.png" "your own picture, shown now"
+tui 'l\r'; eq "$(names | head -n1)" "$D p0500"; eq "$(picked)" "$WP/p0501.png"
 
-case_ "the settings: keys r, o, s (or a click on their row) each go round its values, their block says so at once — no row of the list"
-lacks "$(cut -f1 "$TMP/rows")" rotate "a setting is no row"
-a=$(args_of fzf "$(ncalls fzf)")
-K=$(printf '%q' "$(command -v kawa-wallpaper)")
-has "$a" "r:execute-silent($K --rotate cycle)+transform-footer("; has "$a" "o:execute-silent($K --order cycle)+transform-footer("; has "$a" "s:execute-silent($K --from cycle)+transform-footer("
-has "$a" 'click-footer:transform:case "$FZF_CLICK_FOOTER_LINE" in 2)' "a click on a setting's row (the block's first row is the blank one), nowhere else"
-foot() { kawa-wallpaper --keys | sed "s/\x1b\[[0-9;]*m//g"; }
-eq "$(foot | sed -n 1p)" "" "(a blank row over them)"
-for v in off 1h 4h daily off; do
-  case $v in off) w="● off"; ;; 1h) w="● 1 h"; ;; 4h) w="● 4 h"; ;; daily) w="● daily"; ;; esac
-  w=${w/●/$'\U000FF00C'}
-  has "$(foot | sed -n 2p)" "$w" "$v chosen"
-  [[ $v == off && -n ${seen_off:-} ]] && break; seen_off=1
-  rc 0 kawa-wallpaper --rotate cycle
-done
-eq "$(kawa-state get wallpaper-rotate)" off "round to off again"
-eq "$(foot | sed -n 2p | LC_ALL=C.UTF-8 wc -L)" 85 "a setting's tile ends on the values' column"
-kawa-state set wallpaper-rotate on; has "$(foot | sed -n 2p)" $'\U000FF00C 4 h' "an earlier version's on: every 4 hours"; kawa-state unset wallpaper-rotate
-has "$(foot | sed -n 3p)" $'\U000FF00C in turn'; rc 0 kawa-wallpaper --order cycle; has "$(foot | sed -n 3p)" $'\U000FF00C shuffle'; rc 0 kawa-wallpaper --order cycle; eq "$(kawa-state get wallpaper-order)" turn
-has "$(foot | sed -n 4p)" $'\U000FF00C both'; rc 0 kawa-wallpaper --from masters; has "$(foot | sed -n 4p)" $'\U000FF00C old masters'; rc 0 kawa-wallpaper --from cycle; has "$(foot | sed -n 4p)" $'\U000FF00C scenes'; rc 0 kawa-wallpaper --from both
-col() { foot | sed -n "$1p" | python3 -I -c 'import sys; print(sys.stdin.read().index("\U000FF00C"))'; }
-rc 0 kawa-wallpaper --rotate 1h; rc 0 kawa-wallpaper --from scenes; rc 0 kawa-wallpaper --order shuffle
-eq "$(col 2)" "$(($(col 4) - 0))" "the second value's dot under the second's, row to row"; eq "$(col 3)" "$(col 2)"
-rc 0 kawa-wallpaper --rotate off; rc 0 kawa-wallpaper --from both; rc 0 kawa-wallpaper --order turn
+case_ "the setting: r (or a click on its line) goes round off, 1 h, 4 h, daily; its line says so at once (the key a tile, the words muted, the state strong); --rotate, --order, --from on the command line"
+kawa-state unset wallpaper-rotate
+tui; has "$(cat "$TMP/screen")" $'change by itself\e[0m  \e[38;5;23moff'
+tui 'r'; has "$(cat "$TMP/screen")" $'change by itself\e[0m  \e[38;5;23m1 h'; eq "$(kawa-state get wallpaper-rotate)" 1h
+tui '\e[<0;10;33M'; has "$(cat "$TMP/screen")" $'change by itself\e[0m  \e[38;5;23m4 h' "a click on its line"
+tui 'r'; eq "$(kawa-state get wallpaper-rotate)" daily; tui 'r'; eq "$(kawa-state get wallpaper-rotate)" off "round to off again"
+kawa-state set wallpaper-rotate on; tui; has "$(cat "$TMP/screen")" $'\e[38;5;23m4 h' "an earlier version's on: every 4 hours"; kawa-state unset wallpaper-rotate
+rc 0 kawa-wallpaper --order cycle; eq "$(kawa-state get wallpaper-order)" shuffle; rc 0 kawa-wallpaper --order cycle; eq "$(kawa-state get wallpaper-order)" turn
+rc 0 kawa-wallpaper --from masters; rc 0 kawa-wallpaper --from cycle; eq "$(kawa-state get wallpaper-from)" scenes; rc 0 kawa-wallpaper --from both
 rc 2 kawa-wallpaper --rotate maybe; rc 2 kawa-wallpaper --order maybe; rc 2 kawa-wallpaper --from maybe
 
 case_ "--next (its timer, every hour): nothing while off; on, when its time has passed, the next picture after the one shown, round again at the end"
@@ -722,7 +698,7 @@ kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --set pack:lone-ride; v=
 case_ "Super+W, Enter on an odd name: set exactly, in one frame (no fade, nothing in between)"
 setup; picker
 odd="$WP/\$(touch pwned) it's.png"; photo "$odd"
-FZF_PICK="$odd" kawa-wallpaper; r=$?
+printf 'l\r' | kawa-wallpaper >/dev/null; r=$?
 eq "$r" 0
 lacks "$(grep -v '^ *#' "$REPO/bin/kawa-wallpaper")" "kawa-veil"
 eq "$(size_of "$(shown)")" 1920x1080
@@ -731,27 +707,19 @@ eq "$(cat "$STATE/wallpaper-dark")" "$odd"
 
 case_ "Esc, or the current one again: nothing changes"
 reset_calls
-FZF_PICK=esc kawa-wallpaper; r=$?
+printf 'l\e' | kawa-wallpaper >/dev/null; r=$?
 eq "$r" 0; eq "$(last)" 1
-FZF_PICK="$odd" kawa-wallpaper
+printf '\r' | kawa-wallpaper >/dev/null
 eq "$(last)" 1 "the same one: not drawn again"
 
 case_ "Super+W again while the picker is open (kawa-term --float --once says 3): nothing"
 stub kawa-term 'exit 3'; reset_calls
 rc 0 kawa-wallpaper
-not_called '^fzf'
+not_called '^kawa-cell'   # (the picker never started)
 
-# ── the preview pane ─────────────────────────────────────────────────────────
-# (the picker's previews always have the cell the window measured: --tui exports it; fzf
-# gives the pane's size)
+# ── the slot's pictures ──────────────────────────────────────────────────────
+# (the picker's previews always have the cell the window measured: --tui exports it, and notes the slot's size)
 export KAWA_CELL=12x26 FZF_PREVIEW_COLUMNS=86 FZF_PREVIEW_LINES=17
-pane() {   # pane CHOICE — what the picker's preview command shows (fzf's own command line, run)
-  local cmd; cmd=$(args_of fzf "$(ncalls fzf)" | sed -n 's/^--preview=//p')
-  [[ -n $cmd ]] || { echo "no --preview"; return 1; }
-  cmd=${cmd//\{1\}/$(printf %q "$1")}
-  cmd=${cmd//\{2\}/$(printf %q "$(awk -F'\t' -v c="$1" '$1 == c { print $2 }' "$TMP/rows")")}
-  bash -c "$cmd"
-}
 case_ "a preview: a sixel picture; broken or missing pictures just say 'no preview', quietly"
 setup
 photo "$WP/ok.png"
@@ -772,43 +740,39 @@ case_ "--preview notes the pane's size (the cache draws ahead for it)"
 eq "$(cat "$PREVIEWS/geometry")" "12x26 86x17"
 case_ "the preview's own size: a whole fraction of the screen, centred across the pane and down to the window's hairline (as far as it lets: clear of its last line)"
 f=$PREVIEWS/1920x1080-12x26-$GD-framed/$(key_of lone-ride).86x17.six
-[[ -s $f ]] && _ok || _no "not kept where the picker's command looks"
-eq "$(head -c 40 "$f" | grep -ao '"1;1;[0-9]*;[0-9]*')" '"1;1;836;385' "640×360 (a third of 1080p) at 196,51 in a 1032×442 pane — centred between its top and the hairline under foot's 20 px (no margin row of fzf's: S233) — the row of the pane's first line above the sixel"
+[[ -s $f ]] && _ok || _no "not kept where the picker looks"
+eq "$(head -c 40 "$f" | grep -ao '"1;1;[0-9]*;[0-9]*')" '"1;1;836;385' "640×360 (a third of 1080p) at 196,51 in a 1032×442 pane — centred between its top and the hairline under foot's 20 px — the row of the pane's first line above the sixel"
 
 read -r r g b < <(sed -n 's/^C_FAINT=\(..\)\(..\)\(..\).*/0x\1 0x\2 0x\3/p' "$TH/dark/colors.sh")
 has "$(grep -ao '#[0-9]*;2;[0-9;]*' "$f" | sed 's/^#[0-9]*;2;//')" "$(((r * 100 + 127) / 255));$(((g * 100 + 127) / 255));$(((b * 100 + 127) / 255))" "a hairline in the theme's faint ink round it"
 
-case_ "in the picker (a cache hit): the preview is a cat of its sixel — no kawa-wallpaper run, under 100 ms"
-setup; picker
-# (the picker run from a copy of its own: its preview command names that copy, which can then
-# be swapped for a stand-in that only says it ran)
-mkdir -p "$TMP/kbin"; cp "$REPO/bin/kawa-wallpaper" "$TMP/kbin/"
-art "$PACK/dark/ink-and-insomnia.src" 960x540; art "$PACK/dark/lone-ride.src" 960x540
-mkdir -p "$PREVIEWS"; echo "12x24 86x17" >"$PREVIEWS/geometry"
-kawa-wallpaper --cache >/dev/null 2>&1
-"$TMP/kbin/kawa-wallpaper" --tui "$TMP/out"
-KAWA_CELL=12x24 kawa-wallpaper --preview pack:lone-ride >"$TMP/want"
-printf '#!/bin/sh\necho RAN\n' >"$TMP/kbin/kawa-wallpaper"
-s=$EPOCHREALTIME; out=$(pane pack:lone-ride); e=$EPOCHREALTIME
-pic=${out#$'\n'}
-[[ ${out:0:1} == $'\n' ]] && _ok || _no "the pane's first line: an empty one at once (fzf's \"Loading ..\" never over it)"
-[[ $pic == $'\eP'* ]] && _ok || _no "no sixel: ${pic:0:40}"
-lacks "$out" RAN "kawa-wallpaper ran: not a hit"
-cmp -s <(printf '%s\n' "$pic") "$TMP/want" && _ok || _no "not the same picture as --preview draws"
-has "$(args_of fzf "$(ncalls fzf)")" "--preview-window=down,17,border-none,noinfo"
-(( (${e/./} - ${s/./}) < 100000 )) && _ok || _no "took $(( (${e/./} - ${s/./}) / 1000 )) ms"
-case_ "in the picker (a miss): --preview draws it"
-rm -f "$PREVIEWS"/*/"$(key_of lone-ride)".*.six
-eq "$(pane pack:lone-ride | sed 1d)" "RAN" "(under the pane's first line)"
-case_ "your own picture not read yet: --preview (which reads it); once read, the next picker opens on a hit"
-cp "$REPO/bin/kawa-wallpaper" "$TMP/kbin/"; photo "$WP/mine.png"
-"$TMP/kbin/kawa-wallpaper" --tui "$TMP/out"
-eq "$(awk -F'\t' -v c="$WP/mine.png" '$1 == c { print $2 }' "$TMP/rows")" "" "no key yet"
-KAWA_CELL=12x24 pane "$WP/mine.png" >/dev/null
-"$TMP/kbin/kawa-wallpaper" --tui "$TMP/out"
-k=$(awk -F'\t' -v c="$WP/mine.png" '$1 == c { print $2 }' "$TMP/rows")
+case_ "the slot at 10 x 20 (the window's 96 x 28): a 1080p picture at half its size, 960 x 540, from the slot's second row (the first the air under the heading), its last row the slot's"
+setup; picker; stub kawa-cell 'echo 10x20'
+art "$PACK/dark/lone-ride.src" 1920x1080; choose lone-ride
+tui
+eq "$(cat "$PREVIEWS/geometry")" "10x20 96x28" "the slot's size noted (the cache draws ahead for it)"
+f=$PREVIEWS/1920x1080-10x20-$GD-framed/$(key_of lone-ride).96x28.six
+[[ -s $f ]] && _ok || _no "not drawn where the picker looks"
+eq "$(head -c 40 "$f" | grep -ao '"1;1;[0-9]*;[0-9]*')" '"1;1;960;540' "half of 1080p, a whole factor"
+has "$(cat "$TMP/screen")" $'\e[3;2H\eP' "at row 3, column 2 (the content's first)"
+case_ "in the picker (a cache hit): the sixel as drawn ahead, no drawing, quickly"
+cp "$f" "$TMP/want"; touch -d '2 minutes ago' "$PACK/dark/lone-ride.src"; before=$(stat -c %y "$f")
+s=$EPOCHREALTIME; tui; e=$EPOCHREALTIME
+eq "$(stat -c %y "$f")" "$before" "not drawn again"
+cmp -s <(grep -ao $'\eP[^\e]*' "$TMP/screen" | head -n1) <(grep -ao $'\eP[^\e]*' "$TMP/want" | head -n1) && _ok || _no "not the picture drawn ahead"
+(( (${e/./} - ${s/./}) < 3000000 )) && _ok || _no "took $(( (${e/./} - ${s/./}) / 1000 )) ms"
+case_ "in the picker (a miss): drawn as it is shown"
+find "${PREVIEWS:?}" -name "$(key_of lone-ride).*.six" -delete; tui
+[[ -s $f ]] && _ok || _no "not drawn"
+has "$(cat "$TMP/screen")" $'\e[3;2H\eP'
+case_ "your own picture not read yet: read as it is shown, its preview kept for the next"
+photo "$WP/mine.png"; tui 'l'
+k=$(find "${PREVIEWS:?}" -name 'mine.*.96x28.six' | head -n1); k=${k##*/}; k=${k%.96x28.six}
 [[ $k =~ ^mine\.[0-9a-f]{16}\.center-(dark|light)$ ]] && _ok || _no "no key after it was read: [$k]"
-[[ -s $PREVIEWS/1920x1080-12x24-$GD-framed/$k.86x17.six ]] && _ok || _no "its preview not kept"
+case_ "a picture that cannot be drawn: 'no preview' in the slot, quietly; the ring goes on"
+echo "not a picture" >"$WP/zz.png"; tui 'llll'
+has "$(sed 's/\x1b\[[0-9;]*m//g' "$TMP/screen")" "no preview"; eq "$(cat "$TMP/err")" ""
+eq "$(names | tail -n1)" "$D lone ride" "round again"
 
 case_ "--warm (while the picker is open): every preview drawn ahead, nearest the cursor first"
 setup

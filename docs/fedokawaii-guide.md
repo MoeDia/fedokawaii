@@ -2483,32 +2483,31 @@ crests rise; both windows are light now, and so is the bar. Press it again for t
 
 <!-- fig:pack | One place by night and by day, the pack's own pair: lights-out-lake on the dark theme, lights-on-lake on the light. The desktop starts on the desk's one colour. -->
 
-**Super+W** (or *wallpaper* in quick settings) opens the picker: a small window, 80
-columns by 37 rows (the clipboard window's width), with the current theme's wallpapers listed
-on top and, in the 18 rows underneath, the one under the cursor — the picture itself, as your
-screen will show it, only smaller. Move with ↑/↓ or the mouse, type to search; **Enter** sets it, **Esc** leaves
-everything as it was. It is a text screen like the desktop's others: its heading (壁, *wallpaper*,
-the stitch), then a row per picture — its glyph and name, the theme's own marked *default* at
-the right, the one on your screen now marked *current* (and the picker opens with the cursor
-on it); a ◐ there means the place also comes in the other theme's light (see the pairs
-below), and choosing it sets both.
+**Super+W** (or *wallpaper* in quick settings) opens the picker: a window of one slot. Under
+its heading is one picture, as your screen will show it at half the size, with its name
+under it. **→** (or **l**, **↓**, the wheel, a click on the picture's right half or on ›)
+puts the next picture in the same place; **←** (or **h**, **↑**, a click on the left half or
+on ‹) brings back the one before. From the last picture it goes round to the first. There is
+no list and there are no categories: every picture is in one ring, starting with the desk's
+plain colour (*clean desk*), then the pack, then your own. The picker opens on the wallpaper
+you have now, which has a dot before its name. **Enter** sets the picture shown; **Esc**
+leaves everything as it was.
 
-The list's first row is a switch, **a new one every 4 hours** (□ off, ▣ on): **Enter** on it
-turns it over in place, the picker staying open. On, every 4 hours of a session the pack's
-next picture for the theme in use goes up (both themes for a place with a pair), under the
-same wash as a choice of yours; it stays as you left it across logins and restarts
-(`kawa-state get wallpaper-rotate`), and the timer is `kawa-wallpaper-next.timer`.
+The last line is the one setting, **r** *change by itself* (a click on the line works too).
+It goes round off, 1 h, 4 h and daily. When it is on, the pack's next picture for the theme
+in use goes up at that pace (both themes for a place with a pair), under the same wash as a
+choice of yours. It stays as you left it across logins and restarts (`kawa-state get
+wallpaper-rotate`), and the timer is `kawa-wallpaper-next.timer`.
 
-Holding ↓ runs through the pictures without a pause: each preview is drawn ahead, already the
-size of the pane, so showing one is only reading a small file (a few hundred kB, a few
-milliseconds) — and **Enter** shows the new wallpaper at once, from a copy already the size of
-your screen.
+Each picture in the slot is drawn ahead, already at the slot's size, so showing one is only
+reading a small file, and **Enter** shows the new wallpaper at once, from a copy already the
+size of your screen.
 
-<!-- fig:wallpaper-picker | The wallpaper picker (Super+W) on both themes: the list on top, the picture under the cursor as the screen will show it. -->
+<!-- fig:wallpaper-picker | The wallpaper picker (Super+W) on both themes: one slot, the picture as the screen will show it, its name under it. -->
 
-**Try this.** Press **Super+W** and walk down the list with ↓: each picture appears underneath
-as you reach it. Press **Esc** — nothing has changed. Open it again, choose one with **Enter**,
-and watch it dissolve in over the old one.
+**Try this.** Press **Super+W** and press **→** a few times: each picture takes the place of
+the one before. Press **Esc**, and nothing has changed. Open it again, find one you like,
+press **Enter**, and it is on your desktop at once.
 
 Each theme remembers its own wallpaper. The choices:
 

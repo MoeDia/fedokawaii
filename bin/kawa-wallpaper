@@ -1,21 +1,22 @@
 #!/usr/bin/env bash
-# kawa-wallpaper             choose a wallpaper for the current theme (Super+W): a small
-#                            window lists them and shows the one under the cursor, as the
-#                            screen will; Enter sets it — drawn off screen, then in place of
-#                            the old one, at once (kawa-wash)
+# kawa-wallpaper             choose a wallpaper for the current theme (Super+W): a window of
+#                            one slot (S234.7) — the picture as the screen will show it, its
+#                            name under it; ← → change it in place; Enter sets it — drawn off
+#                            screen, then in place of the old one, at once (kawa-wash)
 #                            — Esc leaves everything as it was
 # kawa-wallpaper --restore   show the current theme's choice again (login, theme switch)
 # kawa-wallpaper --set C     show choice C and remember it (what the picker runs)
-# kawa-wallpaper --next      the next picture, when it is time: the picker's settings (below its
-#                            list) say how often, from which set and in what order — kawa-state
-#                            wallpaper-rotate off|1h|4h|daily, wallpaper-from masters|scenes|both,
-#                            wallpaper-order turn|shuffle; its timer looks every hour
+# kawa-wallpaper --next      the next picture, when it is time: the picker's one setting (its key
+#                            r) says how often — kawa-state wallpaper-rotate off|1h|4h|daily; from
+#                            which set and in what order, kawa-state wallpaper-from
+#                            masters|scenes|both and wallpaper-order turn|shuffle (both, in turn,
+#                            unless set here); its timer looks every hour
 # kawa-wallpaper --rotate off|1h|4h|daily|cycle  --from masters|scenes|both|cycle
-# kawa-wallpaper --order turn|shuffle|cycle      those settings (the picker's keys r, s, o)
+# kawa-wallpaper --order turn|shuffle|cycle      those settings (the picker's key r: the first)
 # kawa-wallpaper --pack      fetch the wallpaper pack, then draw it for the screen (theme.sh)
 # kawa-wallpaper --cache     draw whatever of the pack is not drawn yet, for every screen
 # kawa-wallpaper --cache-status   is everything drawn? (exit 1: not all of it)
-# (--tui, --keys, --preview C, --warm and --cache-one are the picker's and the cache's own parts)
+# (--tui, --preview C, --warm and --cache-one are the picker's and the cache's own parts)
 #
 # Each theme (dark, light) remembers its own wallpaper. The choices are:
 #   default   the desk's one solid colour (S206.1: C_DESK, the lock's, the screensaver's and the login's ground
@@ -52,11 +53,11 @@ T0=${EPOCHREALTIME/[.,]/}
 # and -resize lose their "i" (kawa-sixel and kawa-clip do the same)
 magick() { LC_ALL=C command magick "$@"; }
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; esac
-WIN_COLS=88 W=86            # the picker's window (kawa-term --float 88x37) and its rows' width: below
+WIN_COLS=98 WIN_ROWS=33     # the picker's window (kawa-term --float 98x33): below
 # Super+W: the picker window at once, before anything else is read (a second press while it
-# is open closes it, as fast: kawa-term --float --once). 88 × 37: the 88-column grid (docs/design-system.md), an
-# odd height (centred to the pixel, the tallest that fits under the bar): the list, its settings,
-# then a 17-row area for the picture — as far below the settings as above the window's hairline.
+# is open closes it, as fast: kawa-term --float --once). 98 × 33, an odd height (centred to the pixel): the heading,
+# the slot of 96 × 28 cells (at 10 × 20, a 1080p picture at half its size, 960 × 540: a whole factor, crisp), a row
+# of air, the name's line, a row of air, the setting's line.
 # What was picked is put up once the window has closed (menu, below)
 if [[ ${1:-menu} == menu ]]; then
   export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$UID}
@@ -64,7 +65,7 @@ if [[ ${1:-menu} == menu ]]; then
     || { echo "kawa-wallpaper: no runtime folder $XDG_RUNTIME_DIR (not logged in to the desktop?)" >&2; exit 1; }
   pick=$(mktemp "$XDG_RUNTIME_DIR/kawa-wallpaper.XXXXXX") || exit 1
   trap 'rm -f "$pick"' EXIT
-  kawa-term --float --once wallpaper wallpaper "${WIN_COLS}x37" -- "$0" --tui "$pick" || exit 0
+  kawa-term --float --once wallpaper wallpaper "${WIN_COLS}x$WIN_ROWS" -- "$0" --tui "$pick" || exit 0
 fi
 WALLPAPER_DIR=$HOME/.local/share/fedokawaii/wallpapers
 TK=${KAWA_TOOLKIT:-/usr/local/lib/fedokawaii}    # (the desktop's own pictures come with it; the tests point it elsewhere)
@@ -607,76 +608,37 @@ cache_status() {   # the report's and verify's look: complete and current?
 }
 
 # ── the picker ────────────────────────────────────────────────────────────────────────
-# A text screen (docs/design-system.md §7, in screen.sh's words, as every other one): the
-# heading — its picture, wallpaper, the rule — then the list by its sections (the theme's own
-# picture's first, the old masters next), each section's label a row the cursor passes by, each
-# picture its glyph and name, the theme's own marked "default" and one with a day/night pair ◐,
-# right-aligned in muted; under the list the settings, as options: every value in sight, the one
-# in force chosen, its key at the row's end (no input line: nothing to type, the letters are the
-# keys'). The window is fixed (kawa-term --float 88x37), so the rows' width is known: its columns
-# less the cursor's column each side (fzf's pointer column and the band's last cell: W, at the top; screen.sh)
-declare -A OWN_SUM=()
+# One slot (S234.7, owner, 10 Dec 2026: "one slot, changes in place … no row or grid showing every option, and no
+# categories"): a text screen in screen.sh's words (docs/design-system.md §7) — the heading (its picture, wallpaper,
+# the rule), the slot (the picture as the screen will show it: make_preview, a sixel drawn ahead), the name's line under
+# it (‹ and › at the slot's edges, the name strong in the middle, the chosen dot before it while it is the one up now),
+# and the one setting on the last line (the key r, its words muted, its state strong). ← → (h l, ↑ ↓, the wheel, a click
+# on either half of the slot or on ‹ ›) change the picture in place, round from the last to the first; Enter puts it
+# up; Esc, q or Super+W leave everything as it was. Every picture in one ring: the desk's colour, the pack in the
+# list's order, then your own.
 current() {   # the choice shown now, as the list names it (nothing saved yet: "default")
   local c
   c=$(cat "$STATE_DIR/wallpaper-$THEME" 2>/dev/null)
   [[ -z $c || $c == "$(resolve default)" ]] && c=default
   printf '%s\n' "$c"
 }
-
-LABEL=§                                                     # (a section's label in the list: its CHOICE)
-section() {   # section WORDS COUNT — a section's label, as its own row: the words muted at the icons' column, the
-  # rule on to the values' column, how many it holds; the cursor passes it by
+title() {   # title CHOICE → its name in words: a pack name's hyphens spaces, your own file's name without its folder and
+  # extension, the desk's colour "clean desk"
   local n
-  n=$(( W - 2 - $(screen_cols "$1") - 2 - ${#2} )); ((n < 2)) && n=2
-  printf '%s\t\t %s%s%s %s %s%s%s' "$LABEL" "$INK_MUTED" "$1" "$INK_OFF" "$(screen_rule "$n")" "$INK_MUTED" "$2" "$INK_OFF"
+  case $1 in
+    default) n=clean-desk ;;
+    pack:*)  n=${1#pack:} ;;
+    *)       n=${1##*/}; n=${n%.*} ;;
+  esac
+  printf '%s' "${n//-/ }"
 }
-sections() {   # the sections' names in the picker's order, a line each: the old masters, the rest
-  local name masters="old masters"; local -A seen=()
-  for name in "${L_NAMES[@]}"; do
-    [[ ${L_SEC[$name]} == "$masters" ]] && { seen[$masters]=1; printf '%s\n' "$masters"; break; }
-  done
-  for name in "${L_NAMES[@]}"; do
-    [[ -n ${seen[${L_SEC[$name]:-.}]:-} ]] && continue
-    seen[${L_SEC[$name]:-.}]=1; printf '%s\n' "${L_SEC[$name]}"
-  done
-}
-rows() {   # every choice for this theme: "CHOICE<TAB>KEY<TAB>ROW" (KEY: the preview's cache
-  # name, or empty when not known yet); the one shown now says "current"; the default first, on its own (the desk's
-  # solid colour), then each section under its label
-  local name p st sum t f cur sec n
-  cur=$(current)
-  if source_of desk; then
-    p=default; [[ $cur == default ]] && p="current · default"
-    printf 'default\t%s\t%s\n' "$KEY" "$(screen_row "$ICON_KAKEJIKU" "clean-desk" "$p" "$W")"
-  fi
-  # (a list of no sections, one fetched before they were written: one list, no label)
-  while IFS= read -r sec; do
-    [[ -n $sec ]] && {
-      n=0; for name in "${L_NAMES[@]}"; do [[ ${L_SEC[$name]} == "$sec" ]] && source_of "pack:$name" && n=$((n + 1)); done
-      ((n)) && { section "$sec" "$n"; printf '\n'; }
-    }
-    for name in "${L_NAMES[@]}"; do
-      [[ ${L_SEC[$name]} == "$sec" ]] || continue
-      source_of "pack:$name" || continue
-      p=""; [[ ${L_PAIR[$name]} != - ]] && p=$ICON_THEME
-      [[ pack:$name == "$cur" ]] && p="current${p:+  $p}"
-      printf 'pack:%s\t%s\t%s\n' "$name" "$KEY" "$(screen_row "$ICON_PICTURE" "$name" "$p" "$W")"
-    done
-  done < <(sections)
-  # your own (a name with a tab or a line break in it cannot be listed): their keys from what
-  # was read of them before — one not read yet is read when it is first shown
-  if [[ -r $SUMS ]]; then
-    while IFS= read -r t; do
-      [[ $t =~ ^([0-9]+\ [0-9]+)\ ([0-9a-f]{64})\ (.+)$ ]] && OWN_SUM["${BASH_REMATCH[1]} ${BASH_REMATCH[3]}"]=${BASH_REMATCH[2]}
-    done <"$SUMS"
-  fi
+choices() {   # every choice for this theme, one ring, a line each: the desk's colour, the pack in the list's order
+  # (its sections are the timer's, never shown), your own (a name with a tab or a line break in it cannot be listed)
+  local name f
+  source_of desk && printf 'default\n'
+  for name in "${L_NAMES[@]}"; do source_of "pack:$name" && printf 'pack:%s\n' "$name"; done
   find -L "$WALLPAPER_DIR" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) \
-    ! -name $'*\t*' ! -name $'*\n*' -printf '%p\t%s %T@\n' | sort | while IFS=$'\t' read -r f st; do
-      sum=${OWN_SUM["${st%.*} $f"]:-} p=""
-      [[ -n $sum ]] && p="$(safe_name "$f").${sum:0:16}.center-$THEME"
-      t=""; [[ $f == "$cur" ]] && t=current
-      printf '%s\t%s\t' "$f" "$p"; screen_row "$ICON_FOLDER" "${f#"$WALLPAPER_DIR"/}" "$t" "$W"; printf '\n'   # (no subshell a row)
-    done
+    ! -name $'*\t*' ! -name $'*\n*' -print | sort
 }
 
 # ── the settings: how often it changes by itself, from which pictures, in what order ──
@@ -686,30 +648,7 @@ rotation() {   # off · 1h · 4h · daily (an earlier version's "on" was every 4
 }
 order() { local r; r=$(kawa-state get wallpaper-order 2>/dev/null); [[ $r == shuffle ]] && printf shuffle || printf turn; }
 from() { local r; r=$(kawa-state get wallpaper-from 2>/dev/null); [[ $r == @(masters|scenes) ]] && printf '%s' "$r" || printf both; }
-# option ICON LABEL KEY CHOSEN VALUE=WORDS… — a setting as a row of options: its icon at column 1, its label at column 4,
-# every value in sight from a column of their own, the chosen one's dot in accent_text and its words strong, the others'
-# hollow, their words muted; its key a tile at the row's end, as far in as a value's
-option() {
-  local icon=$1 label=$2 key=$3 chosen=$4 p v w row used=0 pad n=0 cols=(15 12 9 7)
-  local on=$'\xf3\xbf\x80\x8c' off=$'\xf3\xbf\x80\x8d'     # (the cells U+FF00C and U+FF00D: a dot, 6 px round, and its ring)
-  shift 4
-  printf -v row ' %s%s%s  %-18s' "$INK_MUTED" "$icon" "$INK_OFF" "$label"
-  for p; do
-    v=${p%%=*} w=${p#*=}
-    if [[ $v == "$chosen" ]]; then row+="$INK_ACCENT_TEXT$on$INK_OFF $INK_STRONG$w$INK_OFF"
-    else row+="$INK_FAINT$off$INK_OFF $INK_MUTED$w$INK_OFF"; fi
-    # (each value in its column: the dots stand one over the other, row to row)
-    printf -v w '%*s' $((cols[n] - 2 - ${#w})) ''; row+=$w; used=$((used + cols[n])); n=$((n + 1))
-  done
-  pad=$(( W - 1 - 4 - 18 - used - 3 )); ((pad < 0)) && pad=0     # (its tile ends on the values' column, as the counts do)
-  printf '%s%*s%s\n' "$row" "$pad" '' "$(screen_tile "$key" "$INK_MUTED")"
-}
-keys() {   # the settings' block, under the list (a blank row over it)
-  printf '\n'
-  option "$ICON_HOURGLASS" "change by itself" r "$(rotation)" off=off 1h='1 h' 4h='4 h' daily=daily
-  option "$ICON_ORDER" order o "$(order)" turn='in turn' shuffle=shuffle
-  option "$ICON_PICTURE" from s "$(from)" masters='old masters' scenes=scenes both=both
-}
+rot_words() { case $(rotation) in 1h) printf '1 h' ;; 4h) printf '4 h' ;; daily) printf daily ;; *) printf off ;; esac; }
 cycle() {   # cycle KEY NOW VALUE… — the next value after NOW, kept
   local key=$1 now=$2 v next=""; shift 2
   next=$1
@@ -736,8 +675,6 @@ case ${1:-menu} in
       cycle) cycle wallpaper-from "$(from)" masters scenes both ;;
       *) echo "usage: kawa-wallpaper --from masters|scenes|both|cycle" >&2; exit 2 ;;
     esac ;;
-  --keys)      # the settings' block again (after one was changed)
-    keys ;;
   --next)      # the timer's, every hour: when the time set has passed since the last change, the next picture
     # of the set chosen, for this theme: after the one shown, or any other but it
     case $(rotation) in 1h) every=3600 ;; 4h) every=14400 ;; daily) every=86400 ;; *) exit 0 ;; esac
@@ -800,50 +737,96 @@ case ${1:-menu} in
     [[ -n $c && $c != "$cur" ]] || exit 0
     # (the new one drawn off screen, then in the old one's place under the wash: --set)
     exec "$0" --set "$c" ;;
-  --tui)       # inside the window: the list on top, the picture under the cursor below
+  --tui)       # inside the window: the slot (the picker, above)
     out=${2:?}
     KAWA_CELL=$(kawa-cell) || exit 1                  # the cell's pixels: previews fit exactly
     export KAWA_CELL
     read -r _ screen < <(outputs)
     [[ $screen =~ ^[0-9]+x[0-9]+$ ]] || exit 1
-    mapfile -t list < <(rows)
-    cur=$(current) pos=1
-    for i in "${!list[@]}"; do [[ ${list[i]%%$'\t'*} == "$cur" ]] && pos=$((i + 1)); done
-    # a preview is a cat of its sixel, drawn ahead (the folder: this screen, this cell, this
-    # ground; the file: the picture's key and the pane's size, as fzf gives it); one not drawn
-    # yet is drawn by --preview, and the rest of them meanwhile, nearest the cursor first
-    dir=$PREVIEWS/$screen-$KAWA_CELL-$C_GROUND-framed
+    mapfile -t list < <(choices)
+    n=${#list[@]}; ((n)) || exit 1
+    cur=$(current) pos=0
+    for i in "${!list[@]}"; do [[ ${list[i]} == "$cur" ]] && pos=$i; done
+    # the window's size (fixed: kawa-term --float), the slot every line under the heading but four, its columns the
+    # lines' width; the pane's size noted for --warm and --preview (the picture's previews are drawn for it)
+    size=$(stty size 2>/dev/null) || size="$WIN_ROWS $WIN_COLS"
+    rows=${size% *} cols=${size#* }
+    ((rows >= 8 && cols >= 12)) || { rows=$WIN_ROWS cols=$WIN_COLS; }
+    w=$((cols - 2)) slot=$((rows - 5)) area="$((cols - 2))x$((rows - 5))"
+    [[ $(geometry) == "$KAWA_CELL $area" ]] || { printf '%s %s\n' "$KAWA_CELL" "$area" >"$GEOMETRY.$$" && mv -f "$GEOMETRY.$$" "$GEOMETRY"; }
+    # every preview drawn ahead, nearest the one shown first, round the ring both ways
     order=$(mktemp "$XDG_RUNTIME_DIR/kawa-wallpaper-warm.XXXXXX") || exit 1
-    for ((d = 0; d < ${#list[@]}; d++)); do
-      i=$((pos - 1 + d)); ((i < ${#list[@]})) && [[ ${list[i]%%$'\t'*} != "$LABEL" ]] && printf '%s\0' "${list[i]%%$'\t'*}"
-      i=$((pos - 1 - d)); ((d > 0 && i >= 0)) && [[ ${list[i]%%$'\t'*} != "$LABEL" ]] && printf '%s\0' "${list[i]%%$'\t'*}"
+    for ((d = 0; d <= n / 2; d++)); do
+      printf '%s\0' "${list[(pos + d) % n]}"; ((d && (pos - d + n) % n != (pos + d) % n)) && printf '%s\0' "${list[(pos - d + n) % n]}"
     done >"$order"
     setsid "$0" --warm "$order" </dev/null >/dev/null 2>&1 &   # its own group: closing stops all of it
     warm=$!
-    trap 'kill -- -"$warm" 2>/dev/null; rm -f "$order"' EXIT
-    self=$(printf '%q' "$0") pdir=$(printf '%q' "$dir")
-    export FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts; unset FZF_DEFAULT_OPTS   # (every list alike)
-    sel=$(for r in "${list[@]}"; do printf '%s\n' "$r"; done | fzf --ansi --no-sort --no-input --height=100% --no-clear \
-      --delimiter=$'\t' --with-nth=3.. --header="$(screen_heading "$ICON_PICTURE" wallpaper "$W")"$'\n ' \
-      --with-shell='bash -c' \
-      --preview="printf '\n'; f=$pdir/{2}.\${FZF_PREVIEW_COLUMNS}x\${FZF_PREVIEW_LINES}.six; [ -s \"\$f\" ] && exec cat \"\$f\"; exec $self --preview {1}" \
-      --preview-window='down,17,border-none,noinfo' \
-      --footer="$(keys)" \
-      --bind="r:execute-silent($self --rotate cycle)+transform-footer($self --keys)" \
-      --bind="o:execute-silent($self --order cycle)+transform-footer($self --keys)" \
-      --bind="s:execute-silent($self --from cycle)+transform-footer($self --keys)" \
-      --bind="click-footer:transform:case \"\$FZF_CLICK_FOOTER_LINE\" in 2) w='--rotate';; 3) w='--order';; 4) w='--from';; *) exit 0;; esac; echo \"execute-silent($self \$w cycle)+transform-footer($self --keys)\"" \
-      --bind="down:down+transform:[[ {1} == $LABEL ]] && echo down" \
-      --bind="up:up+transform:[[ {1} == $LABEL ]] && echo up" \
-      --bind="focus:transform:[[ {1} == $LABEL ]] && echo down" \
-      --bind="home:first,end:last" \
-      --bind="load:pos($pos)+unbind(load)") || exit 0
-    # (load, not start: start comes before the list has arrived, and pos past what has arrived
-    # yet lands short; once only. A section's label is passed by: a move onto it goes on, whatever made it)
-    [[ ${sel%%$'\t'*} == "$LABEL" ]] || printf '%s\n' "${sel%%$'\t'*}" >"$out" ;;
-  --preview)   # fzf's preview, when its sixel is not drawn yet: drawn now, and the pane's size noted
+    hot=""                                             # the pointer on ‹ or ›: it strong
+    trap 'kill -- -"$warm" 2>/dev/null; rm -f "$order"; printf "\e[?1003l\e[?1006l\e[?25h"' EXIT
+    namerow=$((slot + 3)) foot=$rows                   # (1-based: the heading's row 1, the slot's 2 to slot+1)
+    name_line() {   # the name's line: ‹ and › each 7 px inside the picture's edge (columns 1 and w - 1: the glyph is one
+      # column wide, its ink 7 px into its cell, mirrored), the name strong on the picture's middle (the chosen dot
+      # before it while it is the one up now)
+      local c=${list[pos]} t l=$INK_MUTED r=$INK_MUTED
+      t="$INK_STRONG$(title "$c")$INK_OFF"
+      [[ $c == "$cur" ]] && t="$INK_ACCENT_TEXT"$'\xf3\xbf\x80\x8c'"$INK_OFF $t"
+      [[ $hot == l ]] && l=$INK_STRONG; [[ $hot == r ]] && r=$INK_STRONG
+      printf '\e[%d;1H\e[2K\e[%d;2H%s%s%s\e[%d;%dH%s\e[%d;%dH%s%s%s' "$namerow" "$namerow" "$l" "$ICON_CHEVRON_LEFT" "$INK_OFF" \
+        "$namerow" $(( (w + 2 - $(screen_cols "$t")) / 2 + 1 )) "$t" "$namerow" "$w" "$r" "$ICON_CHEVRON_RIGHT" "$INK_OFF"
+    }
+    picture() {   # the slot: cleared, then the picture's sixel (drawn ahead, or now) from its second row — its first
+      # is the air under the heading (make_preview keeps a row of the area free: the picture ends on its last row);
+      # one that cannot be drawn says so
+      local c=${list[pos]} f="" r
+      for ((r = 3; r <= slot + 1; r++)); do printf '\e[%d;1H\e[2K' "$r"; done
+      if source_of "$(resolve "$c")" 2>/dev/null; then
+        f=$(preview_path "$screen" "$KAWA_CELL" "$area" "$C_GROUND")
+        [[ -s $f && ! $SRC -nt $f ]] || f=$(make_preview "$screen" "$KAWA_CELL" "$area" 2>/dev/null) || f=""
+      fi
+      if [[ -n $f ]]; then printf '\e[3;2H'; cat "$f"
+      else printf '\e[%d;1H  %s%s%s  %s' $((2 + slot / 2)) "$INK_MUTED" "$ICON_PICTURE" "$INK_OFF" "no preview"; fi
+    }
+    setting() { printf '\e[%d;1H\e[2K %s' "$foot" "$(screen_keys r "change by itself" "$(rot_words)")"; }
+    frame() {   # everything, in one frame (synchronized: never half of it)
+      printf '\e[?2026h\e[?25l\e[H\e[2J %s' "$(screen_heading "$ICON_PICTURE" wallpaper "$w")"
+      picture; name_line; setting
+      printf '\e[?2026l'
+    }
+    step() { pos=$(( (pos + $1 + n) % n )); printf '\e[?2026h'; picture; name_line; printf '\e[?2026l'; }
+    printf '\e[?1003h\e[?1006h'; frame
+    while IFS= read -rsn1 -d '' k; do
+      if [[ $k == $'\e' ]]; then
+        seq=""; while IFS= read -rsn1 -t 0.03 -d '' c; do seq+=$c; [[ $c == [@-~] && ${#seq} -gt 1 ]] && break; done
+        case $seq in
+          "") exit 0 ;;                                                   # (Esc alone: as it was)
+          "[C"|"OC"|"[B"|"OB") step 1 ;;
+          "[D"|"OD"|"[A"|"OA") step -1 ;;
+          "[<"*[Mm])   # (the mouse, SGR: button;column;row and M pressed, m let go)
+            IFS=';' read -r b x y <<<"${seq:2:${#seq}-3}"; press=${seq: -1}
+            if ((b == 64)); then step -1
+            elif ((b == 65)); then step 1
+            elif ((b & 32)); then   # (it moved: ‹ › strong under it)
+              h=""; ((y == namerow && x <= 3)) && h=l; ((y == namerow && x >= w - 1)) && h=r
+              [[ $h != "$hot" ]] && { hot=$h; name_line; }
+            elif ((b == 0)) && [[ $press == M ]]; then
+              if ((y >= 2 && y <= slot + 1 || y == namerow)); then ((x <= cols / 2)) && step -1 || step 1
+              elif ((y == foot)); then "$0" --rotate cycle; setting
+              fi
+            fi ;;
+        esac
+        continue
+      fi
+      case $k in
+        l|j) step 1 ;;
+        h|k) step -1 ;;
+        $'\r'|$'\n') printf '%s\n' "${list[pos]}" >"$out"; exit 0 ;;
+        q) exit 0 ;;
+        r) "$0" --rotate cycle; setting ;;
+      esac
+    done
+    exit 0 ;;
+  --preview)   # a preview not drawn yet: drawn now, and the pane's size noted
     c=${2:-} cell=${KAWA_CELL:-} area=${FZF_PREVIEW_COLUMNS:-}x${FZF_PREVIEW_LINES:-0}
-    [[ $c == "$LABEL" ]] && exit 0                     # (a section's label, on its way past)
     read -r _ screen < <(outputs)
     # (quiet: fzf shows a preview's stderr in the pane — a picture it cannot read, cut short
     # or not a picture at all, gets the plain "no preview" line instead of ImageMagick's words)

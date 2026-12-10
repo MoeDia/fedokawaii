@@ -4,8 +4,7 @@
 Enter / a click on it   start: the run chooses what comes first
 Esc / q                 close
 ── lessons: the review (while cards are due) ──────────────────────
-a letter                type your answer
-Enter                   show the answer
+Enter                   show the answer (yours typed first)
 y / n                   right / wrong; the last card goes on to the lesson
 Esc                     back to the Start screen
 ── lesson: its page ───────────────────────────────────────────────

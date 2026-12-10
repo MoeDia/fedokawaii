@@ -589,12 +589,15 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   8 px letter; Super and Shift drawn as their pictures (U+FF01B, U+FF01C: panel-art's `@key-super`, `@key-shift`), so a
   chord is one tile; on rows running, tiles stand 3 px apart; on any ground, a cursor's too; a word after it starts a
   column on.
-- **Options** (a setting among a few: the wallpaper picker's): a row with every value in sight — its icon at column 1, its label at
-  column 4, the values from a column of their own, each in its place so the dots stand one over the other from row to row: the
-  chosen one's dot (U+FF00C, 6 px round, `accent_text`) and its words `strong`, the others' ring (U+FF00D, `faint`) and their words
-  `muted`; its key a tile at the row's end. The key cycles; a click on the row does too.
-- **Sections** of a long list (the wallpaper picker's sets): a row of their own the cursor passes by — the words `muted` at the
-  icons' column, the rule on to the values' column, how many it holds `muted`.
+- **Slot** (one of many, changed in place: the wallpaper picker, S234.7, owner, 10 Dec 2026): under the heading a row of
+  air, then the picture as the screen will show it (a whole fraction of the screen: at 10 × 20 a 1080p one at half, 960 ×
+  540, in a window of 98 × 33; its outermost pixel a `faint` hairline), 30 px of air either side; a row of air, then the
+  name's line: ‹ and › `muted` (`strong` under the pointer), each 7 px inside the picture's edge, the name `strong` on the
+  picture's middle (within half a cell), the chosen dot (U+FF00C, `accent_text`) before it while it is the one in use; a
+  row of air, then its one setting as a **Footer** (`r` change by itself, its state `strong`; the key or a click on the
+  line goes round off, 1 h, 4 h, daily). ← → (h l, ↑ ↓, the wheel, a click on either half of the picture or the name's
+  line) change it in place, round from the last to the first; Enter takes it; Esc leaves everything as it was. No list,
+  no grid, no categories: everything is in one ring.
 - **Start screen** (typing, chess, the lessons: S234.4, owner, 10 Dec 2026): the whole window holds two lines and
   nothing else, one block in the middle of the cell grid on one axis (the key centred; the line on the cell that brings
   its ink's middle nearest the key's, 4 px at most: the tile's own air sets the key's ink a quarter cell right): `day N of T` (the words `muted`, N and T `strong`; N the calendar days
@@ -626,9 +629,8 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   paper, 11 lines; the status in three groups — the release and its updates, the machine's health, your files —
   a row of paper between them where all fit, else none (the routine lines make way first: kernel, disk, release,
   support, the count under updated; never one asking for you). A pane of several items shows two and "and N more".
-- **A picture in a screen** (Super+W's preview, its outermost pixel a `faint` hairline): centred to the pixel, both ways, between what is above and
-  beside it and the window's own hairline (the pane's end, fzf's margin, foot's padding counted); the words under it each
-  centred on it, within half a cell.
+- **A picture in a screen** (Super+W's slot, its outermost pixel a `faint` hairline): centred to the pixel across the window
+  (foot's padding counted), from a row under the heading; the words under it each centred on it, within half a cell.
 - Ground: `ground` at kawa-glass's 0.99 — the wallpaper faintly through, the words never. No blur.
 - Window padding (S233 canon 10): foot's pad 20 × 20, the screen no margin of its own; its first column the cursor's
   (fzf's pointer column; a space where no fzf draws): the band starts 20 px inside the window's hairline (x 21), column 0

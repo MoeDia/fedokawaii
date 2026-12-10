@@ -49,6 +49,7 @@ w=$(sed -n '/^  --set)/,/took "set/p' "$REPO/bin/kawa-wallpaper")
 has "$w" "kawa-wash cover"; has "$w" "kawa-wash go"
 [[ $(grep -n 'kawa-wash cover' <<<"$w" | cut -d: -f1) -lt $(grep -n 'apply "$c"' <<<"$w" | cut -d: -f1) ]] && _ok || _no "the wallpaper changes before the cover"
 for f in kawa-theme kawa-wallpaper; do lacks "$(cat "$REPO/bin/$f")" "saver --wash"; done
-has "$(sed -n '/^    sel=\$(/,/^      --bind="load/p' "$REPO/bin/kawa-wallpaper")" "--no-clear" "the picker closes on its own page (bug 5: never a wiped terminal dissolving)"
+t=$(sed -n '/^  --tui)/,/^    exit 0 ;;/p' "$REPO/bin/kawa-wallpaper" | grep -F "trap 'kill")
+has "$t" '\e[?1003l'; lacks "$t" "2J" "the picker closes on its own page (bug 5: never a wiped terminal dissolving)"; lacks "$t" "1049l"
 
 done_
