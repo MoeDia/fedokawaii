@@ -3150,3 +3150,27 @@ Done. Everything is in `ref/s239/`:
    - Right password: authentication succeeds first, then the card turns in 6 + 6 steps, with columns sampled nearest so the pixels stay whole. The face holds for 1.2 s, then the desktop appears at once.
    - The login draws the same card. The motion rule is unchanged.
 4. **Proof and hold** as in S238. fk-f stays held.
+
+## S240: the card's final art (owner, Thu 10 Dec 21:03 Dubai). This replaces S239's art; S239's behaviour and layout stand.
+
+He picked the red-and-gold back: "make sure its OUR red proper and refine it more pixel by pixel, maybe add a tab bit more embellishments subtle but cool on the back card." I did that. Everything is in `ref/s240/`, and this is the art: `back4.png` and `face4.png`, both 71 × 101.
+
+**How they are made:**
+- `gem.py` turns his drawings into labelled grids (`*-lab.npy`).
+- `back4.py` refines the back:
+  - Exact symmetry: the left half is mirrored, and the top half is mirrored everywhere except the cap at the centre.
+  - The field is our red `eb5324`.
+  - A fine lattice runs through it every 6 px, in `d24a22`, kept 2 px clear of every line.
+  - The gold is struck in: a 1 px shadow in `a84222` under and to the right of every gold line.
+  - Each small gold dot or diamond gets a cream glint on its top-left pixel.
+  - The margin is white, 3 px all round, with the same rounded corner at all four corners.
+- `face4.py` keeps his face as drawn. It only cleans the margin and corners to match the back, and pads the face to 71 wide.
+- `lockG4.py` builds the screen; `lock-back4-*.gif` are the previews.
+
+Copy all of it into tools/ so it can be rebuilt.
+
+**On screen:** both sides are 284 × 404, drawn 4 screen px per art pixel. Their own border and corners stay, with no frame A round the card. The box rules and the behaviour are as in S239.
+
+**Inks:** `d24a22` (the lattice) and the face's `b8862f` and `dcc59a` are art inks. Record them with the chess inks.
+
+The proof and the hold are as before. fk-f stays held.
