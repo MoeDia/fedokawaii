@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 67 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 00:59, its last action: Fri 11 Dec 00:59 1 commits GitHub had not: pushed
+week 67 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 01:05, its last action: Fri 11 Dec 01:02 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 01:00): 6 plan rows open: lane A 5 (s233b s232d s234d s234h s234i); lane B 1 (s233a). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 412k / 1.3M / 197.4M, since the start 6.5M / 19.4M / 2449.3M; sonnet-5-5: 6 h 109k / 490k / 34.0M, since the start 3.1M / 26.2M / 590.3M
+ROWS LEFT (Fri 11 Dec 01:05): 6 plan rows open: lane A 5 (s233b s232d s234d s234h s234i); lane B 1 (s233a). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 415k / 1.3M / 198.5M, since the start 6.5M / 19.4M / 2450.4M; sonnet-5-5: 6 h 112k / 534k / 34.6M, since the start 3.1M / 26.2M / 590.9M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -390,6 +390,7 @@ budget: lane A · week ≈ 66 % (r29-gate week; cap 90 %) · opus · Fri 11 Dec 
 budget: lane B, week ≈ 66 %, sonnet; s232e and s234c done too (00:41); no lane B row left, next sitting waits for new rows
 budget: lane B, Fri 11 Dec 00:53, week ≈ 67 %, sonnet: s232b done (7e9944f03); no other lane B row left, no open steer for lane B
 budget: lane B, week ≈ 67 %, sonnet; s233a in part: three app lines added to components.md (read from design-system and script headers, design_doc 81/0); no live shots yet, row stays now
+budget: lane B, sitting Fri 11 Dec 01:04, week ≈ 67 %, sonnet: s233a docs side done (36ca2d9e5: components.md all 21 apps + known limits with vendor docs 11 Dec, design_doc 81/0); live per-app shots NOT taken: grim returned 'no supported format found' (no output on wayland-0), row stays now
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -398,7 +399,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 01:00 Dubai
+# Round 29 pulse, Fri 11 Dec 01:05 Dubai
 
 Plan: 42 cut, 246 done, 2 now, 4 todo, 3 wait
 
@@ -680,6 +681,7 @@ Plan: 42 cut, 246 done, 2 now, 4 todo, 3 wait
 ## Last commits
 
 ```
+36ca2d9e5 Fri 01:04 r29 B: s233a: components.md wiremix focus told as the arrow alone; RELEASES known limits for the selection arrow (lazygit, btop, gdu, nmtui, GTK, Firefox) with vendor docs read 11 Dec; design_doc 81/0
 e5ebb51e3 Fri 00:59 r29 B: s233a in part: components.md gets the three missing app lines (foot, calculator, file picker) from the design-system and the scripts' own headers; design_doc 81/0; per-app live shots still to take
 7e9944f03 Fri 00:53 r29 B: s232b done: the finder's pointer generated by build-themes.py (colorscheme.lua no longer hand-edited), the nvim first screen and finder on the one pointer; canon swept, limits in RELEASES; static 37/37
 c49256eb4 Fri 00:42 r29 B: s234c done (code audit of every heading rule; shots wait for s234i)
@@ -694,7 +696,6 @@ c62bc2b1e Fri 00:29 r29 B: s242b the names: every wallpaper (the pack, the desk 
 ffa97987f Thu 22:13 r29 A: s232c: one-frame.sh compares every frame's corners pixel for pixel across the bar, a notice, the level display, the windows and a panel, both themes (green on the tree's build); s238a done
 a0d3b1942 Thu 22:08 r29 A: s238a: the lock and the login are his card (S239, S241.1): his drawing (tools/card/gem.py, face and the red-gold back) at 4 px an art px, its top at y 230, its own border (the design system's one exception to frame A), the box under it frame A on the desk with no fill, an 8 px accent dot a key and the caret; a wrong password shakes the card (-10 10 -8 8 -5 5 -2 0 px, 40 ms a step) and the dots clear; the right one turns it only after PAM's yes (a hook on gtklock's shutdown, before its unlock; the greeter after greetd's yes): 6 + 6 steps of 34 ms, nearest columns, the face 1.2 s, the desktop at once. Verified frame by frame in the real gtklock in a headless dwl and in the greeter's proof, both moods (widths, steps and holds measured); test_lock 207/0, test_greeter 107/0, test_generated 256/0, test_saver 94/0, test_design_doc 81/0
 e98716624 Thu 22:06 r29 B: s242b in part, the cards (S242.2): ten real public-domain cards from Wikimedia Commons (six Rider-Waite-Smith tarot, four 19th/early-20th-century jokers) in the pack, both themes, each licence read on its own file page 2026-12-10; CREDITS.md a row each (in PROJECT_TOP); kawa-wallpaper's new crop word fit (the whole picture at the largest whole factor, enlarged k times or reduced to 1/k, centred on the theme's desk colour, nothing cut or repainted); a funny name each. Verified: the ten drawn at 1080p on both desk colours and looked at; test_wallpaper 366/0, test_pack 50/0, test_counts, test_masters
-22048091e Thu 21:53 r29 B: s242a no logo and no mascot anywhere (S242.1): the penguin, its icon set and hicolor links, GRUB's logo and the ISO's castle and tanuki, the splash's head, the installer's crest, the README picture gone; the boot menu plain words on the ink, centred; the splash's name and meter re-centred; 'no logo or mascot' in design-system.md; test_nologo. Verified: GRUB drawn by GRUB 2.12 in QEMU, the splash and the installer's form looked at; grub-geometry, splash-geometry held; test_iso_tools 82/0; the installer area's whole run still going
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
