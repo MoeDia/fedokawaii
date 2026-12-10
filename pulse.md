@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 66 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 00:45, its last action: Fri 11 Dec 00:45 lane A sitting ended its turn, next one started
+week 67 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 00:49, its last action: Fri 11 Dec 00:46 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 00:45): 7 plan rows open: lane A 7 (s232b s233a s233b s232d s234d s234h s234i). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 351k / 1.1M / 177.6M, since the start 6.4M / 19.3M / 2429.5M; sonnet-5-5: 6 h 98k / 395k / 31.6M, since the start 3.1M / 26.1M / 587.9M
+ROWS LEFT (Fri 11 Dec 00:50): 7 plan rows open: lane A 6 (s233a s233b s232d s234d s234h s234i); lane B 1 (s232b). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 377k / 1.2M / 183.0M, since the start 6.5M / 19.3M / 2434.8M; sonnet-5-5: 6 h 102k / 441k / 32.4M, since the start 3.1M / 26.1M / 588.7M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -396,10 +396,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 00:45 Dubai
+# Round 29 pulse, Fri 11 Dec 00:50 Dubai
 
-Plan: 42 cut, 245 done, 1 now, 6 todo, 3 wait
+Plan: 42 cut, 245 done, 2 now, 5 todo, 3 wait
 
+- **now** lane B s232b: S232.2 every other element one form everywhere, no variant: one keycap, one beaded rule, one selected band with one pointer, one level/pip style, one switch, one search field and caret, one heading form (sign, word, rule), one focus edge, one spacing frame to content; terminal apps' own panes the same frame line and the focus-edge rule (S223); recorded in docs/components.md, what cannot be unified in RELEASES known limits with reason and source (Thu 10 Dec 19:38 (lane A): from S232/S233 (owner, Thu 10 Dec 19:22-19:23, steer 19:25) | Thu 10 Dec 20:00: canon written (/tmp/claude-1000/s232/canon.md, from an inventory of every variant: /tmp/claude-1000/s232/inventory.md); one switch in kawa-panel (the hanko seal gone); one spacing: PAD_X 28 / PAD_Y 20 (20 px to the content box, the family's); subagents text-grammar, our-apps, tui-a, tui-b on S233 | Fri 11 Dec 00:46 (S216.5): lane B had nothing left, from lane A)
 - **now** lane A s234d: S234.4 typing, chess and lessons: one calm Start screen ('Day N of T' and a Start keycap), Start begins at once, the run chooses everything; every on-screen metric out (WPM, accuracy, ratings, streaks, progress, history, results), tracking kept hidden and used to choose; the end one quiet line then the Start screen; Esc leaves; Super+U's learn, typing and chess open straight to it; Learning stays correct (Thu 10 Dec 21:03 (lane A): from S234-S238 (owner, Thu 10 Dec 20:15-20:55) | Thu 10 Dec 22:18 (lane A): typing DONE in the working tree, NOT committed (kawatype/*, tests/content/test_typing.sh + typing_cases.py + typing_fuzz.py, tools/regress/typing.sh, docs/learn/typing/*): test_typing 140/0, typing_destroy 1/0, test_system 33/0, regress typing held both moods; judged by lane A (shots /dev/shm/s234d-typing/final). Chess and lessons: subagents stopped at the usage limit mid-work (kawa-chess/*, bin/kawa-learn, bin/kawa-system modified, untested): verify or finish (spec: scratchpad start.md copied below), then commit all three)
 
 ## Audit (r29-audit.tsv)
