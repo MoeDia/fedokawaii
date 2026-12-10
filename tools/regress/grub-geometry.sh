@@ -9,7 +9,7 @@
 #     the firmware's settings) and none cut: item_padding of air above the first and under the last
 #   · each row's words centred on the row by their capitals within half a pixel; 4·GS px of the
 #     vermilion before their ink
-#   · the logo centred on the middle column, 16·GS px above the box; the countdown's trough as
+#   · the countdown's trough as
 #     wide as the box, 4·GS px under it; the hint line centred, below the trough's box
 #   bash tools/regress/grub-geometry.sh
 # Exit 0 held · 1 broken (said)
@@ -26,9 +26,9 @@ for mode in 1920x1080 3840x2160; do
   INK_GROUND=000000 INK_TEXT=111111 INK_STRONG=222222 INK_FAINT=333333
   # the lines of theme.sh that size the box and write theme.txt, run as they are
   eval "$(sed -n '/^  BW=\$((560 \* GS))/,/^  } >"\$GT\/theme.txt"/p' "$repo/theme.sh")"
-  python3 -I -B - "$GT/theme.txt" "$repo/art/grub/sumi-$FS.pf2" "$repo/art/grub/logo.xpm" "$mode" "$GS" <<'PYEOF' || bad=1
+  python3 -I -B - "$GT/theme.txt" "$repo/art/grub/sumi-$FS.pf2" "$mode" "$GS" <<'PYEOF' || bad=1
 import re, struct, sys
-theme, pf2, xpm, mode, GS = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
+theme, pf2, mode, GS = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 W, H = map(int, mode.split("x"))
 t = open(theme).read()
 bad = []
@@ -78,15 +78,6 @@ if abs((top + bottom) / 2 - (ih - 1) / 2) > 0.5:
     bad.append(f"a row's words: capitals on rows {top}–{bottom} of {ih}, not centred")
 left = ink("Fedora Linux", base)[0]
 if sel_w + left != 4 * GS: bad.append(f"a row's words: {sel_w + left} px of vermilion before their ink, want {4 * GS}")
-# the logo
-img = block("image")
-tx, ty = num(img, "left", W), num(img, "top", H)
-rows = [l for l in re.findall(r'^"(.*)",?$', open(xpm).read(), re.M)]
-tw, th = map(int, rows[0].split()[:2]); n = int(rows[0].split()[2]); art = rows[1 + n:1 + n + th]
-k = 4 * GS
-cols = [x for r in art for x, c in enumerate(r) if c != "."]; lines = [y for y, r in enumerate(art) if r.strip(".")]
-if abs(tx + (min(cols) * k + (max(cols) + 1) * k - 1) / 2 - mid_x) > 0.5: bad.append("the logo: not on the middle column")
-if by - (ty + (max(lines) + 1) * k) != 16 * GS: bad.append(f"the logo: {by - (ty + (max(lines) + 1) * k)} px over the box, want {16 * GS}")
 # the countdown's trough (its top row) and the hint line
 p = block("progress_bar")
 px_, py_, pw, ph = num(p, "left", W), num(p, "top", H), num(p, "width", W), num(p, "height", H)

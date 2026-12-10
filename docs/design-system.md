@@ -26,11 +26,10 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | the desk's solid colour (the weave it had went into the wallpaper pack, S206.1); one box 360 × 40 built like a window, one 10 × 10 square per key (the bar's workspace boxes: ink, the newest in the accent; S188.2), an accent caret | the same on the day's desk, and its window box |
 | a key on it | a star lit somewhere (`fff4d6`, 4 × 4, a cross for 0.3 s) | a small bird that hovers there (`343e3c`) |
 | asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
-| the ISO's tanuki (`TANUKI`, `TTAIL`, `SHADES` of tools/build-iso-art.py: the guard of round 28's lock, the boot's now) | the boot menu: the guard with his tail and staff in four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
 | the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `muted` (9.0:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key (the one keycap, §7 Keys: no fill, frame, lip and letter `muted`; the progress page's board the same keys, a key that wants work filled by how much); Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key: the paper itself, 6.9–12.2 : 1) | the same, untyped `muted` (7.5:1); the board's dashes each paper toward a deep Wada ink of its own hue by the least step to 3 : 1 (a mark: `dash_*` in kawatype/inks.txt, tools/build-typing-inks.py; B4 G3-02, 24 Nov) |
 | the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI at its one size (1 ×) on the squares' bottom line, the rank bottom left, the file bottom right, in the four grid columns every man leaves free (no man touches them, F18), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
-| the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest draw the logo instead (art/logo.txt, the penguin in its keyline: splash ×26 in tools/build-logo.py's dark inks, its beak and feet taking the accent past the half; crest ×28 in console tiles, two a cell: keyline, eyes and belly `strong`, beak and feet `accent`, the body the ground)) | the skull (classic, filled, its sockets holes), `accent_text` | the same skull in the light's `accent_text` |
+| the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`) | the skull (classic, filled, its sockets holes), `accent_text` | the same skull in the light's `accent_text` |
 
 Both quotes are proverbs about keeping words in — the right thing to read where a password is
 typed (sources: kotobank — デジタル大辞泉, 精選版 日本国語大辞典; the earliest uses 1252 and 1729).
@@ -765,13 +764,13 @@ accented letter in a song's name) is drawn in Sumi UI.
   first key or move ends it — that key reaches nothing — and the lock is there. The screens dark: no step, no frame, no CPU.
 - **Boot**: GRUB's menu and the boot splash (plymouth) in Sumi UI ×2 on the mood's ground, the
   vermilion seal and the same frame; the installer's screens likewise.
-- **The installer** (`iso/`, always the dark mood: nobody has chosen one yet): the boot menu on shiro, the castle at
-  night (×3, a quarter of its light), the guard (a tanuki) in his own light standing on the menu plate; the splash is the logo, the chick penguin (`art/logo.txt`, §1), at ×26 (its beak and feet take the accent past the half), the console's crest the same penguin at ×28 in console tiles; its words PNG (Secure Boot loads no font), three
+- **The installer** (`iso/`, always the dark mood: nobody has chosen one yet): the boot menu: plain words on the ink, our
+  tokens only (no logo, no mascot, S242.1); the splash is our name alone on the ink, with the meter under it; the console's head is our name in letters; the menu's words PNG (Secure Boot loads no font), three
   lines, a 2 px bar counting down under a panel of the same width. Then the Linux console on a VT of its
   own: Sumi UI ×2 as a font, a 14 × 28 cell, §7's grammar in those cells on a page 72 columns wide, centred:
   the hanging scroll (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
   cursor, reaching one column beyond the page each side; what must be read at once in `text`, what is not
-  there yet in `faint`. One page for all the questions (the password rows in the lock's grammar: a small fire a character in the seal's red, the newest eight, the caret a bar as tall as a fire), one for the disk (the lock's tanuki, 3 × 2 console tiles in one ink, flush with the rule's end, his soles on the last key's baseline), one for each refusal; progress is the
+  there yet in `faint`. One page for all the questions (the password rows in the lock's grammar: a small fire a character in the seal's red, the newest eight, the caret a bar as tall as a fire), one for the disk, one for each refusal; progress is the
   five stages one a row (done ✓ `muted`, the one at work its hourglass, still, words `text`, its count at the right edge;
   to come `faint`), a meter of cells, under it the package at hand (left) and the time left (right, from the pace).
 
@@ -869,7 +868,7 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
 
 ## 13. Icons and art
 
-- **The logo** (`art/logo.txt`: the chick penguin, 7 × 8 cells, our own drawing — his pick, S159.3, 16 Nov 2026; body the dark ink, eye and belly the light, beak and feet the accent; on the dark theme a keyline of the light, one cell wide, round it; `tools/build-logo.py`) is the application icon: `Icon=fedokawaii` in hicolor (16–256 px PNG and SVG), links theme.sh makes to the mood in use and kawa-theme re-points on a switch. The README shows the dark one at 128 px.
+- **No logo and no mascot** (S242.1, owner, 10 Dec 2026: "this project will have no logo"): nowhere — not the app icon, the README, the boot menu, the boot splash, the installer, the login, the release notes. Our name is words in Sumi UI, nothing else. The penguin, its fetch and the ISO's tanuki are gone from the tree; `theme.sh` removes the links an older build made (`hicolor/*/apps/fedokawaii.*`, `share/fedokawaii/<mood>/logo`).
 
 - Every icon is ours, drawn in `art/icons.txt` on Sumi UI's grid in its weight: 1 px strokes both
   ways. **12 × 12** beside words, on the em's rows 1–12, centred on the capitals (§2);

@@ -88,7 +88,7 @@ def main():
 
     def page():
         s.clear()
-        s.crest(top)
+        s.masthead(top)
         s.heading(head, "download", "installing the desktop")
 
     page()

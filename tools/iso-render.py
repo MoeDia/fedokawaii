@@ -96,7 +96,7 @@ class Shown(console.Screen):
 
     def write(self, s):
         # (read as it is written: a page that draws more than a pty holds between two keys — the form's first
-        # picture with the crest of 17 Nov 2026 — would wait for ever on a reader that reads only at a shot)
+        # picture — would wait for ever on a reader that reads only at a shot)
         data = s.encode("utf-8")
         while data:
             n = os.write(self.fd, data[:1024])
@@ -217,7 +217,7 @@ def progress(name, rows, lines, seconds):
     top = p.top_of(s)
     head = top + s.head
     s.clear()
-    s.crest(top)
+    s.masthead(top)
     s.heading(head, "download", "installing the base system")
     p.stages(s, head + 2, st, 0)
     p.under(s, head + 8, st, seconds)

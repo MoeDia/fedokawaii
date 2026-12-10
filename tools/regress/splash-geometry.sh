@@ -3,9 +3,9 @@
 # and 6 px high in their box: the script spaced a 22 px glyph, the picture is its 10 px of ink): the boot
 # splash put together at 1920 × 1080 from the script's own SetPosition expressions and its pictures,
 # and measured by ink —
-#   · the head, the word (each of the three modes), the line, the password's words and its box each
+#   · the word (each of the three modes), the line, the password's words and its box each
 #     centred on the screen's middle column within half a pixel (an odd width cannot do better)
-#   · the whole (head's ink to the line) centred on the screen's middle row
+#   · the whole (the word's ink to the line) centred on the screen's middle row
 #   · 1 to 10 ◆ centred in the box both ways, within half a pixel; 8 px of air from the password's
 #     words (their p) to the box
 #   bash tools/regress/splash-geometry.sh
@@ -44,8 +44,6 @@ def centred(what, name, x):
     c = x + (a + b) / 2
     if abs(c - mid_x) > 0.5: bad.append(f"{what}: ink centred on x {c}, want {mid_x} within half a pixel")
 # head, words, line, password, box
-hx, hy = pos("head.sprite"); hx, hy = expr(hx, {}), expr(hy, {})
-centred("the head", "logo.png", hx)
 for word in ("starting.png", "stopping.png", "restarting.png"):
     wx, _ = pos("words.sprite"); env = {"words": f'P("{word}")'}
     centred(f"the word ({word})", word, expr(wx, env))
@@ -56,7 +54,7 @@ centred("the disk's password", "password.png", ax)
 bx, by = pos("box.sprite"); bx, by = expr(bx, {}), expr(by, {})
 centred("the box", "box.png", bx)
 if by - (ay + ink("password.png")[3]) - 1 != 8: bad.append(f"the disk's password: {by - (ay + ink('password.png')[3]) - 1} px over the box, want 8")
-top = hy + ink("logo.png")[1]; bottom = ly + ink("line-off.png")[3]
+wx0, wy0 = pos("words.sprite"); top = expr(wy0, {"words": 'P("starting.png")'}) + ink("starting.png")[1]; bottom = ly + ink("line-off.png")[3]
 if abs((top + bottom) / 2 - mid_y) > 0.5: bad.append(f"the splash: rows {top}–{bottom}, centred on {(top + bottom) / 2}, want {mid_y}")
 # the ◆ in the box
 m = re.search(r"^\s*left = (.+);", src, re.M)

@@ -140,7 +140,7 @@ def main():
     def page():
         top = top_of(s)
         s.clear()
-        s.crest(top)
+        s.masthead(top)
         s.heading(top + s.head, "download", "installing the base system")
         return top + s.head
 

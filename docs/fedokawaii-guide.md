@@ -10686,7 +10686,7 @@ Fedora's installer does.
 
 The **boot menu** is a GRUB theme in the same language, at your monitor's native resolution:
 plain sumi ink with a hem of seigaiha waves along the bottom edge, fading upwards in an ordered
-dither; the hanging scroll above a quiet box of entries, the chosen one filled vermilion with its words
+dither; a quiet box of entries, the chosen one filled vermilion with its words
 in paper, a thin vermilion line counting down, and under it one faint line of keys: *enter
 boot · e edit · c console*. Its text is Sumi UI at two to four times its 16-pixel grid (32 px
 up to 1440p, 48 on a 4K screen, 64 on 5K), in GRUB's own bitmap format (`art/grub/sumi-*.pf2`).
@@ -10697,9 +10697,9 @@ apply the theme again (**Super+U** → *theme, applied again*) so it matches the
 
 After the menu comes the **boot splash**: Plymouth, the program that draws the screen while
 the system starts (the `rhgb` argument below asks for it), with this desktop's own theme,
-**sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with the logo alone in the dark (the
-chick penguin, ×26), **fedokawaii** under it, and a slim line: red as far as the boot has come,
-a coal running on along the rest; past the half the penguin's beak and feet turn red. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
+**sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with **fedokawaii**
+alone in the dark (there is no logo and no mascot anywhere), and a slim line under it: red as far as the boot has come,
+a coal running on along the rest. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
 driver is in the boot image — and stays on it, so the screen changes mode only once (starting
 it first on the firmware's screen and moving it to amdgpu after was one change more: a black
 flick before the login); `ShowDelay=0` in `/etc/plymouth/plymouthd.conf` shows it without a

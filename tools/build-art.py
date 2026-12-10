@@ -6,8 +6,7 @@ words (the lock's and the login's scene is tools/build-lock4.py's).
 
 Writes (committed, so installing needs neither Python nor Pillow):
     configs/setup/plymouth/sumi/*.png   the boot splash's pictures (always ink-dark, like the boot
-        menu), the logo (art/logo.txt ×26; its red seal stamped once the boot is past the half):
-        "fedokawaii" (and, as the machine goes down, "shutting down" or "restarting") in Sumi UI
+        menu), no logo or mascot (S242.1): "fedokawaii" (and, as the machine goes down, "shutting down" or "restarting") in Sumi UI
         ×3 — no kanji: the desktop keeps them to the workspace stamps, the lock's quote and the
         clock's day — the slim line with its ember, and for a disk password: its words, the box,
         the ◆ each typed character becomes
@@ -35,9 +34,6 @@ spec = importlib.util.spec_from_file_location("themes", ROOT / "tools/build-them
 themes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(themes)
 P = themes.P
-spec = importlib.util.spec_from_file_location("logo", ROOT / "tools/build-logo.py")
-LOGO = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(LOGO)
 
 
 def rgb(h):
@@ -79,27 +75,6 @@ def text_png(font, parts, pad=0):
     return im
 
 
-def logo(sealed):
-    """The logo (art/logo.txt, the chick penguin with its keyline: tools/build-logo.py's dark grid and inks) ×26
-    on the splash's 384 × 400 canvas: centred across, its foot on y 360. Unsealed, the beak and the feet are
-    the belly's ink: they take the accent once the boot is past the half."""
-    rows = LOGO.grid("dark")
-    x0, y0, x1, y1 = 0, 0, len(rows[0]), len(rows)
-    ink = LOGO.INK["dark"]
-    im = Image.new("RGBA", (384, 400), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    ox, oy = (384 - 26 * (x1 - x0)) // 2, 360 - 26 * (y1 - y0)
-    for y in range(y0, y1):
-        for x in range(x0, x1):
-            c = rows[y][x]
-            if c == ".":
-                continue
-            c = "w" if c == "o" and not sealed else c
-            px, py = ox + (x - x0) * 26, oy + (y - y0) * 26
-            d.rectangle([px, py, px + 25, py + 25], fill=rgb(ink[c]) + (255,))
-    return im
-
-
 def splash(font):
     """The boot splash's pictures, in the dark palette (the boot is always ink)."""
     p = P["dark"]
@@ -120,8 +95,6 @@ def splash(font):
             x += ch.width + 2
         return im.resize((im.width * n, im.height * n), Image.NEAREST)
 
-    logo(False).save(out / "logo.png", optimize=True)
-    logo(True).save(out / "logo-sealed.png", optimize=True)      # (past the half the seal is stamped)
     big("fedokawaii", p["text"]).save(out / "starting.png", optimize=True)
     big("shutting down", p["text"]).save(out / "stopping.png", optimize=True)
     big("restarting", p["text"]).save(out / "restarting.png", optimize=True)

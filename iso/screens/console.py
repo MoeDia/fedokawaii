@@ -17,7 +17,7 @@ import subprocess
 import termios
 import time
 
-from glyphs import COLOURS, CREST_COLS, CREST_ROWS, G
+from glyphs import COLOURS, G
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TTY = "/dev/tty8"
@@ -171,24 +171,12 @@ class Screen:
 
     @property
     def head(self):
-        """A page's heading, in rows under the page's top: the head when the screen holds it and the longest
-        page (the form), our name always."""
-        return (CREST_ROWS if self.rows >= CREST_ROWS + 15 else 0) + 2
+        """A page's heading, in rows under the page's top: our name, a blank row (no logo, no mascot: S242.1)."""
+        return 2
 
-    def crest(self, row):
-        """The logo, the splash's head: the frame strong, the seal red (a cell has one ink), centred, our name under it."""
-        if self.head > 2:
-            col = (self.cols - CREST_COLS) // 2
-            for r in range(CREST_ROWS):
-                out, ink = "", STRONG
-                for ch in G["crest"][r * CREST_COLS:(r + 1) * CREST_COLS]:   # (an ink's change alone: a page redraws on every key)
-                    want = ACCENT if ch in G["crest_seal"] else STRONG
-                    if want != ink:
-                        out, ink = out + sgr(want), want
-                    out += ch
-                self.at(row, col, out, STRONG)
-                row += 1
-        name = " ".join("fedokawaii")     # (tracked, an odd count of cells: on the head's axis)
+    def masthead(self, row):
+        """Our name, tracked, centred, in plain text: the head of every page."""
+        name = " ".join("fedokawaii")     # (an odd count of cells: on the head's axis)
         self.at(row, (self.cols - len(name)) // 2, name, MUTED)
 
     def heading(self, row, icon, name, width=WIDTH, col=None):
@@ -233,7 +221,7 @@ class Screen:
 
 
 def page_top(s, below=BODY):
-    """The crest's row, one for every page (form, pickers, progress, messages): the head never jumps
+    """The masthead's row, one for every page (form, pickers, progress, messages): the head never jumps
     between pages; lower only when a page's body would not fit under it."""
     return max(1, min((s.rows - s.head - 2 - BODY) // 2, s.rows - s.head - 3 - below))
 
@@ -243,7 +231,7 @@ def message_page(s, icon, title, lines, keys=()):
     keys: each key in STRONG, what it does in MUTED, the words in one column (the form's key grammar)."""
     s.clear()
     top = page_top(s, len(lines) + (len(keys) + 1 if keys else 0))
-    s.crest(top)
+    s.masthead(top)
     r = top + s.head
     s.heading(r, icon, title)
     r += 2

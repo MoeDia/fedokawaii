@@ -6,11 +6,10 @@
 
 Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here reads the clock):
     OUTDIR/console/sumi-console.psf   Sumi UI ×2 (design system §2: the installer's screens) as a
-        Linux console font, a 14 × 28 cell, with our icons, the logo as a crest of 1-bit tiles and
-        the screens' own tiles in the Private Use Area
+        Linux console font, a 14 × 28 cell, with our icons and the screens' own tiles in the Private Use Area
     OUTDIR/console/glyphs.py          the names of those tiles, the palette's roles, for iso/screens/
-    OUTDIR/grub/…                     the boot menu's theme: shiro, the castle at night (the lock's map) dimmed behind
-        an ink plate, the lock's tanuki standing guard on it in his own light, PNG only, words too (under Secure Boot Fedora's GRUB refuses any font but the
+    OUTDIR/grub/…                     the boot menu's theme: plain words in our tokens on the ground's ink, no logo, no
+        mascot (S242.1), PNG only, words too (under Secure Boot Fedora's GRUB refuses any font but the
         Unifont inside its signed image: iso-research.md §5)
     OUTDIR/plymouth/…                 the boot splash of the first stage: configs/setup/plymouth/sumi
     OUTDIR/ground                     the ground's colour, for iso/grub.cfg
@@ -29,11 +28,7 @@ spec = importlib.util.spec_from_file_location("themes", ROOT / "tools/build-them
 themes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(themes)
 P = themes.P["dark"]
-spec = importlib.util.spec_from_file_location("logo", ROOT / "tools/build-logo.py")
-LOGO = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(LOGO)
 FONT = ROOT / "configs/setup/fonts/SumiUI.ttf"
-SCENE = ROOT / "configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png"  # the castle at night, 640 × 360
 CELL_W, CELL_H = 14, 28           # Sumi UI's fixed 7 px letter on its 14 px em, twice
 UI = ImageFont.truetype(str(FONT), 14)
 
@@ -122,45 +117,10 @@ def psf(glyphs):
     return bytes(data)
 
 
-CREST_COLS, CREST_ROWS = 18, 10   # (the logo with its keyline, 9 × 10 cells, each two tiles wide and one high)
-
-
 FIRES = (("..#..", "..#..", ".##..", ".###.", "####.", "##.##", "#..##", "#.#.#", "#.#.#", ".###."),
          ("...#.", "..##.", "..##.", ".###.", ".####", "##.##", "#.#.#", "#.#.#", "##.##", ".###."),
          (".#...", ".##..", ".##..", ".###.", "####.", "#.###", "#..##", "#.#.#", "#.#.#", ".###."),
          ("..#..", "..##.", ".###.", ".####", "##.##", "#..##", "#..#.", "#.#.#", "#.#.#", ".###."))
-TANUKI_COLS, TANUKI_ROWS = 3, 2
-# the guard (the lock's tanuki of round 28, kept as the boot's): a pixel a character, 3 the outline … 0 the light
-TANUKI = [
-    ".........33.........",
-    ".......331133.......",
-    ".....3311111133.....",
-    "...33111111111133...",
-    ".333333333333333333.",
-    "...32222222222223...",
-    "..3222222222222223..",
-    "..3233322222233323..",
-    "..3230322222230323..",
-    "..3223300330033223..",
-    "...32200000000223...",
-    "....332000000233....",
-    ".....3333333333.....",
-    "...31111111111113...",
-    "..3111110000111113..",
-    "..3111000000001113..",
-    ".311100000000001113.",
-    ".311000000000000113.",
-    ".311000000000000113.",
-    ".311000000000000113.",
-    "..3110000000000113..",
-    "..3111000000001113..",
-    "...31110000001113...",
-    "....331111111133....",
-    "....3223....3223....",
-    "....3333....3333....",
-]
-TTAIL = ["..33..", ".3223.", "322223", "333333", "322223", "333333", ".3223.", "..33.."]
-SHADES = ("cdd0ee", "8a8fc8", "464b8a", "14173a")   # light to dark
 
 
 def font_pixels(pic, x0, y0):
@@ -171,42 +131,6 @@ def font_pixels(pic, x0, y0):
             if c == "#":
                 im.putpixel((x0 + x, y0 + y), 1)
     return double(im)
-
-
-def tanuki():
-    """The lock's tanuki in one ink: all but his outline (3) lit, so the outline's gaps draw his hat's brim, eyes, nose
-    and feet at a letter's scale; on the font's own pixel (×2), flush right, soles on the baseline."""
-    rows = TANUKI
-    px = {(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c in "012"}
-    x0, x1 = min(x for x, _ in px), max(x for x, _ in px)
-    y1 = max(y for _, y in px)
-    w, h = TANUKI_COLS * CELL_W // 2, TANUKI_ROWS * CELL_H // 2
-    if x1 - x0 + 1 > w or y1 - min(y for _, y in px) + 1 > h - 2:
-        sys.exit("build-iso-art: the tanuki outgrew his tiles")
-    im = Image.new("1", (w, h), 0)
-    for x, y in px:
-        im.putpixel((x - x1 + w - 1, h - 3 - (y1 - y)), 1)
-    return double(im)
-
-
-def crest():
-    """The logo as the console can hold it: art/logo.txt with its keyline (tools/build-logo.py's dark grid), each
-    cell a 28 px square — two tiles wide, one high, so no tile holds two inks. The body is the ground; the
-    keyline, the eyes and the belly one picture (the words' ink), the beak and the feet another (their own
-    tiles, drawn in the accent)."""
-    rows = LOGO.grid("dark")
-    x0, y0, x1, y1 = 0, 0, len(rows[0]), len(rows)
-    k = CELL_H
-    w, h = CREST_COLS * CELL_W, CREST_ROWS * CELL_H
-    ox, oy = 0, 0
-    ink, seal = Image.new("1", (w, h), 0), Image.new("1", (w, h), 0)
-    for y in range(y0, y1):
-        for x in range(x0, x1):
-            im = {"k": ink, "e": ink, "w": ink, "o": seal}.get(rows[y][x])
-            if im:
-                px, py = ox + (x - x0) * k, oy + (y - y0) * k
-                ImageDraw.Draw(im).rectangle([px, py, px + k - 1, py + k - 1], fill=1)
-    return ink, seal
 
 
 def console(out):
@@ -233,26 +157,6 @@ def console(out):
 
     for name in ICONS:
         add(name, tiles(icon(name), 2, 1))
-    # the logo: a tile once however often it comes, an empty one the space; the seal's tiles share none with the frame
-    seen, line, sealed = {}, [], []
-    ink, seal = crest()
-    for t, r in zip(tiles(ink, CREST_COLS, CREST_ROWS), tiles(seal, CREST_COLS, CREST_ROWS), strict=True):
-        if r.getbbox() is not None:
-            if t.getbbox() is not None:
-                sys.exit("build-iso-art: the seal shares a tile with the frame")
-            t = r
-            sealed.append(len(line))
-        key = t.tobytes()
-        if t.getbbox() is None:
-            line.append(" ")
-            continue
-        if key not in seen:
-            seen[key] = next_cp
-            glyphs.append((t, [next_cp]))
-            next_cp += 1
-        line.append(chr(seen[key]))
-    names["crest"] = "".join(line)
-    names["crest_seal"] = "".join(line[i] for i in sealed)
     # the meter (design system §7): segments, a cell each — solid, and hollow for what is to come
     add("seg_on", [icon("read", 1)])
     add("seg_off", [icon("read-off", 1)])
@@ -270,23 +174,10 @@ def console(out):
     for i, pic in enumerate(FIRES):
         add(f"fire{i}", [font_pixels(pic, 1, 2)])
     add("caret", [font_pixels(("#",) * 10, 1, 2)])
-    # the guard, one ink, on the font's own pixel (×2), his soles on the letters'
-    # baseline: a tile once however often it comes, an empty one the space
-    seen, line = {}, []
-    for t in tiles(tanuki(), TANUKI_COLS, TANUKI_ROWS):
-        if t.getbbox() is None:
-            line.append(" ")
-            continue
-        if t.tobytes() not in seen:
-            seen[t.tobytes()] = next_cp
-            glyphs.append((t, [next_cp]))
-            next_cp += 1
-        line.append(chr(seen[t.tobytes()]))
-    names["tanuki"] = "".join(line)
     (out / "sumi-console.psf").write_bytes(psf(glyphs))
     lines = ['"""the console font\'s tiles and the palette\'s roles (written by tools/build-iso-art.py)."""', "G = {"]
     lines += [f"    {k!r}: {v!r}," for k, v in sorted(names.items())]
-    lines += ["}", f"CREST_COLS, CREST_ROWS = {CREST_COLS}, {CREST_ROWS}", "COLOURS = {"]
+    lines += ["}", "COLOURS = {"]
     roles = ("ground", "select", "surface", "accent", "edge2", "edge", "edge", "text",       # (0–7: inks and grounds)
              "faint", "muted", "text", "strong", "accent_text", "asagi", "gold", "text_on_select")
     lines += [f"    {i}: {P[r]!r},  # {r}" for i, r in enumerate(roles)]
@@ -320,48 +211,6 @@ def solid(path, w, h, colour):
     Image.new("RGB", (w, h), rgb(colour)).save(path, optimize=True)
 
 
-def backdrop(path):
-    """The castle at night at a quarter of its light, on the ground's ink so it never goes blacker
-    than the screens around it. Whole pixels, ×3."""
-    im = Image.open(SCENE).convert("RGB").resize((1920, 1080), Image.NEAREST)
-    lut = []
-    for g in rgb(P["ground"]):
-        lut += [round(g + v * 0.25 * (1 - g / 255)) for v in range(256)]
-    im = im.point(lut)
-    guard(im)
-    im.save(path, optimize=True)
-
-
-def shades():
-    """The guard's four shades, light to dark."""
-    return [rgb(h) for h in SHADES]
-
-
-def guard(im):
-    """The lock's tanuki at the gate as the lock draws him (his tail, his staff), in his own light on the dimmed castle,
-    ×3 on the scene's pixel grid, his soles on the plate's top edge, the group centred."""
-    ink = shades()
-    s = 3
-    ox, oy = 1920 // s // 2 - 8, (1080 // 2 + PLATE_TOP) // s - 26
-    d = ImageDraw.Draw(im)
-
-    def dot(x, y, c):
-        d.rectangle([(ox + x) * s, (oy + y) * s, (ox + x) * s + s - 1, (oy + y) * s + s - 1], fill=ink[c])
-
-    for y, r in enumerate(TTAIL):
-        for x, c in enumerate(r):
-            if c != ".":
-                dot(x - 5, y + 15, int(c))
-    for y, r in enumerate(TANUKI):
-        for x, c in enumerate(r):
-            if c != ".":
-                dot(x, y, int(c))
-    for y in range(-6, 26):
-        dot(19, y, 3)
-    for x in (18, 19, 20):
-        dot(x, -7, 3)
-
-
 def line(path, h, colour):
     """GRUB's progress bar is as tall as its text would be: the line is its first rows, the rest nothing."""
     im = Image.new("RGBA", (1, h), (0, 0, 0, 0))
@@ -379,7 +228,7 @@ def foot(path, text, w, h):
     im.save(path, optimize=True)
 
 
-PLATE_W, PLATE_TOP, FOOT_H = 640, 144, 44     # a third of the screen, from 144 px under its middle: on the mouth, the eyes above it
+PLATE_W, FOOT_H = 640, 44     # a third of the screen; the menu and its foot centred on it
 
 
 def grub(out, version):
@@ -387,7 +236,6 @@ def grub(out, version):
     gs = 2
     for cls, text in MENU:
         words(text, P["strong"], width=MENU_W).save(out / "icons" / f"{cls}.png", optimize=True)
-    backdrop(out / "backdrop.png")
     solid(out / "menu_c.png", 1, 1, P["ground"])
     for part, w, h in (("n", 1, EDGE), ("s", 1, EDGE), ("e", EDGE, 1), ("w", EDGE, 1),
                        ("nw", EDGE, EDGE), ("ne", EDGE, EDGE), ("sw", EDGE, EDGE), ("se", EDGE, EDGE)):
@@ -407,12 +255,12 @@ def grub(out, version):
     stamp = words(version, P["muted"], scale=1) if version else None
     if stamp:
         stamp.save(out / "version.png", optimize=True)
-    foot_top = PLATE_TOP + bh
+    plate_top = -((bh + FOOT_H) // 2)
+    foot_top = plate_top + bh
     # (GRUB's terminal, the window it paints black as an entry starts and keeps up while the kernel unpacks
     # its initrd: the smallest GRUB takes, in a corner, so the picture stays until the splash takes over,
     # under Secure Boot too)
     (out / "theme.txt").write_text(f"""# the boot menu of the fedokawaii installer (tools/build-iso-art.py): PNG words, no font
-desktop-image: "backdrop.png"
 desktop-color: "#{P['ground']}"
 title-text: ""
 terminal-box: "term_*.png"
@@ -422,7 +270,7 @@ terminal-width: "16"
 terminal-height: "32"
 
 + boot_menu {{
-    left = 50%-{PLATE_W // 2} top = 50%+{PLATE_TOP} width = {PLATE_W} height = {bh}
+    left = 50%-{PLATE_W // 2} top = 50%{plate_top:+d} width = {PLATE_W} height = {bh}
     menu_pixmap_style = "menu_*.png"
     selected_item_pixmap_style = "select_*.png"
     item_height = {item_h} item_padding = {pad} item_spacing = 0
@@ -430,12 +278,12 @@ terminal-height: "32"
     scrollbar = false
 }}
 + image {{
-    left = 50%-{PLATE_W // 2} top = 50%+{foot_top}
+    left = 50%-{PLATE_W // 2} top = 50%{foot_top:+d}
     file = "foot.png"
 }}
 + progress_bar {{
     id = "__timeout__"
-    left = 50%-{PLATE_W // 2} top = 50%+{foot_top - EDGE} width = {PLATE_W} height = {ph}
+    left = 50%-{PLATE_W // 2} top = 50%{foot_top - EDGE:+d} width = {PLATE_W} height = {ph}
     bar_style = "bar_*.png" highlight_style = "hl_*.png"
 }}
 """ + (f"""+ image {{

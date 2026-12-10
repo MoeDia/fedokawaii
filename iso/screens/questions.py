@@ -134,11 +134,11 @@ def network_reason(wait=30):
 
 
 def wait_page(s, icon, words):
-    """A page with one thing going on: the crest, its heading; the row under it for a meter."""
+    """A page with one thing going on: the name, its heading; the row under it for a meter."""
     top = page_top(s)
     head = top + s.head
     s.clear()
-    s.crest(top)
+    s.masthead(top)
     s.heading(head, icon, words)
     return head
 
@@ -426,7 +426,7 @@ class Form:
     def draw(self):
         s = self.s
         s.clear()
-        s.crest(self.top)
+        s.masthead(self.top)
         s.heading(self.top + s.head, "kakejiku-small", "a new home")
         for i in range(len(self.rows)):
             self.draw_row(i, i == self.cur)
@@ -465,7 +465,7 @@ class Form:
             cur = min(cur, max(len(shown) - 1, 0))
             first = max(0, min(cur - height // 2, max(len(shown) - height, 0)))
             s.clear()
-            s.crest(self.top)
+            s.masthead(self.top)
             s.heading(top, icon, title)
             if len(items) > height:
                 s.at(top + 2, s.left + 1, G["chevron"], ACCENT_TEXT)
@@ -589,11 +589,8 @@ class Form:
     def confirm(self):
         s = self.s
         word = self.fields["disk"].value
-        r = message_page(s, "drive", "this disk", wrap(f"{word}: everything on it will be erased."),
+        message_page(s, "drive", "this disk", wrap(f"{word}: everything on it will be erased."),
                          [("enter", "install"), ("esc", "back")])
-        # the lock's tanuki at the gate, his soles on the last key's row, flush with the rule's end
-        for i in range(2):
-            s.at(r - 2 + i, s.left + WIDTH - 3, G["tanuki"][i * 3:i * 3 + 3], ACCENT)
         while True:
             k = s.key(None)
             if k == "enter":

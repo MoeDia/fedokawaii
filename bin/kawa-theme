@@ -156,12 +156,6 @@ c.sendall((json.dumps({"command": ["load-config-file", sys.argv[2]]}) + "\n").en
   if [[ -L $POINTERS && $(readlink "$POINTERS") != "/usr/share/icons/Sumi-$m" ]]; then
     relink "/usr/share/icons/Sumi-$m" "$POINTERS"
   fi
-  # the fedokawaii icon (hicolor links, theme.sh): the logo of this mood
-  for f in "$HOME"/.local/share/icons/hicolor/*/apps/fedokawaii.*; do
-    [[ -L $f ]] || continue
-    t=$(readlink "$f")
-    relink "$HOME/.local/share/fedokawaii/$m/logo/${t##*/}" "$f"
-  done
   signal USR1 dwl
   # the login screen (kawa-greet) wears the theme you last had (setup made the folder yours)
   [[ -w /var/lib/fedokawaii-greeter ]] && printf '%s\n' "$m" >/var/lib/fedokawaii-greeter/theme

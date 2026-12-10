@@ -416,24 +416,19 @@ if [[ $(readlink "$DEFAULT" 2>/dev/null) != "/usr/share/icons/Sumi-$MODE" ]]; th
     U rm -rf -- "$DEFAULT"; U ln -sfn "/usr/share/icons/Sumi-$MODE" "$DEFAULT"; CHANGED+=("$DEFAULT → /usr/share/icons/Sumi-$MODE")
   fi
 fi
-# The fedokawaii icon (the logo, art/logo.txt): ~/.local/share/icons/hicolor/<N>x<N>/apps/fedokawaii.png
-# and scalable/apps/fedokawaii.svg, links to the pictures of the theme in use (share/fedokawaii/
-# dark|light/logo); kawa-theme re-points them with every switch. Windows and desktop entries
-# say Icon=fedokawaii.
-for LOGO_FILE in 16 32 48 64 128 256 svg; do
-  if [[ $LOGO_FILE == svg ]]; then
-    LOGO_LINK=$TARGET_HOME/.local/share/icons/hicolor/scalable/apps/fedokawaii.svg
-    LOGO_TO=$TARGET_HOME/.local/share/fedokawaii/$MODE/logo/fedokawaii.svg
-  else
-    LOGO_LINK=$TARGET_HOME/.local/share/icons/hicolor/${LOGO_FILE}x${LOGO_FILE}/apps/fedokawaii.png
-    LOGO_TO=$TARGET_HOME/.local/share/fedokawaii/$MODE/logo/fedokawaii-$LOGO_FILE.png
-  fi
+# No logo, no mascot (S242.1): the app icon an earlier build linked into ~/.local/share/icons/hicolor
+# (fedokawaii.png, fedokawaii.svg → share/fedokawaii/<mood>/logo) and the pictures it pointed at go.
+for LOGO_LINK in "$TARGET_HOME"/.local/share/icons/hicolor/*/apps/fedokawaii.*; do
+  [[ -L $LOGO_LINK ]] || continue
   TOTAL=$((TOTAL + 1))
-  LOGO_NOW=$(readlink "$LOGO_LINK" 2>/dev/null) || LOGO_NOW=""
-  # (either mood's picture is right: kawa-theme keeps it with the mood in use)
-  [[ $LOGO_NOW == "$LOGO_TO" || $LOGO_NOW == "${LOGO_TO/\/$MODE\//\/$([[ $MODE == dark ]] && echo light || echo dark)\/}" ]] && continue
-  if ((CHECK)); then DRIFT+=("$LOGO_LINK (not a link to $LOGO_TO)"); continue; fi
-  U mkdir -p "${LOGO_LINK%/*}"; U ln -sfn "$LOGO_TO" "$LOGO_LINK"; CHANGED+=("$LOGO_LINK → $LOGO_TO")
+  if ((CHECK)); then DRIFT+=("$LOGO_LINK (the app icon: no logo any more)"); continue; fi
+  U rm -f -- "$LOGO_LINK"; CHANGED+=("$LOGO_LINK removed")
+done
+for LOGO_DIR in "$TARGET_HOME"/.local/share/fedokawaii/{dark,light}/logo; do
+  [[ -d $LOGO_DIR ]] || continue
+  TOTAL=$((TOTAL + 1))
+  if ((CHECK)); then DRIFT+=("$LOGO_DIR (the logo's pictures: no logo any more)"); continue; fi
+  U rm -rf -- "$LOGO_DIR"; CHANGED+=("$LOGO_DIR removed")
 done
 # the pointers before Sumi (~/.local/share/icons/Fedokawaii, while its index.theme still
 # says so): replaced whole, so they go
@@ -487,8 +482,7 @@ boot_and_console() {
   # ── 3c. boot menu (GRUB) and text-console font ───────────────────────────────
   # GRUB gets a pixel theme in the desktop's own language, at the monitor's native
   # resolution: plain sumi ink with a hem of seigaiha waves along the bottom edge, fading
-  # upwards in an ordered dither (the grain of the desktop's transitions); the logo above
-  # a quiet box of boot entries in Sumi UI (2×, 3× or 4× its pixel grid: 28, 42 or
+  # upwards in an ordered dither (the grain of the desktop's transitions); a quiet box of boot entries in Sumi UI (2×, 3× or 4× its pixel grid: 28, 42 or
   # 56 px), the chosen entry filled whole in vermilion — the desktop's one sign of what is
   # active — and a thin vermilion line counting down. Once an entry is chosen, nothing: the
   # box GRUB keeps for its own messages while it loads the system is drawn invisible (Fedora
@@ -525,7 +519,6 @@ boot_and_console() {
        \( -size "${HW}x$HH" gradient:black-white -ordered-dither o8x8 \) \
        -alpha off -compose CopyOpacity -composite -scale "$((GS * 100))%" \) \
     -gravity south -compose over -composite "${PNG[@]}" "PNG24:$GT/background.png"
-  magick "$REPO_DIR/art/grub/logo.xpm" -scale "$((GS * 400))%" "${PNG[@]}" "PNG32:$GT/logo.png"
   for px in "menu_c:$INK_SURFACE" {menu_n,menu_s,menu_e,menu_w,menu_nw,menu_ne,menu_sw,menu_se}":$INK_EDGE" \
             "select_c:$INK_ACCENT"; do
     magick -size 1x1 "xc:#${px#*:}" "${PNG[@]}" "PNG24:$GT/${px%%:*}.png"
@@ -562,8 +555,6 @@ boot_and_console() {
     # -width, -height, -border, gnu.org/software/grub/manual/grub/html_node/Theme-file-format.html, read 16 Nov 2026)
     printf 'terminal-font: "Sumi Regular %d"\nterminal-box: "term_*.png"\n' "$FS"
     printf 'terminal-left: "0"\nterminal-top: "0"\nterminal-width: "100%%"\nterminal-height: "100%%"\nterminal-border: "0"\n\n'
-    printf '+ image {\n    left = 50%%-%d top = 50%%-%d\n    file = "logo.png"\n}\n' \
-      $((26 * GS)) $((BH / 2 + 60 * GS))   # (52 × 44·GS: 13 × 11 pixels × 4·GS; 16·GS above the box)
     printf '+ boot_menu {\n    left = 50%%-%d top = 50%%-%d width = %d height = %d\n' $((BW / 2)) $((BH / 2)) "$BW" "$BH"
     printf '    menu_pixmap_style = "menu_*.png"\n    selected_item_pixmap_style = "select_*.png"\n'
     printf '    item_font = "Sumi Regular %d"\n    selected_item_font = "Sumi Regular %d"\n' "$FS" "$FS"

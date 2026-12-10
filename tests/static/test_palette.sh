@@ -26,7 +26,7 @@ known |= {c for p in bt.P.values() for c in bt.ansi(p)} | set(bt.EDITOR.values()
 known |= set(bt.RULE.values())   # (the bar's border, design v9's thin rule: S172, 17 Nov 2026)
 known |= {v for d in bt.FAMILY.values() for v in d.values()}   # (the family's band and inset: design v9)
 known |= {"".join(f"{c:02x}" for c in bt.solid_hair(bt.KAMI[m], bt.P[m]["ground"])[:3]) for m in bt.P}   # (a window's opaque hairline)
-known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"}   # (the logo's inks, the owner's own: tools/build-logo.py INK)
+known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"}   # (the old logo's inks, the owner's own)
 waive = {}
 for ln in open(repo + "/tests/static/palette.waive", encoding="utf-8"):
     if ln.strip() and not ln.startswith("#"):
