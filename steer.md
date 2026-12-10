@@ -2974,3 +2974,19 @@ Owner, Thu 10 Dec 19:22: "same everywhere, and that should apply for all design 
    - an independent reviewer;
    - "FINAL SHEETS READY" again, and I will look.
 4. **fk-f stays held** until a steer says "final sheets approved" after this change. Re-run the parts of the proof chain the change touches: the ISO, the install, and the login and lock screens.
+
+## S233: the apps too, one design system
+Owner, Thu 10 Dec 19:23: "and that also applies to the apps that you modified and stuff, the whole system needs to be one coherent design system FULLY." This adds to S232.
+
+1. **Every app we theme or patch is held to S232:** Firefox's recolour, foot, nvim, lazygit, yazi, btop, gdu, VisiData, nmtui, wiremix, bluetui, the torrents app, notes, the lessons, chess, typing, the clipboard, the calculator, fzf menus, the file picker, GTK dialogs, and any other.
+   - **Frames and panes:** the same line and colours. The focused pane gets the accent edge, the others edge2 (S223).
+   - **Selection:** the same band and pointer, or, where a terminal list cannot fill a row, the same accent edge.
+   - **Headings and separators:** the one beaded rule.
+   - **Keys:** the one keycap.
+   - **Bars and levels:** the pips.
+   - **Status lines:** quiet, with the accent only where the keys go.
+   - **Text:** the same voice (lower case, our words) wherever the app lets us set it.
+   - **Colour:** only the shared tokens, so no stray colour.
+2. **For each app,** add a line in docs/components.md naming which element maps to which form. Where an app cannot do one of them, write it in ROUGH with the reason and the vendor's doc read that day. That list should be short.
+3. **One check across the system:** the palette check (no pixel outside the tokens, app icons excepted) and the instance finder (cp3) run over every sheet, apps included. Each must come back with no finding, or with the ROUGH reason for every finding left.
+4. The proof and the hold are as in S232: re-shot sheets, an independent reviewer, then my approval, then the push.
