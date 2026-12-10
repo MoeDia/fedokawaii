@@ -17,6 +17,9 @@ for m in dark light; do
   case_ "$m: wiremix — its pop-ups (a dropdown, the help) framed in the accent while they hold the keys"
   w=$(cat "$T/$m/wiremix.toml")
   has "$w" "dropdown_border = { fg = \"#$(tok $m accent)\" }"; has "$w" "help_border = { fg = \"#$(tok $m accent)\" }"
+  case_ "$m: wiremix — the focused stream marked by the one arrow (S234.9: U+FF011 on its name's line, in the accent), no second mark"
+  has "$w" $'selector_top = "\U000FF011"'; has "$w" 'selector_middle = " "'; has "$w" 'selector_bottom = " "'
+  has "$w" "selector = { fg = \"#$(tok $m accent)\" }"
   case_ "$m: btop — its boxes, none of which has the keys, all in edge2"
   for k in cpu_box mem_box net_box proc_box div_line; do grep -q "^theme\[$k\]=\"#$(tok $m edge2)\"" "$T/$m/btop.theme" && _ok || _no "btop $k"; done
 done

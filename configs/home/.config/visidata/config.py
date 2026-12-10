@@ -68,3 +68,15 @@ vd.statuses.clear()
 
 # no menu line along the top ("VisiData 3.3 · Support VisiData"): Alt+H opens the menu all the same
 options.disp_menu = False
+
+# the row under the cursor carries the one selection arrow (S234.9: Sumi Icons Term U+FF011 in the accent, foot's slot 16,
+# on the band, slot 24) in its first cell, the cell vd leaves blank before every column's text (disp_column_fill). vd has
+# no option for a cursor mark (VisiData 3.3: docs.visidata.org/docs/customize/ and `vd --help`, read 10 Dec 2026), so it is
+# drawn after the row, in drawRow (visidata/sheets.py; the sheet's own draw, run for every table, help and menu sheet).
+_fk_draw_row = TableSheet.drawRow
+def _fk_draw_row_arrow(self, scr, row, rowidx, ybase, *args, **kwargs):
+    height = _fk_draw_row(self, scr, row, rowidx, ybase, *args, **kwargs)
+    if rowidx == self.cursorRowIndex:
+        clipdraw(scr, ybase, 0, '\U000FF011', colors.get_color('16 on 24'), literal=True)
+    return height
+TableSheet.drawRow = _fk_draw_row_arrow

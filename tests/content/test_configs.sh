@@ -158,8 +158,16 @@ seen, bad = {}, []
 # (and the two lines that keep vd's own statuses box to what it opened: its default message of the day, a sponsors
 # link shown even with motd_url '' (visidata/motd.py), and its version line, posted before this file is read)
 ALLOWED = {"VisiData.domotd = lambda vd: None", "vd.statuses.clear()"}
+# (and the one selection arrow, S234.9: vd has no option for a cursor mark, so its row draw is wrapped — the wrap and its two
+# lines, nothing else)
+ARROW = {"_fk_draw_row = TableSheet.drawRow", "TableSheet.drawRow = _fk_draw_row_arrow"}
 for node in ast.parse(src).body:
-    if ast.unparse(node) in ALLOWED: continue
+    if ast.unparse(node) in ALLOWED | ARROW: continue
+    if isinstance(node, ast.FunctionDef) and node.name == "_fk_draw_row_arrow":
+        for w in re.findall(r"get_color\('([^']*)'\)", ast.unparse(node)):
+            if not all(x in attrs or (x.isdigit() and int(x) <= 25) for x in w.split()):
+                bad.append(f"line {node.lineno}: the arrow's colour {w!r} is not the desktop's")
+        continue
     if not (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Attribute)
             and isinstance(node.targets[0].value, ast.Name) and node.targets[0].value.id == "options"):
         bad.append(f"line {node.lineno}: not an options.NAME = VALUE line"); continue
@@ -176,6 +184,35 @@ print("\n".join(bad))
 EOF
 )
 eq "$out" ""
+case_ "visidata: the one selection arrow (S234.9): U+FF011 in the cursor's row, first cell; it moves with the cursor; no traceback"
+if command -v vd >/dev/null; then
+  printf 'a,b\n1,2\n3,4\n' >"$TMP/vd.csv"
+  out=$(XDG_CONFIG_HOME=$HOME/.config python3 -I - "$TMP/vd.csv" <<'EOF'
+import os, pty, re, select, struct, fcntl, sys, termios, time
+pid, fd = pty.fork()
+if pid == 0:
+    os.environ["TERM"] = "xterm-256color"
+    os.execvp("vd", ["vd", sys.argv[1]])
+fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 20, 60, 0, 0))
+out = b""
+def pump(t):
+    global out
+    end = time.time() + t
+    while time.time() < end:
+        if select.select([fd], [], [], 0.1)[0]:
+            try: out += os.read(fd, 65536)
+            except OSError: return
+pump(2.5); a = out.decode("utf8", "replace")
+os.write(fd, b"j"); pump(1); b = out.decode("utf8", "replace")[len(a):]
+os.write(fd, b"gq"); pump(1)
+at = lambda s: re.findall(r"(?:\x1b\[(\d+);1H|\r\x1b\[(\d+)d)(?:\x1b\[[0-9;]*m)*\U000FF011", s)     # (curses: CUP, or CR and VPA)
+print(bool(at(a)), bool(at(b)) and at(b)[-1:] != at(a)[-1:], "Traceback" in out.decode("utf8", "replace"))
+EOF
+)
+  eq "$out" "True True False"
+else
+  _ok
+fi
 case_ "visidata/config.py: the defaults vd takes from the 256-colour cube are all overridden (the ones its 3.3 options list has)"
 for k in color_default_hdr color_current_col color_key_col color_selected_row color_note_type color_note_row color_edit_cell \
          color_edit_unfocused color_status color_active_status color_keystrokes color_aggregator color_code color_error \
@@ -273,7 +310,7 @@ config .config/fedokawaii/themes/dark/gdu.yaml .config/fedokawaii/themes/light/g
 for m in dark light; do
 GDU=$HOME/.config/fedokawaii/themes/$m/gdu.yaml
 case_ "$m: gdu.yaml: a style block only, every key gdu 5.32's (configuration.md), every colour one of tcell's 16 terminal names, the terminal's own (default), or — the row under the cursor, S233 — the mood's band and text_on_select (panel.conf)"
-out=$(python3 -I - "$GDU" "$TH/$m/panel.conf" <<'EOF'
+out=$(python3 -I - "$GDU" "$TH/$m/panel.conf" 2>&1 <<'EOF'
 import re, sys
 keys = {"style": {"header": {"text-color", "background-color", "hidden"}, "footer": {"text-color", "background-color", "number-color"},
                   "selected-row": {"text-color", "background-color"}, "result-row": {"number-color", "directory-color"},
@@ -294,7 +331,7 @@ for n, ln in enumerate(open(sys.argv[1]), 1):
     d = keys
     for k in path[:-1]: d = d.get(k) if isinstance(d, dict) else None
     if not isinstance(d, (dict, set)) or path[-1] not in d: bad.append(f"line {n}: {'.'.join(path)} is not a key gdu has"); continue
-    if path[:2] == ["style", "selected-row"]:
+    if path[:2] == ["style", "selected-row"] and len(path) == 3:
         if m.group(3) != row[path[-1]]: bad.append(f"line {n}: the row under the cursor's {path[-1]} is {m.group(3)!r}, not {row[path[-1]]}")
     elif m.group(3) is not None and path[-1].endswith("-color") and m.group(3) not in names:
         bad.append(f"line {n}: {m.group(3)!r} is not one of tcell's 16 terminal colours")

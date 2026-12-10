@@ -962,12 +962,13 @@ keybindings = [
 [themes.fedokawaii]
 {body}
 
-# the focused stream: the cursor's edge, as fzf's and yazi's (2 px of the cell, vermilion; its
-# own ░▒░ shaded the accent into three muddy steps)
+# the focused stream: the one selection arrow (S234.9; U+FF011, the panels' triangle, foot nudges it while the mixer
+# has the keys) on its name's line, nothing on the two under it — as every list here (its own ░▒░ shaded the accent
+# into three muddy steps; the 2 px edge was a second mark)
 [char_sets.fedokawaii]
-selector_top = "{icon_char('BAND_EDGE')}"
-selector_middle = "{icon_char('BAND_EDGE')}"
-selector_bottom = "{icon_char('BAND_EDGE')}"
+selector_top = "\U000FF011"
+selector_middle = " "
+selector_bottom = " "
 # the default device and stream: the chosen of several (§5), the dot of the text screens' options
 # (U+FF00C: 6 px round in its cell, air before the name); its own diamond touched the name
 default_device = "\U000FF00C"
