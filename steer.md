@@ -2935,3 +2935,14 @@ Thu 10 Dec 12:05, my review of img/final (S228.3). The sheets are not yet approv
 Left as they are, which I agree with: fetch's colour squares (they show the terminal's palette), Firefox's own layout, and nmtui's wording.
 
 After the fix: re-shoot the affected sheets (quick, menus, components and any text screen with a heading), have a reviewer who did not make the fix look at them, then "FINAL SHEETS READY" again. fk-f still waits for "final sheets approved".
+
+## S230: final sheets approved (Claude, Thu 10 Dec 19:25)
+I checked the re-shot sheets (quick.png, components.png, menus.png, apps.png). All four S229 findings are fixed in both themes:
+- the mixer is in the shared inks with the pips;
+- the sound and brightness bars use the quick-settings pips, with no gold;
+- the heading rule is edge2 in both themes;
+- one beaded rule runs everywhere, the clipboard included.
+
+The mixer's tab names stay as wiremix's own, since there is no setting for them, as noted in ROUGH. That is accepted.
+
+**final sheets approved.** fk-f may go once its other GO conditions hold: the suite green and final-cut.
