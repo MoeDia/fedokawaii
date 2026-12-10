@@ -71,3 +71,17 @@ trace. From the switch to the last device: 6 to 109 ms, every time. The keyboard
 own): 1 592 frames, never more than 210 ms apart, its digits following the CPU (48 to 52 shown, 47.5 to 50.5 °C read).
 Every write was acknowledged by its device. A switch made while a device's memory is being written is answered within
 0.24 s. At rest the service uses 0.23 % of one core, the display's five frames a second, and 1.2 MB.
+
+**Performance, measured** (10 Dec 2026, against the last measurements: k6 of 5 Dec, A7's motion of 23 Nov, the
+baseline of 27 Oct). At rest on the owner's PC (its RX 9060 XT; a desktop of its own beside his), ten minutes after it
+came up, then a minute measured: 22 processes, 0.15 % of one core, 16 wake-ups a second, 144 MiB together; the
+desktop's own part (dwl, the bar, its scripts, the terminal server) 127 MiB against 132, dwl alone 47 MB against 49.6:
+better. Opening and closing a window, the only motion left, 20 times each on the same card: every step drawn, none
+skipped, none twice; the roll down 29 frames in 176 ms, the roll up 23 in 138 (asked: 180 and 140); a frame built in
+0.29 ms (half), 0.47 ms (99 in 100), 0.83 ms at worst, inside the 1 ms budget (A7: 0.24, 0.41, 3.1; that run also drew
+the two motions since removed). In a virtual machine installed from this ISO, five cold starts (medians): the kernel
+0.61 s, the start image 1.25 s, the system 2.59 s (27 Oct: 1.7, 3.5 and 2.6 s); from the password's Enter to the bar
+on screen 0.53 s (asked: 1.5 s at most). Ten minutes later, at rest: 0.2 % of one core, 10 wake-ups a second, the
+desktop's own part 199 MiB, of which 59 MiB is the software renderer a machine without a graphics card loads into dwl
+(LLVM's llvmpipe, read in dwl's memory map): 140 MiB without it, under the 160 asked. The update: 432 packages with
+Super+U, start to finish, in 557 s.
