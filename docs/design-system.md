@@ -744,21 +744,28 @@ accented letter in a song's name) is drawn in Sumi UI.
   (`src/mako/mako.patch`: stair-color, left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon (`muted`, as a notice's), the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
-- **Lock** (gtklock + kawa-lockmod; design LOCK4, he approved it 19 Nov 2026, S185: `tools/build-lock4.py`).
+- **Lock** (gtklock + kawa-lockmod; his card, S239, S241.1, 10 Dec 2026: `tools/card/gem.py`, `tools/build-lock4.py`).
   The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is the desk's one solid colour (§1, S206.1); no
-  clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
-  a window: the windows' ground, the 1 px unfocused border, the 4 px stair in `yellow` in its corners (§4 Frame, fixed). Every key puts one square in it,
-  the bar's workspace boxes (S188.2, 19 Nov): 10 × 10, filled, 16 px apart, the row centred, in `ink`, the newest one
-  in the accent; past 14 it stops growing (kawa-lockmod's PITCH 16; measured on the proof's frame: six at x 915–1004,
-  rows 535–544, O29); empty, a 2 × 14 accent bar stands still in the middle. A wrong password: the try's squares all in the accent,
-  still, until the next key clears them (§11).
-  The right one: the lock is gone at once (§11). Nothing fades. What PAM says is one line of words low on
-  the screen (`words`), in the desktop's face, 12 px, `strong`, no halo. 5 s with nothing happening and the screens go off.
+  clock, no date. **His card** — his own drawing, face and back (the deep red and gold back he picked), resampled on its
+  own pixel grid (70 × 101 the face, 71 × 101 the back) and mapped to our inks, nothing redrawn — face down, 4 screen px
+  an art px (284 × 404), centred, its top at y 230. **The card keeps its own drawn border and rounded pixel corners,
+  with no frame round it: the design system's one exception to frame A (§4)** — it is his drawing. Its inks are the
+  art's own, as the chess men's (`configs/home/.local/share/fedokawaii/card/inks.txt`, exempt from the palette check).
+  32 px under it the box, the back's width (284) and 40 high at 818,666: frame A only (the accent hairline: it holds
+  the keys; the stair), no fill — the desk shows through (S236). Every key puts an 8 px round dot in it, the accent,
+  16 px apart, the row centred, then the caret (2 × 16, the accent, still); past 14 the row stops growing. **A wrong
+  password:** the card shakes sideways, −10, 10, −8, 8, −5, 5, −2, 0 px, a step every 40 ms, stepped; then the dots
+  clear; it stays face down (§11). **The right one:** PAM's yes first (gtklock quits; kawa-lockmod's hook on its
+  shutdown runs before the unlock), then the card turns — narrowed to its edge in 6 steps of 34 ms, every column one of
+  its own sampled nearest, then widened to the face in 6 more — the face holds 1.2 s, and the desktop is there at once
+  (§11). Nothing fades. What PAM says is one line of words under the box (`words`), in the desktop's face, 12 px,
+  `strong`, no halo. 5 s with nothing happening and the screens go off.
 - **Login** (greetd + kawa-greet): the lock itself, its own pictures (`tools/build-lock4.py`'s, copied for the
-  greeter by setup) and its numbers: the desk's colour, the box, a square a key, the caret, the accent squares of a wrong try, the line of words
+  greeter by setup) and its numbers: the desk's colour, his card, the box, a dot a key, the caret, the shake of a wrong try, the turn of the right one, the line of words
   32 px under the box in Sumi Face 12; no pointer. Typed frames of the two are the same 1920 × 1080 pixels
-  (`tools/greet-proof.sh` against the lock's proof, both moods, 0 px, lg1). The right password: its last picture rolls
-  up off the desktop on the lock's rod (§11). Boot to login to desktop is one ground.
+  (`tools/greet-proof.sh` against the lock's proof, both moods, 0 px, lg1). The right password: the card turns and its face
+  holds (greetd's yes first); that last picture lies over the desktop from its first frame and is gone at once when
+  the bar is drawn (§11). Boot to login to desktop is one ground.
 - **Screensaver** (kawa-saver): the lock's ground alone (the desk's solid colour) (`saver-wall.png`, `saver-scene.txt`: a `plain` scene,
   `tools/build-lock4.py`), the box hidden. Away (`--idle`) the lock comes up under it once it covers the screen; the
   first key or move ends it — that key reaches nothing — and the lock is there. The screens dark: no step, no frame, no CPU.
@@ -831,7 +838,7 @@ each wears is its own.
 over everything), the change is made under it, then the picture is taken off in one frame — the old mood, then the
 new, with nothing half-changed ever seen; the pointer takes the new theme with it.
 
-**A wrong password**: the typed squares are cleared at once and the box's hairline is `accent` until the next key.
+**The lock card** (§9, S238, S239): a wrong password shakes it sideways (−10, 10, −8, 8, −5, 5, −2, 0 px, 40 ms a step, whole pixels, stepped); the right one turns it (6 + 6 steps of 34 ms, columns sampled nearest), after PAM's yes, never before; the face holds 1.2 s, then the desktop at once.
 
 **The rules the move keeps:**
 
@@ -893,7 +900,7 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
   (`hg-0`, its one frame) and the lantern and fūrin of the levels are each one still
   drawing, changed only when the state they show changes.
 - No caret blinks (S225.18): the terminal's block cursor (foot `blink=no`), the lock's and the
-  login's caret stand still; a wrong password turns the try's squares to the accent until a key.
+  login's caret stand still; a wrong password shakes the card (§11), it never blinks.
 - **Art** — pixel versions of public-domain old masters, in three inks at the wallpapers' 3 px pixel
   (`tools/build-masters.py`, `art/masters`): a ramp from the mood's ink to its paper, the seal's red,
   and in the light mood gold. Demons and warriors after Kuniyoshi and Hokusai (dark), Kannon and tennin

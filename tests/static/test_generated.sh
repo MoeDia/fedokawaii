@@ -77,12 +77,12 @@ for t in build-ink; do
   (cd "$REPO" && python3 -B "tools/$t.py") >"$TMP/log" 2>&1 && _no "$t.py ran with no folder" || has "$(cat "$TMP/log")" "required"
 done
 
-case_ "build-lock4.py on a copy: the lock of design LOCK4 (ground, box, flower, caret, the saver's wall and scene), byte for byte; nothing of the v9 lock left"
+case_ "build-lock4.py on a copy: the lock (ground, his card's two sides, the box, the dot, the caret, the saver's wall and scene), byte for byte; nothing of the v9 lock left"
 copy
 (cd "$G" && python3 -B tools/build-lock4.py --out configs/home/.local/share/fedokawaii) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
-eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo dark/lock-* dark/saver-*)" "dark/lock-box.png dark/lock-caret.png dark/lock-flower-new.png dark/lock-flower.png dark/lock-ground.png dark/lock-map-shiro.png dark/saver-scene.txt dark/saver-wall.png"
-eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-box.png light/lock-caret.png light/lock-flower-new.png light/lock-flower.png light/lock-ground.png light/saver-scene.txt light/saver-wall.png"
+eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo dark/lock-* dark/saver-*)" "dark/lock-box.png dark/lock-card-back.png dark/lock-card-face.png dark/lock-caret.png dark/lock-dot.png dark/lock-ground.png dark/lock-map-shiro.png dark/saver-scene.txt dark/saver-wall.png"
+eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-box.png light/lock-card-back.png light/lock-card-face.png light/lock-caret.png light/lock-dot.png light/lock-ground.png light/saver-scene.txt light/saver-wall.png"
 [[ ! -e $REPO/tools/build-saver.py ]] && _ok || _no "build-saver.py is back"
 
 case_ "build-art.py on a copy: the lock's and the boot's pictures, gtklock's words, byte for byte"

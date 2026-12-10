@@ -1,14 +1,18 @@
 /*
  * kawa-lockmod — the lock screen's own part of gtklock (a gtklock 4 module; kawa-lock loads it
- * with -m ~/.local/lib/fedokawaii/kawa-lockmod.so). Design LOCK4 (19 Nov 2026, tools/build-lock4.py):
+ * with -m ~/.local/lib/fedokawaii/kawa-lockmod.so). His card (S239, S241.1, 10 Dec 2026; tools/build-lock4.py):
  *
- *  The scene. KAWA_LOCK_ART/lock-ground.png (the woven ground, 1920 x 1080), lock-box.png (the 360 x 40
- *  box, at 780,520 of it), lock-flower.png (10 x 10 ink square, one per key; lock-flower-new.png the newest, in the accent), lock-caret.png (2 x 14). The ground
- *  covers the screen (a whole number of times its size, centred), the box sits in the middle. Typing: a
- *  square per key, 16 px apart, the row centred in the box, never more than 14 shown. Empty: the caret
- *  stands in the middle. Wrong: the try's squares all in the accent (lock-flower-new.png), still, until the
- *  next key clears them (design-system §11, S225.18: nothing on the screen moves but a window). Right:
- *  nothing here — gtklock ends and dwl takes the lock off at once. Nothing fades.
+ *  The scene. KAWA_LOCK_ART/lock-ground.png (the desk, 1920 x 1080), lock-card-back.png and lock-card-face.png (his
+ *  drawing, 71 and 70 x 101 art px, drawn 4 screen px each, centred, its top at y 230; its own border, no frame round
+ *  it), lock-box.png (284 x 40, frame A with the desk inside, 32 px under the card), lock-dot.png (8 x 8, round, the
+ *  accent: one per key, 16 px apart, the row centred, never more than 14 shown) and lock-caret.png (2 x 16, after the
+ *  dots). The ground covers the screen (a whole number of times its size, centred).
+ *  Wrong: the card shakes sideways, -10 10 -8 8 -5 5 -2 0 px, a step every 40 ms, stepped; then the dots clear. It
+ *  stays face down. Right: gtklock has the password's yes before anything moves (it quits its application, and
+ *  unlocks in the application's shutdown); this module's hook on that shutdown runs first, while the lock still
+ *  stands: the card turns — narrowed to its edge in 6 steps of 34 ms, columns sampled nearest so every pixel stays
+ *  whole, then widened to the face in 6 more —, the face holds 1.2 s, and the hook returns: gtklock unlocks, the
+ *  desktop at once. Nothing fades (design-system §11: the lock card's shake and turn are two of its three moves).
  *
  *  gtklock's own line stays for the keys, unseen (opacity 0). What PAM says on the way (an expiring
  *  password, a finger to place) is one line of words below the box, the newest try's, each once.
@@ -25,6 +29,7 @@
 #define _GNU_SOURCE
 #include <fcntl.h>
 #include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/file.h>
@@ -191,26 +196,34 @@ static void no_icon(GObject *o, GParamSpec *p, gpointer data)
 /* ── the scene ────────────────────────────────────────────────────────────────────────── */
 #define SCENE_W 1920
 #define SCENE_H 1080
-#define BOX_X 780
-#define BOX_Y 520
+#define CARD_S 4                          /* screen px per art px */
+#define CARD_TOP 230
+#define BOX_GAP 32
 #define PITCH 16
 #define MAX_SHOWN 14
+#define SHAKE_MS 40
+#define TURN_MS 34
+#define TURN_STEPS 6
+#define FACE_MS 1200
 
-static cairo_surface_t *ground, *box, *flower, *flower_new, *caret;
-static int bw, bh, fw, fh, cw, ch;
+static cairo_surface_t *ground, *box, *dot, *caret, *back, *face;
+static int bw, bh, dw, dh, cw, ch, kw, kh, fcw, fch;
 static gboolean asleep;
 static GList *looks;
+static const int shake[] = { -10, 10, -8, 8, -5, 5, -2, 0 };
 
 struct look {
 	struct Window *win;
 	GtkWidget *area, *words;
-	int shown;                            /* the flowers on the box (the line, until a try is answered) */
-	int tried;                            /* …those of a wrong try, in the accent until the next key */
+	int shown;                            /* the dots in the box (the line, until a try is answered) */
 	gboolean trying;                      /* Enter pressed, PAM answering: the line's clearing is no delete */
-	gboolean wrong;                       /* the last try was wrong: its squares shown in the accent */
+	int dx;                               /* the card's shake: px from its place */
+	cairo_surface_t *card;                /* the card as drawn now: the back, the face, or a step of the turn */
 	guint words_src;
 	int seen[2];
 };
+static int shake_at = -1;                 /* the shake's step (-1: still); one clock for every screen */
+static guint shake_src;
 
 static cairo_surface_t *load(const char *dir, const char *name, int *w, int *h)
 {
@@ -230,10 +243,11 @@ static gboolean scene_load(const char *dir)
 	int w, h;
 	ground = load(dir, "lock-ground.png", &w, &h);
 	box = load(dir, "lock-box.png", &bw, &bh);
-	flower = load(dir, "lock-flower.png", &fw, &fh);
-	flower_new = load(dir, "lock-flower-new.png", &fw, &fh);
+	dot = load(dir, "lock-dot.png", &dw, &dh);
 	caret = load(dir, "lock-caret.png", &cw, &ch);
-	return ground && box && flower && flower_new && caret && w == SCENE_W && h == SCENE_H;
+	back = load(dir, "lock-card-back.png", &kw, &kh);
+	face = load(dir, "lock-card-face.png", &fcw, &fch);
+	return ground && box && dot && caret && back && face && w == SCENE_W && h == SCENE_H && kh == fch;
 }
 /* the scene's scale on this screen (whole, so every pixel stays one block) and its origin */
 static int fit(GtkWidget *a, int *ox, int *oy)
@@ -255,19 +269,42 @@ static void put(cairo_t *cr, cairo_surface_t *s, int x, int y, int n)
 	cairo_paint(cr);
 	cairo_restore(cr);
 }
+/* a side of the card narrowed to frac of its width, every column one of its own, sampled nearest (the turn) */
+static cairo_surface_t *narrowed(cairo_surface_t *side, double frac)
+{
+	int w = cairo_image_surface_get_width(side), h = cairo_image_surface_get_height(side);
+	int cols = MAX(1, (int)lround(w * frac));
+	cairo_surface_flush(side);
+	cairo_surface_t *o = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, cols, h);
+	unsigned char *src = cairo_image_surface_get_data(side), *dst = cairo_image_surface_get_data(o);
+	int ss = cairo_image_surface_get_stride(side), ds = cairo_image_surface_get_stride(o);
+	for (int c = 0; c < cols; c++) {
+		int from = MIN(w - 1, (int)((c + 0.5) * w / cols));
+		for (int y = 0; y < h; y++)
+			memcpy(dst + y * ds + 4 * c, src + y * ss + 4 * from, 4);
+	}
+	cairo_surface_mark_dirty(o);
+	return o;
+}
 static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 {
 	struct look *l = data;
 	int ox, oy, n = fit(a, &ox, &oy);
-	int bx = ox + BOX_X * n, by = oy + BOX_Y * n;
+	cairo_surface_t *card = l->card ? l->card : back;
+	int cardw = cairo_image_surface_get_width(card);
+	int bx = ox + (SCENE_W - bw) / 2 * n, by = oy + (CARD_TOP + kh * CARD_S + BOX_GAP) * n;
 	put(cr, ground, ox, oy, n);
+	/* the card: centred on the screen's middle, its top at y 230; the narrowed turn stays centred */
+	put(cr, card, ox + (SCENE_W / 2 + l->dx) * n - cardw * CARD_S * n / 2, oy + CARD_TOP * n, CARD_S * n);
 	put(cr, box, bx, by, n);
-	int k = MIN(l->wrong ? l->tried : l->shown, MAX_SHOWN);
-	int mx = bx + bw * n / 2, my = by + bh * n / 2;
+	int k = MIN(l->shown, MAX_SHOWN);
+	gboolean typing = !l->card && shake_at < 0 && gtk_widget_has_focus(l->win->input_field);
+	int row = k * PITCH + (typing ? 6 : 0);  /* the dots, then the caret: the row centred in the box */
+	int sx = bx + ((bw - row) / 2 + PITCH / 2) * n, my = by + bh * n / 2;
 	for (int i = 0; i < k; i++)
-		put(cr, l->wrong || i == k - 1 ? flower_new : flower, mx + (-k * PITCH / 2 + i * PITCH + PITCH / 2 - fw / 2) * n, my - fh * n / 2, n);
-	if (!k && gtk_widget_has_focus(l->win->input_field))
-		put(cr, caret, mx - cw * n / 2, my - ch * n / 2, n);
+		put(cr, dot, sx + (i * PITCH - dw / 2) * n, my - dh * n / 2, n);
+	if (typing)
+		put(cr, caret, sx + (k * PITCH - 4 + (k ? 2 : 0)) * n - (k ? 0 : cw * n / 2), my - ch * n / 2, n);
 	return TRUE;
 }
 static void redraw_all(void)
@@ -284,14 +321,70 @@ static void scene_sleep(gboolean sleep)
 	if (!sleep)
 		redraw_all();
 }
+/* the wrong password's shake: a step every 40 ms on every screen, then the dots gone */
+static gboolean shake_step(gpointer data)
+{
+	(void)data;
+	shake_at++;
+	for (GList *g = looks; g; g = g->next) {
+		struct look *l = g->data;
+		if (shake_at < (int)G_N_ELEMENTS(shake))
+			l->dx = shake[shake_at];
+		else
+			l->dx = 0, l->shown = 0;
+	}
+	redraw_all();
+	if (shake_at < (int)G_N_ELEMENTS(shake))
+		return G_SOURCE_CONTINUE;
+	shake_at = -1;
+	shake_src = 0;
+	return G_SOURCE_REMOVE;
+}
+/* the right password: the turn and the face, played while the lock still stands (the hook below) */
+struct turn { GMainLoop *loop; int at; };
+static gboolean turn_step(gpointer data)
+{
+	struct turn *t = data;
+	int i = ++t->at;                      /* 1..6: the back narrowing; 7..12: the face widening; 13: the face held */
+	cairo_surface_t *side = i <= TURN_STEPS ? back : face;
+	double frac = i <= TURN_STEPS ? cos(i * G_PI / 2 / TURN_STEPS) : cos((2 * TURN_STEPS - i) * G_PI / 2 / TURN_STEPS);
+	for (GList *g = looks; g; g = g->next) {
+		struct look *l = g->data;
+		if (l->card && l->card != back && l->card != face)
+			cairo_surface_destroy(l->card);
+		l->card = i > 2 * TURN_STEPS ? face : narrowed(side, frac);
+		l->dx = 0;
+	}
+	redraw_all();
+	if (i <= 2 * TURN_STEPS) {
+		g_timeout_add(i == 2 * TURN_STEPS ? FACE_MS : TURN_MS, turn_step, t);
+		return G_SOURCE_REMOVE;
+	}
+	g_main_loop_quit(t->loop);
+	return G_SOURCE_REMOVE;
+}
+static gboolean on_unlock(GSignalInvocationHint *hint, guint n, const GValue *v, gpointer data)
+{
+	(void)hint, (void)n, (void)v, (void)data;
+	gboolean yes = FALSE;
+	for (GList *g = looks; g; g = g->next)
+		yes |= ((struct look *)g->data)->trying;   /* (a try answered by nothing but the quit: the password's yes) */
+	if (!yes || asleep || !ground)
+		return FALSE;                     /* (a quit by a signal, or nothing on screen: unlocked as it comes) */
+	if (shake_src)
+		g_source_remove(shake_src), shake_src = 0, shake_at = -1;
+	struct turn t = { g_main_loop_new(NULL, FALSE), 0 };
+	g_timeout_add(TURN_MS, turn_step, &t);
+	g_main_loop_run(t.loop);
+	g_main_loop_unref(t.loop);
+	return FALSE;                         /* (once: the hook goes with the lock) */
+}
 static void on_changed(GtkEditable *e, gpointer data)
 {
 	struct look *l = data;
 	int len = (int)gtk_entry_get_text_length(GTK_ENTRY(e));
-	if (!l->trying)                       /* (the line emptied for PAM: its flowers stay until the answer) */
+	if (!l->trying && shake_at < 0)       /* (the line emptied for PAM, or a shake: its dots stay until it ends) */
 		l->shown = len;
-	if (len)
-		l->wrong = FALSE;                 /* (a key after a wrong try: its squares cleared) */
 	gtk_widget_queue_draw(l->area);
 }
 static void on_state(GObject *o, GParamSpec *p, gpointer data)
@@ -346,7 +439,7 @@ static gboolean place_words(GtkOverlay *o, GtkWidget *w, GdkRectangle *r, gpoint
 	gtk_widget_get_preferred_height_for_width(w, r->width, NULL, &h);
 	r->height = h;
 	r->x = (W - r->width) / 2;
-	r->y = oy + (BOX_Y + bh + 32) * n;
+	r->y = oy + (CARD_TOP + kh * CARD_S + BOX_GAP + bh + 32) * n;
 	return TRUE;
 }
 static void on_bars(GtkContainer *box_, GtkWidget *bar, gpointer data)
@@ -374,11 +467,14 @@ static void on_error(GObject *o, GParamSpec *p, gpointer data)   /* gtklock's er
 	(void)p;
 	if (!t || !*t)
 		return;
-	l->trying = FALSE;
-	l->tried = l->shown;
-	l->shown = 0;
-	l->wrong = TRUE;
-	gtk_widget_queue_draw(l->area);
+	for (GList *g = looks; g; g = g->next)
+		((struct look *)g->data)->trying = FALSE;
+	(void)l;
+	if (!shake_src) {                     /* the card shakes; the dots go when it is still again */
+		shake_at = -1;
+		shake_src = g_timeout_add(SHAKE_MS, shake_step, NULL);
+		shake_step(NULL);
+	}
 }
 
 void on_activation(struct GtkLock *gtklock, int id)
@@ -393,6 +489,8 @@ void on_activation(struct GtkLock *gtklock, int id)
 	g_timeout_add(250, idle_tick, NULL);   /* (dark 5.0–5.25 s after the last input) */
 	if (!art || !*art || !scene_load(art))
 		ground = NULL;
+	else
+		g_signal_add_emission_hook(g_signal_lookup("shutdown", G_TYPE_APPLICATION), 0, on_unlock, NULL, NULL);
 }
 
 void on_window_create(struct GtkLock *gtklock, struct Window *win)

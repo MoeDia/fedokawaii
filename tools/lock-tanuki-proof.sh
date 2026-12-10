@@ -9,6 +9,7 @@
 # screen's middle, the desk's solid colour under it: swaybg with the theme's C_DESK, as the session has it). (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
 #   bash tools/lock-tanuki-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
 #   bash tools/lock-tanuki-proof.sh light /dev/shm/lock4/light
+#   DWL=PATH: that dwl binary (a tree's: tools/kit-tree.sh), not the installed one
 #   MEASURE=1 bash tools/lock-tanuki-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
 #     tools/framestat.py) and cpu: gtklock's CPU ms over 5 s untouched and over the typing (r28 s79d)
 set -eu
@@ -124,7 +125,7 @@ set +e
 env -i HOME="$W/home" USER="$USER" LOGNAME="$USER" PATH="$W/bin:/usr/local/bin:/usr/bin" XDG_RUNTIME_DIR="$W/run" XCURSOR_THEME=default XCURSOR_SIZE=24 \
   DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent WLR_BACKENDS=headless WLR_RENDERER=gles2 WLR_LIBINPUT_NO_DEVICES=1 \
   WLR_HEADLESS_OUTPUTS=1 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 XDG_CONFIG_HOME="$W/home/.config" \
-  ${MEASURE:+DWL_FRAMELOG=$W/frames.log} timeout -k 3 60 dwl -s "bash $W/play.sh $W $repo '${MEASURE:-}' $mood; touch $W/done" >"$W/dwl.log" 2>&1 &
+  ${MEASURE:+DWL_FRAMELOG=$W/frames.log} timeout -k 3 60 "${DWL:-dwl}" -s "bash $W/play.sh $W $repo '${MEASURE:-}' $mood; touch $W/done" >"$W/dwl.log" 2>&1 &
 d=$!
 until [[ -e $W/done ]] || ! kill -0 "$d" 2>/dev/null; do sleep .2; done
 kill "$d" 2>/dev/null

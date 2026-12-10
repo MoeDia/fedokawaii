@@ -2,13 +2,15 @@
 """/usr/local/bin/kawa-greet USER — the login screen. greetd runs it in cage (a kiosk
 compositor: one full-screen window) on tty1, as its own user (greetd).
 
-It is the lock screen — the first lock of the day (design LOCK4, tools/build-lock4.py, the same pictures
-kawa-lockmod draws): the desk's one colour, the box in the middle, a square in it for every key typed, the
-newest in the accent, 16 px apart, the row centred, never more than 14 shown; empty, the caret stands in the
-middle. A wrong password: the try's squares all in the accent, still, until the next key clears them (design-system
-§11, S225.18: nothing on the screen moves but a window). The right one: its last
-picture is kept in /run/kawa-login (setup.sh's folder) for dwl, which lays it over the desktop from its first
-frame and takes it off at once when the bar is drawn (KAWA_LOGIN_PICTURE, handed to the session); /usr/local/bin/start-dwl, the desktop, is started by greetd once this program is gone. No date, no
+It is the lock screen — the first lock of the day (his card, S239, S241.1; tools/build-lock4.py, the same pictures
+kawa-lockmod draws): the desk's one colour, his card face down at 4 px an art pixel, its top at y 230, the box 32 px
+under it, an accent dot for every key typed, 16 px apart, the row centred, never more than 14 shown, then the caret.
+A wrong password: the card shakes sideways (-10 10 -8 8 -5 5 -2 0 px, 40 ms a step), then the dots clear; it stays face
+down. The right one (greetd's yes first): the card turns — narrowed to its edge in 6 steps of 34 ms, columns sampled
+nearest, widened to the face in 6 more —, the face holds 1.2 s; its last picture is kept in /run/kawa-login (setup.sh's
+folder) for dwl, which lays it over the desktop from its first frame and takes it off at once when the bar is drawn
+(KAWA_LOGIN_PICTURE, handed to the session); /usr/local/bin/start-dwl, the desktop, is started by greetd once this
+program is gone. No date, no
 time, no keys, no words but the system's own on the way (an expiring password, a session that will not start),
 each its own line under the box. The check runs beside the screen, so the screen never waits for greetd.
 
@@ -29,6 +31,7 @@ start_session, cancel_session (man 7 greetd-ipc).
 """
 import ctypes
 import json
+import math
 import os
 import socket
 import struct
@@ -50,10 +53,12 @@ SHARE = "/usr/local/share/fedokawaii/greeter"
 SUN = "/usr/local/bin/kawa-sun"                # (the mood by the clock)
 GUARD = 2.0                                # seconds after a wake that keys and clicks only wake
 ENTER = (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter)
-WRONG = "wrong password"                    # (said by the scene: the try's squares in the accent)
+WRONG = "wrong password"                    # (said by the scene: the card shakes)
 SCENE_W, SCENE_H = 1920, 1080              # (kawa-lockmod's numbers, from here on)
-BOX_X, BOX_Y = 780, 520
-PITCH, SHOWN = 16, 14                       # the squares' pitch, the most of them
+CARD_S, CARD_TOP, BOX_GAP = 4, 230, 32     # the card: 4 screen px an art px, its top; the box under it
+PITCH, SHOWN = 16, 14                       # the dots' pitch, the most of them
+SHAKE, SHAKE_MS = (-10, 10, -8, 8, -5, 5, -2, 0), 40
+TURN_STEPS, TURN_MS, FACE_MS = 6, 34, 1200
 WORDS_Y = 32                                # the line of words, under the box
 
 
@@ -62,15 +67,32 @@ class Scene:
 
     def __init__(self, folder):
         png = lambda n: cairo.ImageSurface.create_from_png(f"{folder}/lock-{n}.png")   # noqa: E731
-        self.ground, self.box, self.mark, self.newest, self.caret = map(png, ("ground", "box", "flower", "flower-new", "caret"))
+        self.ground, self.box, self.dot, self.caret, self.back, self.face = map(
+            png, ("ground", "box", "dot", "caret", "card-back", "card-face"))
         if (self.ground.get_width(), self.ground.get_height()) != (SCENE_W, SCENE_H):
             raise ValueError("lock-ground.png is not 1920 x 1080")
         self.bw, self.bh = self.box.get_width(), self.box.get_height()
+        self.box_y = CARD_TOP + self.back.get_height() * CARD_S + BOX_GAP
 
     def fit(self, w, h):
         """The scale (whole: every pixel one block, the screen covered) and the corner of the scene on a W × H screen."""
         n = max(1, -(-w // SCENE_W), -(-h // SCENE_H)) if w >= SCENE_W or h >= SCENE_H else 1
         return n, (w - SCENE_W * n) // 2, (h - SCENE_H * n) // 2
+
+
+def narrowed(side, frac):
+    """A side of the card at frac of its width, every column one of its own, sampled nearest (the turn)."""
+    w, h = side.get_width(), side.get_height()
+    cols = max(1, round(w * frac))
+    out = cairo.ImageSurface(cairo.FORMAT_ARGB32, cols, h)
+    side.flush()
+    src, dst, ss, ds = side.get_data(), out.get_data(), side.get_stride(), out.get_stride()
+    for c in range(cols):
+        f = min(w - 1, int((c + 0.5) * w / cols))
+        for y in range(h):
+            dst[y * ds + 4 * c:y * ds + 4 * c + 4] = src[y * ss + 4 * f:y * ss + 4 * f + 4]
+    out.mark_dirty()
+    return out
 
 
 class Greetd:
@@ -118,7 +140,7 @@ class Greeter(Gtk.Window):
         except (OSError, KeyError, ValueError, cairo.Error) as e:   # (its plain line: the theme's ground)
             print(f"kawa-greet: no scene ({e})", file=sys.stderr)
             self.scene = None
-        self.wrong, self.tried = False, 0       # (the last try was wrong: its squares, in the accent, until the next key)
+        self.shown, self.dx, self.card, self.moving = 0, 0, None, False   # (the dots; the shake; the turn's step)
 
         # the password's line (gtklock.css hides it under .kawa: the scene draws what is typed)
         self.entry = Gtk.Entry(name="input-field", xalign=0.5, visibility=False,
@@ -170,36 +192,63 @@ class Greeter(Gtk.Window):
         s = self.scene
         n, ox, oy = s.fit(area.get_allocated_width(), area.get_allocated_height())
 
-        def put(surface, x, y):
+        def put(surface, x, y, k=1):
             cr.save()
             cr.translate(x, y)
-            cr.scale(n, n)
+            cr.scale(n * k, n * k)
             cr.set_source_surface(surface, 0, 0)
             cr.get_source().set_filter(cairo.FILTER_NEAREST)
             cr.paint()
             cr.restore()
 
-        bx, by = ox + BOX_X * n, oy + BOX_Y * n
+        card = self.card or s.back
+        bx, by = ox + (SCENE_W - s.bw) // 2 * n, oy + s.box_y * n
         put(s.ground, ox, oy)
+        put(card, ox + (SCENE_W // 2 + self.dx) * n - card.get_width() * CARD_S * n // 2, oy + CARD_TOP * n, CARD_S)
         put(s.box, bx, by)
-        k = min(self.tried if self.wrong else len(self.entry.get_text()), SHOWN)
-        mx, my = bx + s.bw * n // 2, by + s.bh * n // 2
-        half = s.mark.get_width() // 2
+        k = min(self.shown, SHOWN)
+        typing = not self.moving and self.entry.has_focus()
+        row = k * PITCH + (6 if typing else 0)        # (the dots, then the caret: the row centred in the box)
+        sx, my = bx + ((s.bw - row) // 2 + PITCH // 2) * n, by + s.bh * n // 2
         for i in range(k):
-            put(s.newest if self.wrong or i == k - 1 else s.mark, mx + (PITCH * i - PITCH * k // 2 + PITCH // 2 - half) * n, my - half * n)
-        if not k and self.entry.has_focus():
-            put(s.caret, mx - s.caret.get_width() * n // 2, my - s.caret.get_height() * n // 2)
+            put(s.dot, sx + (i * PITCH - s.dot.get_width() // 2) * n, my - s.dot.get_height() * n // 2)
+        if typing:
+            put(s.caret, sx + (k * PITCH - 4 + (2 if k else 0)) * n - (0 if k else s.caret.get_width() * n // 2),
+                my - s.caret.get_height() * n // 2)
         return False
 
-    def redraw(self):                           # the box alone
-        a, s = self.area, self.scene
-        n, ox, oy = s.fit(a.get_allocated_width(), a.get_allocated_height())
-        a.queue_draw_area(ox + BOX_X * n, oy + BOX_Y * n, s.bw * n, s.bh * n)
+    def redraw(self):
+        self.area.queue_draw()
 
     def typed(self, entry):
-        if entry.get_text():
-            self.wrong = False                  # (a key after a wrong try: its squares cleared)
+        if not self.moving and entry.is_sensitive():
+            self.shown = len(entry.get_text())
         self.redraw()
+
+    def shake(self, step=0):
+        """The wrong password: the card sideways a step every 40 ms; still again, the dots gone."""
+        self.moving = step < len(SHAKE)
+        self.dx = SHAKE[step] if self.moving else 0
+        if not self.moving:
+            self.shown = len(self.entry.get_text())
+        self.redraw()
+        if self.moving:
+            GLib.timeout_add(SHAKE_MS, self.shake, step + 1)
+        return False
+
+    def turn(self, step=1):
+        """The right password, its yes in hand: the card turns, the face holds, then the login is gone."""
+        s = self.scene
+        self.moving, self.dx = True, 0
+        if step <= 2 * TURN_STEPS:
+            side = s.back if step <= TURN_STEPS else s.face
+            q = math.cos((step if step <= TURN_STEPS else 2 * TURN_STEPS - step) * math.pi / 2 / TURN_STEPS)
+            self.card = narrowed(side, q) if step < 2 * TURN_STEPS else s.face
+            GLib.timeout_add(TURN_MS if step < 2 * TURN_STEPS else FACE_MS, self.turn, step + 1)
+        else:
+            self.leave()
+        self.redraw()
+        return False
 
     def leave(self):
         """Its last picture kept for the desktop (dwl rolls it up off it), then gone. Not kept: the
@@ -246,7 +295,7 @@ class Greeter(Gtk.Window):
         r.width = min(child.get_preferred_width()[1], sw)
         r.height = child.get_preferred_height_for_width(r.width)[1]
         r.x = (sw - r.width) // 2
-        r.y = oy + (BOX_Y + s.bh + WORDS_Y) * n
+        r.y = oy + (s.box_y + s.bh + WORDS_Y) * n
         return True
 
     def say(self, text):
@@ -268,7 +317,7 @@ class Greeter(Gtk.Window):
 
     def answered(self, ok, notes):
         if ok:
-            self.leave()
+            GLib.timeout_add(TURN_MS, self.turn) if self.scene else self.leave()
             return False
         tried = len(self.entry.get_text())
         self.entry.set_text("")
@@ -276,8 +325,8 @@ class Greeter(Gtk.Window):
         self.entry.grab_focus()
         if WRONG in notes and self.scene:
             notes.remove(WRONG)
-            self.tried, self.wrong = tried, True
-            self.redraw()
+            self.shown = tried
+            self.shake()
         self.say("\n".join(notes))           # (each its own line: kawa-lockmod's twin)
         return False
 

@@ -70,7 +70,7 @@ sleep 0.3; called "^pw-play $XDG_RUNTIME_DIR/kawa-unlock.wav$"   # (the chime: 0
 rc 0 kawa-lock; eq "$(locks)" 2 "a new lock"; unlock
 
 case_ "the layout: every id gtklock reads present, none of its own words or keys shown — the scene is the module's"
-for f in "$SHARE"/{dark,light}/lock-{ground.png,box.png,flower.png,flower-new.png,caret.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
+for f in "$SHARE"/{dark,light}/lock-{ground.png,box.png,dot.png,caret.png,card-back.png,card-face.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
 for id in window-box info-box time-box clock-label date-label body-revealer body-grid input-label input-field \
           message-revealer message-scrolled-window message-box unlock-button error-label warning-label; do
   grep -q "id=\"$id\"" "$UI" && _ok || _no "the layout has no $id"
@@ -246,7 +246,7 @@ EOF
   chmod +x "$TMP/bin-kl/kawa-lock"
   # (the module's own source, with GTK's headers: its rules run, no display needed)
   # shellcheck disable=SC2046  # (pkg-config's words)
-  if cc -std=gnu11 -I"$REPO/src/kawa-lockmod" $(pkg-config --cflags gtk+-3.0) -o "$TMP/guard" "$TMP/guard.c" $(pkg-config --libs gtk+-3.0) 2>"$TMP/cc.log"; then
+  if cc -std=gnu11 -I"$REPO/src/kawa-lockmod" $(pkg-config --cflags gtk+-3.0) -o "$TMP/guard" "$TMP/guard.c" $(pkg-config --libs gtk+-3.0) -lm 2>"$TMP/cc.log"; then
     eq "$(XDG_RUNTIME_DIR=$TMP CALLS_AT=$TMP/kl.calls PATH="$TMP/bin-kl:$PATH" "$TMP/guard")" \
       "none 0 0|dark long 1 1, again 0 0|just dark 0 1|lit 0 0|resumed 1|resumed 3 s ago 0|idle 6 s 2|just reset 0|under the saver 0|the saver gone 0|dark already 0|"
   else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
@@ -403,22 +403,28 @@ eq "$(locks)" 1
 case_ "the machine awake again: swayidle's after-resume tells the journal (the health report reads it)"
 grep -qF "  after-resume 'kawa-lock --resumed' \\" "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "no after-resume line"
 
-case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a square per key, 16 px apart, the newest in the accent, none past 14; a still caret; wrong: the try's squares all in the accent until the next key — nothing on the lock moves (S225.18), nothing fades"
+case_ "the module's scene (kawa-lockmod.c, his card: S239, S241.1, S238): the ground; his card face down at 4 px an art px, its top at y 230, no frame round it; the box 32 px under it; a dot per key, 16 px apart, none past 14, then a still caret; wrong: the card shakes -10 10 -8 8 -5 5 -2 0 px, 40 ms a step, then the dots clear, face down; right: PAM's yes first (gtklock's shutdown, hooked before its own handler), then the turn — 6 + 6 steps of 34 ms, nearest columns — and the face 1.2 s; nothing fades"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
-for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' 'l->wrong || i == k - 1 ? flower_new : flower' 'l->wrong = FALSE;                 /* (a key after a wrong try: its squares cleared) */' \
-    '"lock-ground.png"' '"lock-box.png"' '"lock-flower.png"' '"lock-flower-new.png"' '"lock-caret.png"'; do
+for v in '#define CARD_S 4' '#define CARD_TOP 230' '#define BOX_GAP 32' '#define PITCH 16' '#define MAX_SHOWN 14' '#define SHAKE_MS 40' '#define TURN_MS 34' \
+    '#define TURN_STEPS 6' '#define FACE_MS 1200' 'static const int shake[] = { -10, 10, -8, 8, -5, 5, -2, 0 };' \
+    'int from = MIN(w - 1, (int)((c + 0.5) * w / cols));' \
+    'g_signal_add_emission_hook(g_signal_lookup("shutdown", G_TYPE_APPLICATION), 0, on_unlock, NULL, NULL);' \
+    '"lock-ground.png"' '"lock-box.png"' '"lock-dot.png"' '"lock-caret.png"' '"lock-card-back.png"' '"lock-card-face.png"'; do
   grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
 done
-for v in shake BLINK_MS g_timeout_add\(BLINK add_tick_callback; do grep -q -- "$v" "$m" && _no "kawa-lockmod.c still moves: $v" || _ok; done
+for v in BLINK_MS g_timeout_add\(BLINK add_tick_callback flower; do grep -q -- "$v" "$m" && _no "kawa-lockmod.c still has: $v" || _ok; done
+u=$(sed -n '/^static gboolean on_unlock(/,/^}/p' "$m")
+has "$u" "yes |= ((struct look *)g->data)->trying;" "the turn only after a try PAM said yes to (a quit by a signal unlocks as it comes)"
+has "$u" "return FALSE;" "the hook once"
 for t in dark light; do
   grep -qF 'font-family: "Sumi Face"; font-size: 12px; }' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" && _ok || _no "$t: PAM's words have a halo, or are not in the desk"
   python3 -I - "$SHARE/$t" >"$TMP/art" 2>&1 <<'PY'
 import pathlib, sys
 from PIL import Image
 d = pathlib.Path(sys.argv[1])
-print(*("x".join(map(str, Image.open(d / f).size)) for f in ("lock-ground.png", "lock-box.png", "lock-flower.png", "lock-caret.png")))
+print(*("x".join(map(str, Image.open(d / f).size)) for f in ("lock-ground.png", "lock-box.png", "lock-dot.png", "lock-caret.png", "lock-card-back.png", "lock-card-face.png")))
 PY
-  eq "$(cat "$TMP/art")" "1920x1080 360x40 10x10 2x14" "$t: the lock's art sizes"
+  eq "$(cat "$TMP/art")" "1920x1080 284x40 8x8 2x16 71x101 70x101" "$t: the lock's art sizes"
 done
 f=$(sed -n '/^static gboolean draw(/,/^}/p' "$m")
 lacks "$f" "paint_with_alpha" "a mark drawn see-through"; lacks "$f" "rgba" "a mark's ink see-through"
@@ -429,7 +435,7 @@ grep -q '"notify::secondary-icon-name", G_CALLBACK(no_icon)' "$m" && _ok || _no 
 # each its own line; and no signal of gtklock's widgets reaches the module's freed look
 grep -q 'g_signal_connect(win->message_box, "add", G_CALLBACK(on_bars), l);' "$m" && _ok || _no "PAM's words have no place on the scene"
 grep -q 'g_signal_connect(win->overlay, "get-child-position", G_CALLBACK(place_words), l);' "$m" && _ok || _no "the line of words not placed by the scene's rows"
-grep -q 'r->y = oy + (BOX_Y + bh + 32) \* n;' "$m" && _ok || _no "the words not placed under the box"
+grep -q 'r->y = oy + (CARD_TOP + kh \* CARD_S + BOX_GAP + bh + 32) \* n;' "$m" && _ok || _no "the words not placed under the box"
 grep -q 'bars_read(l, n, NULL);' "$m" && _ok || _no "every try's words would pile up (gtklock keeps them all)"
 grep -q 's->len ? "\\n" : ""' "$m" && _ok || _no "the words not each on its own line"
 grep -q 'g_signal_handlers_disconnect_by_data(win->input_field, l);' "$m" && _ok || _no "a signal of a destroyed window could reach the freed look"

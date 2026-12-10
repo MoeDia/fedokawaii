@@ -80,13 +80,15 @@ if mode == "draw":                             # the scene drawn for real: SHARE
         s = kg.Scene(f"{share}/{t}")
         W, H = 1920, 1080
         w = kg.Greeter.__new__(kg.Greeter); w.scene, w.asleep = s, False
-        w.wrong, w.tried = False, 0
+        w.shown, w.dx, w.card, w.moving = 0, 0, None, False
         class Entry:
             text, focus = "", True
             def get_text(self): return self.text
             def has_focus(self): return self.focus
+            def is_sensitive(self): return True
         w.entry = Entry()
-        area = types.SimpleNamespace(get_allocated_width=lambda: W, get_allocated_height=lambda: H, queue_draw_area=lambda *a: None)
+        area = types.SimpleNamespace(get_allocated_width=lambda: W, get_allocated_height=lambda: H, queue_draw_area=lambda *a: None,
+                                     queue_draw=lambda: None)
         w.area = area
         def shot(name):
             surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
@@ -94,10 +96,13 @@ if mode == "draw":                             # the scene drawn for real: SHARE
         shot("rest")
         w.entry.focus = False; shot("unfocused"); w.entry.focus = True
         for n in (1, 6, 14, 30):
-            w.entry.text = "x" * n; shot(f"typed{n}")
-        w.entry.text, w.tried, w.wrong = "", 6, True       # (a wrong try of six: still, until a key)
-        shot("wrong"); shot("wrong-later")
-        w.entry.text = "x"; w.typed(w.entry); shot("wrong-key")
+            w.entry.text = "x" * n; w.typed(w.entry); shot(f"typed{n}")
+        w.entry.text, w.shown, w.moving, w.dx = "", 6, True, -10   # (a wrong try of six: the shake's first step)
+        shot("wrong")
+        w.moving, w.dx = False, 0; w.typed(w.entry); shot("wrong-later")   # (still again: the dots gone)
+        w.moving, w.card = True, kg.narrowed(s.back, 0.5); shot("turn")   # (the turn: half the back's columns, nearest)
+        w.card = s.face; shot("face")
+        w.moving, w.card = False, None
         print(t, s.fit(1920, 1080), s.fit(1366, 768), s.fit(1280, 800), s.fit(2560, 1440), s.fit(3840, 2160))
     sys.exit(0)
 answers = json.loads(sys.argv[4])          # the fake greetd's answer to each request, in turn
@@ -197,23 +202,36 @@ eq "$(python3 -I "$G/drive.py" "$g" "$TMP/theme" draw "$REPO/configs/home/.local
 light (1, 0, 0) (1, -277, -156) (1, -320, -140) (2, -640, -360) (2, 0, 0)"
 [[ ! -e $REPO/configs/setup/greeter && ! -e $REPO/tools/build-lk2.py ]] && _ok || _no "LK-2's parts are back"
 lacks "$(tr -d '\n' <"$g")" 'tanuki'; lacks "$(cat "$g")" 'you are back'; lacks "$(cat "$g")" 'GATE'
-case_ "…drawn: the ground one colour, the box 360 × 40 at 780,520, a square a key (10 × 10, 16 px apart, the row centred, the newest in the accent, fourteen at most), the caret 2 × 14 only while empty and with the keyboard; a wrong try's squares all in the accent, still, until a key"
+case_ "…drawn (his card, S239, S241.1): the ground one colour; the card face down, 4 px an art px, centred, its top at y 230, no frame round it; the box 284 × 40 at 818,666; a dot a key (8 × 8, 16 px apart, the row centred, fourteen at most), then the caret 2 × 16 only with the keyboard and nothing moving; wrong: the card shaken, then the dots gone; the turn: nearest columns, centred; the face"
 out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii" "$D" <<'PY'
 import sys
 from PIL import Image, ImageChops
 art, d = sys.argv[1:]
 bad = []
 for t in ("dark", "light"):
-    pic = lambda n: Image.open(f"{art}/{t}/lock-{n}.png").convert("RGB")
-    ground, box, mark, new, caret = map(pic, ("ground", "box", "flower", "flower-new", "caret"))
-    def want(k, car=False, red=False):
-        im = ground.copy(); im.paste(box, (780, 520))
+    pic = lambda n: Image.open(f"{art}/{t}/lock-{n}.png").convert("RGBA")
+    ground, box, dot, caret, back, face = map(pic, ("ground", "box", "dot", "caret", "card-back", "card-face"))
+    def card(side, cols=None):
+        w, h = side.size
+        cols = cols or w
+        c = Image.new("RGBA", (cols, h))
+        for x in range(cols):
+            c.paste(side.crop((min(w - 1, int((x + 0.5) * w / cols)), 0, min(w - 1, int((x + 0.5) * w / cols)) + 1, h)), (x, 0))
+        return c.resize((cols * 4, h * 4), Image.NEAREST)
+    def want(k, car=True, dx=0, side=back, cols=None):
+        im = ground.copy()
+        c = card(side, cols)
+        im.alpha_composite(c, (960 + dx - c.width // 2, 230))
+        im.alpha_composite(box, (818, 666))
+        row = k * 16 + (6 if car else 0)
+        sx = 818 + (284 - row) // 2 + 8
         for i in range(k):
-            im.paste(new if red or i == k - 1 else mark, (960 - 8 * k + 16 * i + 3, 535))
-        if car: im.paste(caret, (959, 533))
-        return im
-    cases = {"rest": want(0, car=True), "unfocused": want(0), "typed1": want(1), "typed6": want(6), "typed14": want(14), "typed30": want(14),
-             "wrong": want(6, red=True), "wrong-later": want(6, red=True), "wrong-key": want(1)}
+            im.alpha_composite(dot, (sx + 16 * i - 4, 682))
+        if car:
+            im.alpha_composite(caret, (sx + 16 * k - 4 + (2 if k else 0) - (0 if k else 1), 678))
+        return im.convert("RGB")
+    cases = {"rest": want(0), "unfocused": want(0, car=False), "typed1": want(1), "typed6": want(6), "typed14": want(14), "typed30": want(14),
+             "wrong": want(6, car=False, dx=-10), "wrong-later": want(0), "turn": want(0, car=False, cols=round(71 * 0.5)), "face": want(0, car=False, side=face)}
     for n, w in cases.items():
         b = ImageChops.difference(Image.open(f"{d}/{t}-{n}.png").convert("RGB"), w).getbbox()
         if b: bad.append(f"{t} {n} differs in {b}")
@@ -223,13 +241,15 @@ PY
 eq "$out" held
 case_ "…and kawa-lockmod's numbers are its numbers (one lock, drawn by two programs)"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
-for v in 'SCENE_W, SCENE_H = 1920, 1080' 'BOX_X, BOX_Y = 780, 520' 'PITCH, SHOWN = 16, 14' 'WORDS_Y = 32'; do grep -qF "$v" "$g" && _ok || _no "kawa-greet lacks $v"; done
-for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' 'l->wrong || i == k - 1 ? flower_new : flower' 'r->y = oy + (BOX_Y + bh + 32) * n;'; do grep -qF "$v" "$m" && _ok || _no "kawa-lockmod.c lacks $v: the twins differ"; done
-grep -qF 'r.y = oy + (BOX_Y + s.bh + WORDS_Y) * n' "$g" && grep -qF 'layers.connect("get-child-position", self.place_words)' "$g" && _ok || _no "the line of words not under its box"
+for v in 'SCENE_W, SCENE_H = 1920, 1080' 'CARD_S, CARD_TOP, BOX_GAP = 4, 230, 32' 'PITCH, SHOWN = 16, 14' 'WORDS_Y = 32' \
+    'SHAKE, SHAKE_MS = (-10, 10, -8, 8, -5, 5, -2, 0), 40' 'TURN_STEPS, TURN_MS, FACE_MS = 6, 34, 1200'; do grep -qF "$v" "$g" && _ok || _no "kawa-greet lacks $v"; done
+for v in '#define CARD_S 4' '#define CARD_TOP 230' '#define BOX_GAP 32' '#define PITCH 16' '#define MAX_SHOWN 14' '#define SHAKE_MS 40' '#define TURN_MS 34' '#define TURN_STEPS 6' '#define FACE_MS 1200' \
+    'static const int shake[] = { -10, 10, -8, 8, -5, 5, -2, 0 };' 'r->y = oy + (CARD_TOP + kh * CARD_S + BOX_GAP + bh + 32) * n;'; do grep -qF "$v" "$m" && _ok || _no "kawa-lockmod.c lacks $v: the twins differ"; done
+grep -qF 'r.y = oy + (s.box_y + s.bh + WORDS_Y) * n' "$g" && grep -qF 'layers.connect("get-child-position", self.place_words)' "$g" && _ok || _no "the line of words not under its box"
 lacks "$(cat "$g")" 'Gtk.Button(' "no keys"; lacks "$(cat "$g")" 'strftime' "no date or time"; lacks "$(cat "$g")" 'paint_with_alpha' "nothing fades"
 grep -q 'self.get_style_context().add_class("kawa")' "$g" && _ok || _no "its window not marked: gtklock.css would show the line"
 grep -q 'threading.Thread(target=self.check' "$g" && _ok || _no "the check on the screen's own thread: the screen would wait while greetd answers"
-lacks "$(cat "$g")" 'timeout_add' "a timer of its own (S225.18: nothing moves but a window)"; lacks "$(cat "$g")" 'add_tick_callback' "a frame loop of its own"
+eq "$(grep -c 'GLib.timeout_add' "$g")" 3 "its timers: the shake's step, the turn's step (and the face's hold), the turn's start after the yes — nothing else moves (§11)"; lacks "$(cat "$g")" 'add_tick_callback' "a frame loop of its own"
 grep -qF 'self.say("\n".join(notes))' "$g" && _ok || _no "the words not each on its own line (the lock's)"
 grep -qF 'FcConfigAppFontAddFile(None, f"{art}/SumiFace.ttf".encode())' "$g" && _ok || _no "the words' face not loaded from its folder (it lies in your home, not greetd's)"
 for t in dark light; do has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css")" 'font-family: "Sumi Face"; font-size: 12px; }'; lacks "$(grep 'error-label' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css")" 'text-shadow: 0 0'; done
@@ -243,7 +263,7 @@ grep -qF 'command = \"env \$(/usr/local/bin/start-dwl --gpu) \\\"XCURSOR_THEME=S
 
 case_ "its look: every file it loads is one setup installs (both themes), and a scene of before is taken away"
 for t in dark light; do
-  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png "$REPO/configs/home/.local/share/fonts/SumiFace.ttf"; do
+  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,dot,caret,card-back,card-face}.png "$REPO/configs/home/.local/share/fonts/SumiFace.ttf"; do
     [[ -s $f ]] && _ok || _no "no $f"
   done
   while IFS= read -r u; do
@@ -251,7 +271,7 @@ for t in dark light; do
   done < <(grep -o 'url("[^"]*")' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" | sed 's/url("//; s/")//')
 done
 fn=$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")
-has "$fn" '"$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png' "setup installs the lock's pictures beside the css"
+has "$fn" '"$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,dot,caret,card-back,card-face}.png' "setup installs the lock's pictures beside the css"
 has "$fn" '"$REPO_DIR/configs/home/.local/share/fonts/SumiFace.ttf" "$d/"'
 has "$fn" "find \"\$d\" -maxdepth 1 \\( -name 'greet-*' -o -name 'lock-*' \\) -delete"
 done_

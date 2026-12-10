@@ -4,7 +4,7 @@
 # protocol; "right" is right, anything else wrong: no real password is ever near it). Test-only and nowhere in the
 # install: a copy of kawa-greet reading the repo's pictures, its Enter also on a key press (wtype's never reach
 # GTK 3's activate). Frames, 1920 x 1080: /dev/shm/r29/greet/MOOD/frames/ (login, login-typed, login-full past
-# fourteen, login-wrong in the shake, login-again, login-words under the box) and sheet.png; and last.raw, the
+# fourteen, login-wrong in the shake, login-again, login-turn, login-face (his card, S239), login-words under the box) and sheet.png; and last.raw, the
 # picture it leaves for dwl, compared with the frame before it.
 set -eu
 mood=$1
@@ -12,7 +12,7 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 W=/dev/shm/r29/greet/$mood
 rm -rf "$W"; mkdir -p "$W/run" "$W/home" "$W/share/$mood" "$W/frames"; chmod 700 "$W/run"
 cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} \
-  "$repo/configs/home/.local/share/fedokawaii/$mood/"lock-{ground,box,flower,flower-new,caret}.png \
+  "$repo/configs/home/.local/share/fedokawaii/$mood/"lock-{ground,box,dot,caret,card-back,card-face}.png \
   "$repo/configs/home/.local/share/fonts/SumiFace.ttf" "$W/share/$mood/"
 printf '#!/bin/sh\necho %s\n' "$mood" >"$W/sun"; chmod +x "$W/sun"   # (the mood by the clock since s73b: kawa-sun stood in)
 sed -e "s|^SHARE = .*|SHARE = \"$W/share\"|" -e "s|^SUN = .*|SUN = \"$W/sun\"|" -e "s|^LAST = .*|LAST = \"$W/last.raw\"|" \
@@ -55,7 +55,7 @@ wtype -s 1000 -k a; sleep 0.1; wtype -d 60 -- "bcdef"; sleep 0.3; shot login-typ
 wtype -d 30 -- "ghijklmnopqrs"; sleep 0.3; shot login-full
 wtype -k Return; sleep 0.09; shot login-wrong
 sleep 1.5; shot login-again
-wtype -- "right"; sleep 0.4; shot login-right; wtype -k Return; sleep 1.5
+wtype -- "right"; sleep 0.4; shot login-right; wtype -k Return; sleep 0.18; shot login-turn; sleep 0.6; shot login-face; sleep 1.2
 python3 -I "$W/greetd.py" "$W/run/greetd2.sock" words & sleep 0.3
 GREETD_SOCK=$W/run/greetd2.sock python3 -B "$W/kawa-greet" kawau 2>>"$W/greet.log" &
 sleep 2.5; wtype -s 1000 -- "no"; sleep 0.2; wtype -k Return; sleep 1.5; shot login-words
@@ -73,8 +73,8 @@ sheet = Image.new("RGB", (640 * 4, 360 * ((len(ims) + 3) // 4)))
 for i, im in enumerate(ims):
     sheet.paste(im, (640 * (i % 4), 360 * (i // 4)))
 raw = (w / "last.raw").read_bytes(); head, px = raw.split(b"\n", 1); W_, H_ = map(int, head.split()[1:])
-last = Image.frombytes("RGB", (W_, H_), px, "raw", "BGRX"); right = Image.open(w / "frames/login-right.png").convert("RGB")
+last = Image.frombytes("RGB", (W_, H_), px, "raw", "BGRX"); right = Image.open(w / "frames/login-face.png").convert("RGB")
 d = sum(a != b for a, b in zip(last.getdata(), right.getdata()))
-print("last.raw:", head.decode(), "differs from the frame before it in", d, "px")
+print("last.raw:", head.decode(), "differs from the face held before it in", d, "px")
 sheet.save(w / "sheet.png"); print(len(ims), "frames:", " ".join(f.stem for f in fs))
 SHEET_EOF

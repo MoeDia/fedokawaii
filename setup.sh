@@ -1361,7 +1361,7 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
     find "$d" -maxdepth 1 \( -name 'greet-*' -o -name 'lock-*' \) -delete
     install -m 0644 "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/gtklock.css" \
       "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/"stair-{tl,tr,bl,br}.png \
-      "$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png \
+      "$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,dot,caret,card-back,card-face}.png \
       "$REPO_DIR/configs/home/.local/share/fonts/SumiFace.ttf" "$d/"
     rm -f "$d/padlock.png" "$d"/seal-[1-7].png
   done

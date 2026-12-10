@@ -6,7 +6,7 @@
 O        ?= .
 CFLAGS   ?= -O2 -pipe
 GFLAGS    = -std=c11 -Wall -Wextra -fPIC $(shell pkg-config --cflags gtk+-3.0)
-GLIBS     = $(shell pkg-config --libs gtk+-3.0)
+GLIBS     = $(shell pkg-config --libs gtk+-3.0) -lm
 
 $(O)/kawa-lockmod: kawa-lockmod.c
 	$(CC) $(CFLAGS) $(GFLAGS) -shared -o $@ kawa-lockmod.c $(LDFLAGS) $(GLIBS)

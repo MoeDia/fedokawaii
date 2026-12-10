@@ -1,0 +1,10 @@
+# the card's own inks (tools/card/gem.py: his drawing in our colours; art inks, as the chess men's)
+1c1916
+6e1212
+b8862f
+dcc59a
+e2b540
+eb5324
+efe3c4
+f4ecd4
+f5ecc2

@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""build-lock4.py — the lock's pictures, design LOCK4 (inbox S185, design/lock/LOCK4-*.png).
+"""build-lock4.py — the lock's pictures (design LOCK4, then the owner's card: S238, S239, S241.1, 10 Dec 2026).
 
-The ground is the desk's one solid colour (S206.1: DESK in tools/build-themes.py, the wallpaper's default too;
-the weave it replaced went into the wallpaper pack, tools/kanji.py); the box 360 x 40 at y 520 is a window's, as the bar's: the theme's ground, the focused hairline (the accent) and the stair in `yellow` (S221); a typed key's
-mark is a 10 x 10 square in the ink, the newest in the accent (S188). Writes lock-ground.png (the ground alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
-(the box alone, 360 x 40), lock-flower.png (the ink square), lock-flower-new.png (the accent one), lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
+The ground is the desk's one solid colour (S206.1: DESK in tools/build-themes.py, the wallpaper's default too). On it his
+card (tools/card/gem.py: configs/home/.local/share/fedokawaii/card/back.png and face.png, 71 and 70 x 101 art px), drawn
+4 screen px per art px, centred, its top at y 230 — its own drawn border and rounded corners, no frame round it (the
+design system's one exception, §9). The box 32 px under it, the back's width (284) and 40 high: frame A (S232) with no fill
+of its own (S236: the desk shows through), its hairline the accent (it holds the keys), the stair in `yellow`. A typed
+key's mark is an 8 px round dot in the accent, 16 px apart, the row centred, then the caret (2 x 16, the accent). Writes
+lock-ground.png (the ground alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png (the box
+alone, 284 x 40, the desk inside it), lock-dot.png, lock-caret.png, lock-card-back.png and lock-card-face.png (his art, as
+it is) into --out/<mood>/.
 """
 import argparse
 import importlib.util
@@ -19,7 +24,10 @@ _themes = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_themes)
 
 W, H = 1920, 1080
-BOX = (780, 520, 360, 40)
+CARD_DIR = pathlib.Path(__file__).resolve().parent.parent / "configs/home/.local/share/fedokawaii/card"
+CARD_S, CARD_TOP, CARD_H, BOX_GAP = 4, 230, 101 * 4, 32
+BOX = ((W - 284) // 2, CARD_TOP + CARD_H + BOX_GAP, 284, 40)       # 818, 666: under the card, the back's width
+DOT = ["..####..", ".######.", "########", "########", "########", "########", ".######.", "..####.."]
 THEMES = pathlib.Path(__file__).resolve().parent.parent / "configs/home/.config/fedokawaii/themes"
 
 
@@ -42,7 +50,8 @@ def box(im, ink):
     for y in range(y0, y0 + bh):
         for x in range(x0, x0 + bw):
             edge = x in (x0, x0 + bw - 1) or y in (y0, y0 + bh - 1)
-            px[x, y] = ink["border"] if edge else ink["fill"]
+            if edge:
+                px[x, y] = ink["border"]          # (inside: the desk, no fill of its own — S236)
     for n in range(4):                       # the corners: the stair, 4, 3, 2, 1 pixels in `yellow`, one in from the border (S221)
         for i in range(4 - n):
             for cx, sx in ((x0 + 2, 1), (x0 + bw - 3, -1)):
@@ -58,9 +67,15 @@ def build(d, mood):
     box(scene, ink)
     bx, by, bw, bh = BOX                     # the box alone (shaken over the ground): a cut of the scene
     scene.crop((bx, by, bx + bw, by + bh)).save(d / "lock-box.png", optimize=True)
-    Image.new("RGBA", (10, 10), ink["ink"] + (255,)).save(d / "lock-flower.png", optimize=True)
-    Image.new("RGBA", (10, 10), ink["accent"] + (255,)).save(d / "lock-flower-new.png", optimize=True)
-    Image.new("RGBA", (2, 14), ink["accent"] + (255,)).save(d / "lock-caret.png", optimize=True)
+    dot = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+    for y, row in enumerate(DOT):
+        for x, c in enumerate(row):
+            if c == "#":
+                dot.putpixel((x, y), ink["accent"] + (255,))
+    dot.save(d / "lock-dot.png", optimize=True)
+    Image.new("RGBA", (2, 16), ink["accent"] + (255,)).save(d / "lock-caret.png", optimize=True)
+    for side in ("back", "face"):              # his card, as it is: the same in both moods
+        Image.open(CARD_DIR / f"{side}.png").save(d / f"lock-card-{side}.png", optimize=True)
     ground.save(d / "saver-wall.png", optimize=True)   # the screensaver: the ground alone, a key brings the box
     (d / "saver-scene.txt").write_text(
         "# saver-scene.txt — for kawa-saver: tools/build-lock4.py wrote it (LOCK4: the ground alone); in the screen's pixels.\n"
