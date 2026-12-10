@@ -161,7 +161,8 @@ function M:redraw()
 		ui.Border(ui.Edge.ALL):area(a):type(ui.Border.PLAIN):style(th.pick.border),
 	}
 	local function row(y, line) out[#out + 1] = line:area(inner { y = inner.y + y, h = 1 }) end
-	local rule = string.rep("─", math.max(0, inner.w - 3 - 6 - 1))
+	local n = math.max(0, inner.w - 3 - 6 - 1)   -- (the rule: the panels' beads, one every other column, S229.4)
+	local rule = (n % 2 == 1 and "\243\191\128\142" or "") .. string.rep(" \243\191\128\142", n // 2)
 	row(0, ui.Line { ui.Span(ICON_DRIVE):fg("20"), ui.Span("  "), ui.Span("drives"):fg("23"), ui.Span(" "), ui.Span(rule):fg("19") })
 	local rows = self.rows or {}
 	if #rows == 0 then

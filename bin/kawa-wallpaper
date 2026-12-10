@@ -593,10 +593,9 @@ current() {   # the choice shown now, as the list names it (nothing saved yet: "
 LABEL=§                                                     # (a section's label in the list: its CHOICE)
 section() {   # section WORDS COUNT — a section's label, as its own row: the words muted at the icons' column, the
   # rule on to the values' column, how many it holds; the cursor passes it by
-  local n s
+  local n
   n=$(( W - 2 - $(screen_cols "$1") - 2 - ${#2} )); ((n < 2)) && n=2
-  printf -v s '%*s' "$n" ''
-  printf '%s\t\t %s%s%s %s%s%s %s%s%s' "$LABEL" "$INK_MUTED" "$1" "$INK_OFF" "$INK_STITCH" "${s// /$STITCH}" "$INK_OFF" "$INK_MUTED" "$2" "$INK_OFF"
+  printf '%s\t\t %s%s%s %s %s%s%s' "$LABEL" "$INK_MUTED" "$1" "$INK_OFF" "$(screen_rule "$n")" "$INK_MUTED" "$2" "$INK_OFF"
 }
 sections() {   # the sections' names in the picker's order, a line each: the old masters, the rest
   local name masters="old masters"; local -A seen=()

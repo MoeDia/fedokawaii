@@ -129,11 +129,12 @@ case ${1:-} in
     tmp=$(mktemp "$RUN/kawa-clip.XXXXXX") || exit 0
     trap 'rm -f "$tmp"' EXIT
     decode "$2" >"$tmp" || exit 0
-    # its first line the rule under the list — from the content's first column to its last, as
-    # the heading's (fzf's own border ran a column past each end) — held there as the text
-    # scrolls (the window's ~1); then the clip, under the list's names
-    printf -v s '%*s' $(( ${FZF_PREVIEW_COLUMNS:-86} - 2 )) ''
-    printf ' %s%s%s\n' "$INK_STITCH" "${s// /$STITCH}" "$INK_OFF"
+    # its first line the rule under the list — from the content's first column, under the keys' row,
+    # as the heading's (fzf's own border ran a column past each end); a bead at both its ends, so an
+    # odd count of columns (84 → 83, its last bead a column short of the heading's) — held there as
+    # the text scrolls (the window's ~1); then the clip, under the list's names
+    n=$(( ${FZF_PREVIEW_COLUMNS:-86} - 2 )); ((n % 2)) || n=$((n - 1))
+    printf ' %s\n' "$(screen_rule "$n")"
     # text is whatever has a character set — code, mail and keys too, which `file` names
     # application/javascript, message/rfc822, application/pgp-keys…
     mime=$(file -b --mime "$tmp" 2>/dev/null); type=${mime%%;*}

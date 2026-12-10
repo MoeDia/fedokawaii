@@ -8,6 +8,9 @@
 # g d: ~/Drives, the open drives. kawa-drives, setsid, xdg-open, xournalpp and the editor are
 # stand-ins; `file` is the real one. Skipped (not failed) where yazi is not installed.
 . "$(dirname "$0")/../lib/harness.sh"
+BEAD=$'\xf3\xbf\x80\x8e'   # a heading's rule: beads, one every other column, the last on its last (screen.sh screen_rule, S229.4)
+# ruled TEXT NAME [WHAT] — NAME, then its rule: a space and the first bead (a column more when the rule is even)
+ruled() { [[ $1 == *"$2 $BEAD"* || $1 == *"$2  $BEAD"* ]] && _ok || _no "${3:-the rule after $2}: not in [$1]"; }
 D=$(cd "$(dirname "$0")" && pwd)
 YAZI=$(command -v yazi 2>/dev/null || { [[ -x $HOME/.local/bin/yazi ]] && echo "$HOME/.local/bin/yazi"; })
 if [[ -z $YAZI ]]; then
@@ -89,7 +92,7 @@ lacks "$out" "rror"; lacks "$out" "arning"; lacks "$out" "eprecated"
 case_ "init.lua's frame (§7's grid): the heading at column 0 (two free columns: the margin, the cursor's) — the folder icon, the path, the rule — a blank row under it; rows' icons at column 1; the footer's facts from column 0, no mode's word in the usual mode, the place in the list at its right end"
 head1=$(sed -n 1p <<<"$out"); row3=$(sed -n 3p <<<"$out"); tail1=$(sed -n 30p <<<"$out")
 # shellcheck disable=SC2088  # (the ~ yazi shows, not one to expand)
-has "$head1" "  $(printf "\363\276\200\261")  ~/work ─" "the heading: two columns in, the icon, two columns, the path, the rule"
+ruled "$head1" "  $(printf "\363\276\200\261")  ~/work" "the heading: two columns in, the icon, two columns, the path, the rule"
 eq "$(sed -n 2p <<<"$out" | tr -d ' ')" "" "(the blank row under the heading)"
 eq "${row3:0:3}" "   " "(the rows: the margin, the cursor's column, column 0 — the icon at column 1)"
 eq "${tail1:0:2}" "  " "the footer, at column 0"; lacks "$tail1" "NOR"; [[ $tail1 == *" 1/8" ]] && _ok || _no "the footer's end: $tail1"
@@ -723,7 +726,7 @@ sleep 1
 EOF
 )
 head1=$(sed -n 1p <<<"$out")
-has "$head1" "$(printf "\363\276\200\261")  open file  " "the icon, two columns, the name (§7)"; lacks "$head1" "…"; has "$head1" "/مجلد ─"
+has "$head1" "$(printf "\363\276\200\261")  open file  " "the icon, two columns, the name (§7)"; lacks "$head1" "…"; ruled "$head1" "/مجلد"
 eq "$(python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv[1]); import drive
 print(sum(drive.width(c) for c in sys.stdin.read().rstrip("\n")))' "$D" <<<"$head1")" 98 "(the title rule: two columns short of the window's edge, as it begins)"
 
@@ -843,7 +846,7 @@ EOF
 )
 case_ "the heading a breadcrumb: the folders above, the one you are in — nothing cut, no \"…\"; an empty folder says so"
 # shellcheck disable=SC2088  # (the ~ yazi shows)
-has "$out" "~/work/deep/er ─" "the whole path, then the rule"
+ruled "$out" "~/work/deep/er" "the whole path, then the rule"
 out=$(y 180x30 <<'EOF'
 wait a.txt
 settle
@@ -960,7 +963,7 @@ quit
 EOF
 )
 case_ "Tab on a file: its name in the heading, what file(1) says, its size in the list's words"
-has "$out" "zz.bin ─" "the heading: the name, the rule"; has "$out" "what     data" "what it is"; has "$out" "3.0 kB" "its size, with its unit apart (thousands: §16)"
+ruled "$out" "zz.bin" "the heading: the name, the rule"; has "$out" "what     data" "what it is"; has "$out" "3.0 kB" "its size, with its unit apart (thousands: §16)"
 printf '#!/bin/sh\ncat >"%s/copied"\n' "$TMP" >"$STUBS/wl-copy"; chmod +x "$STUBS/wl-copy"
 export COPIED=$TMP/copied
 out=$(y 120x30 <<'EOF'
@@ -991,7 +994,7 @@ settle
 key <Space>
 settle
 key <Tab>
-wait 2 marked ─
+wait 2 marked
 settle
 screen
 key <Tab>
@@ -1000,7 +1003,7 @@ quit
 EOF
 )
 case_ "Tab with marks: how many, of what, their size together"
-has "$out" "2 marked ─" "the heading"; has "$out" "2 folders" "what they are"; lacks "$out" "Count:" "yazi's own rows gone"
+ruled "$out" "2 marked" "the heading"; has "$out" "2 folders" "what they are"; lacks "$out" "Count:" "yazi's own rows gone"
 out=$(y 50x25 <<'EOF'
 wait a.txt
 settle
@@ -1123,24 +1126,24 @@ EOF
   case_ "the pop-ups: the ring of cells, never rounded, nothing in its rule, a heading inside"
   has "$out" "$RING_TL$RING_T" "the ring's corner and top"
   for c in ╭ ╮ ╰ ╯; do lacks "$out" "$c" "no rounded corner"; done
-  has "$out" "  rename ─" "rename's heading: its name, the rule"
+  ruled "$out" "  rename" "rename's heading: its name, the rule"
   lacks "$out" "Rename:" "yazi's own word gone"; lacks "$out" "[Y]es" "yazi's button gone"
   case_ "trash: the folder said once, the name, the choices as keys; n keeps it"
-  has "$out" "  trash 1 file? ─"; has "$out" "$(key_of y) trash"; has "$out" "$(key_of n) keep"
+  ruled "$out" "  trash 1 file?"; has "$out" "$(key_of y) trash"; has "$out" "$(key_of n) keep"
   [[ -e $W/a.txt ]] && _ok || _no "n: the file kept"
   # shellcheck disable=SC2088  # (the ~ yazi shows)
   has "$out" "~/work" "the folder"
   case_ "create: what is typed on the row's columns, its heading"
-  has "$out" "plan.pdf"; has "$out" "new file ─"
+  has "$out" "plan.pdf"; ruled "$out" "new file"
   case_ "help: keys as tiles, what they do lower case, a search line with its ghost and its count; its layer in plain words"
-  has "$out" "keys  files ─"; has "$out" "a key or a word"; has "$out" "$(key_of enter)" "a key's tile"; lacks "$out" "mgr.help"
+  ruled "$out" "keys  files"; has "$out" "a key or a word"; has "$out" "$(key_of enter)" "a key's tile"; lacks "$out" "mgr.help"
   has "$out" "into the folder" "what it does, lower case"
   case_ "which (g): the same ring, each key its tile"
   has "$out" "$(key_of h)" "g h"
   case_ "tasks: none, said quietly under its heading"
-  has "$out" "tasks ─"; has "$out" " none"
+  ruled "$out" "tasks"; has "$out" " none"
   case_ "tasks: the panel fits what it says — the heading, its paper, one row (never a big empty frame), inside its ring"
-  eq "$(sed -n '/tasks ─/,$p' <<<"$out" | grep -cF $'\U000FF006')" 3 "three rows between the ring's top and bottom"
+  eq "$(sed -n "/tasks  *$BEAD/,\$p" <<<"$out" | grep -cF $'\U000FF006')" 3 "three rows between the ring's top and bottom"
 else echo "  (the installed yazi has not the desktop's patch yet: its pop-ups' cases skipped)"; fi
 
 # The size column's counts (plugins/kawa-count.yazi): every folder on the page, before the cursor has been over it

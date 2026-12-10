@@ -88,9 +88,9 @@ def row(key, state=STATE):                     # a row of quick settings, on the
     return p.item(key)
 def mid(key):                                  # the middle of an item's place
     it = p.item(key); return it.x + it.w // 2, it.y + it.h // 2
-def seg(key, j):                               # (the sound panel's, the slider's) the point on a meter's j-th of twenty steps (0: the first): the last px of the fill of 5 * (j + 1) %, the level there
-    it = p.item(key); segs = kp.BIG_SEGS if it.big else kp.SEGS       # (an instrument: on its meter's row)
-    return p.slider_x(it) + kp.BRASS_W + kp.lit_of(5 * (j + 1), segs) - 1, it.y + kp.ROW + 8 if it.big else it.y + it.h // 2
+def seg(key, j):                               # (the sound panel's, the slider's) the middle column of a meter's j-th pip (0: the first)
+    it = p.item(key)                           # (an instrument: on its meter's row)
+    return p.slider_x(it) + j * kp.PIP_PITCH + 1, it.y + kp.ROW + 8 if it.big else it.y + it.h // 2
 def pip(key, k):                               # (quick settings') the point on a level's k-th pip of twelve (0: the first), its middle column: the level there (k + 1) * 100 // 12
     it = p.item(key); return p.slider_x(it) + k * kp.PIP_PITCH + 1, it.y + it.h // 2
 def air(key):                                  # a point in the air under an item: between two rows, two groups, or in the pad
@@ -681,26 +681,24 @@ eq "$(py 'fresh(); it = p.item("brightness"); p.press(it.x + 40, it.y + 5); p.pr
 eq "$(py 'fresh(); p.press(*pip("sound", 0)); x, y = pip("sound", 5); p.hover(x, y, dragging=True); a = p.state["sound"]; p.hover(5, y + 200, dragging=True); b = p.state["sound"]; p.hover(900, y - 100, dragging=True); print(a, b, p.state["sound"])')" "50% 0% 100%" "a drag follows the pointer along the pips at any height; past either end: that end"
 eq "$(py 'fresh(); p.press(*pip("sound", 0)); p.release(); p.hover(*pip("sound", 11), dragging=True); print(p.state["sound"])')" 8% "let go: no more"
 
-case_ "the meter and the level, one rule both ways (the sound panel's and the brightness slider's; quick settings' pips have their own, after them): a click lights through the pixel under the pointer (the smallest level that does), the brass and the air before the run are 0"
+case_ "the meter and the level, one rule both ways (the sound panel's and the brightness slider's: quick settings' pips at length, S229.2): a level lights its share of the pips, half up; a click means the pip under the pointer and the air after it, the smallest level that lights it; before the run 0, the last pip 100"
 eq "$(py '
 bad = []
-for o in range(-20, 200):
-    v = kp.level_at(o)
-    p_ = o - kp.BRASS_W
-    want = 0 if p_ < 0 else 100 if p_ >= kp.hp_inner() else None
-    n = kp.lit_of(v)
-    if want is None and not (n >= p_ + 1 and kp.lit_of(v - 1) < p_ + 1): bad.append((o, v, n))
-    if want is not None and v != want: bad.append((o, v))
-print(bad)')" "[]" "every pixel from 20 before the run to 40 after it: the fill lit reaches the pointer's pixel and one percent less does not"
-eq "$(py 'v = [kp.level_at(o) for o in range(-20, 200)]; print(all(a <= b for a, b in zip(v, v[1:])), v[0], v[-1], kp.level_at(-1), kp.level_at(2), kp.level_at(3), kp.level_at(154), kp.level_at(155), kp.level_at(500))')" \
-  "True 0 100 0 0 1 100 100 100" "never back; the brass and the air 0, the first pixel of the fill 1 %, its last 100"
-eq "$(py 'print([kp.lit_of(v) for v in (0, 1, 4, 5, 42, 99, 100, 150)], kp.lit_of(None), kp.lit_of(-3), kp.hp_inner(), kp.hp_inner(40))')" \
-  "[0, 2, 6, 8, 64, 150, 152, 152] 0 0 152 312" "a level lights its share of the 152 px between the brass (an instrument's 312), half up"
-eq "$(py 'print(len({kp.lit_of(v) for v in range(101)}), len({kp.lit_of(v, 40) for v in range(101)}))')" "101 101" "every level its own length: no two alike"
-eq "$(py 'print([kp.hp_ink(i)[0] for i in (0, 121, 122, 151)], [kp.hp_ink(i, 40)[0] for i in (249, 250, 311)])')" "['hp', 'hp', 'hp_fire', 'hp_fire'] ['hp', 'hp_fire', 'hp_fire']" "it reddens as it rises: past 80 % of the run the fire"
-eq "$(py 'print(kp.SEGS, kp.SEG_W, kp.SEG_H, kp.CELL, kp.SPAN, kp.SPAN == kp.SEGS * kp.CELL, kp.BRASS_W)')" "20 6 10 8 160 True 3" "the run: twenty cells of 8, a meter 158 px (an instrument's 318) and 10 high, 3 px of brass at each end"
-eq "$(py 'print(kp.lit_of(72, 40), kp.lit_of(100, 40), kp.lit_of(1, 40), kp.level_at(0, 40), kp.level_at(3, 40), kp.level_at(316, 40), kp.level_at(-1, 40))')" \
-  "225 312 3 0 1 100 0" "an instrument's: the same rule on 312 px"
+for segs in (kp.SEGS, kp.BIG_SEGS):
+    n = kp.pips_of(kp.run_w(segs))
+    for o in range(-20, n * kp.PIP_PITCH + 40):
+        v, i = kp.level_at(o, segs), o // kp.PIP_PITCH
+        want = 0 if o < 0 else 100 if i >= n - 1 else None
+        if want is None and not (kp.lit_of(v, segs) == i + 1 and kp.lit_of(v - 1, segs) <= i): bad.append((segs, o, v))
+        if want is not None and v != want: bad.append((segs, o, v))
+print(bad)')" "[]" "every pixel from 20 before the run to 40 after it: the level lights the pointer's pip and one percent less does not"
+eq "$(py 'v = [kp.level_at(o) for o in range(-20, 200)]; print(all(a <= b for a, b in zip(v, v[1:])), v[0], v[-1], kp.level_at(-1), kp.level_at(0), kp.level_at(4), kp.level_at(5), kp.level_at(154), kp.level_at(155), kp.level_at(500))')" \
+  "True 0 100 0 2 2 5 96 100 100" "never back; the air before it 0, the first pip 2 %, the last 100"
+eq "$(py 'print([kp.lit_of(v) for v in (0, 1, 2, 4, 5, 42, 50, 98, 99, 100, 150)], kp.lit_of(None), kp.lit_of(-3), kp.run_w(), kp.run_w(40), kp.pips_of(kp.run_w()), kp.pips_of(kp.run_w(40)))')" \
+  "[0, 0, 1, 1, 2, 13, 16, 31, 32, 32, 32] 0 0 158 318 32 64" "a level lights its share of the 32 pips (an instrument's 64), half up, as quick settings' 12"
+eq "$(py 'print(kp.SEGS, kp.SEG_W, kp.SEG_H, kp.CELL, kp.SPAN, kp.SPAN == kp.SEGS * kp.CELL, kp.PIP_W, kp.PIP_H, kp.PIP_PITCH, hasattr(kp, "BRASS_W"), hasattr(kp, "hp_ink"))')" "20 6 10 8 160 True 3 9 5 False False" "the run: twenty cells of 8 less a cell's air, 158 px (an instrument's 318); pips 3 × 9 every 5; no brass, no fire"
+eq "$(py 'print(kp.lit_of(72, 40), kp.lit_of(100, 40), kp.lit_of(1, 40), kp.level_at(0, 40), kp.level_at(5, 40), kp.level_at(314, 40), kp.level_at(315, 40), kp.level_at(-1, 40))')" \
+  "46 64 1 1 3 98 100 0" "an instrument's: the same rule on 64 pips"
 eq "$(py 'fresh(); out = []
 for k in ("brightness", "sound"):
     m = p.item(k); x0 = p.slider_x(m); out.append((x0, [p.meter_at(m, x0 + o) for o in (-6, -5, -1, 0, 2, 4, 5, 30, 55, 59, 60, 64, 65)], p.meter_at(m, x0 - 300, held=True), p.meter_at(m, x0 + 900, held=True), p.meter_at(m, x0 + 10, y=m.y + 1) == p.meter_at(m, x0 + 10, y=m.y + m.h - 1) == 25))
@@ -709,11 +707,11 @@ eq "$(py 'fresh(); m = p.item("sound"); x0 = p.slider_x(m); print([[p.meter_at(m
 eq "$(py 'print([(kp.PIPS * ((k + 1) * 100 // kp.PIPS) + 50) // 100 for k in range(kp.PIPS)] == list(range(1, 13)), [(kp.PIPS * v + 50) // 100 for v in (0, 4, 5, 50, 62, 70, 95, 96, 100)])')" "True [0, 0, 1, 6, 7, 8, 11, 12, 12]" "… and that level lights exactly that pip and those before it: a level lights its share of the twelve, half up"
 has "$(cat "$REPO/bin/kawa-panel")" 'sx, lit = Panel.slider_x(it), (PIPS * pct + 50) // 100 if pct else 0' "(the drawing's own rule: the one above)"
 eq "$(py 'opened("brightness", "brightness\t70%\n"); m = p.items[0]; x0 = p.slider_x(m); y = m.y + kp.ROW + 8; print(x0, [p.meter_at(m, x0 + o, y=y) for o in (-9, -8, -1, 0, 7, 8, 319, 327, 328)], p.meter_at(m, x0 - 300, held=True), p.meter_at(m, x0 + 900, held=True))')" \
-  "67 [None, 0, 0, 0, 2, 2, 100, 100, None] 0 100" "the brightness alone: the same instrument"
+  "67 [None, 0, 0, 1, 3, 3, 100, 100, None] 0 100" "the brightness alone: the same instrument"
 eq "$(py 'opened("sound", SOUND); m = p.item("sound"); x0 = p.slider_x(m); y = m.y + kp.ROW + 8; print(x0, [p.meter_at(m, x0 + o, y=y) for o in (-9, -8, -1, 0, 7, 8, 319, 327, 328)], p.meter_at(m, x0 - 300, held=True), p.meter_at(m, x0 + 900, held=True))')" \
-  "67 [None, 0, 0, 0, 2, 2, 100, 100, None] 0 100" "the sound panel's: the same"
+  "67 [None, 0, 0, 1, 3, 3, 100, 100, None] 0 100" "the sound panel's: the same"
 eq "$(py 'opened("sound", SOUND); m = p.item("sound"); print(p.slider_x(m) + (kp.BIG_SEGS - 1) * kp.CELL + kp.SEG_W == m.x + m.w - kp.RIGHT_IN)')" True "the last segment's ink on the row's right inset"
-eq "$(py 'print([callable(getattr(kp, n, None)) for n in ("lit_of", "hp_ink", "level_at", "snap")], hasattr(kp, "SEGS"))')" "[True, True, True, True] True" "the meter is the whole of the slider: what it lights, in which ink, what a pointer on them means"
+eq "$(py 'print([callable(getattr(kp, n, None)) for n in ("lit_of", "pips_of", "level_at", "snap")], hasattr(kp, "SEGS"))')" "[True, True, True, True] True" "the meter is the whole of the slider: what it lights, what a pointer on them means"
 eq "$(py 'print([kp.snap(v, d) for v, d in ((62, 5), (62, -5), (60, 5), (60, -5), (0, -5), (98, 5), (100, 5))])')" \
   "[65, 60, 65, 55, 0, 100, 100]" "keys and the wheel: to the next multiple of 5"
 
@@ -820,19 +818,22 @@ has "$d" 'cursor(cr, it.x - BAND_OUT, it.y, it.w + 2 * BAND_OUT, it.h - (ROW - F
 has "$d" 'cursor(cr, it.x, it.y, it.w, it.h, FAM_POINTER)' "…the family's rows the same cursor"
 has "$(cat "$REPO/bin/kawa-panel")" 'box(cr, at - 2, y + (h - 9) // 2 + j, min(j, 8 - j) + 1, 1, "select_edge")' "the pointer: 5 x 9, its tip right, on the band's middle"
 lacks "$(cat "$REPO/bin/kawa-panel")" 'YUBI' "one pointer, never bobbing (S163.5, v9-spec 4: selection without animation)"
-case_ "a heading's pixels: its icon (muted) in the icon column, its name (strong) from cell 3, the rule — waku (P1 4, S12): the 1 px edge2 rail on the row's row 10, a brass stop at each end, a stud every 17 px, centred — to the content's edge (8 px before a value, muted, at its end)"
+case_ "a heading's pixels: its icon (muted) in the icon column, its name (strong) from cell 3, the rule (S229.3-4: one rule, a text screen's too) — beads 3 px across every 20 px on the row's row 10, edge2 in both moods, the last one's ink ending on the content's edge (8 px before a value, muted, at its end)"
 has "$d" 'row_icon(cr, x, y, ic.get(icon, icon), "muted")'
 has "$d" 'w = text(cr, x + HEAD_X, ty, name, "strong")'
 has "$d" 'waku(cr, sx, y + 10, right - sx)'
-has "$d" 'box(cr, x, y, n, 1, "edge2")'
-has "$d" 'k = (n - 12 - 3) // 17 + 1'
-has "$d" 'at = (n - 3 - (k - 1) * 17) // 2'
+has "$d" 'box(cr, at + BEAD * i, y, 3, 1, "edge2")'
+has "$d" 'box(cr, at + BEAD * i + 1, y - 1, 1, 3, "edge2")'
+has "$d" 'at = x + n - 3 - (k - 1) * BEAD'
+eq "$(py 'print(kp.BEAD, kp.BEAD == 2 * 10)')" "20 True" "a bead every 20 px: a text screen's every other column (Sumi Term's cell, 10 px)"
+lacks "$(sed -n '/def waku/,/def heading/p' "$REPO/bin/kawa-panel")" 'kanagu' "no brass in a rule: gold is the frame's corners alone (v9 rule 3)"
 has "$d" 'right -= text(cr, right, ty, value, "muted", right=True) + GAP'
-case_ "a meter's pixels (the sound panel's and the brightness slider's): tairyoku, a trough 10 high in its rim, brass ends, the fill lit from above in the level's ink (gold or indigo, the fire past 80 %), a notch each quarter; hollow while muted; the cursor's tint changes no ink of it; no level: the words alone, at the row's right inset"
-has "$d" 'meter_px(cr, muted, sx, sy, segs * CELL - (CELL - SEG_W), lit_of(pct, segs))'
-has "$d" 'box(cr, sx, sy, w, SEG_H, "hp_rim")'
-has "$d" 'meter_px(cr, False, x + CELL, y + (ROW - SEG_H) // 2, w_bar, -(-inner * left // tot), fire=False)' "the timer's sand bar is a tairyoku too, no fire (it runs out)"
-has "$d" 'box(cr, sx + k, sy, 1, SEG_H, ink)' "the brass ends"
+case_ "a meter's pixels (the sound panel's and the brightness slider's, the level display's, the timer's sand): quick settings' pips at length (S229.2) — lit in the words' ink (muted while muted), a faint dot at each unlit one's heart; no gold, no fire; the cursor's tint changes no ink of it; no level: the words alone, at the row's right inset"
+has "$d" 'meter_px(cr, muted, sx, sy, run_w(segs), lit_of(pct, segs))'
+has "$d" 'box(cr, sx + i * PIP_PITCH, sy, PIP_W, PIP_H, "muted" if muted else "text")'
+has "$d" 'box(cr, sx + i * PIP_PITCH + 1, sy + 4, 1, 1, "faint")'
+has "$d" 'meter_px(cr, False, x + CELL, y + (ROW - SEG_H) // 2, w_bar, -(-pips_of(w_bar) * left // tot))' "the timer's sand: the same pips, running out"
+lacks "$(sed -n '/def meter_px/,/def segments/p' "$REPO/bin/kawa-panel")" 'kanagu' "no brass ends"
 has "$d" 'segments(cr, it.muted, sx, sy, pct, BIG_SEGS)' "an instrument's forty"
 has "$d" 'text(cr, right, ty, it.value, lk["value"], right=True)' "no level: the words alone, at the row's right inset"
 case_ "a row's pixels (§4): its picture in the 16 px column, centred by its ink, its name from cell 4, its value right-aligned a cell in from the band's end (or in a column of its own), its marks at the right end: keycaps, a seal"
@@ -902,9 +903,9 @@ case_ "one reading at a time: asked again meanwhile, read once more after"
 eq "$(py 'fresh(); p.refresh(); p.refresh(); p.refresh(); print(sum(c == "run kawa-quick --state" for c in u.calls)); u.answer(STATE); print(sum(c == "run kawa-quick --state" for c in u.calls))')" "$(printf '1\n2')"
 case_ "kawa-quick failing: the last state stays"
 eq "$(py 'fresh(); p.refresh(); u.answer("", 1); print(p.state["night"])')" on
-case_ "the colours: the theme's panel.conf, every name the drawing uses (surface: the level display's solid ground; accent_hi: the lit vermilion; kanagu*: P3's brass corner fittings; hp*: P4's meter; rod*, cap*: the power dialog's scroll rods, sa16)"
+case_ "the colours: the theme's panel.conf, every name the drawing uses (surface: the level display's solid ground; accent_hi: the lit vermilion; kanagu*: P3's brass corner fittings; rod*, cap*: the power dialog's scroll rods, sa16)"
 for m in dark light; do
-  eq "$(py "c = kp.colours('$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf'); print(sorted(c) == sorted(['ground','surface','key','edge','edge2','lo','faint','muted','text','strong','accent','accent_text','accent_hi','accent_lo','text_on_accent','select','select_hi','select_edge','text_on_select','asagi','flame','gold','sand','ai','kanagu_hi','kanagu','kanagu_lo','kanagu_rivet','hp','hp_hi','hp_lo','hp_fire','hp_fire_hi','hp_fire_lo','hp_trough','hp_rim','band','inset','rod_end','rod_lo','rod','rod_hi','cap','cap_lo','cap_hi','hair','shadow1','shadow2','dim']), all(0 <= v <= 1 for t in c.values() for v in t), sorted(k for k, t in c.items() if len(t) == 4), sorted({len(t) for t in c.values()}))")" "True True ['dim', 'hair', 'shadow1', 'shadow2'] [3, 4]" "$m: the frame's hairline, its two shadows and a dialog's dim carry an alpha, the rest are plain"
+  eq "$(py "c = kp.colours('$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf'); print(sorted(c) == sorted(['ground','surface','key','edge','edge2','lo','faint','muted','text','strong','accent','accent_text','accent_hi','accent_lo','text_on_accent','select','select_hi','select_edge','text_on_select','asagi','flame','gold','sand','ai','kanagu_hi','kanagu','kanagu_lo','kanagu_rivet','band','inset','rod_end','rod_lo','rod','rod_hi','cap','cap_lo','cap_hi','hair','shadow1','shadow2','dim']), all(0 <= v <= 1 for t in c.values() for v in t), sorted(k for k, t in c.items() if len(t) == 4), sorted({len(t) for t in c.values()}))")" "True True ['dim', 'hair', 'shadow1', 'shadow2'] [3, 4]" "$m: the frame's hairline, its two shadows and a dialog's dim carry an alpha, the rest are plain"
 done
 case_ "a theme switch while it runs: kawa-theme's rename of the link over current is seen, and the new link's colours read (light after dark)"
 # (watch_theme with a stand-in Gio: the folder's events as GIO gives them for a rename —
@@ -1071,17 +1072,17 @@ eq "$(py 'opened("sound", SOUND); it = p.item("mixer"); p.press(it.x + 283, it.y
 case_ "the volume: dragged, clicked, the wheel, ← →, as quick settings' (kawa-quick --do volume N), one at a time"
 eq "$(py 'opened("sound", SOUND); p.press(67 + 156, 75); print(p.state["sound"], u.calls[-1])')" "50% run kawa-quick --do volume 50"
 eq "$(py 'opened("sound", SOUND); p.press(67 + 4, 75); p.hover(420, 75, dragging=True); p.hover(67 + 251, 75, dragging=True); print(sum(c.startswith("run kawa-quick --do volume") for c in u.calls)); u.answer(); print(u.calls[-1])')" \
-  "$(printf '%s\n' 1 'run kawa-quick --do volume 80')"
+  "$(printf '%s\n' 1 'run kawa-quick --do volume 79')"
 eq "$(py 'opened("sound", SOUND); p.wheel(200, 55, True); print(p.state["sound"])')" 65%
 eq "$(py 'opened("sound", SOUND); p.key("Down"); p.key("Right"); print(p.focus, p.state["sound"])')" "sound 65%"
 case_ "muted: a level set unmutes (kawa-quick --do volume does) — even the same level; the segments solid again at once (hollow while muted)"
-eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton").replace("sound\t62%", "sound\t65%")); print(p.item("sound").muted); p.press(67 + 203, 75); print(p.state["sound"], p.state["muted"], p.item("sound").muted, u.calls[-1])')" \
-  "$(printf '%s\n' True '65% off False run kawa-quick --do volume 65')"
+eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton").replace("sound\t62%", "sound\t64%")); print(p.item("sound").muted); p.press(67 + 203, 75); print(p.state["sound"], p.state["muted"], p.item("sound").muted, u.calls[-1])')" \
+  "$(printf '%s\n' True '64% off False run kawa-quick --do volume 64')"
 case_ "no snapping back: a read of the sound panel started before a change leaves the volume (and its unmute) as set"
-eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton")); p.press(270, 75); p.release(); p.refresh(); u.answer(); u.answer(SOUND.replace("muted\toff", "muted\ton")); print(p.state["sound"], p.state["muted"])')" "65% off"
+eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton")); p.press(270, 75); p.release(); p.refresh(); u.answer(); u.answer(SOUND.replace("muted\toff", "muted\ton")); print(p.state["sound"], p.state["muted"])')" "64% off"
 case_ "a level set in one panel is every panel's: quick settings shows it too, and its older read does not undo it"
 eq "$(py 'opened("sound", SOUND); p.refresh("quick"); p.press(270, 75); print(p.states["quick"]["sound"]); u.answer(STATE); print(p.states["quick"]["sound"])')" \
-  "$(printf '%s\n' 65% 65%)"
+  "$(printf '%s\n' 64% 64%)"
 eq "$(py 'opened("brightness", "brightness\t70%\n"); p.key("Right"); print(p.states["quick"]["brightness"], p.state["brightness"])')" "75% 75%"
 case_ "the arrows: up and down through the rows; left and right on a row: nothing"
 eq "$(py 'opened("sound", SOUND); p.focus = "sound"; [p.key(k) for k in ("Down", "Right", "Down", "Down", "Down", "Down", "Down", "Down")]; print(p.focus)')" mic

@@ -573,10 +573,11 @@ has "$(pics | sed -n 1p)" $'\e[38;5;21mcurrent · default' "the value in muted (
 has "$(pics | sed -n 1p)" $'\e[38;5;21m'"$ICON_KAKEJIKU" "the glyph in muted"
 case_ "the sections: each under a label of its own — its words muted at the icons' column, the rule, how many; the default first on its own (no label), the old masters next, the rest in the list's order; a label the cursor passes by, nothing picked from it"
 lab=$(grep -a '^§' "$TMP/rows" | cut -f3 | sed 's/\x1b\[[0-9;]*m//g')
-eq "$(sed 's/ ─* / /' <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' ink and brush 1' ' woven ground 1')" "(the fetched ones' sections, counted)"
+bead=$'\xf3\xbf\x80\x8e'   # (the rule's bead: screen.sh STITCH)
+eq "$(sed -E "s/ ( ?$bead)+ / /" <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' ink and brush 1' ' woven ground 1')" "(the fetched ones' sections, counted)"
 eq "$(sed -n 2p "$TMP/rows" | cut -f1)" "§" "the default's row stands over the first label"
 eq "$(grep -a '^§' "$TMP/rows" | cut -f3 | head -n1 | sed 's/\x1b\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 83 "a label's count on the values' column"
-has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mink and brush' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m──' "the rule's ink"
+has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mink and brush' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m' "the rule's ink"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\xf3\xbf\x80\x8e' "its beads (S229.4)"
 a=$(args_of fzf "$(ncalls fzf)")
 has "$a" 'down:down+transform:[[ {1} == § ]] && echo down'; has "$a" 'up:up+transform:[[ {1} == § ]] && echo up'; has "$a" 'focus:transform:[[ {1} == § ]] && echo down' "whatever moved the cursor there"
 out_of_label=$(FZF_PICK=§ kawa-wallpaper --tui "$TMP/out2"; cat "$TMP/out2" 2>/dev/null)
@@ -594,7 +595,7 @@ lacks "$(plain | head -n1)" "current"
 rm -f "$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
 case_ "the window (§7): the heading (its picture in accent_text, wallpaper, the rule in edge2), the settings under the list as options, each its key's tile at its row's end, nothing obvious (enter, esc), no input line, no pointer glyph of its own"
 a=$(args_of fzf "$(ncalls fzf)")
-has "$a" $'\e[38;5;20m'"$ICON_PICTURE"; has "$a" "wallpaper"$'\e[0m \e[38;5;19m──'
+has "$a" $'\e[38;5;20m'"$ICON_PICTURE"; has "$a" "wallpaper"$'\e[0m \e[38;5;19m'; has "$a" $'\xf3\xbf\x80\x8e'
 lacks "$a" "╌"; lacks "$a" "壁" "no kanji (§13)"
 lacks "$a" "--pointer"; lacks "$a" "--border-label"
 has "$a" "--footer="$'\n'" "$'\e[38;5;21m'"$ICON_HOURGLASS" "the settings under a blank row, each a row"

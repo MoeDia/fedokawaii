@@ -4,9 +4,9 @@
 # panels' parts in characters.
 # shellcheck shell=bash disable=SC2034
 #
-#   󾂁  system ──────────────────────────────    a heading: its icon (the accent's ink), two
+#   󾂁  system · · · · · · · · · · · · · · ·    a heading: its icon (the accent's ink), two
 #    󾀼  verify                     passed      columns, the name (strong), a space, the rule
-#    󾀜  update                 in 44 days      (edge2) to the edge — solid, never dashed
+#    󾀜  update                 in 44 days      (edge2) to the edge: the panels' beads (S229.4)
 #                                              a row: a column in, its icon, two columns, the
 #                                              name (text); its value right-aligned (muted), its
 #                                              last letter as far in from the cursor's right end
@@ -23,8 +23,15 @@ INK_FAINT=$'\e[38;5;22m'        # faint: what is not there yet ("none"); the foo
 INK_STRONG=$'\e[38;5;23m'       # strong: emphasis
 INK_STITCH=$'\e[38;5;19m'       # edge2: a heading's rule
 INK_OFF=$'\e[0m'                # back to the words' own ink (text)
-STITCH='─'                      # (foot draws the box-drawing letters itself: one pixel, on the line's row 10)
+STITCH=$'\xf3\xbf\x80\x8e'      # a rule's bead (Sumi Icons Term U+FF00E, a whole cell: 3 px on the line's row 10)
 
+# screen_rule N — a rule N columns long: a bead every other column, the last one on its last column (where the values
+# below end); the panels' heading rule, one rule in both (S229.4)
+screen_rule() {
+  local s='' i
+  for ((i = $1 - 1; i >= 0; i--)); do ((i % 2)) && s+=' ' || s+=$STITCH; done
+  printf '%s%s%s' "$INK_STITCH" "$s" "$INK_OFF"
+}
 # screen_cols TEXT — the columns TEXT takes in the terminal (a kanji two, an escape none)
 screen_cols() {
   local t=$1
@@ -34,10 +41,9 @@ screen_cols() {
 # screen_heading ICON NAME W — a part's heading, W columns wide (the rule runs to the last;
 # at least two columns of it, whatever the name)
 screen_heading() {
-  local n s
+  local n
   n=$(( $3 - $(screen_cols "$1") - 3 - $(screen_cols "$2") )); ((n < 2)) && n=2
-  printf -v s '%*s' "$n" ''
-  printf '%s%s%s  %s%s%s %s%s%s' "$INK_ACCENT_TEXT" "$1" "$INK_OFF" "$INK_STRONG" "$2" "$INK_OFF" "$INK_STITCH" "${s// /$STITCH}" "$INK_OFF"
+  printf '%s%s%s  %s%s%s %s' "$INK_ACCENT_TEXT" "$1" "$INK_OFF" "$INK_STRONG" "$2" "$INK_OFF" "$(screen_rule "$n")"
 }
 # screen_caret — before a search line: the terminal's cursor a thin bar, not foot's block, so it stands before the ghost's
 # first letter and never over it (the ghost starts a column in: its first letter has no air of its own to its left)

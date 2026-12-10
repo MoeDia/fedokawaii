@@ -164,6 +164,7 @@ GLYPH_COL = 2 * CELL                 # the icon column: 16 px, an icon centred i
 GLYPH_X, NAME_X = CELL, 4 * CELL     # a row's icon column (cell 1: the icon on x 10–21) · its name (cell 4)
 HEAD_X = 3 * CELL                    # a heading's name (cell 3: its icon in the column at cell 0)
 HEAD_H = ROW + GAP                   # a heading: its row, then 8 px of air
+BEAD = 20                            # … its rule's beads apart: a text screen's two columns (S229.4)
 QUICK_VALUE = 20 * CELL              # … a state's words at most this wide
 QUICK_MARKS = 46                     # … its marks' column: a seal and its letter (16 + 2 + 14), or a chord of three keys (14 + 2 + 14 + 2 + 14)
 ABSENT = ("none", "offline", "not set up", "never", "not offered")   # … a state that is nothing there (§5: faint)
@@ -212,7 +213,7 @@ ARM_HOLD = 0.35                      # a choice that needs a second press: none 
 LEVEL_CONTENT = 28 * CELL            # 224
 LEVEL_SEG_X = 3 * CELL               # the meter's first segment (the icon's column, a cell of air)
 LEVEL_W = 2 * (HAIR + PAD) + LEVEL_CONTENT   # 258
-LEVEL_H = 2 * (HAIR + PAD) + ROW             # 54
+LEVEL_H = 2 * (HAIR + PAD) + ROW             # 58
 LEVEL_BOTTOM = 72                    # its frame's foot 72 px above the screen's bottom edge
 LEVEL_MS = 1200                      # it goes 1.2 s after the last key
 CELL_W = 5 * CELL                    # a calendar's day: 40 px, 8 apart — 7 × 40 + 6 × 8 = 328, three keys of 104
@@ -501,46 +502,41 @@ def percent(v):
     return int(v[:-1]) if v.endswith("%") and digits(v[:-1]) else None
 
 
-# ── a meter: tairyoku, the HP bar (docs/design-system.md §4) ──────────────────────────────
-# A trough 10 px high in a 1 px rim, the rods' brass at both ends (3 px), the fill lit from above
-# (a bright top row, a dark foot row, a bright front), a notch at each quarter. Its length is the
-# old twenty segments' run (158 px; an instrument's forty: 318), the fill the 152 (312) px between
-# the brass: every level its own length. Lit: the maki-e gold (dark) or Hokusai's indigo (light);
-# past 80 % of the run the fire, vermilion. A click or a drag sets the smallest level that lights
-# the pixel under the pointer: a pointer `off` px into the run means level_at(off). kawa-osd draws the
-# same bar.
-
-BRASS_W = 3                                # the brass at each end of a meter, px
+# ── a meter (docs/design-system.md §4): quick settings' pips at length (S229.2) ──────────────
+# The run is twenty cells less a cell's air (158 px; an instrument's forty: 318), pips 3 × 9 every 5 px
+# on it (32; 64): lit in the words' ink (text; muted while muted), the rest a faint dot at each one's
+# heart — no gold, no fire (v9 rule 3: gold is only the frame's corners). A level lights its share of
+# the pips, half up, as quick settings' twelve. A click or a drag means the pip under the pointer (or
+# the air after it): the smallest level that lights it, the last one 100; kawa-osd draws the same.
 
 
-def hp_inner(segs=SEGS):
-    """The px between the brass: where the fill runs."""
-    return segs * CELL - (CELL - SEG_W) - 2 * BRASS_W
+def run_w(segs=SEGS):
+    """A meter's run, px: segs cells, the last one's air left out."""
+    return segs * CELL - (CELL - SEG_W)
+
+
+def pips_of(w):
+    """How many pips a run w px long holds."""
+    return (w + PIP_PITCH - PIP_W) // PIP_PITCH
 
 
 def lit_of(pct, segs=SEGS):
-    """How many px of the fill a level lights, half up: every level its own length."""
+    """How many of the meter's pips a level lights, half up."""
     if pct is None or pct <= 0:
         return 0
-    return (hp_inner(segs) * min(100, pct) * 2 + 100) // 200
-
-
-def hp_ink(i, segs=SEGS):
-    """The inks (body, top, foot) of the fill's i-th px from the left: the maki-e gold or indigo; the fire past 80 % of the run."""
-    return ("hp_fire", "hp_fire_hi", "hp_fire_lo") if i * 5 > hp_inner(segs) * 4 else ("hp", "hp_hi", "hp_lo")
+    return (pips_of(run_w(segs)) * min(100, pct) + 50) // 100
 
 
 def level_at(off, segs=SEGS):
     """The level a pointer `off` px right of the meter's left edge means: the smallest that lights the
-    px under it; the brass or the air before the run 0, the brass after it and beyond 100 (a drag
-    past either end holds that end)."""
-    p = int(off // 1) - BRASS_W
-    inner = hp_inner(segs)
-    if p < 0:
+    pip under it (or the air after it); before the run 0, the last pip and beyond 100 (a drag past
+    either end holds that end)."""
+    if off < 0:
         return 0
-    if p >= inner:
+    i, n = int(off) // PIP_PITCH, pips_of(run_w(segs))
+    if i >= n - 1:
         return 100
-    return (100 * p + 50 + inner - 1) // inner
+    return next(v for v in range(101) if lit_of(v, segs) > i)
 
 
 def snap(now, d):
@@ -3366,23 +3362,17 @@ def main(argv):
         return w
 
     def waku(cr, x, y, n):
-        """A heading's rule (his pick P1 4, S12): a JRPG window's border laid flat, kept to the
-        grid's 1 px — the edge2 rail, a brass stop at each end, a brass stud every 17 px, in the
-        corners' kanagu inks; the studs centred so the rule is its own mirror."""
-        box(cr, x, y, n, 1, "edge2")
-        if n < 9:
+        """A heading's rule (§4; S229.3-4): beads alone, each 3 px across (a cross on the row's row
+        10), every BEAD px, in edge2 in both moods, the last one's ink ending on the n px's last, so
+        every rule of a panel ends on its content's edge and their beads stand in columns — a text
+        screen's rule to the pixel (screen.sh screen_rule: a bead every other 10 px column)."""
+        k = (n - 3) // BEAD + 1
+        if k < 1:
             return
-        for sx in (x, x + n - 1):
-            for d, ink in ((-1, "kanagu_hi"), (0, "kanagu"), (1, "kanagu_lo")):
-                box(cr, sx, y + d, 1, 1, ink)
-        k = (n - 12 - 3) // 17 + 1
-        if (n - 3 - (k - 1) * 17) % 2:
-            k -= 1
-        at = (n - 3 - (k - 1) * 17) // 2
-        for i in range(max(k, 0)):
-            cx = x + at + 17 * i
-            for dx, dy, ink in ((1, -1, "kanagu_hi"), (0, 0, "kanagu_hi"), (1, 0, "kanagu"), (2, 0, "kanagu_lo"), (1, 1, "kanagu_lo")):
-                box(cr, cx + dx, y + dy, 1, 1, ink)
+        at = x + n - 3 - (k - 1) * BEAD
+        for i in range(k):
+            box(cr, at + BEAD * i, y, 3, 1, "edge2")
+            box(cr, at + BEAD * i + 1, y - 1, 1, 3, "edge2")
 
     def heading(cr, icon, name, x, y, value=""):
         """A part of a panel or a menu (§4): its icon (12 px, muted) in the icon column at
@@ -3481,10 +3471,10 @@ def main(argv):
                 x += caps(cr, x, y, key) + GAP
                 x += text(cr, x, y + (ROW - LINE) // 2, words, "muted") + 2 * CELL
 
-        elif k == "label":                        # (a section's label, the rule after it)
+        elif k == "label":                        # (a section's label, the rule after it: a heading's beads, S229.4)
             _, x, y, w, t = m
             lw = text(cr, x, y + (ROW - LINE) // 2, t, "muted")
-            box(cr, x + lw + GAP, y + 10, w - lw - GAP, 1, "edge2")
+            waku(cr, x + lw + GAP, y + 10, w - lw - GAP)
         elif k == "foot":                         # (the dialog's foot; a seal's first press: what it asks)
             _, x, y, w, t = m
             it = panel.item(panel.armed) if panel.armed else None
@@ -3499,8 +3489,7 @@ def main(argv):
             right = x + w - RIGHT_IN
             tw = text(cr, right, ty, clock_words(left), "strong", right=True)
             w_bar = right - tw - 2 * CELL - (x + CELL) + (CELL - SEG_W)
-            inner = w_bar - 2 * BRASS_W
-            meter_px(cr, False, x + CELL, y + (ROW - SEG_H) // 2, w_bar, -(-inner * left // tot), fire=False)
+            meter_px(cr, False, x + CELL, y + (ROW - SEG_H) // 2, w_bar, -(-pips_of(w_bar) * left // tot))
         elif k == "watch":                        # (a running stopwatch: its time, ticking)
             _, x, y, w, start = m
             ty = y + (ROW - LINE) // 2
@@ -3649,34 +3638,19 @@ def main(argv):
         box(cr, x + 1, y, DOT - 2, DOT, name)
         box(cr, x, y + 1, DOT, DOT - 2, name)
 
-    def meter_px(cr, muted, sx, sy, w, n, fire=True):
-        """A meter (tairyoku) w px wide from sx, sy with n px of fill lit (§4): the trough in its rim,
-        the brass ends; muted, the fill hollow; fire=False, no red past 80 % (a bar that runs out). The
-        cursor's tint changes no ink of it."""
-        inner = w - 2 * BRASS_W
-        box(cr, sx, sy, w, SEG_H, "hp_rim")
-        box(cr, sx + 1, sy + 1, w - 2, SEG_H - 2, "hp_trough")
-        for i in range(n):
-            body, hi, lo = ("hp_fire", "hp_fire_hi", "hp_fire_lo") if fire and i * 5 > inner * 4 else ("hp", "hp_hi", "hp_lo")
-            front = i == n - 1
-            if muted and not front and i:
-                box(cr, sx + BRASS_W + i, sy + 1, 1, 1, hi)
-                box(cr, sx + BRASS_W + i, sy + SEG_H - 2, 1, 1, lo)
-                continue
-            for j in range(SEG_H - 2):
-                box(cr, sx + BRASS_W + i, sy + 1 + j, 1, 1, hi if j == 0 or front else lo if j >= SEG_H - 4 else body)
-        for q in (1, 2, 3):                       # a notch each quarter, 2 px down from the rim and up from it
-            x = sx + BRASS_W + inner * q // 4
-            ink = "hp_rim" if inner * q // 4 >= n else "hp_trough"
-            box(cr, x, sy + 1, 1, 2, ink)
-            box(cr, x, sy + SEG_H - 3, 1, 2, ink)
-        for k, ink in enumerate(("kanagu_hi", "kanagu", "kanagu_lo")):
-            box(cr, sx + k, sy, 1, SEG_H, ink)
-            box(cr, sx + w - 1 - k, sy, 1, SEG_H, ink)
+    def meter_px(cr, muted, sx, sy, w, n):
+        """A meter w px wide from sx, sy with n pips lit (§4): quick settings' pips, lit in the words'
+        ink (muted while muted), a faint dot at the heart of each one not lit. The cursor's tint
+        changes no ink of it."""
+        for i in range(pips_of(w)):
+            if i < n:
+                box(cr, sx + i * PIP_PITCH, sy, PIP_W, PIP_H, "muted" if muted else "text")
+            else:
+                box(cr, sx + i * PIP_PITCH + 1, sy + 4, 1, 1, "faint")
 
     def segments(cr, muted, sx, sy, pct, segs=SEGS):
         """A level's meter from sx, sy (§4): the bar of segs cells, the fill to the level."""
-        meter_px(cr, muted, sx, sy, segs * CELL - (CELL - SEG_W), lit_of(pct, segs))
+        meter_px(cr, muted, sx, sy, run_w(segs), lit_of(pct, segs))
 
     def clock_words(s):
         """A time as the bar's timer says it: 04:05 · 24:59 · 1:02:03."""

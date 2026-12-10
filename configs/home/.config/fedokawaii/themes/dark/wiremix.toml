@@ -16,20 +16,20 @@ keybindings = [
 default_device = { fg = "#f5ecc2" }
 default_stream = { fg = "#f5ecc2" }
 selector = { fg = "#eb5324" }
-tab = { fg = "#d6bf9a" }
+tab = { fg = "#bea881" }
 tab_selected = { fg = "#f5ecc2" }
-tab_marker = { fg = "#f88f70" }
+tab_marker = { fg = "#f5ecc2" }
 list_more = { fg = "#bea881" }
 node_title = { fg = "#f5ecc2" }
 node_target = { fg = "#d6bf9a" }
 volume = { fg = "#ead5a8" }
-volume_empty = { fg = "#3c2f22" }
-volume_filled = { fg = "#82c1b4" }
-meter_inactive = { fg = "#3c2f22" }
-meter_active = { fg = "#8fa071" }
-meter_overload = { fg = "#eb5324" }
-meter_center_inactive = { fg = "#3c2f22" }
-meter_center_active = { fg = "#8fa071" }
+volume_empty = { fg = "#bea881" }
+volume_filled = { fg = "#ead5a8" }
+meter_inactive = { fg = "#bea881" }
+meter_active = { fg = "#d6bf9a" }
+meter_overload = { fg = "#f5ecc2" }
+meter_center_inactive = { fg = "#bea881" }
+meter_center_active = { fg = "#d6bf9a" }
 config_device = { fg = "#f5ecc2" }
 config_profile = { fg = "#d6bf9a" }
 dropdown_icon = { fg = "#d6bf9a" }
@@ -41,13 +41,32 @@ help_border = { fg = "#eb5324" }
 help_item = { fg = "#ead5a8" }
 help_more = { fg = "#bea881" }
 
-# the marks: wiremix leaves one cell for each and puts the name right after it — its own
-# diamond (◇) filled the cell and touched the name ("◇HD-Audio Generic"). A half block
-# (foot draws those itself, exactly one cell, its right half paper) leaves air before the
-# name: the mark, then paper, then the name
+# the focused stream: the cursor's edge, as fzf's and yazi's (2 px of the cell, vermilion; its
+# own ░▒░ shaded the accent into three muddy steps)
 [char_sets.fedokawaii]
-default_device = "▌"
-default_stream = "▌"
+selector_top = "󾃤"
+selector_middle = "󾃤"
+selector_bottom = "󾃤"
+# the default device and stream: the chosen of several (§5), the dot of the text screens' options
+# (U+FF00C: 6 px round in its cell, air before the name); its own diamond touched the name
+default_device = "󿀌"
+default_stream = "󿀌"
+# the sliders and peak meters: the panels' pips (§4 Meter; Sumi Icons Term U+FF00F lit, U+FF010 not,
+# two a cell, crisp: its own ━ ╌ ▮ were a dashed rail and soft bars)
+volume_filled = "󿀏"
+volume_empty = "󿀐"
+meter_left_inactive = "󿀐"
+meter_left_active = "󿀏"
+meter_left_overload = "󿀏"
+meter_right_inactive = "󿀐"
+meter_right_active = "󿀏"
+meter_right_overload = "󿀏"
+meter_center_left_inactive = "󿀐"
+meter_center_left_active = "󿀏"
+meter_center_right_inactive = "󿀐"
+meter_center_right_active = "󿀏"
+tab_marker_left = " "
+tab_marker_right = " "
 list_more = "···"
 dropdown_more = "···"
 help_more = "···"

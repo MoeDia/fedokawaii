@@ -52,6 +52,9 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 
 - A critical notice draws its key hint as filled keys: mako's markup cannot outline the desktop's keycap.
 - Firefox's first start shows the Proton Pass extension's own welcome tab.
+- The mixer's tab names are wiremix's own, in Title Case: its configuration has no key for them (only their order
+  and their marks), per its own `wiremix.toml` (wiremix 0.11.0, Fedora 45's package, `/usr/share/doc/wiremix`, read
+  10 Dec 2026). The tab shown is marked as every tab here: by its ink alone.
 
 ## The proof
 

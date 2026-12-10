@@ -68,8 +68,8 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `5f3223` a84222 → 121b1b 0.47 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground and on the band (APCA Lc 60) |
 | `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there): the lacquer (漆), one in both moods |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
-| `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you (a meter's gold and indigo: `hp*`, §4 Meter) |
-| `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a meter's segments over 80 % |
+| `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you |
+| `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a lantern's halo |
 | `gold` | `c5a56e` Isabella Color | `e2b540` Yellow Ocher | metal and leaf in art only (rod caps, a halo, a demon's eyes, the torches' brass) — never words |
 | `lit` | `ead5a8` | `122625` | an inverted chip's fill: the editor's selection, a TUI's marked items |
 | `lit_text` | `181715` | `f8f3d8` | ink on `lit` |
@@ -203,7 +203,7 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
   alias (`configs/setup/60-fedokawaii-pixel.conf`), drawn smoothed in grey with light hinting. In
   foot's 20 px line (`line-height=20px`) its ascent and descent round to 16 + 4: the baseline
   16 px down, capitals on rows 4–15 (their middle the line's); foot draws box drawing itself,
-  so `─` is one pixel on the line's row 10, the same row as a panel's rule (§4).
+  so `─` is one pixel on the line's row 10, the same row as a panel's rule (§4) and a text screen's beads (§7).
   Chosen over Iosevka, JetBrains Mono, Maple, Commit Mono and Monaspace by render trials
  : the only one with the terminal's cell and the Nerd glyphs
   in one stable file.
@@ -265,7 +265,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | key | 24 high | 1 row | a key button: its 1 px frame inside the row |
 | keycap | 16 + 1 high | — | a key named (§4): rows 2–17 of its row, a lip on 18; 14 wide (a letter, a picture), a word its letters and 4 either side; 2 apart in a chord, 4 between two |
 | seal | 16 × 16 | 2 | a switch's state (§4): rows 2–17 of its row, at the right inset, or against the row's key, 2 px apart |
-| meter | 158 × 10 | 20 | tairyoku, an HP bar: a 1 px rim round a trough, 3 px of brass at each end, the fill (152 px between the brass) lit from above, a notch at each quarter; one pixel of fill per 0.66 % |
+| meter | 158 × 9 | 20 | quick settings' pips at length (S229.2): 32 pips 3 × 9, 5 px apart (an instrument's 318: 64); a level lights its share, half up |
 | instrument | 2 rows | 40 cells of meter | a level (§4): its picture 24 × 24 centred in the first 32 columns (x 12–35) and on its two rows (8 px above and below), its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset; two instruments 8 px apart |
 | quick row | 24 high | — | quick settings' rows (more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
@@ -301,10 +301,12 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   panel draws is opaque), the frame, 16 px of pad, content on the grid. Sized to its content in
   whole cells.
 - **Heading**: its icon (12 px) in `muted` (one accent, the cursor's row alone: O5, 25 Nov 2026; every sign alike in the panels, Learn, typing and torrents) in the icon column at the content's first cell,
-  its name in `strong` from cell 3 (x 24), 8 px, then the **rule** — **waku**: the
-  1 px `edge2` rail on the row's row 10 (the minus's), a 1 × 3 brass stop at each end, a brass stud (a plus, 3 × 3)
-  every 17 px, centred so the rule is its own mirror, in the corners' kanagu inks; never taller than 3 rows, no red —
-  to the content's right edge. Only a heading carries it: a section label's rule stays plain `edge2`; the bar, the
+  its name in `strong` from cell 3 (x 24), at least 8 px, then the **rule**: beads alone, each a cross 3 px across on
+  the row's row 10 (the minus's), one every 20 px, the last one's ink ending on the content's right edge — so every rule
+  of a panel ends in one column and their beads stand one over the other — `edge2` in both moods (S229.3,
+  10 Dec 2026: the brass studs made it gold in the light; gold is the frame's corners alone, v9 rule 3) —
+  to the content's right edge. One rule everywhere (S229.4): a section label's is the same beads, and a text screen's
+  (§7) is the same to the pixel — the bead a whole cell of Sumi Icons Term, one every other 10 px column; the bar, the
   notices and the power menu draw none. Air: §3. Every part of a panel opens
   with one.
 - **Row** — one grammar everywhere: its picture in the icon column at cell 1 (x 8–23, centred by its ink), its name
@@ -348,17 +350,16 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   its clapper (`gold`) and red paper strip hanging straight, its sound arcs (`muted`, one to three) growing with the sound,
   faint while muted. A click on the picture: the brightness out and back to its last level, the sound muted
   and back —; its name, and its number
-  right-aligned at the top (`strong`, the unit `muted`); under them the meter, the same bar 318 px long, its notches
-  under no tick of its own. A click or a drag on the meter sets the level, the wheel anywhere on it ±5; a click on its
+  right-aligned at the top (`strong`, the unit `muted`); under them the meter, the same pips on 318 px. A click or a drag on the meter sets the level, the wheel anywhere on it ±5; a click on its
   words does what Enter does.
-- **Meter** (tairyoku): its icon and name as a row's, then the bar (158 × 10, §3),
-  right-aligned before the value. Trough `hp_trough` in a 1 px `hp_rim`, 3 px of brass (`kanagu_hi`, `kanagu`, `kanagu_lo`) at each end,
-  the fill 152 px between them: top row `hp_hi`, middle `hp`, two foot rows `hp_lo`, its front column `hp_hi`; past 80 % of the run
-  `hp_fire`, `hp_fire_hi`, `hp_fire_lo` (it reddens as it rises). Dark: maki-e, gold (`yellow`, `byellow`, the light mood's yellow) and vermilion on
-  black lacquer; light: the same gold, deepened, and the seal's red on washed paper (no blue for what is filled: S115.7). A notch each quarter,
-  2 px at the top and the foot of the trough: `hp_rim` where unlit, `hp_trough` where the fill passes. Muted: the fill hollow (its top and
-  foot rows only). The cursor's tint changes no ink of it. A click or a drag anywhere on it sets the smallest level that lights the pixel under the
-  pointer (the brass: 0 or 100). The level display (kawa-osd) draws the same bar to the pixel.
+- **Meter**: its icon and name as a row's, then the run (158 px, §3), right-aligned before the value: quick settings'
+  pips at length (S229.2, 10 Dec 2026) — 32 pips 3 × 9, 5 px apart (an instrument's 318 px: 64), lit in the words' ink
+  (`text`; `muted` while muted), each one not lit a `faint` dot at its heart; a level lights its share of them, half up, as
+  quick settings' twelve. No gold, no fire, no brass. The cursor's tint changes no ink of it. A click or a drag means the
+  pip under the pointer and the air after it: the smallest level that lights it, the last pip 100, the air before the run 0.
+  The level display (kawa-osd) and the timer's sand (its pips running out) draw the same; in a terminal the same pips are
+  whole cells of Sumi Icons Term, two a cell (U+FF00F lit, U+FF010 not): the mixer's sliders (`text`) and peak meters (`muted`,
+  past 0 dB `strong`), its focused stream told by the cursor's 2 px edge, its default device by the chosen dot (§5).
   Where a meter is glyphs, not pixels (the ten cells of a text screen's meter: torrents), it takes no
   gold (v9 rule 3: gold is only the frame's corners; B3, F07, 23 Nov): the fill in `strong` (foot's 23), a paused or
   done one in `muted` or `faint`, the hollow in `edge2` (19); on the cursor's row it keeps its inks.
@@ -378,7 +379,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   end. Every day in `text`, no weekend in a colour of its own (v9 rule 3: one accent, today's); lower case; today a filled seal, the row's
   height square, its corners left out, its digit `text_on_accent`; the days of the months either side `faint`. Hints in
   its footer: ← previous, → next, t today.
-- **The timer**: the hourglass in the heading alone. While one runs, under it, drawn again as each second passes (its state, no motion): a timer's sand bar (`sand`,
+- **The timer**: the hourglass in the heading alone. While one runs, under it, drawn again as each second passes (its state, no motion): a timer's sand (§4 Meter's pips,
   running out) and its time, a stopwatch's picture and its time. Then the lengths, aligned, no icons, the unit `muted`, each
   with its key (1–5); the stopwatch with its own picture (s); `cancel` while one runs (c), the panel as wide as at rest.
 - **Chosen** (one of several: an output, a mode): a vermilion dot, 6 px round, in the row's
@@ -411,7 +412,6 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | absent | `faint`, and the word says why ("none", "no DDC/CI") | the same | the tile is not there |
 | busy | its icon, still (§13, S225.18) | the same icon | its icon, still |
 | asking for you | — | — | the workspace's numeral `asagi`; the window's hairline `asagi` |
-| high | a meter's last fifth `hp_fire` | the same | — |
 | failed | its mark (✘) `accent_text` in the icon column, the words `text` (§1: red carries no words) — a wrong password asked again: the title `MARK⇥words` | the same | — |
 
 Motion — how any of these changes over time — is §11.
@@ -445,9 +445,15 @@ Motion — how any of these changes over time — is §11.
 The same grammar in characters (Sumi Term, 10 × 20 cells); columns counted from the screen's
 content, inside its margin of one cell:
 - **Heading**: its icon (Sumi Icons Term, two cells) at column 0 in `muted`, its name from
-  column 3 in `strong`, a space, then `─` in `edge2` to the content's last column. A blank line
+  column 3 in `strong`, a space, then the panels' beads in `edge2` to the content's last column (S229.4: one rule;
+  screen.sh `screen_rule`, the bead U+FF00E a whole cell, one every other column, the last on the content's last
+  column, so the rules of a screen stack as a panel's; on a text console, which has no Sumi
+  Icons Term, the `fedokawaii` command's headings keep a solid `─`). A blank line
   under it; two blank lines above it (none at the top of a pane). No dashed rule anywhere. A TUI's boxes and
-  dividers are `edge2` too, 1 px (btop's, cp4). The one text-screen rule in another ink: fetch's, 14 cells in the
+  dividers are `edge2` too, 1 px (btop's, cp4) — frames and dividers, not headings, so solid: the apps draw them from one
+  repeated sign (yazi's `ui.Bar`, btop's and lazygit's boxes, fzf's borders), which cannot alternate a bead and air.
+  Every heading's rule of our own is the beads: the text screens, Learn (its title's beads `accent` as far as read),
+  yazi's headings and pop-ups, the clipboard's rule over its preview. The one text-screen rule in another ink: fetch's, 14 cells in the
   thin rules' `rule` as his approved picture draws it (bar-and-fetch.md item 2, S172; F33).
 - **Row**: its icon at column 1, its name from column 4 in `text`; a value right-aligned a column in from the
   content's last (the cursor's band reaches a column past it: two columns from the band's end, as the icon from its

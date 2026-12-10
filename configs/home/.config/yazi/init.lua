@@ -161,7 +161,8 @@ local function heading(self, name, place, flags)
 	else
 		head = ui.Line { head, crumbs(name, flags or "", room - head:width() - 3), ui.Span(" ") }
 	end
-	return ui.Line { head, ui.Span(string.rep("─", math.max(0, room - head:width()))):style(th.mgr.border_style) }
+	local n = math.max(0, room - head:width())   -- (the rule: the panels' beads, one every other column, S229.4)
+	return ui.Line { head, ui.Span((n % 2 == 1 and "\243\191\128\142" or "") .. string.rep(" \243\191\128\142", n // 2)):style(th.mgr.border_style) }
 end
 -- Tabs (two folders or more, `t`): §7's tab grammar under the heading — each the folder icon, two
 -- columns, its folder's name; the one shown its icon muted and its name strong, the others icon

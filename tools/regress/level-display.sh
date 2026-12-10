@@ -2,11 +2,11 @@
 # tools/regress/level-display.sh — never again (r27-15c: the level display drawn apart from quick
 # settings' meters): the volume key's level shown by the panel's own window, headless
 # (tools/kit.sh, the real GPU, both themes), measured against docs/design-system.md §9 —
-#   · its frame 258 × 54 (16 px of pad, a row, the hairline), centred, its foot 72 px above the
+#   · its frame 258 × 58 (16 px of pad, a row of 24, the hairline), centred, its foot 72 px above the
 #     screen's bottom edge; the shadow under it and at its right
-#   · its meter (tairyoku, §4 Meter; sa15e): 158 × 10 at 40 px into the content, the brass 3 px at
-#     each end, 47 % → 71 px of the 152 lit (half up), its front column the top row's ink, the
-#     first quarter's notch passed (the trough's ink), the other two unlit (the rim's)
+#   · its meter (§4 Meter, S229.2: quick settings' pips at length): 32 pips 3 × 9 every 5 px at
+#     40 px into the content, 47 % → 15 lit (half up) in one ink, the 17 after them a dot at the
+#     heart in another, the air between them the panel's ground
 #   · gone 1.2 s after the last key (not there 1.6 s later)
 #   bash tools/regress/level-display.sh [KIT OPTION…]   (e.g. --bin bin --repo-art before an apply)
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
@@ -40,30 +40,32 @@ x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
 fw, fh = x1 - x0, y1 - y0 - 1
 foot = H - 1 - (y1 - 2)
 centre2 = x0 + (x1 - 1)                                   # (twice the frame's middle)
-# the meter: 158 × 10 from the content's x 24 (16 px of pad, the frame's 1), 22 rows down
-sx, sy = x0 + 1 + 16 + 24, y0 + 22
-rim = im.getpixel((sx + 100, sy)); trough = im.getpixel((sx + 154, sy + 5))
-brass = all(im.getpixel((sx + k, sy + j)) == im.getpixel((sx + 157 - k, sy + j)) != trough
-            for k in range(3) for j in range(10)) and im.getpixel((sx - 1, sy + 5)) != im.getpixel((sx, sy + 5))
-row = [im.getpixel((x, sy + 5)) for x in range(sx + 3, sx + 155)]
-lit = next((i for i, c in enumerate(row) if c == trough), 152)
-front = lit > 1 and all(im.getpixel((sx + 2 + lit, sy + j)) == im.getpixel((sx + 3, sy + 1)) for j in range(1, 9))
-notch = "".join("p" if im.getpixel((sx + 3 + 38 * q, sy + 1)) == trough else "u" if im.getpixel((sx + 3 + 38 * q, sy + 1)) == rim else "?"
-                for q in (1, 2, 3))
+# the meter: 32 pips from the content's x 24 (16 px of pad, the frame's 1), 24 rows down
+sx, sy = x0 + 1 + 16 + 24, y0 + 24
+air = im.getpixel((sx + 3, sy + 4))                      # (between the first two pips)
+ink, dot = im.getpixel((sx + 1, sy + 4)), im.getpixel((sx + 5 * 31 + 1, sy + 4))
+def pip(i):                                              # "l" lit (the whole 3 × 9 the ink), "d" a dot alone, "?"
+    x = sx + 5 * i
+    box = {im.getpixel((x + a, sy + b)) for a in range(3) for b in range(9)}
+    if box == {ink}:
+        return "l"
+    rest = {im.getpixel((x + a, sy + b)) for a in range(3) for b in range(9) if (a, b) != (1, 4)}
+    return "d" if rest == {air} and im.getpixel((x + 1, sy + 4)) == dot else "?"
+pips = "".join(pip(i) for i in range(32))
+gaps = all(im.getpixel((sx + 5 * i + 3 + a, sy + b)) == air for i in range(31) for a in range(2) for b in range(9))
 gone = any(g.getpixel((x, yy)) != ground for yy in range(y0, y1 + 1, 3) for x in range(x0, x1 + 1, 3))
-print(fw, fh, foot, centre2, int(brass), lit, int(front), notch, int(gone))
+print(fw, fh, foot, centre2, pips, int(gaps), int(ink != dot != air), int(gone))
 EOF
 )
   [[ $m != none ]] || { no "nothing shown"; continue; }
-  read -r fw fh foot c2 brass lit front notch gone <<<"$m"
-  ((fw == 258 && fh == 54)) || no "the frame $fw × $fh, not 258 × 54"
+  read -r fw fh foot c2 pips gaps inks gone <<<"$m"
+  ((fw == 258 && fh == 58)) || no "the frame $fw × $fh, not 258 × 58"
   ((foot == 72)) || no "its foot $foot px above the screen's edge, not 72"
   ((c2 >= 1918 && c2 <= 1920)) || no "not centred: the frame's middle ×2 is $c2 (1919 on a 1920 px screen)"
-  ((brass == 1)) || no "the meter's brass not 3 px at both ends of 158"
-  ((lit == 71)) || no "the fill $lit px, not 71 (47 % of the 152, half up)"
-  ((front == 1)) || no "the fill's front column not the top row's ink"
-  [[ $notch == puu ]] || no "the quarter notches $notch, not puu (the first passed, two unlit)"
+  [[ $pips == lllllllllllllllddddddddddddddddd ]] || no "the pips $pips, not 15 lit and 17 dots (47 % of 32, half up)"
+  ((gaps == 1)) || no "the air between the pips not the ground"
+  ((inks == 1)) || no "the lit pips, the dots and the ground not three inks"
   ((gone == 0)) || no "still there 1.6 s after the key"
 done
 ((fail)) && exit 1
-echo "level-display: held — 258 × 54, centred, 72 px above the edge, the meter 47 % as 71 px of 152 in its brass, gone in time, both themes"
+echo "level-display: held — 258 × 58, centred, 72 px above the edge, the meter 47 % as 15 of 32 pips, gone in time, both themes"

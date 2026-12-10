@@ -32,7 +32,7 @@ case_ "a day opens on its review (S19.0b): start, with cards due and none answer
 rm -f "$ST/reviews"; printf '%s\tpanel\n%s\tfirst-print\n%s\tstd-two\n' "$yesterday" "$yesterday" "$yesterday" >"$ST/days"
 s=$(pty 118x40 s '!dump' | screens); has "$s" "1 of 5"
 s=$(pty 118x40 s '\r' y '\r' y '\r' y '\r' y '\r' y '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "5 right, 0 to see"; has "$s" "next: "; has "$s" "day 2"; lacks "$(tail -38 <<<"$s")" "5 right"
-s=$(pty 118x40 s '!wait' 0.5 '!dump' | screens); has "$s" "day 2"; lacks "$s" "review ─"
+s=$(pty 118x40 s '!wait' 0.5 '!dump' | screens); has "$s" "day 2"; lacks "$s" "review "$'\xf3\xbf\x80\x8e'
 rm -f "$ST/reviews"; s=$(pty 118x40 s '\x1b' '!dump' | screens); has "$s" "start"; has "$s" "lessons"
 rm -f "$ST/reviews"; for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"
 

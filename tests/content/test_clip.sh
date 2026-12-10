@@ -111,7 +111,7 @@ eq "$(prev "$(newest)")" "  $ICON_BOX_OFF application/octet-stream, 100 bytes" "
 
 case_ "the preview's first line: the rule under the list, from the content's first column to its last as the heading's (fzf's border ran a column past each end — T19m pass 1); held as the text scrolls; the text under the list's names"
 first=$(FZF_PREVIEW_COLUMNS=86 FZF_PREVIEW_LINES=10 KAWA_CELL=9x21 kawa-clip --preview 1 | head -n1)
-eq "$(sed 's/\x1b\[[0-9;]*m//g' <<<"$first")" " $(printf '─%.0s' {1..84})" "(a space, then 84 columns: the heading's 84)"
+eq "$(sed 's/\x1b\[[0-9;]*m//g' <<<"$first")" " $(printf '\xf3\xbf\x80\x8e')$(printf ' \xf3\xbf\x80\x8e%.0s' {1..41})" "(a space, then 83 columns of the heading's 84 — its beads, one every other column, one on the first and one on the last, S229.4)"
 has "$first" $'\e[38;5;19m' "(in the rule's ink, edge2)"
 case_ "no XDG_RUNTIME_DIR (a shell outside the session): the preview and the copy still work"
 eq "$(env -u XDG_RUNTIME_DIR FZF_PREVIEW_COLUMNS=74 FZF_PREVIEW_LINES=10 kawa-clip --preview 1 2>&1 | sed 1d)" $'     line one\n     \tline two\twith tab\n     line three'

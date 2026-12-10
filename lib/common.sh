@@ -15,6 +15,7 @@ umask 022
 if [[ -t 1 || -n ${FK_TERM:-} ]]; then
   if [[ ${FK_TERM:-${TERM:-}} == foot* ]]; then
     C_MUTED=$'\e[38;5;21m' C_FAINT=$'\e[38;5;22m' C_STITCH=$'\e[38;5;19m' C_RED=$'\e[38;5;20m'
+    C_BEAD=$'\xf3\xbf\x80\x8e'   # (the rule's bead, Sumi Icons Term: screen.sh STITCH)
   else
     C_MUTED=$'\e[2m' C_FAINT=$'\e[2m' C_STITCH=$'\e[2m' C_RED=$'\e[31m'
   fi
@@ -56,17 +57,21 @@ _row() {
   fi
   _out "    $1  $t"
 }
-# _heading NAME — a part's heading: on a terminal "  NAME ───…" to its right edge (the rule solid,
-# as every heading's: docs/design-system.md §7), two columns
-# of paper either side; in the log "── NAME"
+# _heading NAME — a part's heading: on a terminal "  NAME" and its rule to the right edge, in foot
+# every heading's beads (docs/design-system.md §7, S229.4), on a text console (no Sumi Icons Term
+# there) a solid line; two columns of paper either side; in the log "── NAME"
 _heading() {
-  local c n s
+  local c n s i
   { printf '%s\n' "" "── $1" >>"$LOG_FILE"; } 2>/dev/null || true   # (a full disk: the screen still has it)
   _cols; c=$_COLS
   if ((c == 0)); then printf '\n── %s\n' "$1"; return 0; fi
   n=$(( c - 5 - $(LC_ALL=C.UTF-8 wc -L <<<"$1") )); ((n < 2)) && n=2
-  printf -v s '%*s' "$n" ''
-  printf '\n  %s %s%s%s\n' "$1" "$C_STITCH" "${s// /─}" "$C_RESET"
+  if [[ -n ${C_BEAD:-} ]]; then
+    s=''; for ((i = n - 1; i >= 0; i--)); do ((i % 2)) && s+=' ' || s+=$C_BEAD; done   # (the last bead on the last column)
+  else
+    printf -v s '%*s' "$n" ''; s=${s// /─}
+  fi
+  printf '\n  %s %s%s%s\n' "$1" "$C_STITCH" "$s" "$C_RESET"
 }
 log()  { local IFS=' '; _out "${C_FAINT}$(_ts)${C_RESET} ${C_MUTED}▸${C_RESET} $*"; }
 ok()   { local IFS=' '; _out "${C_FAINT}$(_ts)${C_RESET} ${C_MUTED}✔${C_RESET} $*"; }

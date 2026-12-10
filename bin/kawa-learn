@@ -99,6 +99,12 @@ def cols(s):
     return len(s) if s.isascii() else sum(map(char_cols, s))
 
 
+def beads(n):
+    """a heading's rule n columns long (§7, S229.4): the panels' beads, one every other column, the last on its last
+    column (Sumi Icons Term U+FF00E)"""
+    return "".join("\U000FF00E" if (n - 1 - i) % 2 == 0 else " " for i in range(n))
+
+
 def split_cols(s, n):
     """s cut after n columns at most: (what fits, the rest); nothing fits (a kanji in the last
     column): ("", s) — the caller starts a new line"""
@@ -482,7 +488,7 @@ class Page:
         for i, ln in enumerate(fit):
             rule = room - run_cols(ln) - 1
             self.put(lines, (start if i == 0 else [(" " * run_cols(start), "")]) + ln
-                     + ([(" ", ""), ("─" * rule, EDGE2)] if i == len(fit) - 1 and rule > 0 else []), indent)
+                     + ([(" ", ""), (beads(rule), EDGE2)] if i == len(fit) - 1 and rule > 0 else []), indent)
         self.gap(1)
 
     def render(self, src, lines, width, indent):
@@ -1456,7 +1462,7 @@ class App:
         rule = w - 3 - cols(name) - 1 - cols(value) - 1
         runs = [(self.icon(icon), MUTED), ("  ", ""), (name, STRONG)]
         if rule >= 1:
-            runs += [(" ", ""), ("─" * rule, EDGE2), (" ", ""), (value, MUTED)]
+            runs += [(" ", ""), (beads(rule), EDGE2), (" ", ""), (value, MUTED)]
         put(r, x, runs)
 
     def lesson_row(self, le, lw, quiet=False):
@@ -1489,7 +1495,7 @@ class App:
         course = self.course
         rule = max(0, w - 3 - cols(le["title"]) - 1)
         put(1, x, [(self.icon(PART_ICON[le["part"]]), MUTED), ("  ", ""), (le["title"], STRONG)]
-            + ([(" ", ""), ("─" * rule, EDGE2)] if rule else []))
+            + ([(" ", ""), (beads(rule), EDGE2)] if rule else []))
         r = 3
         key = 8
 
@@ -1804,7 +1810,8 @@ class App:
         red = room if self.at_end() else int(room * seen)
         head = [(self.icon(icon), MUTED), ("  ", ""), (name, STRONG)]
         if room >= 1:      # (a tile too narrow for them: the name alone)
-            head += [(" ", ""), ("─" * red, ACCENT), ("─" * (room - red), EDGE2), (" ", ""), (place, MUTED)]
+            b = beads(room)
+            head += [(" ", ""), (b[:red], ACCENT), (b[red:], EDGE2), (" ", ""), (place, MUTED)]
         if rows > 1:
             lines[1] = margin + ansi(head)
         # the page whole at once (§11, S225.18: nothing on the screen moves but a window)
@@ -2417,7 +2424,8 @@ class App:
         head = [(self.icon(icon), MUTED), ("  ", ""), (name, STRONG)]
         if rule >= 1:
             red = int(rule * (self.aside_top + fit) / len(body)) if self.aside_most else 0      # (as far as he has seen: a lesson's)
-            head += [(" ", ""), ("─" * red, ACCENT), ("─" * (rule - red), EDGE2), (" ", ""), (value, MUTED)]
+            b = beads(rule)
+            head += [(" ", ""), (b[:red], ACCENT), (b[red:], EDGE2), (" ", ""), (value, MUTED)]
         if rows > 1:
             lines[1] = margin + ansi(head)
         for k, runs in enumerate(body[self.aside_top:self.aside_top + fit]):

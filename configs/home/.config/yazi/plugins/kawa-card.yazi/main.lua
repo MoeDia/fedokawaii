@@ -91,12 +91,13 @@ local function draw(job, first, icon, title, rows)
 	end
 	local h, inner = height + 4, WIDE - 2 * 3
 	local name = wrap(title, inner - 3 - 3)[1] or ""
+	local n = math.max(0, inner - 3 - ui.width(name) - 1)   -- (the rule: the panels' beads, one every other column, S229.4)
 	local heading = ui.Line {
 		ui.Span(icon):fg("20"),
 		"  ",
 		ui.Span(name):fg("23"),
 		" ",
-		ui.Span(string.rep("─", inner - 3 - ui.width(name) - 1)):fg("19"),
+		ui.Span((n % 2 == 1 and "\243\191\128\142" or "") .. string.rep(" \243\191\128\142", n // 2)):fg("19"),
 	}
 	ya.spot_widgets(job, {
 		ui.Clear(pos(h, 0, 0, 0, 0)),

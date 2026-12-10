@@ -122,7 +122,7 @@ for n in "${used[@]}"; do
   grep -q "^$n=" "$ICONS" && _ok || _no "$n is used but icons.sh does not define it"
 done
 
-case_ "an icon written as its raw character is a Sumi Icons one, and the one its comment names"
+case_ "an icon written as its raw character is a Sumi Icons one (or one of its fixed cells), and the one its comment names"
 out=$(python3 - "$REPO" <<'EOF'
 import pathlib, re, sys
 repo = pathlib.Path(sys.argv[1])
@@ -134,6 +134,10 @@ for ln in (repo / "configs/home/.config/fedokawaii/icons.sh").read_text().splitl
         if len(s) == 1:          # (ICON_BAR_* are an icon plus its spacers: not one glyph)
             icons[m.group(1)] = ord(s)
 by_cp = {v: k for k, v in icons.items()}
+# (and the whole terminal cells at fixed places, tools/build-icons.py CELLS: art/icons.txt's cp=, the keycaps' middles)
+for m in re.finditer(r"^@([\w-]+) .*\bcp=([0-9A-F]{5})", (repo / "art/icons.txt").read_text(), re.M):
+    by_cp[int(m.group(2), 16)] = m.group(1)
+by_cp.update({0xFF000 + c: f"key-{c:02x}" for c in range(0x20, 0x7F)})
 bad = []
 def pua(cp): return 0xF0000 <= cp <= 0xFFFFD
 for f in sorted((repo / "configs").rglob("*")):

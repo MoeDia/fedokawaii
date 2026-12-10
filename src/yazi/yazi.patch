@@ -979,7 +979,7 @@ index 0000000..7d562b3
 +	let mut spans = vec![Span::styled(icon, ICON), Span::raw("  ")];
 +	spans.extend(name.spans.into_iter().map(|s| Span::styled(s.content, STRONG.patch(s.style))));
 +	spans.push(Span::raw(" "));
-+	spans.push(Span::styled("─".repeat(rule), RULE));
++	spans.push(Span::styled((0..rule).map(|i| if (rule - 1 - i) % 2 == 0 { '\u{FF00E}' } else { ' ' }).collect::<String>(), RULE));
 +	Line::from(spans).render(Rect { height: 1, ..area }, buf);
 +}
 +

@@ -67,9 +67,6 @@ def colors_sh(m, p):
              "# shellcheck shell=bash disable=SC2034",
              f"THEME={m}"]
     lines += [f"C_{k.upper()}={p[k]}" for k in keys]
-    hp = hp_inks(m, p)   # (tairyoku's body and its lit front: the bar's download mark)
-    lines.append(f"C_HP={hp[0]}   # tairyoku, a meter's fill")
-    lines.append(f"C_HP_HI={hp[1]}   # tairyoku, its front column")
     lines.append(f"C_GOLD={GOLD[m]}   # the lanterns' gold: the sun (S100)")
     lines.append(f"C_DESK={DESK[m]}   # the desk's solid colour: the wallpaper's default, the lock, the saver, the login (S206.1)")
     lines.append(f'C_ANSI="{" ".join(ansi(p))}"   # the 16 terminal colours (theme.sh: console palette)')
@@ -492,8 +489,6 @@ def foot_block():
         # 33 the hairline of what floats (§4: dark, text at 50 %; light, strong at 84 %), for a frame a text
         # screen draws itself: the ring of yazi's pop-ups (the patched yazi, its theme.toml)
         out += [f"33={_mixc(p['ground'], p['text'], 0.5) if m == 'dark' else _mixc(p['ground'], p['strong'], 0.84)}"]
-        # 34, 35: tairyoku's fill and its front (§3's meter) for a text screen's meters (torrents)
-        out += [f"34={hp_inks(m, p)[0]}", f"35={hp_inks(m, p)[1]}"]
         # 36 the menus' band (§3) under a text screen's chosen row: the patched bluetui's panes (S223)
         out += [f"36={FAMILY[m]['band']}"]
     out.append("# <<< colours")
@@ -934,21 +929,31 @@ def bluetui_inks():
     return f"# {header('~/.config/bluetui/inks', 'the pairing window in both themes')}\n" + "\n".join(rows) + "\n"
 
 
+def icon_char(name):
+    """One of Sumi Icons' characters, as icons.sh names it (tools/build-icons.py writes it first)."""
+    import re
+    sh = (ROOT / "configs/home/.config/fedokawaii/icons.sh").read_text()
+    m = re.search(rf"^ICON_{name}=\$'((?:\\x[0-9a-f]{{2}})+)'", sh, re.M)
+    return bytes(int(h, 16) for h in m.group(1).split("\\x")[1:]).decode()
+
+
 def wiremix(m, p):
-    # the mixer (audio menu → mixer…): the level bars in the level display's teal, the peak
-    # meters matcha, red past 0 dB; the default device's name strong (a state that is on), the tab's
-    # marker vermilion;
-    # lists as the menus draw them (the chosen line in the lacquer, cream on it). Unset styles keep
-    # foot's own text and ground.
-    faint = p["edge2"] if m == "dark" else p["edge"]
+    # the mixer (audio menu → mixer…), in the shared inks alone (S229.1: no teal, no green): its level
+    # bars and peak meters the panels' pips (§4 Meter: a dot, faint, where not lit), the bar you set lit in the
+    # words' ink, the meter you read in muted (its pips told from the bar's), past 0 dB strong — the vermilion only
+    # the focused stream's edge; the default device the chosen dot
+    # (§5), strong; the tab shown strong, the others faint, no brackets (§7 Tabs: nothing but its ink marks it;
+    # the tabs' names are wiremix's own, Title Case: its config has no key for them — its wiremix.toml,
+    # /usr/share/doc/wiremix, 0.11.0-2.fc45, read 10 Dec 2026); lists as the menus draw them (the chosen
+    # line in the lacquer, cream on it). Unset styles keep foot's own text and ground.
     styles = [("default_device", f'fg = "#{p["strong"]}"'), ("default_stream", f'fg = "#{p["strong"]}"'),
               ("selector", f'fg = "#{p["accent"]}"'),
-              ("tab", f'fg = "#{p["muted"]}"'), ("tab_selected", f'fg = "#{p["strong"]}"'), ("tab_marker", f'fg = "#{p["accent_text"]}"'),
+              ("tab", f'fg = "#{p["faint"]}"'), ("tab_selected", f'fg = "#{p["strong"]}"'), ("tab_marker", f'fg = "#{p["strong"]}"'),
               ("list_more", f'fg = "#{p["faint"]}"'),
               ("node_title", f'fg = "#{p["strong"]}"'), ("node_target", f'fg = "#{p["muted"]}"'),
-              ("volume", f'fg = "#{p["text"]}"'), ("volume_empty", f'fg = "#{faint}"'), ("volume_filled", f'fg = "#{p["asagi"]}"'),
-              ("meter_inactive", f'fg = "#{faint}"'), ("meter_active", f'fg = "#{p["green"]}"'), ("meter_overload", f'fg = "#{p["red"]}"'),
-              ("meter_center_inactive", f'fg = "#{faint}"'), ("meter_center_active", f'fg = "#{p["green"]}"'),
+              ("volume", f'fg = "#{p["text"]}"'), ("volume_empty", f'fg = "#{p["faint"]}"'), ("volume_filled", f'fg = "#{p["text"]}"'),
+              ("meter_inactive", f'fg = "#{p["faint"]}"'), ("meter_active", f'fg = "#{p["muted"]}"'), ("meter_overload", f'fg = "#{p["strong"]}"'),
+              ("meter_center_inactive", f'fg = "#{p["faint"]}"'), ("meter_center_active", f'fg = "#{p["muted"]}"'),
               ("config_device", f'fg = "#{p["strong"]}"'), ("config_profile", f'fg = "#{p["muted"]}"'),
               ("dropdown_icon", f'fg = "#{p["muted"]}"'), ("dropdown_border", f'fg = "#{p["accent"]}"'),
               ("dropdown_item", f'fg = "#{p["text"]}"'), ("dropdown_selected", f'fg = "#{p["text_on_select"]}", bg = "#{p["select"]}"'),
@@ -972,13 +977,32 @@ keybindings = [
 [themes.fedokawaii]
 {body}
 
-# the marks: wiremix leaves one cell for each and puts the name right after it — its own
-# diamond (◇) filled the cell and touched the name ("◇HD-Audio Generic"). A half block
-# (foot draws those itself, exactly one cell, its right half paper) leaves air before the
-# name: the mark, then paper, then the name
+# the focused stream: the cursor's edge, as fzf's and yazi's (2 px of the cell, vermilion; its
+# own ░▒░ shaded the accent into three muddy steps)
 [char_sets.fedokawaii]
-default_device = "▌"
-default_stream = "▌"
+selector_top = "{icon_char('BAND_EDGE')}"
+selector_middle = "{icon_char('BAND_EDGE')}"
+selector_bottom = "{icon_char('BAND_EDGE')}"
+# the default device and stream: the chosen of several (§5), the dot of the text screens' options
+# (U+FF00C: 6 px round in its cell, air before the name); its own diamond touched the name
+default_device = "\U000FF00C"
+default_stream = "\U000FF00C"
+# the sliders and peak meters: the panels' pips (§4 Meter; Sumi Icons Term U+FF00F lit, U+FF010 not,
+# two a cell, crisp: its own ━ ╌ ▮ were a dashed rail and soft bars)
+volume_filled = "\U000FF00F"
+volume_empty = "\U000FF010"
+meter_left_inactive = "\U000FF010"
+meter_left_active = "\U000FF00F"
+meter_left_overload = "\U000FF00F"
+meter_right_inactive = "\U000FF010"
+meter_right_active = "\U000FF00F"
+meter_right_overload = "\U000FF00F"
+meter_center_left_inactive = "\U000FF010"
+meter_center_left_active = "\U000FF00F"
+meter_center_right_inactive = "\U000FF010"
+meter_center_right_active = "\U000FF00F"
+tab_marker_left = " "
+tab_marker_right = " "
 list_more = "···"
 dropdown_more = "···"
 help_more = "···"
@@ -1368,16 +1392,6 @@ def check_copies():
 BRASS = {"dark": ("d6c09a", "c5a56e", "746346", "111314"), "light": ("ebcb79", "e2b540", "957d38", "f8f3d8")}   # P3 kanagu: the chest fittings in each corner (lit, body, shade, rivet)
 
 
-# P4 tairyoku (7 Nov, m9's urushi): maki-e gold and vermilion, on black lacquer in the dark and on washed paper in the light — one
-# language in both (S115.7, 13 Nov: the light mood's fill was Hokusai's indigo, a blue on every slider and meter; no blue for
-# what is switched on or filled). Palette roles only: (body, top, foot) of the fill, the same of the fire past 80 %, the trough, its keyline
-def hp_inks(m, p):
-    q = P["light" if m == "dark" else "dark"]
-    if m == "dark":
-        return (p["yellow"], p["byellow"], q["yellow"], p["accent"], p["accent_hi"], p["lacquer"], p["lo"], p["edge2"])
-    return (p["yellow"], q["yellow"], p["byellow"], p["accent"], p["accent_hi"], p["lacquer"], p["key"], p["lo"])
-
-
 # the family's two grounds (design v9's colours, S171): the selected row's band, the launcher's search inset
 FAMILY = {"dark": {"band": "242321", "inset": "0e0d0b"}, "light": {"band": "d9d3b1", "inset": "f7f1cf"}}
 
@@ -1398,7 +1412,6 @@ def panel_conf(m, p):
             + f"sand={p['gold'] if m == 'dark' else p['yellow']}\nai={p['blue'] if m == 'dark' else p['bblue']}\n"
             + f"band={FAMILY[m]['band']}\ninset={FAMILY[m]['inset']}\n"
             + "".join(f"{n}={v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), brass, strict=True))
-            + "".join(f"{n}={v}\n" for n, v in zip(("hp", "hp_hi", "hp_lo", "hp_fire", "hp_fire_hi", "hp_fire_lo", "hp_trough", "hp_rim"), hp_inks(m, p), strict=True))
             + "".join(f"{n}={v}\n" for n, v in zip(("rod_end", "rod_lo", "rod", "rod_hi", "cap", "cap_lo", "cap_hi"), rod_inks(m, p), strict=True))
             + "".join(f"{n}={''.join(f'{c:02x}' for c in v)}\n" for n, v in frame.items()))
 
