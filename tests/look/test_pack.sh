@@ -168,9 +168,9 @@ out=$(kawa-wallpaper --pack 2>&1)
 has "$out" "wallpaper cache: no monitor found — the pack is drawn for it at the first login"
 
 case_ "an empty list (comments only) retires nothing; a missing list says so"
-setup; art "$PACK/dark/seaside-train.src"; printf '# nothing\n\n' >"$LIST"
+setup; art "$PACK/dark/slow-train-by-sea.src"; printf '# nothing\n\n' >"$LIST"
 eq "$(packline "$(kawa-wallpaper --pack 2>&1)")" "wallpaper pack: 0 fetched, 0 already here, 0 failed"
-[[ -e $PACK/dark/seaside-train.src ]] && _ok || _no "an empty list wiped the pack"
+[[ -e $PACK/dark/slow-train-by-sea.src ]] && _ok || _no "an empty list wiped the pack"
 rm "$LIST"
 out=$(kawa-wallpaper --pack 2>&1); r=$?
 eq "$r" 1; has "$out" "is missing (run theme.sh)"

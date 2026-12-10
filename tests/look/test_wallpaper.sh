@@ -120,7 +120,7 @@ eq "$DD $DL" "100e0d f1ebd7" "C_DESK in colors.sh: his numbers, (16, 14, 13) and
 for th in dark light; do
   setup; ln -sfn "themes/$th" "$HOME/.config/fedokawaii/current"
   d=$DD; [[ $th == light ]] && d=$DL
-  mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/kanji-night.png" "$PACK/$th/kanji-night.src"
+  mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/kanji-night.png" "$PACK/$th/ink-and-insomnia.src"
   rc 0 kawa-wallpaper --restore
   eq "$(python3 -I -c 'import sys; from PIL import Image
 a = Image.open(sys.argv[1]).convert("RGB"); print(a.size, sorted(a.getcolors(1 << 22)))' "$(shown)")" \
@@ -131,13 +131,13 @@ done
 case_ "the woven ground, a pair of the pack (kanji, art/masters/out) at 1080p: every screen pixel the colour of its master pixel, 6 × 6, both themes (no smoothing, no shift, nothing laid over it)"
 for th in dark light; do
   setup; ln -sfn "themes/$th" "$HOME/.config/fedokawaii/current"
-  nm=kanji-night; [[ $th == light ]] && nm=kanji-day
-  mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/$nm.png" "$PACK/$th/$nm.src"
+  nm=ink-and-insomnia mf=kanji-night; [[ $th == light ]] && nm=ink-and-coffee mf=kanji-day
+  mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/$mf.png" "$PACK/$th/$nm.src"
   choose "$nm" "$th"
   rc 0 kawa-wallpaper --restore
   eq "$(python3 -I -c 'import sys; from PIL import Image, ImageChops
 a = Image.open(sys.argv[1]).convert("RGB"); m = Image.open(sys.argv[2]).convert("RGB").resize((1920, 1080), Image.NEAREST)
-print(a.size, ImageChops.difference(a, m).getbbox())' "$(shown)" "$REPO/art/masters/out/$nm.png")" "(1920, 1080) None" "$th: $nm shown is its master 6 x, pixel for pixel"
+print(a.size, ImageChops.difference(a, m).getbbox())' "$(shown)" "$REPO/art/masters/out/$mf.png")" "(1920, 1080) None" "$th: $nm shown is its master 6 x, pixel for pixel"
 done
 
 case_ "a picture rebuilt under the same name (a new hash in the list): the next --pack replaces it; one that cannot be had as listed goes — never the old picture under the new one's name"
@@ -170,21 +170,21 @@ eq "$(running)" 1 "one swaybg"
 
 case_ "a pack picture: drawn at the monitor's exact size at full quality"
 setup
-art "$PACK/dark/kanji-night.src"; choose kanji-night
+art "$PACK/dark/ink-and-insomnia.src"; choose ink-and-insomnia
 rc 0 kawa-wallpaper --restore
 args_eq swaybg 1 -c "#$GD" -o DP-1 -i "$(handed)" -m fill
-same "$(shown)" "$(cover_of kanji-night)" "not the cached 1080p drawing"
+same "$(shown)" "$(cover_of ink-and-insomnia)" "not the cached 1080p drawing"
 [[ $(handed) == "$XDG_RUNTIME_DIR"/kawa-wallpaper/*.png ]] && _ok || _no "not handed over as a copy of its own: $(handed)"
 eq "$(size_of "$(shown)")" 1920x1080
 # (full quality: every colour of the picture it came from kept — a smooth gradient's JPEG has
 # few, ~270, and the cover drawn from it in linear light keeps them all; quantized or a
 # palette's PNG would have fewer)
-(( $(colours "$(shown)") >= $(colours "$PACK/dark/kanji-night.src") )) && _ok \
-  || _no "only $(colours "$(shown)") colours of the picture's $(colours "$PACK/dark/kanji-night.src"): redrawn coarsely, not at full quality"
+(( $(colours "$(shown)") >= $(colours "$PACK/dark/ink-and-insomnia.src") )) && _ok \
+  || _no "only $(colours "$(shown)") colours of the picture's $(colours "$PACK/dark/ink-and-insomnia.src"): redrawn coarsely, not at full quality"
 
 case_ "two monitors of different sizes, one turned, one switched off: each its own size"
 setup
-art "$PACK/dark/kanji-night.src"
+art "$PACK/dark/ink-and-insomnia.src"
 screens "DP-1 2560x1440@164.998993" "HDMI-A-1 3840x2160@60.000000" "DP-2 1920x1080 turned" "DP-3 1920x1080 off"
 rc 0 kawa-wallpaper --restore
 a=$(args_of swaybg)
@@ -198,8 +198,8 @@ case_ "no strip under the bar (S172.2): the picture is shown untouched to its fi
 setup; mkdir -p "$PACK/dark" "$SCREENS/1920x1080"
 : >"$SCREENS/.bar-strip"; : >"$SCREENS/1920x1080/.bar-mask"; : >"$SCREENS/1920x1080/old.png"
 python3 -I -c 'import sys; from PIL import Image
-Image.new("RGB", (1920, 1080), (200, 100, 50)).save(sys.argv[1], "PNG")' "$PACK/dark/kanji-night.src"
-choose kanji-night
+Image.new("RGB", (1920, 1080), (200, 100, 50)).save(sys.argv[1], "PNG")' "$PACK/dark/ink-and-insomnia.src"
+choose ink-and-insomnia
 kawa-wallpaper --restore
 eq "$(python3 -I -c 'import sys; from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB")
@@ -214,6 +214,15 @@ kawa-wallpaper --set pack:tall-one
 [[ $(px "$(shown)" 960 40) =~ ^srgb\(2[0-9][0-9],[0-9],[0-9]\)$ ]] && _ok || _no "north: the top (red) not kept: $(px "$(shown)" 960 40)"
 kawa-wallpaper --set pack:tall-two
 [[ $(px "$(shown)" 960 40) =~ ^srgb\([0-9],[0-9],2[0-9][0-9]\)$ ]] && _ok || _no "centre: not the middle (blue): $(px "$(shown)" 960 40)"
+
+case_ "a renamed picture (wallpaper-renames.tsv): its kept file and the choice saved under the old name move to the new, nothing fetched again"
+setup
+printf 'old-name\tnew-name\n' >"$SHARE/wallpaper-renames.tsv"
+printf 'dark  new-name  -  center  %s  https://x/n.jpg  Test\n' "$(printf 'k' | sha256sum | cut -d' ' -f1)" >>"$SHARE/wallpapers.list"
+mkdir -p "$PACK/dark"; printf k >"$PACK/dark/old-name.src"; choose old-name
+kawa-wallpaper --pack >/dev/null 2>&1
+[[ -s $PACK/dark/new-name.src && ! -e $PACK/dark/old-name.src ]] && _ok || _no "the picture not moved to its new name"
+eq "$(cat "$STATE/wallpaper-dark")" pack:new-name "the saved choice follows the name"
 
 case_ "fit: a card shown whole on the theme's desk colour at the largest whole factor — enlarged k times, or reduced to a 1/k —, centred, nothing cut"
 setup
@@ -233,29 +242,29 @@ f=$SCREENS/1920x1080/card-tall.0.fit-$DD.png
 
 case_ "a custom mode with no refresh rate; no wlr-randr at all: the desk's plain colour"
 setup
-art "$PACK/dark/kanji-night.src"
+art "$PACK/dark/ink-and-insomnia.src"
 screens "DP-1 1920x1200@none"
 kawa-wallpaper --restore
 eq "$(size_of "$(shown)")" 1920x1200 "16:10: covered and cut to size"
-setup; art "$PACK/dark/kanji-night.src"; hide wlr-randr
+setup; art "$PACK/dark/ink-and-insomnia.src"; hide wlr-randr
 kawa-wallpaper --restore
 eq "$(px "$(shown)" 0 0)" "$(srgb "$DD")" "the desk's colour"
 
 case_ "drawn once: a second restore uses the same drawing, nothing redrawn"
 setup
-art "$PACK/dark/kanji-night.src"; choose kanji-night
-kawa-wallpaper --restore; first=$(cover_of kanji-night); t=$(stat -c %Y "$first")
+art "$PACK/dark/ink-and-insomnia.src"; choose ink-and-insomnia
+kawa-wallpaper --restore; first=$(cover_of ink-and-insomnia); t=$(stat -c %Y "$first")
 /bin/sleep 1.1; kawa-wallpaper --restore
 same "$(shown 2)" "$first"; eq "$(stat -c %Y "$first")" "$t" "drawn again"
 case_ "a picture replaced under the same name (newer than its drawing): drawn again"
-art "$PACK/dark/kanji-night.src" 3840x2160 split; touch -d '+5 seconds' "$PACK/dark/kanji-night.src"
+art "$PACK/dark/ink-and-insomnia.src" 3840x2160 split; touch -d '+5 seconds' "$PACK/dark/ink-and-insomnia.src"
 kawa-wallpaper --restore
 cmp -s "$(shown 3)" "$(shown 1)" && _no "the old drawing was shown" || _ok
 
 case_ "the light theme: its own default (the day's desk), ground and choice"
 setup
 ln -sfn themes/light "$HOME/.config/fedokawaii/current"
-art "$PACK/light/kanji-day.src"
+art "$PACK/light/ink-and-coffee.src"
 kawa-wallpaper --restore
 eq "$(args_of swaybg | head -n2 | tail -n1)" "#$GL"
 eq "$(size_of "$(shown)")" 1920x1080
@@ -279,51 +288,51 @@ eq "$(settled 1)" 1
 # ── the swap: up first, then the old one goes ───────────────────────────────────
 case_ "the swap: the new swaybg has loaded its picture and waits on the compositor before the old one is told to go"
 setup
-art "$PACK/dark/kanji-night.src" 1920x1080; art "$PACK/dark/moon-road-ink.src" 1920x1080
+art "$PACK/dark/ink-and-insomnia.src" 1920x1080; art "$PACK/dark/lone-ride.src" 1920x1080
 kawa-wallpaper --restore
-rc 0 kawa-wallpaper --set pack:moon-road-ink
+rc 0 kawa-wallpaper --set pack:lone-ride
 eq "$(grep -E '^(up|term)' "$TMP/swap.log" | tr '\n' ',')" "up 1,up 2,term 1," "up 2 before term 1"
 eq "$(settled 1)" 1
 case_ "--set returns with the new one on screen (kawa-theme's switch is over then)"
-rc 0 kawa-wallpaper --set pack:kanji-night
+rc 0 kawa-wallpaper --set pack:ink-and-insomnia
 eq "$(tail -n 2 "$TMP/swap.log" | tr '\n' ',')" "up 3,term 2," "returned before it was up"
-has "$(cat "$CACHE/wallpaper.log")" "kawa-wallpaper: set pack:kanji-night on screen in" "the change's time logged"
+has "$(cat "$CACHE/wallpaper.log")" "kawa-wallpaper: set pack:ink-and-insomnia on screen in" "the change's time logged"
 case_ "a swaybg that ends at once: exit 1, the old one stays, the choice unchanged, no copy left"
 old=$(pgrep -x swaybg)
-FAKE_SWAYBG=dies rc 1 kawa-wallpaper --set pack:moon-road-ink
+FAKE_SWAYBG=dies rc 1 kawa-wallpaper --set pack:lone-ride
 alive "$old" && _ok || _no "the wallpaper on screen was taken down"
-eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night
+eq "$(cat "$STATE/wallpaper-dark")" pack:ink-and-insomnia
 eq "$(find "$XDG_RUNTIME_DIR/kawa-wallpaper" -type f | wc -l)" 1
 case_ "a swaybg that never draws: given up after 3 s, it goes, the old one stays"
 s=$SECONDS
-FAKE_SWAYBG=hangs rc 1 kawa-wallpaper --set pack:moon-road-ink
+FAKE_SWAYBG=hangs rc 1 kawa-wallpaper --set pack:lone-ride
 ((SECONDS - s <= 6)) && _ok || _no "took $((SECONDS - s)) s"
 alive "$old" && _ok || _no "the wallpaper on screen was taken down"
 eq "$(settled 1)" 1 "the one that never drew is gone"
 
 case_ "swaybg not installed: says so, exit 1, the old wallpaper stays and the choice is kept"
 setup
-art "$PACK/dark/moon-road-ink.src"
+art "$PACK/dark/lone-ride.src"
 kawa-wallpaper --restore; old=$(pgrep -x swaybg)
-echo "pack:kanji-night" >"$STATE/wallpaper-dark"
+echo "pack:ink-and-insomnia" >"$STATE/wallpaper-dark"
 hide swaybg
-out=$(kawa-wallpaper --set pack:moon-road-ink 2>&1); r=$?
+out=$(kawa-wallpaper --set pack:lone-ride 2>&1); r=$?
 eq "$r" 1
 has "$out" "swaybg"
 alive "$old" && _ok || _no "the wallpaper on screen was taken down"
-eq "$(cat "$STATE/wallpaper-dark")" "pack:kanji-night"
+eq "$(cat "$STATE/wallpaper-dark")" "pack:ink-and-insomnia"
 rc 1 kawa-wallpaper --restore
 
 # ── --set: a choice, remembered per theme ─────────────────────────────────────
 case_ "a pack picture with a pair: both themes get the same place"
 setup
-art "$PACK/dark/ink-ridges-night.src" 1920x1080; art "$PACK/light/ink-ridges.src" 1920x1080
-rc 0 kawa-wallpaper --set pack:ink-ridges-night
-eq "$(cat "$STATE/wallpaper-dark")" pack:ink-ridges-night
-eq "$(cat "$STATE/wallpaper-light")" pack:ink-ridges "the light theme: the same ridges by day"
-art "$PACK/dark/seaside-train.src" 1920x1080
-rc 0 kawa-wallpaper --set pack:seaside-train
-eq "$(cat "$STATE/wallpaper-light")" pack:ink-ridges "no pair: the other theme keeps its own"
+art "$PACK/dark/night-shift.src" 1920x1080; art "$PACK/light/day-shift.src" 1920x1080
+rc 0 kawa-wallpaper --set pack:night-shift
+eq "$(cat "$STATE/wallpaper-dark")" pack:night-shift
+eq "$(cat "$STATE/wallpaper-light")" pack:day-shift "the light theme: the same ridges by day"
+art "$PACK/dark/slow-train-by-sea.src" 1920x1080
+rc 0 kawa-wallpaper --set pack:slow-train-by-sea
+eq "$(cat "$STATE/wallpaper-light")" pack:day-shift "no pair: the other theme keeps its own"
 
 case_ "your own picture with an odd name: drawn to the screen's size (a small one enlarged to cover), remembered exactly"
 setup
@@ -362,7 +371,7 @@ rc 0 kawa-wallpaper --set "$dash"; eq "$(cat "$STATE/wallpaper-dark")" "$dash"
 
 case_ "a choice that is gone: --set says no; --restore shows the default but keeps remembering it"
 setup
-art "$PACK/dark/kanji-night.src" 1920x1080
+art "$PACK/dark/ink-and-insomnia.src" 1920x1080
 rc 1 kawa-wallpaper --set "$WP/nothing.png"
 eq "$(last)" 0 "nothing was drawn"
 photo "$WP/later.png"; kawa-wallpaper --set "$WP/later.png"
@@ -389,7 +398,7 @@ has "$out" "nope.png" "a choice that is not there is named"
 
 case_ "an empty or garbled state file: the default"
 setup
-art "$PACK/dark/kanji-night.src" 1920x1080
+art "$PACK/dark/ink-and-insomnia.src" 1920x1080
 mkdir -p "$STATE"; : >"$STATE/wallpaper-dark"
 rc 0 kawa-wallpaper --restore
 same "$(shown)" "$(desk_of)"
@@ -405,10 +414,10 @@ case_ "HOME with a space: everything still lands where it should"
 setup
 mkdir -p "$TMP/my home"; cp -a "$HOME/." "$TMP/my home/"; export HOME="$TMP/my home"
 SHARE=$HOME/.local/share/fedokawaii CACHE=$HOME/.cache/fedokawaii PACK=$HOME/.local/share/fedokawaii/wallpapers SCREENS=$HOME/.cache/fedokawaii/wallpaper-screens
-art "$PACK/dark/kanji-night.src" 1920x1080; choose kanji-night
+art "$PACK/dark/ink-and-insomnia.src" 1920x1080; choose ink-and-insomnia
 rc 0 kawa-wallpaper --restore
-[[ -s $(cover_of kanji-night) ]] && _ok || _no "not drawn into the cache"
-same "$(shown)" "$(cover_of kanji-night)"
+[[ -s $(cover_of ink-and-insomnia) ]] && _ok || _no "not drawn into the cache"
+same "$(shown)" "$(cover_of ink-and-insomnia)"
 
 case_ "no runtime folder: exit 1 with a plain message"
 setup
@@ -571,20 +580,20 @@ case_ "the pack and your own: the default first, the pack in list order, then yo
 # (the pack has one pair, the woven ground's: two more, of different lengths, for the ◐ column)
 list_add quay-night; list_add old-pier-at-night
 sed -i 's/^dark  quay-night  -/dark  quay-night  quay-day/; s/^dark  old-pier-at-night  -/dark  old-pier-at-night  old-pier/' "$SHARE/wallpapers.list"
-art "$PACK/dark/kanji-night.src" 64x40; art "$PACK/dark/moon-road-ink.src" 64x40; art "$PACK/dark/seaside-train.src" 64x40
-art "$PACK/dark/mishima-mist.src" 64x40; art "$PACK/dark/quay-night.src" 64x40; art "$PACK/dark/old-pier-at-night.src" 64x40; art "$PACK/light/red-fuji.src" 64x40
+art "$PACK/dark/ink-and-insomnia.src" 64x40; art "$PACK/dark/lone-ride.src" 64x40; art "$PACK/dark/slow-train-by-sea.src" 64x40
+art "$PACK/dark/soft-focus.src" 64x40; art "$PACK/dark/quay-night.src" 64x40; art "$PACK/dark/old-pier-at-night.src" 64x40; art "$PACK/light/fuji-blushes.src" 64x40
 photo "$WP/b.png"; photo "$WP/a.jpg"; photo "$WP/sub dir/c.webp"
 kawa-wallpaper --tui "$TMP/out"
 eq "$(pics | cut -f1,2 | head -n1)" "default	desk-$DD" "the default, with its key"
-eq "$(pics | cut -f1 | tr '\n' ' ')" "default pack:moon-road-ink pack:kanji-night pack:mishima-mist pack:seaside-train pack:quay-night pack:old-pier-at-night $WP/a.jpg $WP/b.png $WP/sub dir/c.webp "
+eq "$(pics | cut -f1 | tr '\n' ' ')" "default pack:lone-ride pack:ink-and-insomnia pack:soft-focus pack:slow-train-by-sea pack:quay-night pack:old-pier-at-night $WP/a.jpg $WP/b.png $WP/sub dir/c.webp "
 has "$(plain)" " $ICON_FOLDER  sub dir/c.webp"
-lacks "$(rows)" red-fuji "the other theme's pictures are not offered"
+lacks "$(rows)" fuji-blushes "the other theme's pictures are not offered"
 
 case_ "the rows (design system §7): a column in, the glyph, two columns, the name; the value right-aligned in muted"
 d=$(plain | head -n1)
-eq "$d" " $ICON_KAKEJIKU  solid colour$(printf '%*s' $((86 - 5 - 12 - 17)) '')current · default" "the default, shown now: 'current · default' a column in from the last"
+eq "$d" " $ICON_KAKEJIKU  clean-desk$(printf '%*s' $((86 - 5 - 10 - 17)) '')current · default" "the default, shown now: 'current · default' a column in from the last"
 eq "$(plain | grep -F "$ICON_THEME" | while IFS= read -r l; do printf '%s\n' "$(LC_ALL=C.UTF-8 wc -L <<<"$l")"; done | sort -u)" 85 "the ◐ marks: a column in from the last"
-eq "$(grep -cF "$ICON_THEME" "$TMP/rows")" 3 "kanji-night, quay-night and old-pier-at-night have a pair"
+eq "$(grep -cF "$ICON_THEME" "$TMP/rows")" 3 "ink-and-insomnia, quay-night and old-pier-at-night have a pair"
 has "$(pics | sed -n 1p)" $'\e[38;5;21mcurrent · default' "the value in muted (palette 21)"
 has "$(pics | sed -n 1p)" $'\e[38;5;21m'"$ICON_KAKEJIKU" "the glyph in muted"
 case_ "the sections: each under a label of its own — its words muted at the icons' column, the rule, how many; the default first on its own (no label), the old masters next, the rest in the list's order; a label the cursor passes by, nothing picked from it"
@@ -601,10 +610,10 @@ eq "$out_of_label" "" "a label is no choice"
 case_ "the one shown now says so: 'current' (a pair's ◐ after it); the woven ground chosen is a pack picture like any other, not the default"
 eq "$(plain | grep -c 'current')" 1 "nothing chosen yet: the default, current"
 has "$(plain | head -n1)" "current · default"
-choose kanji-night; kawa-wallpaper --tui "$TMP/out"
-eq "$(plain | grep -c 'current')" 1; eq "$(plain | grep 'current' | sed 's/.*kanji-night *//')" "current  $ICON_THEME" "kanji-night: current, its ◐ after it"
-eq "$(plain | head -n1 | sed 's/.*solid colour *//')" "default" "the default, not current"
-has "$(args_of fzf "$(ncalls fzf)")" "load:pos(5)+" "the cursor on it (the default, a label, moon-road-ink, its section's label, it)"
+choose ink-and-insomnia; kawa-wallpaper --tui "$TMP/out"
+eq "$(plain | grep -c 'current')" 1; eq "$(plain | grep 'current' | sed 's/.*ink-and-insomnia *//')" "current  $ICON_THEME" "ink-and-insomnia: current, its ◐ after it"
+eq "$(plain | head -n1 | sed 's/.*clean-desk *//')" "default" "the default, not current"
+has "$(args_of fzf "$(ncalls fzf)")" "load:pos(5)+" "the cursor on it (the default, a label, lone-ride, its section's label, it)"
 echo pack:quay-night >"$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
 eq "$(plain | grep 'current' | sed 's/.*quay-night *//')" "current  $ICON_THEME" "a pack with a pair: current, its ◐ after it"
 lacks "$(plain | head -n1)" "current"
@@ -685,30 +694,30 @@ rc 2 kawa-wallpaper --rotate maybe; rc 2 kawa-wallpaper --order maybe; rc 2 kawa
 
 case_ "--next (its timer, every hour): nothing while off; on, when its time has passed, the next picture after the one shown, round again at the end"
 setup
-art "$PACK/dark/kanji-night.src" 1920x1080; art "$PACK/dark/moon-road-ink.src" 1920x1080; art "$PACK/light/kanji-day.src" 1920x1080
+art "$PACK/dark/ink-and-insomnia.src" 1920x1080; art "$PACK/dark/lone-ride.src" 1920x1080; art "$PACK/light/ink-and-coffee.src" 1920x1080
 kawa-state set wallpaper-rotate off; rm -f "$STATE/wallpaper-dark"
 rc 0 kawa-wallpaper --next; [[ ! -e $STATE/wallpaper-dark ]] && _ok || _no "changed while off"
 kawa-state set wallpaper-rotate 4h
-rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "after the default (the desk, no picture of the pack): the first one fetched, in the list's order"
-eq "$(cat "$STATE/wallpaper-light")" pack:kanji-day "it has a pair: the light theme follows"
-rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "its time not passed: it stays"
-kawa-state set wallpaper-changed $((EPOCHSECONDS - 3 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "three hours of four"
-kawa-state set wallpaper-changed $((EPOCHSECONDS - 4 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:moon-road-ink "four: the next"
-kawa-state set wallpaper-rotate 1h; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "every hour; after the last: the first again"
-kawa-state set wallpaper-rotate daily; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "daily: not yet"
+rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:ink-and-insomnia "after the default (the desk, no picture of the pack): the first one fetched, in the list's order"
+eq "$(cat "$STATE/wallpaper-light")" pack:ink-and-coffee "it has a pair: the light theme follows"
+rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:ink-and-insomnia "its time not passed: it stays"
+kawa-state set wallpaper-changed $((EPOCHSECONDS - 3 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:ink-and-insomnia "three hours of four"
+kawa-state set wallpaper-changed $((EPOCHSECONDS - 4 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:lone-ride "four: the next"
+kawa-state set wallpaper-rotate 1h; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:ink-and-insomnia "every hour; after the last: the first again"
+kawa-state set wallpaper-rotate daily; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:ink-and-insomnia "daily: not yet"
 grep -q 'OnUnitActiveSec=1h' "$REPO/configs/home/.config/systemd/user/kawa-wallpaper-next.timer" && _ok || _no "the timer: not every hour"
 grep -q 'kawa-wallpaper-next.timer' "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "the timer is not started with the session"
 case_ "--next from a set: the old masters only, or all but them; shuffled: never the one shown"
-art "$PACK/dark/fudo-flames.src" 1920x1080; art "$PACK/dark/raijin-korin.src" 1920x1080
+art "$PACK/dark/hot-take.src" 1920x1080; art "$PACK/dark/drum-solo.src" 1920x1080
 kawa-state set wallpaper-rotate 1h; kawa-state set wallpaper-from masters; kawa-state unset wallpaper-changed
-rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:fudo-flames "the first old master"
-kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:raijin-korin "the next"
-kawa-state set wallpaper-from scenes; kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; [[ $(cat "$STATE/wallpaper-dark") != pack:@(fudo-flames|raijin-korin) ]] && _ok || _no "scenes: an old master"
+rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:hot-take "the first old master"
+kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:drum-solo "the next"
+kawa-state set wallpaper-from scenes; kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; [[ $(cat "$STATE/wallpaper-dark") != pack:@(hot-take|drum-solo) ]] && _ok || _no "scenes: an old master"
 kawa-state set wallpaper-from masters; kawa-state set wallpaper-order shuffle
-for _ in 1 2 3 4; do was=$(cat "$STATE/wallpaper-dark"); kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; now=$(cat "$STATE/wallpaper-dark"); [[ $now != "$was" && $now == pack:@(fudo-flames|raijin-korin) ]] && _ok || _no "shuffled: $was then $now"; done
+for _ in 1 2 3 4; do was=$(cat "$STATE/wallpaper-dark"); kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; now=$(cat "$STATE/wallpaper-dark"); [[ $now != "$was" && $now == pack:@(hot-take|drum-solo) ]] && _ok || _no "shuffled: $was then $now"; done
 kawa-state set wallpaper-rotate off; kawa-state set wallpaper-from both; kawa-state set wallpaper-order turn
 case_ "a pick of yours counts: the time runs from it"
-kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --set pack:moon-road-ink; v=$(kawa-state get wallpaper-changed); ((EPOCHSECONDS - v < 60)) && _ok || _no "wallpaper-changed: $v"
+kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --set pack:lone-ride; v=$(kawa-state get wallpaper-changed); ((EPOCHSECONDS - v < 60)) && _ok || _no "wallpaper-changed: $v"
 
 case_ "Super+W, Enter on an odd name: set exactly, in one frame (no fade, nothing in between)"
 setup; picker
@@ -755,14 +764,14 @@ for f in "$WP/cut.png" "$WP/fake.jpg" "$WP/missing.png" pack:not-there ""; do
   eq "$out" "  "$'\e[38;5;21m'"$ICON_PICTURE"$'\e[0m'"  no preview" "[$f]"
   eq "$(cat "$TMP/err")" "" "[$f]: nothing on stderr"
 done
-art "$PACK/dark/moon-road-ink.src" 1920x1080
-out=$(kawa-wallpaper --preview pack:moon-road-ink 2>/dev/null); [[ $out == $'\eP'* ]] && _ok || _no "no pack preview"
-out=$(FZF_PREVIEW_COLUMNS=1 FZF_PREVIEW_LINES=1 kawa-wallpaper --preview pack:moon-road-ink 2>"$TMP/err")
+art "$PACK/dark/lone-ride.src" 1920x1080
+out=$(kawa-wallpaper --preview pack:lone-ride 2>/dev/null); [[ $out == $'\eP'* ]] && _ok || _no "no pack preview"
+out=$(FZF_PREVIEW_COLUMNS=1 FZF_PREVIEW_LINES=1 kawa-wallpaper --preview pack:lone-ride 2>"$TMP/err")
 eq "$(cat "$TMP/err")" "" "a tiny pane: no error"
 case_ "--preview notes the pane's size (the cache draws ahead for it)"
 eq "$(cat "$PREVIEWS/geometry")" "12x26 86x17"
 case_ "the preview's own size: a whole fraction of the screen, centred across the pane and down to the window's hairline (as far as it lets: clear of its last line)"
-f=$PREVIEWS/1920x1080-12x26-$GD-framed/$(key_of moon-road-ink).86x17.six
+f=$PREVIEWS/1920x1080-12x26-$GD-framed/$(key_of lone-ride).86x17.six
 [[ -s $f ]] && _ok || _no "not kept where the picker's command looks"
 eq "$(head -c 40 "$f" | grep -ao '"1;1;[0-9]*;[0-9]*')" '"1;1;836;385' "640×360 (a third of 1080p) at 196,51 in a 1032×442 pane — centred between its top and the hairline under foot's 20 px (no margin row of fzf's: S233) — the row of the pane's first line above the sixel"
 
@@ -774,13 +783,13 @@ setup; picker
 # (the picker run from a copy of its own: its preview command names that copy, which can then
 # be swapped for a stand-in that only says it ran)
 mkdir -p "$TMP/kbin"; cp "$REPO/bin/kawa-wallpaper" "$TMP/kbin/"
-art "$PACK/dark/kanji-night.src" 960x540; art "$PACK/dark/moon-road-ink.src" 960x540
+art "$PACK/dark/ink-and-insomnia.src" 960x540; art "$PACK/dark/lone-ride.src" 960x540
 mkdir -p "$PREVIEWS"; echo "12x24 86x17" >"$PREVIEWS/geometry"
 kawa-wallpaper --cache >/dev/null 2>&1
 "$TMP/kbin/kawa-wallpaper" --tui "$TMP/out"
-KAWA_CELL=12x24 kawa-wallpaper --preview pack:moon-road-ink >"$TMP/want"
+KAWA_CELL=12x24 kawa-wallpaper --preview pack:lone-ride >"$TMP/want"
 printf '#!/bin/sh\necho RAN\n' >"$TMP/kbin/kawa-wallpaper"
-s=$EPOCHREALTIME; out=$(pane pack:moon-road-ink); e=$EPOCHREALTIME
+s=$EPOCHREALTIME; out=$(pane pack:lone-ride); e=$EPOCHREALTIME
 pic=${out#$'\n'}
 [[ ${out:0:1} == $'\n' ]] && _ok || _no "the pane's first line: an empty one at once (fzf's \"Loading ..\" never over it)"
 [[ $pic == $'\eP'* ]] && _ok || _no "no sixel: ${pic:0:40}"
@@ -789,8 +798,8 @@ cmp -s <(printf '%s\n' "$pic") "$TMP/want" && _ok || _no "not the same picture a
 has "$(args_of fzf "$(ncalls fzf)")" "--preview-window=down,17,border-none,noinfo"
 (( (${e/./} - ${s/./}) < 100000 )) && _ok || _no "took $(( (${e/./} - ${s/./}) / 1000 )) ms"
 case_ "in the picker (a miss): --preview draws it"
-rm -f "$PREVIEWS"/*/"$(key_of moon-road-ink)".*.six
-eq "$(pane pack:moon-road-ink | sed 1d)" "RAN" "(under the pane's first line)"
+rm -f "$PREVIEWS"/*/"$(key_of lone-ride)".*.six
+eq "$(pane pack:lone-ride | sed 1d)" "RAN" "(under the pane's first line)"
 case_ "your own picture not read yet: --preview (which reads it); once read, the next picker opens on a hit"
 cp "$REPO/bin/kawa-wallpaper" "$TMP/kbin/"; photo "$WP/mine.png"
 "$TMP/kbin/kawa-wallpaper" --tui "$TMP/out"
@@ -828,7 +837,7 @@ kawa-wallpaper --warm "$TMP/order"
 
 case_ "another session's wallpaper (another runtime folder or display: a nested or headless dwl, a second login) is never taken down; this display's old one is"
 setup
-art "$PACK/dark/moon-road-ink.src" 1920x1080
+art "$PACK/dark/lone-ride.src" 1920x1080
 kawa-wallpaper --restore; here=$(pgrep -x swaybg)
 mkdir -p "$TMP/other-run"
 XDG_RUNTIME_DIR=$TMP/other-run swaybg -c '#000000' >/dev/null 2>&1 &
@@ -836,7 +845,7 @@ WAYLAND_DISPLAY=wayland-9 swaybg -c '#000000' >/dev/null 2>&1 &
 for i in {1..250}; do (($(grep -c '^up' "$TMP/swap.log") >= 3)) && break; /bin/sleep 0.02; done
 there=$(pgrep -x swaybg | grep -vxF "$here")
 eq "$(wc -w <<<"$there")" 2 "the two other sessions' swaybg are up"
-rc 0 kawa-wallpaper --set pack:moon-road-ink
+rc 0 kawa-wallpaper --set pack:lone-ride
 for i in {1..250}; do alive "$here" || break; /bin/sleep 0.02; done
 alive "$here" && _no "this display's old one stayed" || _ok
 for p in $there; do alive "$p" && _ok || _no "swaybg $p of another session was taken down"; done

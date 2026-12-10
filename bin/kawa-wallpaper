@@ -19,8 +19,8 @@
 #
 # Each theme (dark, light) remembers its own wallpaper. The choices are:
 #   default   the desk's one solid colour (S206.1: C_DESK, the lock's, the screensaver's and the login's ground
-#             too), shown as a picture like any other; the woven ground it replaced is in the pack (kanji-night,
-#             kanji-day)
+#             too), shown as a picture like any other; the woven ground it replaced is in the pack (ink-and-insomnia,
+#             ink-and-coffee)
 #   the pack  pictures listed in ~/.local/share/fedokawaii/wallpapers.list, fetched from
 #             GitHub (checked by SHA-256) and kept as they came. Some come in pairs (the
 #             same place by day and by night): choosing one sets both themes.
@@ -350,9 +350,25 @@ behind() {   # what is not drawn yet for these screens, drawn in the background 
   setsid "$0" --cache --background </dev/null >/dev/null 2>&1 7>&- 8>&- 9>&- &
 }
 
+renamed() {   # renamed — what was kept under a name the list has renamed since (wallpaper-renames.tsv: old, new): the
+  # picture and the choice saved for each theme move to the new name, so nothing is fetched again and no choice is lost
+  local old new m f
+  [[ -r ${LIST%/*}/wallpaper-renames.tsv ]] || return 0
+  while IFS=$'\t' read -r old new; do
+    [[ -z $old || $old == "#"* ]] && continue
+    for m in dark light; do
+      [[ -e $PACK/$m/$old.src && ! -e $PACK/$m/$new.src ]] && mv -f -- "$PACK/$m/$old.src" "$PACK/$m/$new.src"
+      f=$STATE_DIR/wallpaper-$m
+      [[ $(cat "$f" 2>/dev/null) == "pack:$old" ]] && { printf 'pack:%s\n' "$new" >"$f.$$" && mv -f "$f.$$" "$f"; }
+    done
+  done <"${LIST%/*}/wallpaper-renames.tsv"
+  return 0
+}
+
 pack() {   # download and check every pack picture not here as listed; it is kept as it came
   local mode name pair crop sum url _ tmp out rc host n=0 have=0 fail=0 offline=0 untried=0
   [[ -r $LIST ]] || { echo "kawa-wallpaper: $LIST is missing (run theme.sh)" >&2; return 1; }
+  renamed
   tmp=$(mktemp -d) || return 1
   PACK_TMP=$tmp; trap 'rm -rf "$PACK_TMP"' EXIT        # (stopped half way: nothing left behind)
   local -a todo=()       # "MODE NAME SUM URL" of every picture not here as listed
@@ -631,7 +647,7 @@ rows() {   # every choice for this theme: "CHOICE<TAB>KEY<TAB>ROW" (KEY: the pre
   cur=$(current)
   if source_of desk; then
     p=default; [[ $cur == default ]] && p="current · default"
-    printf 'default\t%s\t%s\n' "$KEY" "$(screen_row "$ICON_KAKEJIKU" "solid colour" "$p" "$W")"
+    printf 'default\t%s\t%s\n' "$KEY" "$(screen_row "$ICON_KAKEJIKU" "clean-desk" "$p" "$W")"
   fi
   # (a list of no sections, one fetched before they were written: one list, no label)
   while IFS= read -r sec; do

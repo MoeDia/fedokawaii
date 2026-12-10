@@ -10,7 +10,7 @@ LIST=$REPO/configs/home/.local/share/fedokawaii/wallpapers.list
 OUT=$REPO/art/masters/out
 
 case_ "every picture the list takes from the toolkit is committed, with the list's SHA-256 — and no other is"
-listed=$(awk '($1 == "dark" || $1 == "light") && $6 ~ /^toolkit:art\/masters\/out\// { print $2 }' "$LIST" | sort)
+listed=$(awk '($1 == "dark" || $1 == "light") && $6 ~ /^toolkit:art\/masters\/out\// { n = split($6, a, "/"); sub(/\.png$/, "", a[n]); print a[n] }' "$LIST" | sort -u)
 there=$(cd "$OUT" && ls -1 -- *.png | sed 's/\.png$//' | sort)
 bad=$(awk '($1 == "dark" || $1 == "light") && $6 ~ /^toolkit:/ { print $5 "  " substr($6, 9) }' "$LIST" \
   | (cd "$REPO" && sha256sum --quiet -c - 2>&1))
@@ -31,16 +31,17 @@ for line in open(lst):
     if len(f) < 6 or f[0] not in ("dark", "light") or not f[5].startswith("toolkit:art/masters/out/"):
         continue
     im = Image.open(repo / f[5][len("toolkit:"):])
-    if f[1].startswith(("lantern-lake-", "still-water-", "kanji-")):   # the wallpapers of our own: 320 x 180 (the weave 640 x 360), their own palette (tools/lantern-lake.py, tools/still-water.py, tools/kanji.py)
-        want = (640, 360) if f[1].startswith("kanji-") else (320, 180)
+    stem = Path(f[5]).stem      # (the file's name: the list's own name for it is the picture's funny one, S243.1)
+    if stem.startswith(("lantern-lake-", "still-water-", "kanji-")):   # the wallpapers of our own: 320 x 180 (the weave 640 x 360), their own palette (tools/lantern-lake.py, tools/still-water.py, tools/kanji.py)
+        want = (640, 360) if stem.startswith("kanji-") else (320, 180)
         if im.size != want:
-            print(f"{f[1]}: {im.size}, not {want[0]} x {want[1]}")
+            print(f"{stem}: {im.size}, not {want[0]} x {want[1]}")
         continue
     n = len(inks[f[0]]) // 3
     pal = im.getpalette()[:3 * n] if im.mode == "P" else None
     used = im.getextrema()[1] if im.mode == "P" else None
     if im.size != (640, 360) or im.mode != "P" or pal != inks[f[0]] or used >= n:
-        print(f"{f[1]}: {im.size} {im.mode}, palette {'ok' if pal == inks[f[0]] else 'not ' + f[0] + 's'}, index up to {used} of {n}")
+        print(f"{stem}: {im.size} {im.mode}, palette {'ok' if pal == inks[f[0]] else 'not ' + f[0] + 's'}, index up to {used} of {n}")
 PY
 )
 [[ $? -eq 0 && -z $out ]] && _ok || _no "$out"
