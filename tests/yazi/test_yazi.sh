@@ -1071,7 +1071,7 @@ EOF
 )
 case_ "marks: a muted fact at the rule's end, no block of colour"
 has "$(sed -n 1p <<<"$out")" "2 marked" "the count at the rule's end"
-if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii'; then
+if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii' && grep -aqF "$BEAD" "$YAZI"; then   # (the headings' beads: the build of S229.4's patch)
   RING_TL=$(printf '\363\277\200\203') RING_T=$(printf '\363\277\200\204') KEY_L=$(printf '\363\277\200\201') KEY_R=$(printf '\363\277\200\202')
   key_of() { local i o=$KEY_L c n; for ((i = 0; i < ${#1}; i++)); do printf -v n %d "'${1:i:1}"; printf -v c '\\363\\277\\%03o\\%03o' $((0x80 + (n >> 6))) $((0x80 + (n & 63))); printf -v c '%b' "$c"; o+=$c; done; printf '%s%s' "$o" "$KEY_R"; }
   out=$(y 120x30 <<'EOF'
@@ -1144,7 +1144,7 @@ EOF
   ruled "$out" "tasks"; has "$out" " none"
   case_ "tasks: the panel fits what it says — the heading, its paper, one row (never a big empty frame), inside its ring"
   eq "$(sed -n "/tasks  *$BEAD/,\$p" <<<"$out" | grep -cF $'\U000FF006')" 3 "three rows between the ring's top and bottom"
-else echo "  (the installed yazi has not the desktop's patch yet: its pop-ups' cases skipped)"; fi
+else echo "  (the installed yazi is not the build of today's patch: its pop-ups' cases skipped)"; fi
 
 # The size column's counts (plugins/kawa-count.yazi): every folder on the page, before the cursor has been over it
 setup
