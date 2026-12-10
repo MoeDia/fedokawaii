@@ -2366,10 +2366,11 @@ How the parts fit — BlueZ underneath, PipeWire for the sound — is §30.3.
 
 ## 8.4 Notices and do not disturb
 
-A **notice** is a card at the top right, below the bar, as wide as a panel (412 px): a title,
-a line or two of text on 24 px lines, sometimes a picture up to 48 px on its left, 16 px of
-paper inside its 2 px border. The picture of the level display in §8.1 shows two of them — an
-ordinary one, and a critical one with its vermilion border.
+A **notice** is a panel at the top right, below the bar, as wide as the sound panel (434 px): its
+app's small icon and the title, a line or two of text under it on 20 px lines. It wears the same
+frame as every window — a one-pixel border and small stepped corners, no shadow. The picture of the
+level display in §8.1 shows two of them — an ordinary one, and a critical one with its vermilion
+bar at the left.
 
 | A notice that is | Shows for |
 |---|---|
@@ -2377,7 +2378,7 @@ ordinary one, and a critical one with its vermilion border.
 | quiet (a program marks it *low* urgency) | 3 seconds |
 | the desktop's own (*screenshot copied*, *… is now the output*) | 2.5 seconds |
 | a drive's (*click to open it*) | 8 seconds |
-| critical — the vermilion border | until you click it |
+| critical — the vermilion bar at its left | until you click it |
 
 The desktop's own notices are titled in lower case, as its menus are — *backup*, *upkeep*,
 *workspaces* — with a name kept as it is spelt (*Brave*, *Bluetooth*). When a key
@@ -2400,7 +2401,7 @@ click on it lists them, each with the app that sent it.
 
 ```sh
 notify-send "Hello" "my first notice"                # a notice, as any program sends one
-notify-send -u critical "Hello" "this one stays"     # critical: a vermilion border
+notify-send -u critical "Hello" "this one stays"     # critical: a vermilion bar at its left
 ```
 
 The first fades after 5 seconds. The second stays until you click it. Now turn *do not disturb*
@@ -4207,7 +4208,7 @@ When eject cannot finish, the notice says why, and the drive stays open and safe
 | **KINGSTON is still being written to** — *eject it again in a moment* | the system gave up waiting for a slow write | wait a little, then eject again |
 | **KINGSTON was pulled out while open** (critical) | the stick went before it was ejected | read it — *what was still being written to it may be lost* — and click it away |
 
-The last one has a vermilion border and stays until you click it, with a reminder: *eject first
+The last one has a vermilion bar at its left and stays until you click it, with a reminder: *eject first
 next time (the bar's drive mark, or M in yazi)*. A drive pulled out while eject was still writing
 gets a critical notice of its own: **KINGSTON was pulled out** — *before it was all written out*.
 
