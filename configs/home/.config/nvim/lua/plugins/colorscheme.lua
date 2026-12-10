@@ -29,6 +29,8 @@ return {
             and { bg = "#d9d3b1", fg = "#5f3223" }
             or { bg = "#242321", fg = "#f8a17a" }
           vim.api.nvim_set_hl(0, "PmenuSel", sel)
+          -- the finder's pointer (snacks.lua): the accent on the band, as foot's slot 16 on 24
+          vim.api.nvim_set_hl(0, "KawaPointer", { bg = bg, fg = vim.o.background == "light" and "#a84222" or "#eb5324" })
           vim.api.nvim_set_hl(0, "WildMenu", sel)
           -- the first screen (snacks.lua) as a text screen (§4 Heading, S232 canon 8): the heading's sign muted, its
           -- name strong, the beads in edge2; the rows' signs muted, their names the text, their keys (tiles) and the

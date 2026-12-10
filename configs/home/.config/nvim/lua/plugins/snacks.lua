@@ -22,6 +22,16 @@ local function tile(key)
   return table.concat(t)
 end
 
+-- (the statuscolumn of the finder's list: a global, as 'statuscolumn' evaluates v:lua names)
+function _G.kawa_pointer()
+  local win = vim.g.statusline_winid
+  if win and vim.api.nvim_win_is_valid(win) and vim.v.lnum == vim.api.nvim_win_get_cursor(win)[1]
+      and vim.v.virtnum == 0 then
+    return "%#KawaPointer#\u{FF011}%*"
+  end
+  return " "
+end
+
 return {
   {
     "folke/snacks.nvim",
@@ -69,7 +79,11 @@ return {
       },
       -- The finder; and the tree, which is one of its windows, opens folders too.
       -- (its search line's sign the desktop's find chevron, Sumi Icons U+FE027, faint: S232 canon 7; kawa's SnacksPickerPrompt)
-      picker = { enabled = true, prompt = "\u{FE027} " },
+      -- The chosen row's mark (S234.9): the one pointer, U+FF011 in the accent on the band, in a one-cell column of the
+      -- list's own (the statuscolumn: snacks draws the list's rows from the second cell, nothing of the plugin changes);
+      -- the other rows' cell blank. snacks.nvim has no option for a mark on the cursor row: its `icons.ui.selected` is the
+      -- multi-select tick (lua/snacks/picker/config/defaults.lua at the pinned commit, read 10 Dec 2026).
+      picker = { enabled = true, prompt = "\u{FE027} ", win = { list = { wo = { statuscolumn = "%!v:lua.kawa_pointer()" } } } },
       explorer = { enabled = true, replace_netrw = true },
       -- The line beside the block you are in, there at once, not drawn out over 16 frames.
       indent = { enabled = true, animate = { enabled = false } },
