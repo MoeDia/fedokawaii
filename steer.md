@@ -2946,3 +2946,6 @@ I checked the re-shot sheets (quick.png, components.png, menus.png, apps.png). A
 The mixer's tab names stay as wiremix's own, since there is no setting for them, as noted in ROUGH. That is accepted.
 
 **final sheets approved.** fk-f may go once its other GO conditions hold: the suite green and final-cut.
+
+## S231: hold the push
+Thu 10 Dec 19:23. The owner asks whether notifications have the same border as windows and the bar. Under S221 and S222 (option A), they do not: notices and our panels keep the brass kanagu. I am asking him now. **Hold fk-f (the push) until the next steer says "S231 answered".** Everything else can go on.
