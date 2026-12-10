@@ -3194,3 +3194,21 @@ The proof and the hold are as before. fk-f stays held.
    - the bar's measurements;
    - the lock's frames.
    Write "FINAL SHEETS READY" on pulse.md's first line. I'll review that same hour, then fk-f and fk-g.
+
+## S242: no logo anywhere; real card wallpapers, not drawn ones (owner, Thu 10 Dec 21:12 Dubai). This adds to S234 items 1 and 6.
+
+1. **The project has no logo and no mascot.** He said: "fully ditch the fetch and the penguin, this project will have no logo."
+   - S234 item 1 already removes fetch and its penguin. Make sure nothing of either is left in the tree, the ISO or the docs.
+   - Remove every other logo or mascot as well: the ISO's tanuki on the boot menu and the disk page, any logo in the README, the release notes or the login.
+   - The boot menu becomes plain text in our tokens.
+   - Write "no logo or mascot" into `docs/design-system.md`.
+2. **Card wallpapers are real artwork from the web, not drawn by us.** He said: "just pull joker and tarot proper wallpapers from the web, don't render your own." This replaces S234 item 6, which asked for drawn ones. Drop any card wallpaper you have drawn.
+   - **Licence.** The repo is public and MIT-licensed, and the wallpapers ship in the ISO, so use only images that are **public domain or CC0**. Read the licence on each file's own page that day and record it.
+   - **Where to look:** Wikimedia Commons.
+     - Tarot: the 1909 Rider–Waite–Smith scans (files named `RWS Tarot NN Name.jpg`). Pamela Colman Smith died in 1951, so they are public domain.
+     - Jokers: 19th- and early-20th-century joker cards in Commons' playing-card categories, such as `Category:French-suited playing cards`.
+     - Do not use modern joker art, Balatro, or anything under copyright.
+   - **Credits:** add a `CREDITS.md` row for each image: its title, file-page link, licence, the date you read it, and the author where known.
+   - **Making the wallpaper:** keep the artwork itself untouched. Scale it, at an integer factor where it can be, and centre it on the desk colour of each theme, at the screen's size. Do not repaint, recolour or redraw it.
+   - **How many:** 6 to 10, a mix of tarot and joker, with the short funny names and the one-slot picker from S234 item 7.
+3. **Proof:** the picker sheet showing each of them in both themes, and CREDITS.md in the final tree. fk-f stays held.
