@@ -161,16 +161,17 @@ lacks() { [[ $1 != *"$2"* ]] && _ok || _no "${3:-[$2] should not be in: ${1:0:30
 # heading_ok LINE [W] [MSG] — LINE is a text screen's heading (docs/design-system.md §7,
 # ~/.config/fedokawaii/screen.sh): its mark in accent_text (foot's colour 20) — a pixel icon,
 # or a kanji where a screen has not yet moved to icons (T16) — two spaces, the name in strong
-# (23), lower case, a space, then only the rule (─, solid, at least two) in edge2 (colour 19)
-# to the end — W columns in the terminal in all, when W is given
+# (23), lower case, a space, then only the rule in edge2 (colour 19) to the end: beads (U+FF00E)
+# every other column, the last on the last column, at least two columns (screen.sh screen_rule,
+# S229.4) — W columns in the terminal in all, when W is given
 heading_ok() {
   local why
   why=$(python3 -I -c '
 import re, sys, unicodedata
 line, w = sys.argv[1], sys.argv[2]
-m = re.fullmatch(r"\x1b\[38;5;20m(.)\x1b\[0m  \x1b\[38;5;23m([^\x1b]*[^ \x1b])\x1b\[0m \x1b\[38;5;19m(─{2,})\x1b\[0m", line)
-if not m:
-    sys.exit("not a mark (accent_text) + two spaces + the name (strong) + a space + the rule (edge2, solid): %r" % line)
+m = re.fullmatch(r"\x1b\[38;5;20m(.)\x1b\[0m  \x1b\[38;5;23m([^\x1b]*[^ \x1b])\x1b\[0m \x1b\[38;5;19m((?: ?\U000FF00E)(?: \U000FF00E)*)\x1b\[0m", line)
+if not m or len(m.group(3)) < 2:
+    sys.exit("not a mark (accent_text) + two spaces + the name (strong) + a space + the rule (edge2, beads every other column): %r" % line)
 k, name, st = m.groups()
 icon = 0xFE000 <= ord(k) <= 0xFEFFF                     # (Sumi Icons: the pixel icons, one column)
 if not icon and (unicodedata.east_asian_width(k) != "W" or not unicodedata.name(k, "").startswith("CJK")):

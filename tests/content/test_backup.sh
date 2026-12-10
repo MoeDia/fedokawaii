@@ -121,7 +121,7 @@ eq "$(KAWA_BACKUP_DRIVES=$'KINGSTON\t28.9G vfat · open' kawa-backup --drive-row
   $'KINGSTON\t28.9G vfat · open\t '"$ICON_DRIVE"'  KINGSTON          28.9G vfat · open' "a row (screen.sh): a space, the icon, two spaces, the name, its value right-aligned at the 39th column, a column inside the band as the icon is"
 h=$(kawa-backup --drive-heading 40 | sed 's/\x1b\[[0-9;]*m//g')
 . "$REPO/configs/home/.config/fedokawaii/icons.sh"
-eq "$(head -n1 <<<"$h")" "$ICON_DRIVE  back up to $(printf '─%.0s' {1..26})" "the heading: its icon (a column, its ink into the next), two spaces, the name, a space, a solid rule to the 40th column"
+eq "$(head -n1 <<<"$h")" "$ICON_DRIVE  back up to $(printf ' \U000FF00E%.0s' {1..13})" "the heading: its icon (a column, its ink into the next), two spaces, the name, a space, the beaded rule (a bead every other column) to the 40th column"
 heading_ok "$(kawa-backup --drive-heading 40 | head -n1)" 40 "the heading's inks and form (accent_text mark, strong name, edge2 rule)"
 has "$h" "which drive keeps your backup?"
 called '^sudo -v'; called "^sudo bash $KAWA_TOOLKIT/fedokawaii.sh conf "
