@@ -3068,3 +3068,23 @@ Treat this art as the art. Move the generators into tools/ the way the chess men
    - The lock and the login in both themes in the VM: idle, typing, the shake (frames), the turn (frames), the grin.
    - Show what the lock does while unlocking, and check it in a real VM session from the final ISO.
    - Then it goes into my review with the rest of the S232 to S234 sheets. fk-f stays held.
+
+## S236: the lock card, menacing (owner, Thu 10 Dec 20:39 Dubai). This replaces S235's art and box. S235's behaviour stands.
+
+He sent a darker, menacing joker card to follow: "pixel art it more, more game like, simplify it a little", with a back in the same "serious menacing style". He also said: "remove the shadowing of the password box make it the same color [as] the lockscreen wallpaper, no darker shade".
+
+I drew it from scratch in that style. Everything is in `ref/s236/`. Use this art; the `ref/s235/` art is retired.
+
+**The art:**
+- `m-back.png`, `m-front-idle.png`, `m-front-grin.png` and `m-front-flare.png`, each 112 × 156 art pixels.
+- The generators: `j3.py` draws the front (it imports helpers from `j2.py`), `back3.py` draws the back, and `lock3.py` builds the screen and the timings.
+- The preview: `joker-menacing-back-idle-grin.png`, `lock-dark.gif` and `lock-light.gif`.
+- Move the generators into tools/ as in S235.
+
+1. **What changes from S235:**
+   - **Size:** the card is shown at **3 screen px per art pixel**, so **336 × 468**. Centre it, with its top at y 214 on 1080. The box is still 32 px below and the card's width.
+   - **The box:** it has **no fill of its own**. Its ground is the lock's desk colour (`desk`), so only frame A's hairline and stairs show. The dots and the caret are unchanged.
+   - **After the turn:** the front shows `idle` (a stitched smirk, dim eyes) for 400 ms, then `grin` (teeth bared) for 450 ms, then `flare` (eyes burning) for 800 ms, then the desktop at once.
+   - **What stays from S235:** the shake, the turn's steps and timings, the login screen showing the same card, the motion rule, and the proof.
+2. **The card's inks are the art's own**, like the chess men's: an aged paper, a dark double rule, and a darker motley. Record them with the chess inks, exempt from the palette check. Only the J appears on the card, never the word.
+3. **Proof and hold** as in S235. fk-f stays held.
