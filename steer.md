@@ -2949,3 +2949,28 @@ The mixer's tab names stay as wiremix's own, since there is no setting for them,
 
 ## S231: hold the push
 Thu 10 Dec 19:23. The owner asks whether notifications have the same border as windows and the bar. Under S221 and S222 (option A), they do not: notices and our panels keep the brass kanagu. I am asking him now. **Hold fk-f (the push) until the next steer says "S231 answered".** Everything else can go on.
+
+## S232: S231 answered. One frame for everything.
+Owner, Thu 10 Dec 19:22: "same everywhere, and that should apply for all design elements, FULLY unified." This replaces S221.2, S222's "brass only on our own panels", and S225.15's brass line.
+
+1. **One frame, everywhere.** Frame A (the thin line, the small gold stair corners, square, no shadow) goes on the bar, every window (tiled and floating), every notification (mako), the launcher, quick settings, the power menu, Super+U, every menu and picker (calendar, timer, drives, downloads, record, weather, help, wallpaper, file picker), the level display, the lock box, the login, and every dialog.
+   - Remove all of it: the brass kanagu and its shadow, and the lacquer rods (the red bars along the top and bottom of panels).
+   - One line width, one corner art, one set of colours per state: unfocused edge, and the accent for the focused or active element, exactly as on windows.
+2. **Fully unified in every other element too.** Each element has one form everywhere, and none keeps a variant:
+   - one keycap;
+   - one beaded rule;
+   - one selected band with one pointer;
+   - one level or pip style;
+   - one switch;
+   - one search field and caret;
+   - one heading form (sign, word, rule);
+   - one focus edge;
+   - one spacing from frame to content.
+   
+   Where a terminal app draws its own panes, it uses the same frame line and the focus-edge rule (S223). Record all of it in docs/components.md, and anything that cannot be unified in ROUGH with its reason and source.
+3. **Proof, as before:**
+   - a test that compares the bar's frame with a window's, a notice's and a panel's pixel for pixel, in both themes;
+   - re-shoot every affected sheet (menus, quick, notices, launcher, system, lock, components, desktop);
+   - an independent reviewer;
+   - "FINAL SHEETS READY" again, and I will look.
+4. **fk-f stays held** until a steer says "final sheets approved" after this change. Re-run the parts of the proof chain the change touches: the ISO, the install, and the login and lock screens.
