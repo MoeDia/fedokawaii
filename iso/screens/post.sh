@@ -57,6 +57,7 @@ for k in "$R"/usr/lib/modules/*; do
 done
 # (console=tty1 is the installer's, whose screens are on another VT: not for the installed system)
 chroot "$R" grubby --update-kernel=ALL --remove-args="console=tty1"
+sync -f "$R/boot"   # (on the disk now: grubby renames and never syncs — lib/common.sh, boot_sync)
 sed -i -E 's/ ?console=tty1//' "$R/etc/default/grub"
 
 # the first start's screen, as the resume unit (setup.sh's own unit: the same text it writes at each

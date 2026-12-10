@@ -700,12 +700,14 @@ console_boot_arg() {   # each on every boot entry (only one an entry lacks: grub
   for want in "${BOOT_ARGS[@]}"; do
     [[ -n $a ]] && ! grep -vqE -- "[\" ]$want([\" ]|\$)" <<<"$a" && continue
     run grubby --update-kernel=ALL --args="$want"
+    boot_sync
   done
   # (and an argument gone since — lib/common.sh, BOOT_ARGS_GONE — off every entry: only when
   # one still has it)
   for want in "${BOOT_ARGS_GONE[@]}"; do
     grep -qE -- "[\" ]$want([\" ]|\$)" <<<"$a" || continue
     run grubby --update-kernel=ALL --remove-args="$want"
+    boot_sync
   done
 }
 # kernel_images — every kernel at rest has its boot image (/boot/initramfs-VERSION.img). dracut
@@ -1153,6 +1155,7 @@ s_gpu() {
     dnf_install "${amd_pkgs[@]}"
     if pkg_installed lact; then systemctl enable lactd.service; fi
     run grubby --update-kernel=ALL --args="$AMDGPU_ARG"
+    boot_sync
   else
     dnf_install --allowerasing "${PKG_GPU_intel[@]}"
   fi
@@ -3485,6 +3488,7 @@ r_boot() {       # the boot: its menu and success timer (s_boot), no rescue imag
   # (an entry without it — verify fails it — gets it again: every entry, as setup did)
   if [[ $(cat "$STATE_DIR/gpu" 2>/dev/null) == amd ]] && ! amd_arg_everywhere; then
     run grubby --update-kernel=ALL --args="$AMDGPU_ARG"
+    boot_sync
   fi
   s_quiet_boot
   old_kernels_out desktop   # (first: no boot image is made for a kernel that is about to go)

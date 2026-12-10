@@ -474,6 +474,7 @@ boot_and_console() {
     if ((CHECK)); then DRIFT+=("kernel command line: console palette (vt.default_*)")
     else
       R grubby --update-kernel=ALL --args="$(IFS=' '; echo "${VT_ARGS[*]}")"
+      boot_sync
       vt_in_sync || die "grubby did not record the console palette"
       CHANGED+=("kernel command line: console palette (next boot)")
     fi
@@ -695,6 +696,7 @@ boot_and_console() {
     if ((CHECK)); then DRIFT+=("/boot/grub2/grub.cfg (not regenerated with the theme)")
     else
       R grub2-mkconfig -o /boot/grub2/grub.cfg >>"$LOG_FILE" 2>&1 || die "grub2-mkconfig failed — see $LOG_FILE"
+      boot_sync
       # (made, it must name the theme: a setting in /etc/default/grub or a script in
       # /etc/grub.d that keeps it out is said now, never left as drift every run)
       R grep -q "${GRUB_THEME_DIR#/boot/}/theme.txt" /boot/grub2/grub.cfg \

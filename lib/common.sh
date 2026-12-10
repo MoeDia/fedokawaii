@@ -447,6 +447,15 @@ USER_PUT_SH='t=$(mktemp "${2%/*}/.${2##*/}.XXXXXX") || exit 1
   rm -f -- "$t"; exit 1'
 user_put() { as_user bash -c "$USER_PUT_SH" _ "$1" "$2"; }
 
+# boot_sync — what was just rewritten under /boot, on the disk now. grubby rewrites a boot entry by
+# sed -i (a new file renamed over it, never synced: /usr/bin/grubby line 72, grubby-8.40-91.fc45,
+# read 10 Dec 2026), grub2-mkconfig its grub.cfg alike, and /boot (XFS) keeps that new file's data
+# in memory until writeback, up to 30 s (vm.dirty_expire_centisecs 3000). A power cut meanwhile
+# leaves the entry empty, and with every entry empty GRUB starts its first item, the firmware's
+# settings: the FK1.0 proof's reset in setup's phase 2, 19 s after the amdgpu argument (10 Dec).
+# After every call that rewrites all the entries or grub.cfg (tests/static/test_boot_sync.sh)
+boot_sync() { sync -f /boot; }
+
 write_file() {                      # write_file PATH [MODE] < content — never half-written:
   local t                           # beside it first, then renamed over it in one step
   # (a folder that is missing is made; one that is there keeps its mode — install -d would reset it)

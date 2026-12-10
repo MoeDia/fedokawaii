@@ -316,6 +316,7 @@ move_undo() {   # move_undo FROM TO SNAPSHOT WHY — the system before the move,
     # no trial arguments for good, in the file or in its boot entries)
     move_disarm
     grubby --update-kernel=ALL --remove-args="$UP_TRIAL" >/dev/null 2>&1 || log "the trial's arguments could not be removed from the boot entries (grubby)"
+    boot_sync
     up_tell "the move to Fedora $to went wrong: $(head -n1 <<<"$why")" "snapshot ${snap:-?} is the system before it, and could not be put back by itself: Super+U → undo last update"
     return 0
   fi

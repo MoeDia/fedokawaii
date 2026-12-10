@@ -71,6 +71,9 @@ boot_list() {
   else
     out=$(grub2-mkconfig -o /boot/grub2/grub.cfg 2>&1) || { printf 'kawa-snap: grub2-mkconfig: %s\n' "${out//$'\n'/ }" >&2; return 1; }
   fi
+  # (on the disk now: written by a rename and never synced, a power cut within 30 s would leave grub.cfg
+  # empty and nothing to boot — lib/common.sh, boot_sync, says how it was found)
+  sync -f /boot
   [[ -s /boot/grub2/grub-btrfs.cfg ]] || echo "kawa-snap: no snapshot to list in the boot menu yet" >&2
   return 0
 }
