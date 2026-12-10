@@ -215,6 +215,22 @@ kawa-wallpaper --set pack:tall-one
 kawa-wallpaper --set pack:tall-two
 [[ $(px "$(shown)" 960 40) =~ ^srgb\([0-9],[0-9],2[0-9][0-9]\)$ ]] && _ok || _no "centre: not the middle (blue): $(px "$(shown)" 960 40)"
 
+case_ "fit: a card shown whole on the theme's desk colour at the largest whole factor — enlarged k times, or reduced to a 1/k —, centred, nothing cut"
+setup
+list_add card-small 0 fit; list_add card-tall 0 fit
+art "$PACK/dark/card-small.src" 400x500; art "$PACK/dark/card-tall.src" 1100x1920
+kawa-wallpaper --set pack:card-small
+f=$SCREENS/1920x1080/card-small.0.fit-$DD.png
+eq "$(magick "$f" -format '%wx%h' info:)" 1920x1080 "the screen's size"
+[[ $(magick "$f" -format '%[hex:p{559,540}]' info:) == "${DD^^}" ]] && _ok || _no "left of the card (x 559): not the desk colour"
+[[ $(magick "$f" -format '%[hex:p{560,540}]' info:) != "${DD^^}" ]] && _ok || _no "the card's first column (x 560 of 800 × 1000 at ×2) is the desk colour"
+[[ $(magick "$f" -format '%[hex:p{960,39}]' info:) == "${DD^^}" && $(magick "$f" -format '%[hex:p{960,40}]' info:) != "${DD^^}" \
+   && $(magick "$f" -format '%[hex:p{960,1039}]' info:) != "${DD^^}" && $(magick "$f" -format '%[hex:p{960,1040}]' info:) == "${DD^^}" ]] \
+  && _ok || _no "the card's rows are not 40-1039 (40 of the desk over and under a ×2 card of 500 rows)"
+kawa-wallpaper --set pack:card-tall
+f=$SCREENS/1920x1080/card-tall.0.fit-$DD.png
+[[ $(magick "$f" -format '%[hex:p{960,59}]' info:) == "${DD^^}" && $(magick "$f" -format '%[hex:p{960,60}]' info:) != "${DD^^}" ]] && _ok || _no "a card 1920 rows tall is not halved (960 rows: 60 of the desk over it)"
+
 case_ "a custom mode with no refresh rate; no wlr-randr at all: the desk's plain colour"
 setup
 art "$PACK/dark/kanji-night.src"

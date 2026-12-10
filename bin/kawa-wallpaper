@@ -181,6 +181,7 @@ source_of() {   # source_of pack:NAME|FILE → SRC, the picture file, GRAV, its 
     pack:*) n=${1#pack:}
             [[ -n ${L_SUM[$n]:-} ]] || return 1          # (no longer in the list: retired)
             SRC=$PACK/$THEME/$n.src GRAV=${L_CROP[$n]} KEY=$n.${L_SUM[$n]:0:16}.${L_CROP[$n]}
+            [[ $GRAV == fit ]] && KEY+=-$(ground_of "$THEME" DESK)     # (a fitted picture sits on the theme's desk: one drawing a theme)
             [[ -s $SRC ]] ;;
     *)      SRC=$1 GRAV=center; [[ -f $SRC ]] && KEY=$(own_key "$SRC") ;;
   esac
@@ -192,17 +193,30 @@ cover() {   # cover WxH → SRC reduced to cover WxH and cropped to it (drawn on
   # enlarged by the smallest whole number that covers it, each pixel a square of the screen's
   # (3 × 3 at 1080p), never smoothed. A picture replaced under the same name since (newer than
   # its drawing) is drawn again
-  local w=${1%x*} h=${1#*x} out=$SCREENS/$1/$KEY.png sw=0 sh=0 k fit
+  local w=${1%x*} h=${1#*x} out=$SCREENS/$1/$KEY.png sw=0 sh=0 k fit grav=$GRAV
+  local -a onto=()
   if [[ ! -s $out || $SRC -nt $out ]]; then
     mkdir -p "${out%/*}"
     read -r sw sh < <(magick "${SRC}[0]" -format '%w %h\n' info: 2>/dev/null)
-    if ((sw > 0 && sh > 0 && sw < w && sh < h)); then
+    if [[ $GRAV == fit ]]; then
+      # a whole picture on the theme's desk colour (a card, a print: nothing cut, nothing repainted), at the
+      # largest whole factor that fits — enlarged k times, or reduced to a 1/k — and centred
+      onto=(-background "#$(ground_of "$THEME" DESK)") || return 1
+      if ((sw <= w && sh <= h)); then
+        k=$(( w / sw )); (( h / sh < k )) && k=$(( h / sh ))
+        fit=(-colorspace RGB -filter Lanczos -resize "$((sw * k))x$((sh * k))!" -colorspace sRGB)
+      else
+        k=$(( (sw + w - 1) / w )); (( (sh + h - 1) / h > k )) && k=$(( (sh + h - 1) / h ))
+        fit=(-colorspace RGB -filter Lanczos -resize "$(( (sw + k / 2) / k ))x$(( (sh + k / 2) / k ))!" -colorspace sRGB)
+      fi
+      grav=center
+    elif ((sw > 0 && sh > 0 && sw < w && sh < h)); then
       k=$(( (w + sw - 1) / sw )); (( (h + sh - 1) / sh > k )) && k=$(( (h + sh - 1) / sh ))
       fit=(-filter point -resize "$((sw * k))x$((sh * k))!")
     else
       fit=(-colorspace RGB -filter Lanczos -resize "${w}x${h}^" -colorspace sRGB)
     fi
-    magick "${SRC}[0]" -auto-orient "${fit[@]}" -gravity "$GRAV" -extent "${w}x${h}" -strip "PNG24:$out.$BASHPID.tmp" 2>/dev/null \
+    magick "${SRC}[0]" -auto-orient "${fit[@]}" "${onto[@]}" -gravity "$grav" -extent "${w}x${h}" -strip "PNG24:$out.$BASHPID.tmp" 2>/dev/null \
       && mv -f "$out.$BASHPID.tmp" "$out" || { rm -f "$out.$BASHPID.tmp"; return 1; }
   fi
   printf '%s' "$out"
@@ -485,7 +499,10 @@ tidy() {   # drawings of pictures no longer there (retired from the pack, your o
   : >"$now"
   for mode in dark light; do
     read_list "$mode"
-    for name in "${L_NAMES[@]}"; do want[$name.${L_SUM[$name]:0:16}.${L_CROP[$name]}]=1; done
+    for name in "${L_NAMES[@]}"; do
+      k=$name.${L_SUM[$name]:0:16}.${L_CROP[$name]}; [[ ${L_CROP[$name]} == fit ]] && k+=-$(ground_of "$mode" DESK)
+      want[$k]=1
+    done
     d=$(sed -n 's/^C_DESK=\([0-9a-f]\{6\}\).*/\1/p' "$HOME/.config/fedokawaii/themes/$mode/colors.sh" 2>/dev/null)
     [[ -n $d ]] && want[desk-$d]=1                 # (the default: the desk's colour, each theme's)
   done
