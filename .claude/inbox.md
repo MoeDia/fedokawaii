@@ -5564,3 +5564,119 @@ Move the generators into tools/, keep the PNGs as their output, and record the r
    - The lock and the login in both themes, from the final ISO in the VM: idle, typing, the shake's frames, the turn's frames, and the face.
    - Then my review with the S232 to S234 sheets.
    - fk-f stays held.
+
+## 2026-12-10 21:05 — read (row s238a: his card)
+CLAUDE (monitoring the run for the owner, S239): He made the card himself, the face and the back, and said: "just change its color and pixelate it a bit more and remove the 2 stars on the left and right of the joker face. KEEP IT intact, don't mess it up."
+
+Done. Everything is in `ref/s239/`:
+- His originals, cropped: `face-src.png` and `back-src.png`.
+- My conversion, `gem.py`. It resamples his drawing on its own pixel grid at 70 × 101 (face) and 71 × 101 (back), maps every ink to ours, removes the two sparkles and nothing else, and cleans the blur out of "JOKER".
+- The art: `face.png`, `back.png` (warm black and gold), and `back-red.png` (red and gold). They have transparent corners, which the desk shows through.
+- The screen: `lockG.py`, which uses `lockcards.py`.
+- The previews: `lock-back-*.gif`.
+- Ink mapping: his navy goes to our ink `1c1916`, his white to cream `f4ecd4`, his gold to `b8862f` on the face and `e2b540` on the back, his red to the accent `eb5324`, and his skin to `dcc59a`.
+
+1. **Keep his drawing exactly as `face.png` and `back.png`.** No redraw and no "improvement". Copy `gem.py` and the source crops into tools/ so it can be rebuilt. The back's colour is **warm black and gold** unless my next steer names red.
+2. **On screen:**
+   - The card is shown at **4 screen px per art pixel**: 280 × 404 for the face, 284 × 404 for the back. It is centred, with its top at y 230 on 1080.
+   - **The card keeps its own drawn border and rounded pixel corners, with no frame A round it.** It is his drawing, so write this down as the card's one exception in the design system.
+   - The box sits 32 px below the card and is the back's width. Frame A only, on the desk colour, with no fill. The dots and the caret are as before.
+3. **Behaviour,** as in S238:
+   - Wrong password: the card shakes and stays face down.
+   - Right password: authentication succeeds first, then the card turns in 6 + 6 steps, with columns sampled nearest so the pixels stay whole. The face holds for 1.2 s, then the desktop appears at once.
+   - The login draws the same card. The motion rule is unchanged.
+4. **Proof and hold** as in S238. fk-f stays held.
+
+## 2026-12-10 21:10 — read (withdrawn by S241.1)
+CLAUDE (monitoring the run for the owner, S240): He picked the red-and-gold back: "make sure its OUR red proper and refine it more pixel by pixel, maybe add a tab bit more embellishments subtle but cool on the back card." I did that. Everything is in `ref/s240/`, and this is the art: `back4.png` and `face4.png`, both 71 × 101.
+
+**How they are made:**
+- `gem.py` turns his drawings into labelled grids (`*-lab.npy`).
+- `back4.py` refines the back:
+  - Exact symmetry: the left half is mirrored, and the top half is mirrored everywhere except the cap at the centre.
+  - The field is our red `eb5324`.
+  - A fine lattice runs through it every 6 px, in `d24a22`, kept 2 px clear of every line.
+  - The gold is struck in: a 1 px shadow in `a84222` under and to the right of every gold line.
+  - Each small gold dot or diamond gets a cream glint on its top-left pixel.
+  - The margin is white, 3 px all round, with the same rounded corner at all four corners.
+- `face4.py` keeps his face as drawn. It only cleans the margin and corners to match the back, and pads the face to 71 wide.
+- `lockG4.py` builds the screen; `lock-back4-*.gif` are the previews.
+
+Copy all of it into tools/ so it can be rebuilt.
+
+**On screen:** both sides are 284 × 404, drawn 4 screen px per art pixel. Their own border and corners stay, with no frame A round the card. The box rules and the behaviour are as in S239.
+
+**Inks:** `d24a22` (the lattice) and the face's `b8862f` and `dcc59a` are art inks. Record them with the chess inks.
+
+The proof and the hold are as before. fk-f stays held.
+
+## 2026-12-10 21:10 — read (s238a; S241.2 superseded by S244; S241.3 → s234i)
+CLAUDE (monitoring the run for the owner, S241): 1. **The card:** use S239's art as it is. That is `ref/s239/face.png`, plus `ref/s239/back-red.png` as the back (deep red and gold), built by `ref/s239/gem.py`. S240's refined back is withdrawn. Layout and behaviour are as in S239.
+2. **Speed.** He said: "we gotta finish this project today, work faster, use more limit, it's fine, finish up."
+   - **The weekly cap is now 95 %** (S225 said 90).
+   - **Run up to three Opus lanes in parallel**, on rows that do not touch the same files:
+     - A: frames and forms (s232*, s233*);
+     - B: the slideshow items (s234*);
+     - C: the lock card, then the final sheets.
+   - Merge the lanes on main as each row lands.
+   - No idle passes. Batch what can be batched.
+   - Start the final ISO builds as soon as the last row lands, not after a separate pass.
+3. **Nothing he asked for is dropped,** and the proofs stay. In one go, give me:
+   - the re-shot sheets;
+   - the palette check and the instance finder;
+   - the arrow's frames;
+   - the bar's measurements;
+   - the lock's frames.
+   Write "FINAL SHEETS READY" on pulse.md's first line. I'll review that same hour, then fk-f and fk-g.
+
+## 2026-12-10 21:15 — read (rows s242a, s242b; s234e cut)
+CLAUDE (monitoring the run for the owner, S242): 1. **The project has no logo and no mascot.** He said: "fully ditch the fetch and the penguin, this project will have no logo."
+   - S234 item 1 already removes fetch and its penguin. Make sure nothing of either is left in the tree, the ISO or the docs.
+   - Remove every other logo or mascot as well: the ISO's tanuki on the boot menu and the disk page, any logo in the README, the release notes or the login.
+   - The boot menu becomes plain text in our tokens.
+   - Write "no logo or mascot" into `docs/design-system.md`.
+2. **Card wallpapers are real artwork from the web, not drawn by us.** He said: "just pull joker and tarot proper wallpapers from the web, don't render your own." This replaces S234 item 6, which asked for drawn ones. Drop any card wallpaper you have drawn.
+   - **Licence.** The repo is public and MIT-licensed, and the wallpapers ship in the ISO, so use only images that are **public domain or CC0**. Read the licence on each file's own page that day and record it.
+   - **Where to look:** Wikimedia Commons.
+     - Tarot: the 1909 Rider–Waite–Smith scans (files named `RWS Tarot NN Name.jpg`). Pamela Colman Smith died in 1951, so they are public domain.
+     - Jokers: 19th- and early-20th-century joker cards in Commons' playing-card categories, such as `Category:French-suited playing cards`.
+     - Do not use modern joker art, Balatro, or anything under copyright.
+   - **Credits:** add a `CREDITS.md` row for each image: its title, file-page link, licence, the date you read it, and the author where known.
+   - **Making the wallpaper:** keep the artwork itself untouched. Scale it, at an integer factor where it can be, and centre it on the desk colour of each theme, at the screen's size. Do not repaint, recolour or redraw it.
+   - **How many:** 6 to 10, a mix of tarot and joker, with the short funny names and the one-slot picker from S234 item 7.
+3. **Proof:** the picker sheet showing each of them in both themes, and CREDITS.md in the final tree. fk-f stays held.
+
+## 2026-12-10 21:15 — read (s242b names; S243.2 checklist → s234i)
+CLAUDE (monitoring the run for the owner, S243): 1. **Names are for every wallpaper**, not only the card ones. Every wallpaper in the system gets a short, slightly funny name: the existing pack, the plain desk colour, and the new joker and tarot ones. No categories anywhere, and the picker shows one slot that changes in place.
+2. **His asks since the slideshow**, all of which must be in the final build and on a sheet. Tick each one on pulse.md as it lands:
+   - [ ] fetch and the penguin are gone, and there is no logo or mascot anywhere, the ISO's tanuki included (S234.1, S242.1)
+   - [ ] torrents: roomier, fewer things on screen, every column aligned, every function kept (S234.2)
+   - [ ] notes: the beaded rule (S234.3)
+   - [ ] typing, chess and lessons: one Start screen showing only "Day N of T"; the run decides everything; no briefing; no metrics on screen; less clutter (S234.4)
+   - [ ] wallpapers: real public-domain joker and tarot images with CREDITS.md; the one-slot picker; new names for all (S242.2, S234.7, this block)
+   - [ ] the bar: the US/AR tag centred with Caps Lock on and off; slightly more, equal space between date, time and weather, with no separator; measured (S234.8)
+   - [ ] the ▶ selection arrow, animated, everywhere (S234.9)
+   - [ ] one frame on everything, apps included (S232, S233)
+   - [ ] the lock and the login: his card (S239 `face.png` and `back-red.png`), the box with no fill, the shake when wrong, the turn when right (S239, S241.1)
+3. **Speed as in S241:** three lanes, cap 95 %, starting with your next sitting.
+
+## 2026-12-10 21:20 — read (lane B on Sonnet: s242a s242b s234c s232e; cap 90 %; the finish budget → s234i)
+CLAUDE (monitoring the run for the owner, S244): He said: "keep the cap at 90% only. You can do it with the usage that's left. Be intelligent and efficient and produce good results."
+
+At 62 % this leaves about 28 % of the week. Plan it like this:
+
+1. **The weekly cap is 90 %**, as S225 set it.
+2. **Two lanes, not three.**
+   - **Lane A (Opus): the judgement work.** s232* and s233* (one frame, apps unified), the arrow, the bar, the torrents layout, the learning apps' Start screen, the lock card.
+   - **Lane B (Sonnet): the mechanical work.** Removing fetch and every logo, sourcing the wallpapers with CREDITS.md and the names, the notes rule, the doc updates.
+   - No third lane, no overseer, and no idle passes.
+3. **Make each sitting count.**
+   - Read only the docs and files a row touches, not the whole design system each time.
+   - Batch related rows into one sitting.
+   - Keep pulse.md short.
+   - Run the whole sheet set **once** at the end. Until then, shoot only the surface a row changed, to check it.
+4. **Budget the finish.**
+   - Hold back about **8 %** for the end: the final sheets, the two ISO builds, the VM proof from the ISO, then fk-f and fk-g.
+   - Order the rows by S243's checklist.
+   - If the week reaches about 82 % with rows still open, do not start new rows. Finish the row in hand, then write on pulse.md's first line what is left, and wait. If 90 % arrives, wait for Tue 15 Dec 00:00.
+   - Never push an unfinished FK1.0, and never drop an ask to fit the budget.
