@@ -3094,3 +3094,36 @@ I drew it from scratch in that style. Everything is in `ref/s236/`. Use this art
 He said: "ditch the whole joker idea, think of a way simpler nice idea that utilizes the playing cards." So drop the joker art and generators: do not build anything from `ref/s235/` or `ref/s236/`, and undo any part of the lock already changed for them.
 
 I've shown him three plain-card designs: one ace, a royal flush turned one card at a time, and a card dealt face down for every key. They are plain faces with ranks and suit pips only, and a red lattice back with one spade. His pick comes next as S238, with the art. Until then, leave the lock alone and carry on with S232 to S234. The box rule from S236 stands for every design: frame A only, on the desk's own colour, with no fill. fk-f stays held.
+
+## S238: the lock card, final pick (owner, Thu 10 Dec 20:51 Dubai). This answers S237.
+
+He chose design A, one card, and asked for two changes: a "way more complex and detailed" back, and a face that is "the joker card in menacing red". I drew both. They are in `ref/s238/`:
+- the art: `a-back.png` and `a-face.png`, each 128 × 180 art pixels;
+- the generator: `card2.py`;
+- the screen and its timings: `lockA.py`, which uses `lockcards.py`;
+- the preview: `a-pair.png`, `lock-A-dark.gif` and `lock-A-light.gif`.
+
+Move the generators into tools/, keep the PNGs as their output, and record the reds as art inks the way the chess inks are recorded.
+
+1. **The back:** detailed red guilloche on cream paper.
+   - A band round the edge with a chain of the four suits.
+   - Diamond knots at the band's corners.
+   - Interlocking rings across the field.
+   - A scalloped rosette in each corner.
+   - Spade cartouches top and bottom.
+   - A woven-wave medallion with the jester's cap on a cream disc.
+2. **The face:** on cream, with a thin red rule. In the middle, one flat emblem in deep red: a jester's cap over a mask with slanted eyes and a long toothed grin, both cut out to the paper. In the corners, J and a small cap. No figure, no words.
+3. **On screen** (1080 high; scale to the output like the rest of the lock):
+   - The card is shown at 2 screen pixels per art pixel, so 256 × 360. Centre it, with its top at y 250, inside frame A.
+   - The box sits 32 px below the card and is the card's width. Frame A only, on the desk's own colour, with no fill (S236). The dots are 8 px round in the accent, followed by the caret.
+4. **Wrong password:** the card shakes sideways by −10, 10, −8, 8, −5, 5, −2, 0 px, one step every 40 ms. The dots clear, and the card stays face down.
+5. **Right password:**
+   - Authentication succeeds first; only then does the card turn.
+   - The card turns: it narrows in 6 steps of 34 ms each, with columns sampled nearest, then widens to the face in 6 more.
+   - The face holds for 1.2 s, then the desktop appears at once. No fade.
+6. **The login** draws the same card and box, with the same shake and turn.
+7. **Motion rule:** window open and close, the selection arrow, and the lock card's shake and turn. Write this into the design system.
+8. **Proof:**
+   - The lock and the login in both themes, from the final ISO in the VM: idle, typing, the shake's frames, the turn's frames, and the face.
+   - Then my review with the S232 to S234 sheets.
+   - fk-f stays held.
