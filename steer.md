@@ -3034,3 +3034,37 @@ He went through every surface one by one. These come on top of S232 and S233 (on
     - Then the palette check and the instance finder, then my review.
     - fk-f waits for my approval.
     - Order: finish S232 and S233, then this. The weekly cap stays at 90 %.
+
+## S235: the lock card (owner, Thu 10 Dec 20:17 Dubai). This replaces S234 item 5.
+
+His words, in short: the card sits face down with an intricate pixel-art back, in the spirit of the old club decks. The right password turns it over, the joker grins at him, and then the desktop opens. A wrong password makes the card shake, and it does not turn. The password goes in a normal box under the card, with normal password dots in our colour. The joker: a classic leaping harlequin in pixel art, and only the letter J in the corners, never the word.
+
+**I drew it.** Everything is in `ref/s235/`:
+- `joker-card-back-and-front.png`;
+- the full sequence in `lock-dark.gif` and `lock-light.gif`;
+- the art as `back.png` and `front-smile.png`, `front-grin.png` and `front-wink.png` (150 × 210 art pixels);
+- the generators: `j2.py` draws the front, `back.py` the back, `lock.py` the screen and the timings.
+
+Treat this art as the art. Move the generators into tools/ the way the chess men's are, and keep the PNGs as their output. He may still ask me for changes; if so, I'll send them as a new S block.
+
+1. **Layout (1920 × 1080; scale to the output like the rest of the lock).**
+   - The card is shown at 2 screen pixels per art pixel, so 300 × 420. Centre it, with its top at y 250, inside frame A (hairline, gold stairs, square, no shadow).
+   - The box sits 32 px under the card. It is the card's width and 40 high, in frame A, on `surface`.
+   - The dots are 8 px round, in the accent, 16 px apart and centred, followed by the accent caret. Show the count of keys only, never characters.
+   - The art inks are a ramp built from the tokens, like the chess men's. Record them where the chess inks live, and exempt them from the palette check the way app icons are.
+2. **Wrong password:** the card shakes sideways by −10, 10, −8, 8, −5, 5, −2, 0 px, one step every 40 ms, stepped and not tweened. Then the dots clear. It never turns over.
+3. **Right password:**
+   - The card turns over: it narrows to its edge in 6 steps of about 34 ms each, with columns sampled nearest so pixels stay whole, then widens to the front in 6 more.
+   - The face then goes smile (350 ms), grin (450 ms), wink (900 ms).
+   - Then the desktop appears at once: no fade, nothing between.
+   - Unlocking must not wait on the animation's pixels to be correct: authentication succeeds first, and only then does the card play.
+4. **The login (greeter)** draws the same card and box, with the same shake and turn.
+5. **Motion rule:** window open and close, the selection arrow (S234 item 9), and now the lock card's shake and turn. Write this into `docs/design-system.md`'s motion section.
+6. **Unchanged:**
+   - Screens off after 5 s idle; any key wakes them straight onto the lock and isn't lost.
+   - Tab, Esc and repeated wrong passwords behave as today. Each wrong one shakes the card.
+   - Never show the password or its characters.
+7. **Proof:**
+   - The lock and the login in both themes in the VM: idle, typing, the shake (frames), the turn (frames), the grin.
+   - Show what the lock does while unlocking, and check it in a real VM session from the final ISO.
+   - Then it goes into my review with the rest of the S232 to S234 sheets. fk-f stays held.
