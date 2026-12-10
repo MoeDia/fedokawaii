@@ -230,21 +230,22 @@ python3 -B -c '
 import importlib.machinery, importlib.util, sys
 ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
 r = l.inline("Press Super+Escape or `Ctrl+C`.")
-assert r[1][0] == "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "super") + "\U000ff002\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "esc") + "\U000ff002", r
+assert r[1][0] == "\U000ff001\U000ff01b\U000ff02b" + "".join(chr(0xff000 + ord(c)) for c in "esc") + "\U000ff002", r
 assert ("Ctrl+C", l.mix("", l.BAND)) in r, r
 r = l.inline("Then [[Enter]], or [[Super+Return]]; `[[ -n $x ]]` stays code.")
 assert r[1] == ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", l.MUTED), r
-assert r[3][0] == "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "super") + "\U000ff002\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", r
+assert r[3][0] == "\U000ff001\U000ff01b\U000ff02b" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", r
 assert ("[[ -n $x ]]", l.mix("", l.BAND)) in r and not any("[[" in t for t, _ in r if "$" not in t), r
 ' "$REPO/bin/kawa-learn" && _ok || _no "the chord's caps"
 
-case_ "one form each (S233): a letter in a chord as it is typed (Super+Q is q, a capital with Shift alone); the keys one keycap each; a level ten cells of pips (U+FF00F lit in the words' ink, U+FF010 faint), no segments"
+case_ "one form each (S233): a letter in a chord as it is typed (Super+Q is q, a capital with Shift alone); a chord one keycap, Super and Shift their pictures, as screen_tile (design-system §7 Keys); a level ten cells of pips (U+FF00F lit in the words' ink, U+FF010 faint), no segments"
 python3 -B -c '
 import importlib.machinery, importlib.util, sys
 ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
 t = lambda k: "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in k) + "\U000ff002"
-assert l.tiles("Super+Q") == t("super") + t("q"), l.tiles("Super+Q")
-assert l.tiles("Super+Shift+Q") == t("super") + t("shift") + t("Q"), l.tiles("Super+Shift+Q")
+assert l.tiles("Super+Q") == "\U000ff001\U000ff01b\U000ff02b\U000ff071\U000ff002", l.tiles("Super+Q")
+assert l.tiles("Super+Shift+Q") == "\U000ff001\U000ff01b\U000ff02b\U000ff01c\U000ff02b\U000ff051\U000ff002", l.tiles("Super+Shift+Q")
+assert l.tiles("Ctrl+C") == t("ctrl+c") and l.tiles("+") == t("+"), (l.tiles("Ctrl+C"), l.tiles("+"))
 assert l.tiles("G") == t("G") and l.tiles("Return") == t("enter")
 assert l.tile("enter") == (t("enter"), l.MUTED), l.tile("enter")
 assert not hasattr(l, "lit") and not hasattr(l, "POINTER"), "the pointer of a row is the panels own, not one of a text screen any more"

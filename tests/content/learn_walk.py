@@ -18,6 +18,15 @@ loader.exec_module(k)
 course = k.Course()
 bad = 0
 lines = 0
+PICT = {0xFF01B: " super ", 0xFF01C: " shift ", 0xFF02B: " "}    # (a chord's tile: Super and Shift its pictures, + between)
+
+
+def cap(c):
+    """a keycap's cell read back as what it says: its ends a space, Super and Shift their names, a letter itself"""
+    n = ord(c[0])
+    return PICT.get(n, " " if n <= 0xFF002 else chr(n - 0xFF000))
+
+
 for le in course.by_id.values():
     text = k.page_text(le, k.layers(le))
     # (a picture with no cell size: its words)
@@ -32,8 +41,7 @@ for le in course.by_id.values():
         out = page.layout(width)
         got = set()
         for ln in out:
-            s = re.sub("[\U000FF000-\U000FF07F]", lambda c: chr(ord(c[0]) - 0xFF000) if ord(c[0]) > 0xFF002 else " ",
-                       k.plain(ln.runs))
+            s = re.sub("[\U000FF000-\U000FF07F]", cap, k.plain(ln.runs))
             lines += 1
             raw = re.findall(r"\[\[[^\]\s]+\]\]", s)
             if raw:
@@ -44,7 +52,7 @@ for le in course.by_id.values():
                 print(f"{le['id']} at {width}: a line of {k.run_cols(ln.runs)}: {s[:60]}")
                 bad += 1
         # (a word longer than the line is cut across lines: compare what is left without spaces)
-        joined = re.sub("[\U000FF000-\U000FF07F]", lambda c: chr(ord(c[0]) - 0xFF000) if ord(c[0]) > 0xFF002 else "",
+        joined = re.sub("[\U000FF000-\U000FF07F]", lambda c: cap(c).strip(),
                         "".join(k.plain(ln.runs).lstrip("│↳ ") for ln in out)).lower()
         lost = [w for w in want - got if w not in joined]
         if lost:

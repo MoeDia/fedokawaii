@@ -162,15 +162,19 @@ CAP_NAME = {"escape": "esc", "return": "enter", "backspace": "bksp", "delete": "
 
 
 def tiles(chord):
-    """a chord's keys (Super+Shift+Print, Enter, +) as keycap tiles of Sumi Icons Term"""
-    out = ""
+    """a chord (Super+Shift+Print, Enter, +) as one keycap tile of Sumi Icons Term, as screen.sh's screen_tile draws it
+    (design-system §7 Keys): Super and Shift their pictures (U+FF01B, U+FF01C), the keys joined by +, one tile a chord"""
     keys = chord.split("+") if chord != "+" else ["+"]
     shifted = any(k.lower() == "shift" for k in keys)
+    parts = []
     for k in keys:
+        if k.lower() in ("super", "shift") and len(keys) > 1:
+            parts.append("\U000FF01B" if k.lower() == "super" else "\U000FF01C")
+            continue
         # (a key's name lower case; a letter as it is typed: "Super+Q" is super and q, a capital only with Shift held)
         k = k.lower() if len(k) > 1 or (len(keys) > 1 and not shifted) else k
-        out += "\U000FF001" + "".join(chr(0xFF000 + ord(c)) for c in CAP_NAME.get(k, k)) + "\U000FF002"
-    return out
+        parts.append("".join(chr(0xFF000 + ord(c)) for c in CAP_NAME.get(k, k)))
+    return "\U000FF001" + "\U000FF02B".join(parts) + "\U000FF002"
 
 
 def caps(s, sgr):

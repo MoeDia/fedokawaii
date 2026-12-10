@@ -74,6 +74,10 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
   stair, which needs the cell beside each corner, is left out, and the left hairline stands 2 px from the text because
   a float has no padding. The completion menu's chosen row is on the band with no pointer, because the menu has no
   column for one (`:help 'winborder'`, `'pumborder'`, `hl-PmenuSel`, Neovim 0.12.6, read 10 Dec 2026).
+- Some programs keep their own words: disk usage (gdu 5.32.0) its header line with the folder and its footer
+  ("Total disk usage", KiB, "Sorting by"), as its configuration.md at v5.32.0 has keys for colours only; the network
+  (nmtui) its Title Case words, as newt takes colours only (`NEWT_COLORS`, newt.c at r0-52-25); VisiData its own
+  messages box in its own frame; Firefox a page's own words and the fade of a long tab title. Read 11 Dec 2026.
 - The one selection arrow is drawn wherever a list lets something be drawn before its row: the panels, every list in
   the terminal (fzf), the files, the pairing window, VisiData, the mixer. Git (lazygit 0.66.3), the system monitor
   (btop 1.4.7), disk usage (gdu 5.32.0), the network (nmtui, newt 0.52.25) and the GTK dialogs mark the row you are
