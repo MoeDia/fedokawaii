@@ -1513,13 +1513,13 @@ that start things, and the right ways to leave.
 ## 6.1 Logging in
 
 After the restart the login screen fills the display: the lock screen's own scene (§6.6), the desk's one
-colour and a box in its middle. There is one person on this computer, so there is no user name to type: just
+colour, a playing card lying face down and a box under it. There is one person on this computer, so there is no user name to type: just
 type your password.
 
 | You see | It means |
 |---|---|
-| a small square in the box for each character, the newest in the accent | your password going in (fourteen at most show); **Enter** when done |
-| all the squares in the accent | wrong password: type it once more (Caps Lock on is the usual reason); the first key clears them |
+| a small round dot in the box for each character, the newest in the accent | your password going in (fourteen at most show); **Enter** when done |
+| the card shakes sideways and the dots clear | wrong password: type it once more (Caps Lock on is the usual reason) |
 | the desktop, at once | the right one |
 | a line of words under the box | the system says something on the way: a password about to expire, a desktop that would not start |
 
@@ -1530,7 +1530,7 @@ The **login screen** is `kawa-greet`, a small program of this desktop's. greetd,
 manager, shows it inside **cage**, a *kiosk* compositor that shows one window full screen and
 nothing else. It is light from sunrise to sunset and dark after, as the lock, and it is the
 lock screen's twin (§6.6): the same pictures (`/usr/local/share/fedokawaii/greeter/`, setup puts
-them there), the same squares and motion. Should the desktop never appear — the login screen comes
+them there), the same dots and motion. Should the desktop never appear — the login screen comes
 straight back — press **Ctrl+Alt+F2**, log in on the text console there, and run
 `fedokawaii repair`.
 
@@ -1687,16 +1687,18 @@ while it waits is in ch. 40.
 
 ## 6.6 Locking the screen
 
-<!-- fig:lock | The lock screen in both themes: the desk's one colour and, in the middle, a box with one square for each key you have typed, the newest in the accent. -->
+<!-- fig:lock | The lock screen in both themes: the desk's one colour, a playing card face down and, under it, a box with one dot for each key you have typed, the newest in the accent. -->
 
-The **lock screen** (gtklock, started by `kawa-lock`) is the desk's own colour and nothing else: no
-date, no time, no art. In the middle is one box built like a window. It covers the desktop at once.
+The **lock screen** (gtklock, started by `kawa-lock`) is the desk's own colour and a playing card, and
+nothing else: no date, no time. The card lies face down, its back deep red and gold, in the middle of the
+screen; a box built like a window stands 32 pixels under it, as wide as the card. It covers the desktop at once.
 
-Each character you type puts one small square in the box, the same squares as the bar's workspaces; the
-newest is in the accent. Which key it was is never shown. A deleted character takes the last one away; with
-nothing typed, a thin accent bar stands in the middle. A wrong password: all its squares turn to the accent and
-stay until your next key — type it once more. The right one: the desktop is back at once. What the password
-check says is one short line of words under the box. The login screen (§6.1) is the same scene.
+Each character you type puts one small round dot in the box, the newest in the accent. Which key it
+was is never shown. A deleted character takes the last one away; with nothing typed, a thin accent bar
+stands in the box. A wrong password: the card shakes sideways, left and right, a little less each time,
+and the dots clear — type it once more. The right one: the card turns over to show its face, holds it
+for a second, and the desktop is there. What the password check says is one short line of words under
+the box. The login screen (§6.1) is the same scene.
 
 A wrong password is answered at once — within half a second. Fedora's own setting waits two
 seconds before saying so (to slow down guessing); the lock's own password check
