@@ -275,6 +275,8 @@ kawa-dwlstatus <&0 >/dev/null 2>&1 &
 # frame stands off it as on his screen, not off the windows' ground)
 . "\$HOME/.config/fedokawaii/current/colors.sh" && swaybg ${wall:+-i "$wall" -m fill} -c "#\$C_DESK" >/dev/null 2>&1 &
 mako >/dev/null 2>&1 &
+# (newt's palette, as autostart.sh exports it before its foot server: nmtui and every newt dialog inherit it)
+eval "\$(grep -m1 '^export NEWT_COLORS=' "\$HOME/.config/dwl/autostart.sh")"
 foot --server --log-no-syslog >/dev/null 2>&1 &   # (never in his journal: dwl going first leaves foot "Broken pipe")
 waybar >"$K/waybar.log" 2>&1 &
 # (the bar drawn before a scene looks: 3 s on a free machine; a busy card can hold its first frame a minute)

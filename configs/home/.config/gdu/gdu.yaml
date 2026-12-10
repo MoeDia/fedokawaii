@@ -4,13 +4,15 @@
 # palette. These are the terminal's own, by tcell's names for the 16 (black = 0 … white = 15),
 # so they are foot's and follow the theme like the shell's: nothing per theme here.
 #   white (15) the strongest ink · black (0) the selection ink · yellow (11) yamabuki · aqua (14) asagi
+# The header's line ("Use arrow keys to navigate, press ? for help") hidden, as no window here explains
+# itself (configuration.md, style.header.hidden; gdu 5.32.0's own doc, read 10 Dec 2026); the footer on the
+# window's own ground (default), no strip of another ink across it.
 style:
   header:
-    text-color: white
-    background-color: black
+    hidden: true
   footer:
     text-color: white
-    background-color: black
+    background-color: default
     number-color: yellow
   selected-row:
     text-color: white

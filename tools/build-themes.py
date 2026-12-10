@@ -528,8 +528,9 @@ text-color=#{p['muted']}
 border-color=#{hx(solid_hair(k, p['surface']))}
 shadow-color=#{hx(k['shadow'][0])} #{hx(k['shadow'][1])}
 summary-icon-color=#{p['muted']}
-# kanagu (P3): the brass chest fitting in each corner, as on the panels (lit edge, body, shade, rivet)
-kanagu-color={' '.join('#' + c for c in BRASS[m])}
+# kanagu (P3): the brass chest fitting in each corner, as on the panels (lit edge, body, shade, rivet), and the
+# desk's ground for the corner pixel the frame leaves out: lying on a window's corner, it shows no pixel of that line
+kanagu-color={' '.join('#' + c for c in BRASS[m])} #{DESK[m]}
 # an app's own progress (the hint "value"): mako fills the card from the left, under the
 # words — asagi, the meters' colour, thinned so the words keep their contrast
 progress-color=over #{p['asagi']}40

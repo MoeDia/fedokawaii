@@ -3,6 +3,9 @@ bluetui 0.8.3 gives the name column of its device tables a fixed width (Max(25),
 mid-word ("Xbox Wireless Controll"). Here the name's column takes what the values leave (Fill(1)): a name whole.
 Its panes are framed as the desktop frames its windows (S223): one plain line, the one with the keys in the focused
 window's edge, the others in the quiet edge, heads muted, the chosen row the menus' band (foot's own 16-25).
+It speaks the desktop's voice (pf3, 10 Dec 2026): its titles, heads and values lower case (paired, found, adapter;
+yes/no, on/off), its prompts short, and its keys one line as every text screen shows them (docs/design-system.md §7
+Keys): a tile and its word, muted, three columns between, whole keys only, the arrows left out.
 The release binary (lib/upstream.sh) is no longer installed. The tree: tools/bluetui-patch.sh.
 
 diff --git a/src/alias.rs b/src/alias.rs
@@ -21,7 +24,7 @@ index 949fe5c..d01d7ec 100644
      );
  
 diff --git a/src/app.rs b/src/app.rs
-index f30b20f..c7e091e 100644
+index f30b20f..8322043 100644
 --- a/src/app.rs
 +++ b/src/app.rs
 @@ -13,7 +13,7 @@ use futures::FutureExt;
@@ -65,7 +68,7 @@ index f30b20f..c7e091e 100644
  use tui_input::Input;
  
  use crate::{
-@@ -172,11 +197,13 @@ impl App {
+@@ -172,23 +197,25 @@ impl App {
          selected_controller_index: usize,
          frame: &mut Frame,
      ) {
@@ -81,16 +84,29 @@ index f30b20f..c7e091e 100644
                      controller.name.clone(),
                      controller.alias.clone(),
                      {
-@@ -188,7 +215,7 @@ impl App {
+                         if controller.is_powered {
+-                            "On".to_string()
++                            "on".to_string()
+                         } else {
+-                            "Off".to_string()
++                            "off".to_string()
+                         }
                      },
-                     controller.is_pairable.to_string(),
-                     controller.is_discoverable.to_string(),
+-                    controller.is_pairable.to_string(),
+-                    controller.is_discoverable.to_string(),
 -                ])
++                    (if controller.is_pairable { "yes" } else { "no" }).to_string(),
++                    (if controller.is_discoverable { "yes" } else { "no" }).to_string(),
 +                ], Some(i) == sel, 0)
              })
              .collect();
  
-@@ -207,44 +234,18 @@ impl App {
+@@ -203,48 +230,22 @@ impl App {
+         let rows_len = rows.len();
+ 
+         const CONTROLLER_TABLE_HEADER: [&str; 5] =
+-            ["Name", "Alias", "Power", "Pairable", "Discoverable"];
++            ["name", "alias", "power", "pairable", "discoverable"];
  
          let controller_table = Table::new(rows, widths)
              .header(
@@ -104,7 +120,7 @@ index f30b20f..c7e091e 100644
              )
              .block(
                  Block::bordered()
-                     .title(" Adapter ")
+-                    .title(" Adapter ")
 -                    .title_style({
 -                        if self.focused_block == FocusedBlock::Adapter {
 -                            Style::default().bold()
@@ -126,6 +142,7 @@ index f30b20f..c7e091e 100644
 -                            BorderType::default()
 -                        }
 -                    }),
++                    .title(" adapter ")
 +                    .title_style(fk_title(self.focused_block == FocusedBlock::Adapter))
 +                    .border_style(fk_edge(self.focused_block == FocusedBlock::Adapter))
 +                    .border_type(BorderType::Plain),
@@ -157,6 +174,27 @@ index f30b20f..c7e091e 100644
                      if d.is_favorite {
                          if self.config.ascii {
                              "*".to_string()
+@@ -299,16 +302,16 @@ impl App {
+                     },
+                     {
+                         if d.is_trusted {
+-                            "Yes".to_string()
++                            "yes".to_string()
+                         } else {
+-                            "No".to_string()
++                            "no".to_string()
+                         }
+                     },
+                     {
+                         if d.is_connected {
+-                            "Yes".to_string()
++                            "yes".to_string()
+                         } else {
+-                            "No".to_string()
++                            "no".to_string()
+                         }
+                     },
+                     {
 @@ -389,7 +392,7 @@ impl App {
                              String::new()
                          }
@@ -190,16 +228,16 @@ index f30b20f..c7e091e 100644
 -                    Row::new(["", "Name", "Trusted", "Connected"])
 -                        .yellow()
 -                        .bold()
-+                    Row::new(["", "Name", "Trusted", "Connected", "Battery"]).style(fk_head())
++                    Row::new(["", "name", "trusted", "connected", "battery"]).style(fk_head())
                  } else {
 -                    Row::new(["", "Name", "Trusted", "Connected", "Battery"])
-+                    Row::new(["", "Name", "Trusted", "Connected"]).style(fk_head())
++                    Row::new(["", "name", "trusted", "connected"]).style(fk_head())
                  }
                  .bottom_margin(1),
              )
              .block(
                  Block::bordered()
-                     .title(" Paired Devices ")
+-                    .title(" Paired Devices ")
 -                    .title_style(if self.focused_block == FocusedBlock::PairedDevices {
 -                        Style::default().bold()
 -                    } else {
@@ -219,6 +257,7 @@ index f30b20f..c7e091e 100644
 -                            BorderType::default()
 -                        }
 -                    }),
++                    .title(" paired ")
 +                    .title_style(fk_title(self.focused_block == FocusedBlock::PairedDevices))
 +                    .border_style(fk_edge(self.focused_block == FocusedBlock::PairedDevices))
 +                    .border_type(BorderType::Plain),
@@ -276,21 +315,31 @@ index f30b20f..c7e091e 100644
 -                })
 -                .bold()
 +                Row::new([
-+                    "Address".fg(Color::Indexed(21)).into_centered_line(),
-+                    "Name".fg(Color::Indexed(21)).into_centered_line(),
++                    "address".fg(Color::Indexed(21)).into_centered_line(),
++                    "name".fg(Color::Indexed(21)).into_centered_line(),
 +                ])
                  .bottom_margin(1),
              )
              .block(
-@@ -541,28 +508,12 @@ impl App {
+@@ -534,35 +501,19 @@ impl App {
+                     .padding(Padding::horizontal(1))
+                     .title(if selected_controller.is_scanning.load(Ordering::Relaxed) {
+                         if self.config.ascii {
+-                            " Scanning ".to_string()
++                            " scanning ".to_string()
+                         } else {
+-                            format!(" Scanning {}  ", self.spinner.draw())
++                            format!(" scanning {}  ", self.spinner.draw())
+                         }
                      } else {
-                         String::from(" Discovered devices ")
-                     })
+-                        String::from(" Discovered devices ")
+-                    })
 -                    .title_style(if self.focused_block == FocusedBlock::NewDevices {
 -                        Style::default().bold()
 -                    } else {
 -                        Style::default()
--                    })
++                        String::from(" found ")
+                     })
 -                    .border_style(if self.focused_block == FocusedBlock::NewDevices {
 -                        Style::default().green()
 -                    } else {
@@ -326,10 +375,304 @@ index f30b20f..c7e091e 100644
          frame.render_widget(&block, center_area);
  
          let inside_area = block.inner(center_area);
+@@ -611,13 +562,13 @@ impl App {
+         ]));
+ 
+         let Some(selected_controller) = self.controller_state.selected() else {
+-            frame.render_widget("Trying to unpair with no controller selected!", inside_area);
++            frame.render_widget("no adapter chosen", inside_area);
+             return;
+         };
+         let controller = &self.controllers[selected_controller];
+ 
+         let Some(selected_device) = self.paired_devices_state.selected() else {
+-            frame.render_widget("No device selected for unpairing.", inside_area);
++            frame.render_widget("no device chosen to unpair", inside_area);
+             return;
+         };
+ 
+@@ -636,8 +587,8 @@ impl App {
+             .layout(&Layout::horizontal([Constraint::Fill(1); 2]))
+             .map(|b| b.centered_vertically(Constraint::Length(1)));
+ 
+-        let no = "No".to_line().centered();
+-        let yes = "Yes".to_line().centered();
++        let no = "no".to_line().centered();
++        let yes = "yes".to_line().centered();
+         if confirm {
+             frame.render_widget(no, no_block);
+             frame.render_widget(yes.on_dark_gray().bold(), yes_block);
+@@ -742,7 +693,7 @@ impl App {
+                 req.render(frame, popup_area);
+             }
+         } else {
+-            frame.render_widget("No Bluetooth adapters found. This will automatically refresh when any adapter is detected!".red().bold(), self.area(frame));
++            frame.render_widget("no bluetooth adapter: this shows it when one is there".red().bold(), self.area(frame));
+         }
+     }
+ 
+diff --git a/src/help.rs b/src/help.rs
+index dbdc20b..988c29e 100644
+--- a/src/help.rs
++++ b/src/help.rs
+@@ -3,7 +3,7 @@ use std::sync::Arc;
+ use ratatui::{
+     Frame,
+     layout::Rect,
+-    style::Stylize,
++    style::{Color, Style},
+     text::{Line, Span},
+     widgets::Paragraph,
+ };
+@@ -20,183 +20,58 @@ impl Help {
+         rendering_block: Rect,
+         config: Arc<Config>,
+     ) {
+-        let enter_space = Span::from(if config.ascii {
+-            "Space/Enter"
+-        } else {
+-            "󱁐  or ↵ "
+-        })
+-        .bold();
+-        let enter = Span::from(if config.ascii { "Enter" } else { " ↵ " }).bold();
+-        let tab = Span::from(if config.ascii { "Tab" } else { "⇄" }).bold();
+-        let esc = Span::from(if config.ascii { "Tab" } else { "󱊷 " }).bold();
+-        let help = match focused_block {
+-            FocusedBlock::PairedDevices => {
+-                if area.width > 124 {
+-                    vec![Line::from(vec![
+-                        Span::from("k,↑").bold(),
+-                        Span::from("  Up"),
+-                        Span::from(" | "),
+-                        Span::from("j,↓").bold(),
+-                        Span::from("  Down"),
+-                        Span::from(" | "),
+-                        Span::from("s").bold(),
+-                        Span::from("  Scan on/off"),
+-                        Span::from(" | "),
+-                        Span::from(config.paired_device.unpair.to_string()).bold(),
+-                        Span::from("  Unpair"),
+-                        Span::from(" | "),
+-                        enter_space,
+-                        Span::from(" Dis/Connect"),
+-                        Span::from(" | "),
+-                        Span::from(config.paired_device.toggle_trust.to_string()).bold(),
+-                        Span::from(" Un/Trust"),
+-                        Span::from(" | "),
+-                        Span::from(config.paired_device.toggle_favorite.to_string()).bold(),
+-                        Span::from(" Un/Favorite"),
+-                        Span::from(" | "),
+-                        Span::from(config.paired_device.rename.to_string()).bold(),
+-                        Span::from(" Rename"),
+-                        Span::from(" | "),
+-                        tab,
+-                        Span::from(" Nav"),
+-                    ])]
+-                } else {
+-                    vec![
+-                        Line::from(vec![
+-                            enter_space,
+-                            Span::from(" Dis/Connect"),
+-                            Span::from(" | "),
+-                            Span::from("s").bold(),
+-                            Span::from("  Scan on/off"),
+-                            Span::from(" | "),
+-                            Span::from(config.paired_device.unpair.to_string()).bold(),
+-                            Span::from("  Unpair"),
+-                            Span::from(" | "),
+-                            Span::from(config.paired_device.toggle_favorite.to_string()).bold(),
+-                            Span::from(" Un/Favorite"),
+-                        ]),
+-                        Line::from(vec![
+-                            Span::from(config.paired_device.toggle_trust.to_string()).bold(),
+-                            Span::from(" Un/Trust"),
+-                            Span::from(" | "),
+-                            Span::from(config.paired_device.rename.to_string()).bold(),
+-                            Span::from(" Rename"),
+-                            Span::from(" | "),
+-                            Span::from("k,↑").bold(),
+-                            Span::from("  Up"),
+-                            Span::from(" | "),
+-                            Span::from("j,↓").bold(),
+-                            Span::from("  Down"),
+-                            Span::from(" | "),
+-                            tab,
+-                            Span::from(" Nav"),
+-                        ]),
+-                    ]
+-                }
+-            }
+-            FocusedBlock::NewDevices => vec![Line::from(vec![
+-                Span::from("k,↑").bold(),
+-                Span::from("  Up"),
+-                Span::from(" | "),
+-                Span::from("j,↓").bold(),
+-                Span::from("  Down"),
+-                Span::from(" | "),
+-                enter_space,
+-                Span::from(" Pair"),
+-                Span::from(" | "),
+-                Span::from("s").bold(),
+-                Span::from("  Scan on/off"),
+-                Span::from(" | "),
+-                tab,
+-                Span::from(" Nav"),
+-            ])],
+-            FocusedBlock::Adapter => {
+-                if area.width > 81 {
+-                    vec![Line::from(vec![
+-                        Span::from("s").bold(),
+-                        Span::from("  Scan on/off"),
+-                        Span::from(" | "),
+-                        Span::from(config.adapter.toggle_pairing.to_string()).bold(),
+-                        Span::from(" Pairing on/off"),
+-                        Span::from(" | "),
+-                        Span::from(config.adapter.toggle_power.to_string()).bold(),
+-                        Span::from(" Power on/off"),
+-                        Span::from(" | "),
+-                        Span::from(config.adapter.toggle_discovery.to_string()).bold(),
+-                        Span::from(" Discovery on/off"),
+-                        Span::from(" | "),
+-                        tab,
+-                        Span::from(" Nav"),
+-                    ])]
+-                } else {
+-                    vec![
+-                        Line::from(vec![
+-                            Span::from("s").bold(),
+-                            Span::from("  Scan on/off"),
+-                            Span::from(" | "),
+-                            Span::from(config.adapter.toggle_pairing.to_string()).bold(),
+-                            Span::from(" Pairing on/off"),
+-                        ]),
+-                        Line::from(vec![
+-                            Span::from(config.adapter.toggle_power.to_string()).bold(),
+-                            Span::from(" Power on/off"),
+-                            Span::from(" | "),
+-                            Span::from(config.adapter.toggle_discovery.to_string()).bold(),
+-                            Span::from(" Discovery on/off"),
+-                            Span::from(" | "),
+-                            tab,
+-                            Span::from(" Nav"),
+-                        ]),
+-                    ]
+-                }
+-            }
+-            FocusedBlock::SetDeviceAliasBox => {
+-                vec![Line::from(vec![
+-                    esc,
+-                    Span::from(" Discard"),
+-                    Span::from(" | "),
+-                    enter,
+-                    Span::from(" Apply"),
+-                ])]
+-            }
++        // fedokawaii (docs/design-system.md §7 Keys, Footer): the keys as every text screen shows them, one line, each
++        // a tile (Sumi Icons Term: U+FF001, U+FF000 + each letter's code, U+FF002) and its word, lower case, both
++        // muted (foot's 21), three columns between; the arrows left out, as everywhere
++        fn tile(key: &str) -> String {
++            let mut t = String::from('\u{ff001}');
++            t.extend(key.chars().filter_map(|c| char::from_u32(0xff000 + c as u32)));
++            t.push('\u{ff002}');
++            t
++        }
++        let keys: Vec<(String, &str)> = match focused_block {
++            FocusedBlock::PairedDevices => vec![
++                ("enter".into(), "connect"),
++                ("s".into(), "scan"),
++                (config.paired_device.unpair.to_string(), "unpair"),
++                (config.paired_device.toggle_trust.to_string(), "trust"),
++                (config.paired_device.toggle_favorite.to_string(), "favourite"),
++                (config.paired_device.rename.to_string(), "rename"),
++                ("tab".into(), "next pane"),
++            ],
++            FocusedBlock::NewDevices => vec![("enter".into(), "pair"), ("s".into(), "scan"), ("tab".into(), "next pane")],
++            FocusedBlock::Adapter => vec![
++                ("s".into(), "scan"),
++                (config.adapter.toggle_pairing.to_string(), "pairable"),
++                (config.adapter.toggle_power.to_string(), "power"),
++                (config.adapter.toggle_discovery.to_string(), "discoverable"),
++                ("tab".into(), "next pane"),
++            ],
++            FocusedBlock::SetDeviceAliasBox => vec![("enter".into(), "rename"), ("esc".into(), "cancel")],
+             FocusedBlock::RequestConfirmation | FocusedBlock::UnpairConfirmation { .. } => {
+-                vec![Line::from(vec![
+-                    enter,
+-                    Span::from(" Ok"),
+-                    Span::from(" | "),
+-                    esc,
+-                    Span::from(" Discard"),
+-                    Span::from(" | "),
+-                    tab,
+-                    Span::from(" Nav"),
+-                ])]
++                vec![("enter".into(), "yes"), ("esc".into(), "no")]
+             }
+-            FocusedBlock::EnterPinCode | FocusedBlock::EnterPasskey => {
+-                vec![Line::from(vec![
+-                    esc,
+-                    Span::from(" Discard"),
+-                    Span::from(" | "),
+-                    tab,
+-                    Span::from(" Nav"),
+-                    Span::from(" | "),
+-                    enter,
+-                    Span::from(" Submit"),
+-                ])]
+-            }
+-            FocusedBlock::DisplayPinCode => {
+-                vec![Line::from(vec![
+-                    esc,
+-                    Span::from(" Discard"),
+-                    Span::from(" | "),
+-                    enter,
+-                    Span::from(" Ok"),
+-                ])]
++            FocusedBlock::EnterPinCode | FocusedBlock::EnterPasskey => vec![("enter".into(), "send"), ("esc".into(), "cancel")],
++            FocusedBlock::DisplayPinCode => vec![("enter".into(), "done"), ("esc".into(), "cancel")],
++            FocusedBlock::DisplayPasskey => vec![("esc".into(), "cancel")],
++        };
++        let muted = Style::default().fg(Color::Indexed(21));
++        let mut spans = vec![Span::from("  ")];
++        let mut used = 2;
++        for (key, what) in keys {
++            let n = key.chars().count() + 2 + 1 + what.chars().count() + if used > 2 { 3 } else { 0 };
++            if used + n > area.width as usize {
++                break; // (whole keys only, never one cut)
+             }
+-            FocusedBlock::DisplayPasskey => {
+-                vec![Line::from(vec![esc, Span::from(" Discard")])]
++            if used > 2 {
++                spans.push(Span::from("   "));
+             }
+-        };
+-        let help = Paragraph::new(help).centered().blue();
++            spans.push(Span::styled(tile(&key), muted));
++            spans.push(Span::styled(format!(" {what}"), muted));
++            used += n;
++        }
++        let help = vec![Line::from(spans)];
++        let help = Paragraph::new(help);
+         frame.render_widget(help, rendering_block);
+     }
+ }
 diff --git a/src/notification.rs b/src/notification.rs
-index 865d0f0..6be0619 100644
+index 865d0f0..d102e15 100644
 --- a/src/notification.rs
 +++ b/src/notification.rs
+@@ -26,9 +26,9 @@ pub enum NotificationLevel {
+ impl Notification {
+     pub fn render(&self, index: usize, frame: &mut Frame, area: Rect) {
+         let (color, title) = match self.level {
+-            NotificationLevel::Info => (Color::Green, "Info"),
+-            NotificationLevel::Warning => (Color::Yellow, "Warning"),
+-            NotificationLevel::Error => (Color::Red, "Error"),
++            NotificationLevel::Info => (Color::Green, "info"),
++            NotificationLevel::Warning => (Color::Yellow, "warning"),
++            NotificationLevel::Error => (Color::Red, "error"),
+         };
+ 
+         let mut text = Text::from(vec![
 @@ -47,8 +47,8 @@ impl Notification {
                  Block::default()
                      .borders(Borders::ALL)
@@ -342,9 +685,49 @@ index 865d0f0..6be0619 100644
  
          let area = notification_rect(index as u16, notification_height, notification_width, area);
 diff --git a/src/requests/confirmation.rs b/src/requests/confirmation.rs
-index d1dc715..787b491 100644
+index d1dc715..f14f07c 100644
 --- a/src/requests/confirmation.rs
 +++ b/src/requests/confirmation.rs
+@@ -81,13 +81,13 @@ impl Confirmation {
+ 
+         let message = Text::from(vec![
+             Line::from(vec![
+-                Span::from("Authentication required for the device "),
++                Span::from("the device asks to pair: "),
+                 Span::from(self.device.to_string()),
+             ])
+             .centered(),
+             Line::from(""),
+             Line::from(vec![
+-                Span::from("Confirm Passkey "),
++                Span::from("the passkey "),
+                 Span::styled(
+                     format!("{:06}", self.passkey),
+                     Style::new().bg(Color::DarkGray).bold(),
+@@ -99,19 +99,19 @@ impl Confirmation {
+         let choice = {
+             if self.confirmed {
+                 Line::from(vec![
+-                    Span::from("No").style(Style::default()),
++                    Span::from("no").style(Style::default()),
+                     Span::from("        "),
+-                    Span::from("Yes")
++                    Span::from("yes")
+                         .style(Style::default().bg(Color::Blue))
+                         .bold(),
+                 ])
+             } else {
+                 Line::from(vec![
+-                    Span::from("No")
++                    Span::from("no")
+                         .style(Style::default().bg(Color::Blue))
+                         .bold(),
+                     Span::from("        "),
+-                    Span::from("Yes").style(Style::default()),
++                    Span::from("yes").style(Style::default()),
+                 ])
+             }
+         };
 @@ -121,8 +121,8 @@ impl Confirmation {
          frame.render_widget(
              Block::new()
@@ -357,7 +740,7 @@ index d1dc715..787b491 100644
          );
          frame.render_widget(message, message_block);
 diff --git a/src/requests/display_passkey.rs b/src/requests/display_passkey.rs
-index 8baa43e..a646bfa 100644
+index 8baa43e..c6aa42e 100644
 --- a/src/requests/display_passkey.rs
 +++ b/src/requests/display_passkey.rs
 @@ -1,7 +1,7 @@
@@ -369,6 +752,19 @@ index 8baa43e..a646bfa 100644
      text::{Line, Span},
      widgets::{Block, BorderType, Borders, Clear, Paragraph},
  };
+@@ -54,10 +54,10 @@ impl DisplayPasskey {
+         .split(block)[1];
+ 
+         let message = vec![
+-            Line::from(format!("Authentication for the device {}", self.device)).centered(),
++            Line::from(format!("the device {} asks to pair", self.device)).centered(),
+             Line::from(""),
+             Line::from(vec![Span::from(
+-                "Enter the following passkey on the remote device",
++                "type this passkey on the device",
+             )])
+             .centered(),
+             Line::from(""),
 @@ -73,8 +73,8 @@ impl DisplayPasskey {
          frame.render_widget(
              Block::new()
@@ -381,7 +777,7 @@ index 8baa43e..a646bfa 100644
          );
          frame.render_widget(
 diff --git a/src/requests/display_pin_code.rs b/src/requests/display_pin_code.rs
-index fd54355..00c6d5b 100644
+index fd54355..9a386fc 100644
 --- a/src/requests/display_pin_code.rs
 +++ b/src/requests/display_pin_code.rs
 @@ -1,7 +1,7 @@
@@ -393,6 +789,15 @@ index fd54355..00c6d5b 100644
      text::Line,
      widgets::{Block, BorderType, Borders, Clear, Paragraph},
  };
+@@ -52,7 +52,7 @@ impl DisplayPinCode {
+         .split(block)[1];
+ 
+         let message = vec![
+-            Line::from(format!("Pin Code for the device {} ", self.device)).centered(),
++            Line::from(format!("the pin for {} ", self.device)).centered(),
+             Line::from(""),
+             Line::from(self.pin_code.clone())
+                 .centered()
 @@ -67,8 +67,8 @@ impl DisplayPinCode {
          frame.render_widget(
              Block::new()
@@ -405,7 +810,7 @@ index fd54355..00c6d5b 100644
          );
          frame.render_widget(
 diff --git a/src/requests/enter_passkey.rs b/src/requests/enter_passkey.rs
-index 4dfc332..1185344 100644
+index 4dfc332..966a306 100644
 --- a/src/requests/enter_passkey.rs
 +++ b/src/requests/enter_passkey.rs
 @@ -3,7 +3,7 @@ use crossterm::event::{KeyCode, KeyEvent};
@@ -417,6 +822,62 @@ index 4dfc332..1185344 100644
      text::{Line, Span, Text},
      widgets::{Block, BorderType, Borders, Clear, List},
  };
+@@ -74,19 +74,19 @@ impl EnterPasskey {
+     pub fn validate(&mut self) {
+         self.passkey.error = None;
+         if self.passkey.field.value().is_empty() {
+-            self.passkey.error = Some("Required field.".to_string());
++            self.passkey.error = Some("needed".to_string());
+             return;
+         }
+ 
+         if self.passkey.field.value().len() > 6 {
+             self.passkey.error =
+-                Some("Passkey should be a numeric value between 0-999999".to_string());
++                Some("a passkey is a number from 0 to 999999".to_string());
+             return;
+         }
+ 
+         if self.passkey.field.value().parse::<u32>().is_err() {
+             self.passkey.error =
+-                Some("Passkey should be a numeric value between 0-999999".to_string());
++                Some("a passkey is a number from 0 to 999999".to_string());
+         }
+     }
+ 
+@@ -161,7 +161,7 @@ impl EnterPasskey {
+         .split(input_block)[1];
+ 
+         let message = Text::from(format!(
+-            "Enter the Passkey for the device {} on {}",
++            "the passkey for {} on {}",
+             self.device, self.adapter,
+         ))
+         .centered();
+@@ -170,9 +170,9 @@ impl EnterPasskey {
+             Line::from(vec![
+                 {
+                     if self.focused_section == FocusedSection::Input {
+-                        Span::from("Passkey").green().bold()
++                        Span::from("passkey").fg(Color::Indexed(16)).bold()
+                     } else {
+-                        Span::from("Passkey")
++                        Span::from("passkey")
+                     }
+                 },
+                 Span::from("  "),
+@@ -192,9 +192,9 @@ impl EnterPasskey {
+         let user_input = List::new(items);
+ 
+         let submit = if self.focused_section == FocusedSection::Submit {
+-            Text::from("Submit").centered().bold().green()
++            Text::from("send").centered().bold().fg(Color::Indexed(16))
+         } else {
+-            Text::from("Submit").centered()
++            Text::from("send").centered()
+         };
+ 
+         frame.render_widget(Clear, block);
 @@ -202,8 +202,8 @@ impl EnterPasskey {
          frame.render_widget(
              Block::new()
@@ -429,7 +890,7 @@ index 4dfc332..1185344 100644
          );
  
 diff --git a/src/requests/enter_pin_code.rs b/src/requests/enter_pin_code.rs
-index 4228e79..dab17bf 100644
+index 4228e79..332b13b 100644
 --- a/src/requests/enter_pin_code.rs
 +++ b/src/requests/enter_pin_code.rs
 @@ -3,7 +3,7 @@ use crossterm::event::{KeyCode, KeyEvent};
@@ -441,6 +902,55 @@ index 4228e79..dab17bf 100644
      text::{Line, Span, Text},
      widgets::{Block, BorderType, Borders, Clear, List},
  };
+@@ -74,13 +74,13 @@ impl EnterPinCode {
+     pub fn validate(&mut self) {
+         self.pin_code.error = None;
+         if self.pin_code.field.value().is_empty() {
+-            self.pin_code.error = Some("Required field.".to_string());
++            self.pin_code.error = Some("needed".to_string());
+             return;
+         }
+ 
+         if self.pin_code.field.value().len() > 16 {
+             self.pin_code.error =
+-                Some("Pin Code should be a string of 1-16 characters length".to_string());
++                Some("a pin is 1 to 16 characters".to_string());
+         }
+     }
+ 
+@@ -154,7 +154,7 @@ impl EnterPinCode {
+                 .split(input_block)[1];
+ 
+         let message = Text::from(format!(
+-            "Enter the PIN Code for the device {} on {}",
++            "the pin for {} on {}",
+             self.device, self.adapter,
+         ))
+         .centered();
+@@ -163,9 +163,9 @@ impl EnterPinCode {
+             Line::from(vec![
+                 {
+                     if self.focused_section == FocusedSection::Input {
+-                        Span::from("Pin Code").green().bold()
++                        Span::from("pin").fg(Color::Indexed(16)).bold()
+                     } else {
+-                        Span::from("Pin Code")
++                        Span::from("pin")
+                     }
+                 },
+                 Span::from("  "),
+@@ -185,9 +185,9 @@ impl EnterPinCode {
+         let user_input = List::new(items);
+ 
+         let submit = if self.focused_section == FocusedSection::Submit {
+-            Text::from("Submit").centered().bold().green()
++            Text::from("send").centered().bold().fg(Color::Indexed(16))
+         } else {
+-            Text::from("Submit").centered()
++            Text::from("send").centered()
+         };
+ 
+         frame.render_widget(Clear, block);
 @@ -195,8 +195,8 @@ impl EnterPinCode {
          frame.render_widget(
              Block::new()

@@ -52,6 +52,11 @@ options.quitguard = True
 
 # no message of the day fetched from visidata.org at each day's first start: vd stays offline
 options.motd_url = ''
+# …and none shown: without one, vd shows its own default, a link to its author's sponsors page (visidata/motd.py,
+# vd.motd; VisiData 3.3, read 10 Dec 2026); nor its version line (main.py puts it first, this file is read after):
+# the box of statuses a table opens with says only what it opened
+VisiData.domotd = lambda vd: None
+vd.statuses.clear()
 
 # no menu line along the top ("VisiData 3.3 · Support VisiData"): Alt+H opens the menu all the same
 options.disp_menu = False

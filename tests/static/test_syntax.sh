@@ -101,7 +101,13 @@ quiet() {   # quiet PROGRAM ARG… — with no display and no session bus
 }
 
 case_ "the desktop's mako (src/mako/mako.patch: setup.sh builds it) reads its config with both themes (makoctl reload would take it) — Fedora's would refuse its options"
-m=""; [[ -x /usr/local/bin/mako ]] && grep -q left-edge /usr/local/bin/mako && m=/usr/local/bin/mako   # (built from today's patch)
+# (a mako built from today's patch: setup's build tree when its changes are the patch's and nothing in it is
+# newer than its binary; one built from an older patch refuses a newer option, which says nothing of the configs)
+src=$(getent passwd "$(id -un)" | cut -d: -f6)/.local/src/mako m=""
+if [[ -x $src/build/mako ]] && cmp -s <(git -C "$src" diff 2>/dev/null) <(sed -n '/^diff --git/,$p' "$REPO/src/mako/mako.patch") \
+    && [[ -z $(find "$src" -path "$src/build" -prune -o \( -name '*.[ch]' -newer "$src/build/mako" \) -print -quit) ]]; then
+  m=$src/build/mako
+fi
 if [[ -n $m ]]; then
   for t in dark light; do
     ln -sfn "themes/$t" "$HOME/.config/fedokawaii/current"
