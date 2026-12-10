@@ -1,4 +1,5 @@
-"""The window: one screen (docs/design-system.md §7 Torrents) — the search line, the list, the keys on the last line.
+"""The window: one screen (docs/design-system.md §7 Torrents) — the heading, the search line while finding, the list on a
+pitch of two lines (a row and a line of air), the keys on the last line.
 
 The list is the downloads, or a search's results until Esc. The window holds nothing of its own but a search's
 results: closing it stops no download. The clipboard is read once, as the window opens (a magnet there is offered on
@@ -18,10 +19,16 @@ import time
 
 import common
 from common import cells, cut, reading, size, speed
-from term import ACCENT, ACCENT_TEXT, FAINT, MUTED, ON_SELECT, SELECT, STRONG, Term
+from term import ACCENT, ACCENT_TEXT, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, STRONG, Term
 
-TOP = 2                                            # the list's first line: the search line, then a row of paper
-METER_W, STATE_W, SPEED_W = 10, 8, 9               # a row's values, right to left: the speed, the state, the meter
+PITCH = 2                                          # a row and a line of air: the band covers the row's own line
+NAME_AT, MIN_NAME = 4, 12                          # the names' column (the icons' at 1), and the least it keeps
+GAP = 3                                            # between the pips and the state: three columns
+NAME_GAP = 4                                       # between the longest name and the pips
+PIPS_W = 10                                        # the pips, two a cell: ten cells, the same on every row
+STATE_W = 18                                       # the state's one column, left-aligned: "could not reach it" is the longest
+INSET = 1                                          # the values end at most a column in from the content's last (§7 Row)
+BEAD = "\U000ff00e"                                # a heading's rule (§7): a bead every other column
 _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
 STATE = {"done": "finished", "downloading": "finding"}   # the words a row's state is said in (else the engine's own)
 POINTER, CARET = "\U000ff011", "\U000ff012"           # the one pointer and the one caret (§7), in the accent
@@ -115,6 +122,7 @@ class App:
         self.offer = None                          # the clipboard's magnet links, as the window opened
         self.confirm = None                        # the row asked about: "remove …? y n"
         self.saying = ""                           # a word said, until the next key
+        self.longest = 0                           # the longest name of the list, in cells: the columns follow it
         self.query = Line()
         self.results = {}
         self.pending = 0                           # sites still to answer
@@ -442,6 +450,17 @@ class App:
     def icon(self, name):
         return self.ic.get(name, " ")
 
+    def finding(self):
+        """The search line is on the screen only while you find: the keyboard on it, or a search's results."""
+        return self.on_line or self.view == "results"
+
+    def geometry(self):
+        """The list's first line, and how many rows of it the window holds (a row and a line of air each; the last row
+        needs no air; a blank line above the keys)."""
+        top = 4 if self.finding() else 2
+        h = self.t.rows - 2 - top
+        return top, ((h + 1) // PITCH if h > 0 else 0)
+
     def draw(self):
         t = self.t
         cols, rows = t.cols, t.rows
@@ -451,24 +470,64 @@ class App:
             return
         w = cols - 2                               # the content, from screen column 1 (the cursor's fill is 0 … cols-1)
         frame = [[] for _ in range(rows)]
-        frame[0] = self.search_line(w)
-        h = rows - TOP - 1
+        frame[0] = self.heading(w)
+        top, n = self.geometry()
         items = self.items()
-        self.place(items, h)
-        for k, it in enumerate(items[self.top:self.top + max(0, h)]):
-            frame[TOP + k] = self.item_line(it, w)
+        self.longest = max((cells(self.name_of(it)) for it in items if it["kind"] in ("row", "result", "offer")), default=0)
+        if self.finding() and rows > 3:
+            frame[2] = self.search_line(w)
+        self.place(items, n)
+        for k, it in enumerate(items[self.top:self.top + n]):
+            frame[top + PITCH * k] = self.item_line(it, w)
         frame[rows - 1] = self.last_line(w)
         t.draw(frame)
+
+    def heading(self, w):
+        """The one heading (§7): the torrents' sign (the magnet) at the content's column 0 in muted, the name from column
+        3 in strong, a space, then the beads in edge2 to the content's last column."""
+        name = cut("torrents", max(0, w - 3))
+        spans = [" ", (self.icon("MAGNET"), MUTED), "  ", (name, STRONG)]
+        room = w - 3 - cells(name)
+        if room >= 3:
+            spans += [" ", (beads(room - 1), EDGE2)]
+        return spans
+
+    def name_of(self, it):
+        """The words a list item's name column holds."""
+        if it["kind"] == "offer":
+            return self.offer_name()
+        return reading(it["row"]["name"]) if it["kind"] == "row" else it["row"]["name"]
+
+    def grid(self, w):
+        """The columns of every row, one set for the whole list (its longest name over ALL the rows, so it holds while the
+        list scrolls), from the content's width W (content columns): the name from NAME_AT as wide as the longest name,
+        the pips (PIPS_W cells) NAME_GAP after it, the state (STATE_W cells, its words left-aligned, all starting at one
+        column) GAP after the pips, as far as they fit a column in from the last: a longer name is cut at a word. Narrower,
+        the pips go first, then the state shrinks (a word that does not fit says "failed"); at last the name has the whole
+        row. Returns (name_w, pips_x, state_x, state_w); pips_x None: no pips; state_w 0: no state."""
+        end = w - INSET
+        long_ = max(self.longest, MIN_NAME)
+        if end >= NAME_AT + MIN_NAME + NAME_GAP + PIPS_W + GAP + STATE_W:
+            name_w = min(long_, end - NAME_AT - NAME_GAP - PIPS_W - GAP - STATE_W)
+            pips_x = NAME_AT + name_w + NAME_GAP
+            return name_w, pips_x, pips_x + PIPS_W + GAP, STATE_W
+        sw = min(STATE_W, end - NAME_AT - MIN_NAME - GAP)
+        if sw >= 10:
+            name_w = min(long_, end - NAME_AT - GAP - sw)
+            return name_w, None, NAME_AT + name_w + GAP, sw
+        return max(0, end - NAME_AT), None, end, 0
 
     def search_line(self, w):
         """The chevron at the rows' icon column (the accent's while you type there), the words at their names' and the one
         caret after them (§7: U+FF012 in the accent, still; foot's own cursor hidden; no ghost words), how many
-        were found at the end. While the sites are asked, the hourglass stands in the chevron's place (nothing moves:
-        S225.18)."""
+        were found at the state's column. While the sites are asked, the hourglass stands in the chevron's place (nothing
+        moves: S225.18)."""
+        _, _, state_x, state_w = self.grid(w)
         count = f"{len(self.results)} found" if self.view == "results" and self.results and not self.pending else ""
-        if w - 4 - cells(count) - 2 < 8:
+        count_x = state_x if state_w >= cells(count) else w - INSET - cells(count)
+        if count_x - GAP - NAME_AT < 8:
             count = ""
-        room = w - 4 - (cells(count) + 2 if count else 0)
+        room = (count_x - GAP if count else w - INSET) - NAME_AT
         if self.pending:
             mark = (self.icon("HOURGLASS"), MUTED)
         else:
@@ -490,9 +549,8 @@ class App:
         elif self.on_line and room > 0:
             spans.append((CARET, ACCENT))
             text = " "
-        spans.append(" " * max(0, room - cells(text)))
         if count:
-            spans += ["  ", (count, MUTED)]
+            spans += [" " * max(0, count_x - NAME_AT - cells(text)), (count, MUTED)]
         return spans
 
     def laid(self, spans, selected):
@@ -535,84 +593,89 @@ class App:
     @staticmethod
     def meter(fraction, ink):
         """A level (§4 Meter): ten cells of pips, two a cell, those done lit in INK, the rest faint."""
-        done = int(max(0.0, min(1.0, fraction)) * 10)
-        return [(PIP_ON * done, ink), (PIP_OFF * (10 - done), FAINT)]
+        done = int(max(0.0, min(1.0, fraction)) * PIPS_W)
+        return [(PIP_ON * done, ink), (PIP_OFF * (PIPS_W - done), FAINT)]
 
-    @staticmethod
-    def columns(w):
-        """The values a row keeps at this width (a name keeps 12 columns at least): the speed goes first, then the meter."""
-        for cols in (("meter", "state", "speed"), ("meter", "state"), ("state",)):
-            if w >= 4 + 12 + sum({"meter": METER_W, "state": STATE_W, "speed": SPEED_W}[c] + 2 for c in cols):
-                return cols
-        return ()
+    def pips(self, r):
+        """A row's pips: its progress, lit in the words' ink (muted while paused or stopped); none, the place left empty,
+        while nothing is known (a link asked of its site, a magnet still looked for)."""
+        if r["total"] and r["word"] not in ("finding", "asking"):
+            return self.meter(r["done"] / r["total"], MUTED if r["word"] in ("paused", "failed") else None)
+        return [" " * PIPS_W]
 
-    def values(self, r, w):
-        """A row's values, each right-aligned in its column, two apart, the same columns on every row: the meter, the state
-        (one word, or how much is here), the speed while bytes come. A failure says what stopped it in their place."""
-        cols = self.columns(w)
+    def said(self, r, room):
+        """The one word a row's state column holds: the speed while bytes come (the pips show how far), else the state in a
+        word; a failure says what stopped it, whole when it fits, else "failed"."""
         word = r["word"]
         if word == "failed":
-            room = sum({"meter": METER_W, "state": STATE_W, "speed": SPEED_W}[c] + 2 for c in cols) - 2
             why = (r["err"] or "failed").partition(":")[0]
-            why = why if cells(why) <= room else "failed"
-            return ["  ", " " * (room - cells(why)), why] if room > 0 else []
-        out = []
-        for c in cols:
-            out.append("  ")
-            if c == "meter":
-                if r["total"] and word not in ("finding", "asking"):
-                    ink = MUTED if word == "paused" else None       # (lit in the words' ink; muted while paused)
-                    out += self.meter(r["done"] / r["total"], ink)
-                else:
-                    out.append(" " * METER_W)
-            elif c == "state":
-                said = f"{int(100 * r['done'] / r['total'])}%" if word == "downloading" and r["total"] else STATE.get(word, word)
-                out.append((f"{said:>{STATE_W}}", MUTED))
-            else:
-                out.append((f"{speed(r['down']) if word == 'downloading' else '':>{SPEED_W}}", MUTED))
-        return out
+            return why if cells(why) <= room else "failed"
+        if word == "downloading":
+            return speed(r["down"]) or ("waiting" if r["total"] else "finding")
+        return STATE.get(word, word)
 
     def row_spans(self, r, w, here):
-        """A download: its icon at column 1, its name from column 4, its values ending at the last column."""
+        """A download: its icon at column 1, its name from column 4, the pips and the state each in one column down the
+        whole list (grid)."""
         icon, ink = self.state_icon(r)
-        vals = self.values(r, w)
-        vw = sum(cells(v if isinstance(v, str) else v[0]) for v in vals)
-        name = cut(reading(r["name"]), w - 4 - vw)
-        return [" ", (self.icon(icon), None if here else ink), "  ", (name, FAINT if r["word"] == "queued" and not here else None),
-                " " * (w - 4 - cells(name) - vw), *vals]
+        name_w, pips_x, state_x, state_w = self.grid(w)
+        name = cut(reading(r["name"]), name_w)
+        out = [" ", (self.icon(icon), None if here else ink), "  ", (name, FAINT if r["word"] == "queued" and not here else None),
+               " " * (name_w - cells(name))]
+        if pips_x is not None:
+            out += [" " * (pips_x - NAME_AT - name_w), *self.pips(r)]
+        if state_w:
+            word = self.said(r, state_w)
+            out += [" " * (state_x - (pips_x + PIPS_W if pips_x is not None else NAME_AT + name_w)),
+                    (word + " " * (state_w - cells(word)), MUTED)]
+        return out + [" " * (w - state_x - state_w)]
 
     def result_spans(self, r, w, here):
-        """A result: its name, its size where it fits, then the seedling and how many share it; none: faint. Once added, the
-        icon column shows how its download goes."""
+        """A result: its name, its size in the pips' column where there is one (right-aligned), the seedling and how many
+        share it in the state's (the sprout first, the number right-aligned after it); none: faint. Once added, the icon
+        column shows how its download goes."""
         mine = self.rows.get(r["hash"]) if r["hash"] else None
         icon, ink = self.state_icon(mine) if mine else (None, None)
         dead = not r["seeds"] and not here
-        vals = (["  ", (f"{size(r['size']):>7}", MUTED)] if w >= 40 else []) + \
-            ["  ", (self.icon("SPROUT"), FAINT if dead else MUTED), "  ", (f"{r['seeds']:>5}", FAINT if dead else None)]
-        vw = sum(cells(v if isinstance(v, str) else v[0]) for v in vals)
-        name = cut(r["name"], w - 4 - vw)
-        return [" ", (self.icon(icon) if icon else " ", None if here else ink), "  ", (name, FAINT if dead else None),
-                " " * (w - 4 - cells(name) - vw), *vals]
+        name_w, pips_x, state_x, state_w = self.grid(w)
+        name = cut(r["name"], name_w)
+        out = [" ", (self.icon(icon) if icon else " ", None if here else ink), "  ", (name, FAINT if dead else None),
+               " " * (name_w - cells(name))]
+        if pips_x is not None:
+            out += [" " * (pips_x - NAME_AT - name_w), (f"{size(r['size']):>{PIPS_W}}", MUTED)]
+        if state_w:
+            seeds = f"{r['seeds']:>5}"
+            out += [" " * (state_x - (pips_x + PIPS_W if pips_x is not None else NAME_AT + name_w)),
+                    (self.icon("SPROUT"), FAINT if dead else MUTED), "  ", (seeds, FAINT if dead else None), " " * (state_w - 8)]
+        return out + [" " * (w - state_x - state_w)]
 
     def offer_spans(self, w, here):
-        """The clipboard's magnet, as the window opened: its name, and Enter's tile."""
+        """The clipboard's magnet, as the window opened: its name, and Enter's tile in the state's column."""
+        _, _, state_x, state_w = self.grid(w)
+        name_w = state_x - GAP - NAME_AT
         tail = [tile("enter"), " ", ("add", MUTED)]
-        tw = sum(cells(s[0]) for s in tail)
-        tail = tail if w - 4 - 2 - tw >= 12 else []
-        tw = tw + 2 if tail else 0
-        name = cut(self.offer_name(), w - 4 - tw)
-        return [" ", (self.icon("MAGNET"), MUTED), "  ", (name, None if here else STRONG), " " * (w - 4 - cells(name) - tw),
-                *(["  ", *tail] if tail else [])]
+        tw = sum(cells(s[0]) if isinstance(s, tuple) else cells(s) for s in tail)
+        if state_w < tw:
+            tail, tw = [], 0
+            name_w, state_w = max(0, w - INSET - NAME_AT), 0
+        out = [" ", (self.icon("MAGNET"), MUTED), "  "]
+        name = cut(self.offer_name(), name_w)
+        out += [(name, None if here else STRONG), " " * (name_w - cells(name))]
+        if tail:
+            out += [" " * GAP, *tail, " " * (state_w - tw)]
+        return out + [" " * (w - state_x - state_w if tail else INSET)]
 
     def confirm_spans(self, r, w):
         """d asks once, on the row itself: y removes it (its files stay), any other key keeps it."""
+        v = w - INSET
         tail = [tile("y"), " ", ("remove", MUTED), "   ", tile("n"), " ", ("keep", MUTED)]
         tw = sum(cells(s if isinstance(s, str) else s[0]) for s in tail) + 2
-        if w - 4 - tw < 16:
+        if v - 4 - tw < 16:
             tail, tw = [tile("y"), " ", tile("n")], 2 + 3 + 1 + 3
-        name = cut(reading(r["name"]), max(0, w - 4 - tw - cells("remove ?")))
+        name = cut(reading(r["name"]), max(0, v - 4 - tw - cells("remove ?")))
         words = f"remove {name}?"
-        return [" ", (self.icon(self.state_icon(r)[0]), None), "  ", words, " " * max(0, w - 4 - cells(words) - tw), "  ", *tail]
+        return [" ", (self.icon(self.state_icon(r)[0]), None), "  ", words, " " * max(0, v - 4 - cells(words) - tw), "  ", *tail,
+                " " * INSET]
 
     def last_line(self, w):
         """The screen's own keys (§7 Footer): what the selected download takes first, then the screen's. A word said a
@@ -697,7 +760,7 @@ class App:
         if not items:
             return k in ("j", "k", "down", "up")
         at = next((n for n, it in enumerate(items) if it["id"] == self.cursor), 0)
-        page = max(1, self.t.rows - TOP - 2)
+        page = max(1, self.geometry()[1] - 1)
         step = {"j": 1, "down": 1, "k": -1, "up": -1, "pagedown": page, "pageup": -page, "g": -len(items), "home": -len(items),
                 "G": len(items), "end": len(items)}.get(k)
         if step is None:
@@ -780,6 +843,11 @@ class App:
         """No timer of its own: the screen is drawn again for a key, the engine's word or a window's new size. Only while
         the engine is away is it asked for again, once a second."""
         return None if self.connected else max(0.0, self.tried + 1 - time.monotonic())
+
+
+def beads(n):
+    """A rule N columns long (§7, screen.sh screen_rule): a bead every other column, the last on its last column."""
+    return "".join(BEAD if (n - 1 - i) % 2 == 0 else " " for i in range(n))
 
 
 def clipboard():

@@ -43,7 +43,7 @@ scenario inherit          "torrra's list taken over: chosen files, pauses, those
 scenario words            "what is a link, in any text; names from strangers; the columns of a kanji; never an ellipsis"
 
 # the window, on the mock engine: one screen (S226.2)
-scenario layout           "to the column: the search line, the list, the meter, one word or the percent, the speed only while bytes come, the keys"
+scenario layout           "to the column: the heading, the list on a pitch of two lines, the pips and the one state column (the speed while bytes come), the keys; scrolling; narrow"
 scenario every_size       "from 2 x 2 to 70 x 400, the downloads, the line and the results: no crash, nothing past the edge, no ellipsis"
 scenario search           "/ and Enter: the results replace the list, best seeded first; Enter on one adds it; Esc: the downloads"
 scenario no_key_no_prowlarr "what stops a search is said where its results would be"

@@ -496,19 +496,29 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
 - **Switch** (a setting that is on or off; S233 canon 6): two cells, the panels' 18 × 9 outline from x 1 of the first and
   its 5 × 5 knob — on U+FF013 U+FF014, filled at the right, in `text`; off U+FF015 U+FF016, hollow at the left, `faint`
   (screen.sh `screen_switch`). Never on/off, yes/no as the switch itself; words beside it only where they say more.
-- **Torrents** (`kawa-torrents`, one screen, S226.2): the **Search line** on the first row, a row of paper, the list, the
-  **Footer**. Nothing else: no tabs, no pane, no headings, no sorts, no totals. The list is the downloads, newest first
-  (what comes, then what rests, then what is finished), or after Enter a search's results in their place until Esc. A
-  download's row: its state's sign (§5) at column 1, still (S225.18: nothing on the screen moves; it changes with the
-  state — the download arrow, the hourglass while it is looked for, asked of a site or checked, the pause, ✘ in
-  `strong`, the check), its name as words (a torrent's dots read as spaces, never "…"), then right-aligned, two columns
-  apart, each one edge down the list: the **Meter** (lit in the words' ink, `muted` while paused, the rest `faint`;
-  none while nothing is known), the state in one word or the percent (`muted`: finding, asking, checking,
-  queued, paused, finished, `48%`), the speed only while bytes come; a failure says what stopped it, in words, in
-  their place. Narrower, the speed goes first, then the meter. A result's row: its icon column empty until it is added
-  (then its download's sign), its name, its size, the seedling (`sprout`) and how many share it; none: `faint`,
-  last; the best seeded first. A magnet on the clipboard as the window opens stands first, one line under the cursor
-  — the magnet's icon, its name in `strong`, Enter's tile and `add` at its end: Enter adds it, any other key leaves it
+- **Torrents** (`kawa-torrents`, one screen, S226.2; laid out again S234.2): the **Heading** (the magnet, `muted`, at column 0; `torrents`
+  `strong` from column 3; the beads to the content's last column), one blank line, the list, one blank line, the **Footer**.
+  The **Search line** is on the screen only while you find (the keyboard on it, or a search's results): under the heading,
+  after a blank line, and the list a blank line under it. Nothing else: no tabs, no pane, no sorts, no totals. The list is
+  the downloads, newest first (what comes, then what rests, then what is finished), or after Enter a search's results in
+  their place until Esc. **A row is two lines: the row and a line of air**; the band (§4 Cursor) covers only the row's own
+  line, and a list longer than the window scrolls with the cursor on the same pitch. One set of columns for the whole list,
+  computed from the whole list (it holds while the list scrolls), never per row: the pointer's cell (column 0), a space, the
+  row's sign (§5) at column 2, still (S225.18: nothing on the screen moves; it changes with the state — the download
+  arrow, the hourglass while it is looked for, asked of a site or checked, the pause, ✘ in `strong`, the check), two spaces,
+  the **name** from column 5 (a torrent's dots read as spaces; left-aligned, as wide as the longest name of the list, a
+  wide letter two cells; cut at a word where it would push the rest past the window, never "…"), four columns, the
+  **pips** (the **Meter**, ten cells, one column down the list: lit in the words' ink, `muted` while paused or stopped, the
+  rest `faint`; none, the place left empty, while nothing is known: asking, finding), three columns, and the **state**, one
+  column, every word left-aligned from the same cell and `muted`: while bytes come the speed (`12.4 MB/s`; the percent is
+  the pips'), else one lower-case word (`finding`, `asking`, `checking`, `waiting`, `queued`, `paused`, `finished`); a
+  failure says what stopped it, in words, in the same column (`the disk is full`, `could not reach it`, else `failed`).
+  The state column is 18 cells, the longest word the screen can say, and ends a column in from the content's last (§7 Row).
+  Narrower, the pips go first, then the state column shrinks; the name keeps 12 columns at least. A result's row, the same
+  grid: its sign column empty until it is added (then its download's sign), its name, its size right-aligned in the pips'
+  column, the seedling (`sprout`) and how many share it, right-aligned, in the state's; none: `faint`; the best seeded
+  first; "N found" in the state's column on the search line. A magnet on the clipboard as the window opens stands first —
+  the magnet's icon, its name in `strong`, Enter's tile and `add` in the state's column: Enter adds it, any other key leaves it
   and does its own work; the clipboard is read that once (and on Ctrl+V), never watched. `d` asks on the row itself:
   `remove NAME?`, then the tiles `y remove` `n keep`. The footer's keys: the selected download's first (`p` pause,
   resume or try again; `d` remove), then `/` find and `ctrl+v` paste; a word said (`added: NAME`) stands there until
