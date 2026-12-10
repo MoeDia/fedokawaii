@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 68 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 01:40, its last action: Fri 11 Dec 01:15 lane B sitting ended its turn, next one started
+week 68 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 01:44, its last action: Fri 11 Dec 01:15 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 01:40): 5 plan rows open: lane A 4 (s232d s234d s234h s234i); lane B 1 (s233b). Settled in the last 6 h: 4 (0.7/h); at that pace the plan is finished Fri 11 Dec 09:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 409k / 1.2M / 202.3M, since the start 6.5M / 19.5M / 2459.5M; sonnet-5-5: 6 h 126k / 644k / 37.8M, since the start 3.1M / 26.4M / 594.1M
+ROWS LEFT (Fri 11 Dec 01:45): 5 plan rows open: lane A 4 (s232d s234d s234h s234i); lane B 1 (s233b). Settled in the last 6 h: 4 (0.7/h); at that pace the plan is finished Fri 11 Dec 09:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 385k / 1.1M / 196.0M, since the start 6.5M / 19.5M / 2460.2M; sonnet-5-5: 6 h 126k / 644k / 37.8M, since the start 3.1M / 26.4M / 594.1M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -400,7 +400,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 01:40 Dubai
+# Round 29 pulse, Fri 11 Dec 01:45 Dubai
 
 Plan: 42 cut, 246 done, 2 now, 3 todo, 4 wait
 
@@ -682,6 +682,7 @@ Plan: 42 cut, 246 done, 2 now, 3 todo, 4 wait
 ## Last commits
 
 ```
+eb5d74937 Fri 01:43 r29 A: s234h: the one selection arrow in VisiData (its row draw wrapped: U+FF011 in the cursor row's first cell, no option for a mark, VisiData 3.3 read 11 Dec) and the mixer (wiremix's selector char set: U+FF011 on the focused stream's name line, nothing under it; the 2 px edge gone); test_configs: a vd case in a pty and the gdu case's silent crash fixed (stderr now compared). Verified: test_configs 406/0, test_panes 32/0, test_audio 121/0; wiremix and vd run in a pty with the arrow drawn
 8338d1284 Fri 01:10 r29 B: s233a wait: docs done, live per-app shots need his monitor (off)
 36ca2d9e5 Fri 01:04 r29 B: s233a: components.md wiremix focus told as the arrow alone; RELEASES known limits for the selection arrow (lazygit, btop, gdu, nmtui, GTK, Firefox) with vendor docs read 11 Dec; design_doc 81/0
 e5ebb51e3 Fri 00:59 r29 B: s233a in part: components.md gets the three missing app lines (foot, calculator, file picker) from the design-system and the scripts' own headers; design_doc 81/0; per-app live shots still to take
@@ -696,7 +697,6 @@ c62bc2b1e Fri 00:29 r29 B: s242b the names: every wallpaper (the pack, the desk 
 6de4d5b11 Thu 22:20 r29 A: s234b, s234d, s234h: state at the usage limit (what is in the tree uncommitted, what is verified, what is left)
 6adbf1c6d Thu 22:16 r29 A: s233b prepared (the judges restored outside the tree), s234f waits on s242b
 ffa97987f Thu 22:13 r29 A: s232c: one-frame.sh compares every frame's corners pixel for pixel across the bar, a notice, the level display, the windows and a panel, both themes (green on the tree's build); s238a done
-a0d3b1942 Thu 22:08 r29 A: s238a: the lock and the login are his card (S239, S241.1): his drawing (tools/card/gem.py, face and the red-gold back) at 4 px an art px, its top at y 230, its own border (the design system's one exception to frame A), the box under it frame A on the desk with no fill, an 8 px accent dot a key and the caret; a wrong password shakes the card (-10 10 -8 8 -5 5 -2 0 px, 40 ms a step) and the dots clear; the right one turns it only after PAM's yes (a hook on gtklock's shutdown, before its unlock; the greeter after greetd's yes): 6 + 6 steps of 34 ms, nearest columns, the face 1.2 s, the desktop at once. Verified frame by frame in the real gtklock in a headless dwl and in the greeter's proof, both moods (widths, steps and holds measured); test_lock 207/0, test_greeter 107/0, test_generated 256/0, test_saver 94/0, test_design_doc 81/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
