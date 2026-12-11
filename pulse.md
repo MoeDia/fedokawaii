@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 79 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 15:09, its last action: Fri 11 Dec 13:45 lane B was idle with work waiting (inbox): started
+week 79 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 15:14, its last action: Fri 11 Dec 13:45 lane B was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 15:10): 4 plan rows open: lane A 1 (s246f); lane B 3 (s246d s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 169k / 453k / 89.4M, since the start 6.8M / 20.2M / 2632.5M; sonnet-5-5: 6 h 158k / 489k / 56.9M, since the start 3.3M / 27.1M / 662.5M
+ROWS LEFT (Fri 11 Dec 15:15): 4 plan rows open: lane A 1 (s246f); lane B 3 (s246d s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 169k / 453k / 89.4M, since the start 6.8M / 20.2M / 2632.5M; sonnet-5-5: 6 h 160k / 493k / 60.2M, since the start 3.3M / 27.1M / 665.8M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -416,7 +416,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 15:10 Dubai
+# Round 29 pulse, Fri 11 Dec 15:15 Dubai
 
 Plan: 42 cut, 257 done, 2 now, 2 todo, 6 wait
 
@@ -709,6 +709,7 @@ Plan: 42 cut, 257 done, 2 now, 2 todo, 6 wait
 ## Last commits
 
 ```
+abea1897f Fri 15:15 r29 B: s246d (part): the sound panel's empty parts are one quiet line (output and input with none: the heading with none at its end, no block): 340 to 282 px; kit shots both moods; test_panel 868/0
 2057590e7 Fri 15:08 r29 A: s246g and s246e (S246.7, S246.5): torrents in one grid from the right edge (how far 4 cells and the state 18 right-aligned, the pips, one 3-column gutter between every two, the name all the rest, cut at a word: his standing rule never '…' over the steer's '…'), the downloads grouped active / waiting / done under section labels with a line of air like the heading's, the footer's first key on the signs' column, 'stalled' for a download with no bytes (it said 'waiting', the group's name); the brightness steps redrawn as a ring whose rays come out a step a fifth (bri-0..4, 1 px strokes as the speaker; the stone lantern was a picture), the bar and the notice follow from the same blocks; the panels' coloured 24 px lantern and fūrin gone: kawa-panel level_sign() draws the set's own sun or speaker (vol-N as kawa-volume, vol-mute) in the rows' icon column (ink centre x 1522.5 as mute and mixer). design-system §7 Torrents, §4 Instrument, §0 lock and saver rows (the card lock), §15; Guide ch. 20. Verified: kit shots both moods; test_torrents 47/0, panel 868/0, generated 257/0, keycaps 5/0, quick 421/0, brightness 151/0, osd 277/0, bargaps 9/0, bar 14/0 and 235/0, design_doc 81/0, syntax 855/0
 dadb18dac Fri 15:06 r29 B: s246c: notices (S246.3): a critical notice's key line stands one blank line under its words with the keycap's wall on the words' column (a zero-width sign with a 7 px negative spacing), the card holds nine lines; icon on the title line and words in one column were already right; shots both moods in the kit (plain, long, critical, three stacked)
 31e5e43c3 Fri 14:55 r29 B: s246b: every keycap's ink centred in its frame (S246.2): the cells' ink centred (it was 1 px left, 3 right), tiles dropped or raised as a whole and ends with 0-4 px of air chosen from keytile.tsv by one algorithm in screen_tile and keytile.py (lessons, chess, torrents, typing, notices), the panels' cap centred by its ink both ways; tools/keycap-centre.py measures 112 keys and any screenshot; the obsolete packsheet figure goes
@@ -723,7 +724,6 @@ a9088e61e Fri 13:29 r29 B: s245a: the card's 1 px hairline on the light desk (RU
 8d4507e9d Fri 02:52 r29 B: s232d: the six empty sheet states drawn (cause: the kit tree home's stand-ins for kawa-saver, herdr, dojo; round tooling uses the real ones); ledger, plan
 485dba512 Fri 02:36 r29 A: s232d, the sheets judged (pf3 sheets.sh --tree on a kit tree, 129 states x 2 moods): the lessons taught screens that are gone: lock-screen and login-and-screen now tell the card lock (a dot a character, the card shakes on a wrong password and turns over on the right one; design-system §9), theme-and-wallpapers the one-slot picker (→ ← in place) and the instant theme switch (no circle), menus-all-together Super+U as it is (update, undo, learn, typing, chess; the launcher in the wallpapers' place: every menu there a list). The wallpaper slot with one picture shows no ‹ ›. Verified: test_lessons 78/0, lesson_wording 12/0, lesson_versions 18/0, lesson_page 44/0, learn 213/0, lessons_course 12/0, wallpaper 334/0
 99ec0cba6 Fri 02:32 r29 B: s232d: the sheet run's six empty states (agents, dojo, saver) noted on the row, cause open
-3dd4e6ede Fri 02:21 r29 A: s234f done (ledger, plan); s232d now: the sheets from a kit tree
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
