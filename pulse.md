@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-lane B is idle: no row, no open nitpick, nothing new in the inbox | week 76 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 13:44, its last action: Fri 11 Dec 13:41 lane B sitting ended its turn, next one started
+week 76 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 13:49, its last action: Fri 11 Dec 13:45 lane B was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 13:45): 1 plan rows open: lane A 1 (s245a). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 73k / 231k / 26.2M, since the start 6.7M / 20.0M / 2569.3M; sonnet-5-5: 6 h 25k / 149k / 4.9M, since the start 3.2M / 26.8M / 610.5M
+ROWS LEFT (Fri 11 Dec 13:50): 10 plan rows open: lane A 1 (s245a); lane B 9 (s246a s246b s246c s246d s246e s246f s246g s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 73k / 231k / 26.2M, since the start 6.7M / 20.0M / 2569.3M; sonnet-5-5: 6 h 50k / 280k / 10.2M, since the start 3.2M / 26.9M / 615.8M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -414,11 +414,12 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 13:45 Dubai
+# Round 29 pulse, Fri 11 Dec 13:50 Dubai
 
-Plan: 42 cut, 251 done, 1 now, 6 wait
+Plan: 42 cut, 251 done, 2 now, 8 todo, 6 wait
 
 - **now** lane A s245a: S245.1 the card on light: in light only a 1 px hair line round the card's outer edge, following its rounded corners, drawn as his border is; the box stays the card's full width; dark unchanged; shoot lock and login, light, idle (Fri 11 Dec 13:17 (lane A): from S245 (owner via monitor, Fri 11 Dec 13:15) | Fri 11 Dec 13:18 (lane A): lane B began it at 13:17 (kawa-lockmod.c rimmed(), build-lock4.py lock-card-rim.png in its tree): lane B's row | Fri 11 Dec 13:30: lane B: lock-card-rim.png (light only, RULE ink) + kawa-lockmod rimmed(): 1 px outside the card's edge along its corner steps; both moods run in tools/lock-tanuki-proof.sh, looked at, dark unchanged; shots /dev/shm/s245/out/s245a-*.png; test_generated 257/0, test_lock 207/0; commit a9088e61e | Fri 11 Dec 13:37 (lane A): REOPENED, lane A's: the line stood outside the card (light card 286 px, x 57-342) over the 284 px box (x 58-341): 1 px off each side against S245.1 "the box stays the card's full width"; and the login (configs/setup/kawa-greet draws its own scene) had no line (the "login" shot was the lock typed). Next: the line on the card's outermost screen-pixel ring in kawa-lockmod and kawa-greet, both 284; the lock and the real login shot light, idle; then GO12)
+- **now** lane B s246a: S246.1 remove every generated wallpaper (lake/moon/sun scenes, pack builder and generators, assets, ISO); default = plain desk colour; picker = desk colour then the ten real cards with funny names; old saved choices map to the desk colour (Fri 11 Dec 13:50 (lane B): from S246/S247 (owner via monitor, 13:45))
 
 ## Audit (r29-audit.tsv)
 
