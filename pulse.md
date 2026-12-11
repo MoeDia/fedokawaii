@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 80 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 15:55, its last action: Fri 11 Dec 15:49 lane B sitting ended its turn, next one started
+week 80 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 15:59, its last action: Fri 11 Dec 15:49 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 15:55): 3 plan rows open: lane A 1 (s246f2); lane B 2 (s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 272k / 712k / 124.0M, since the start 6.9M / 20.4M / 2667.1M; sonnet-5-5: 6 h 196k / 695k / 68.3M, since the start 3.4M / 27.3M / 673.9M
+ROWS LEFT (Fri 11 Dec 16:00): 3 plan rows open: lane A 1 (s246f2); lane B 2 (s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 286k / 737k / 131.0M, since the start 6.9M / 20.5M / 2674.1M; sonnet-5-5: 6 h 199k / 702k / 69.3M, since the start 3.4M / 27.3M / 674.9M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -420,7 +420,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 15:55 Dubai
+# Round 29 pulse, Fri 11 Dec 16:00 Dubai
 
 Plan: 42 cut, 259 done, 2 now, 1 todo, 6 wait
 
@@ -715,6 +715,7 @@ Plan: 42 cut, 259 done, 2 now, 1 todo, 6 wait
 ## Last commits
 
 ```
+32a5001c8 Fri 15:59 r29 A: s246f (part 2, S246.6): the text screens' fields are the lock's box: Sumi Icons Term U+FF082-FF08D draw it over three rows (top line y 10 of the row above, walls on x 9 of the first and x 0 of the last column, bottom y 9 of the row under: 40 px, the words 12 px in, the stair a pixel in, in the line's ink: a cell has one); the one caret U+FF012 redrawn as the lock's 2 x 16 (every text screen's: torrents, git, learn, chess); screen.sh screen_read draws the box (git's address, together's and an archive's password, the chevron gone); the torrents' search line in it (accent while it holds the keys, edge2 when the list has them; the count or the hourglass in the state's column); fzf's search line in its own sharp input border in the accent, no chevron, no separator (41 px, words 17 px in, no stair: RELEASES known limits); the chevron's placeholder gone from theme.sh; tools/field-box.py --term; s246f2 next (yazi's input, the notes' command line). Verified: kit shots both moods (a screen's field, torrents typing and listing, fzf), field-box.py: every box we draw 'as the lock' (panels 10, text screens 4); test_torrents 47/0, configs 407/0, clip 230/0, git 49/0, tools 107/0, tiles 140/0, shell 224/0, theme 133/0, contrast 26/0, syncplay 86/0, file 297/0, generated 255/0, unused 13/0, design_doc 81/0
 ea713c66c Fri 15:46 r29 B: s247a (part): tools/pips-check.py: every bar and meter one form (the font's pip glyphs, kawa-panel's constants and run lengths whole multiples of the 5 px pitch, any sheet's pips 3 × 9 / dots 1 × 1 on one grid); tests/static/test_pips.sh 2/0 over the gallery's sheets; the boot splash and GRUB's bar named in RELEASES' limits
 2d10b3f48 Fri 15:34 r29 A: s246f (part 1, S246.6): every panel field is the lock's box: the launcher (its find sign and inset gone), Super+/, the calculator, a prompt and a password: 40 px, frame A in the accent with the stair a pixel in, no fill, no rule, the words 12 px in and the caret 2 x 16 12 px down (one inset both ways), a password's keys the lock's 8 px dots 16 apart; window_frame and the field share one stair(); tools/field-box.py holds every box in a shot to lock-box.png (hairline, stair, no fill, caret) and fails on a miss. Verified: kit shots both moods (launcher empty and typed, calculator, Super+/, password), field-box.py 10 boxes 'as the lock', and a filled copy fails; test_panel 868/0, calc 55/0, design_doc 81/0, generated 256/0, unused 13/0
 08edd2d88 Fri 15:30 r29 B: s247a now: survey and first step named
@@ -729,7 +730,6 @@ dadb18dac Fri 15:06 r29 B: s246c: notices (S246.3): a critical notice's key line
 47a18b432 Fri 13:33 r29 B: s245a, s245c done; the renames' two leftover hunks (figures.py pack figure, design-system §1 names); ledger, plan
 1f0568fa1 Fri 13:31 r29 A: fk-f now (S245: the approval, go straight on): GO11 waits for lane B's s245a and a clean tree, then the whole suite on that HEAD and after-chain11 (fresh cut, the ISO twice, the VM chain); img/final/s245.png holds the three fixes
 a9088e61e Fri 13:29 r29 B: s245a: the card's 1 px hairline on the light desk (RULE ink, outside the card's drawn edge, along its corner steps; lock-card-rim.png, light only, the module draws it); lock proof light/dark looked at; test_generated 257/0, test_lock 207/0
-80d6471b7 Fri 13:27 r29 A: s245b (S245.2): the wallpaper picker's red notch was stray: the lake wallpaper's disc showed its last art column (x 1471-1475, y 354-393) past the window's border at x 1470; tools/lantern-lake.py moves the disc 2 art px left (x 1230-1463, under the window with 6 px to spare), the masters redrawn and their sha256 in wallpapers.list, the Guide's picker figure redrawn from a kit on the tree. Verified: kit shots both moods (border alone at x 1470, 0 pixels changed outside the window), test_masters 8/0, test_pack 50/0, test_wallpaper 334/0. S245 rows: s245a and s245c are lane B's (begun there at 13:17 and 13:22)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
