@@ -23,9 +23,8 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
 | the desk (S206.1, his numbers, 23 Nov 2026: `DESK` in `tools/build-themes.py`, `C_DESK` in colors.sh) | one solid colour under everything — the wallpaper's default, the lock, the screensaver, the login: `100e0d` (16, 14, 13), the lock's warm black, a step under the windows' ground; nothing on it | `f1ebd7` (241, 235, 215), the cream, a step lighter than the windows |
-| the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | the desk's solid colour (the weave it had went into the wallpaper pack, S206.1); one box 360 × 40 built like a window, one 10 × 10 square per key (the bar's workspace boxes: ink, the newest in the accent; S188.2), an accent caret | the same on the day's desk, and its window box |
-| a key on it | a star lit somewhere (`fff4d6`, 4 × 4, a cross for 0.3 s) | a small bird that hovers there (`343e3c`) |
-| asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
+| the lock (his card, S239, S241.1; §9; `tools/build-lock4.py`) | the desk's solid colour; his card face down (its red and gold back), the box under it frame A with no fill, a dot a key | the same on the day's desk, the card's rim a 1 px `hair` line there (S245.1) |
+| asleep (the screensaver) | the lock's ground alone, still | the same |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
 | the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `muted` (9.0:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key (the one keycap, §7 Keys: no fill, frame, lip and letter `muted`); no board and no progress page (S234.4: no metric on screen) | the same, untyped `muted` (7.5:1) |
 | the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI at its one size (1 ×) on the squares' bottom line, the rank bottom left, the file bottom right, in the four grid columns every man leaves free (no man touches them, F18), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
@@ -343,12 +342,11 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
 - **Quick settings** (Super+X, the arrow on the bar): a menu of the family (§3): brightness and sound as pips, the network,
   bluetooth, night light, quiet, then more — its second page. Enter, a row's letter or a click switches it in place or opens its own menu.
 - **Instrument** (a level, where it is the point: quick settings, the sound panel, the brightness): two rows, one choice. Its
-  picture in the first columns, 24 × 24, drawn by code from the level alone and still (S225.18: no flicker, no sway,
-  nothing redrawn on a clock; kawa-panel `lantern_px`, `furin_px`) — a paper lantern (chōchin), unlit and dark at 0, its paper
-  glowing warmer from the flame out as the level rises (dark: `edge` → `flame` → `strong`; light: `lo` → `gold` →
-  `accent_hi`), a halo of `flame` past 70 %, its flame upright; a fūrin, glass (`asagi`) with a painted fish (`accent`),
-  its clapper (`gold`) and red paper strip hanging straight, its sound arcs (`muted`, one to three) growing with the sound,
-  faint while muted. A click on the picture: the brightness out and back to its last level, the sound muted
+  picture in the rows' icon column, on its two rows: the level's own sign of the icon set, the one the bar and the
+  notice show (S246.5, 11 Dec 2026: the paper lantern and the fūrin drawn here were pictures in colour, not icons) —
+  the brightness a ring whose rays come out a step a fifth of the level (`bri-0` to `bri-4`, full: the ring filled), the
+  sound the speaker with its waves (`vol-0` to `vol-4`, as kawa-volume steps them; crossed out while muted), in the row's
+  ink, still, the level's alone (S225.18; kawa-panel `level_sign`). A click on the picture: the brightness out and back to its last level, the sound muted
   and back —; its name, and its number
   right-aligned at the top (`strong`, the unit `muted`); under them the meter, the same pips on 318 px. A click or a drag on the meter sets the level, the wheel anywhere on it ±5; a click on its
   words does what Enter does.
@@ -497,28 +495,32 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
 - **Switch** (a setting that is on or off; S233 canon 6): two cells, the panels' 18 × 9 outline from x 1 of the first and
   its 5 × 5 knob — on U+FF013 U+FF014, filled at the right, in `text`; off U+FF015 U+FF016, hollow at the left, `faint`
   (screen.sh `screen_switch`). Never on/off, yes/no as the switch itself; words beside it only where they say more.
-- **Torrents** (`kawa-torrents`, one screen, S226.2; laid out again S234.2): the **Heading** (the magnet, `muted`, at column 0; `torrents`
-  `strong` from column 3; the beads to the content's last column), one blank line, the list, one blank line, the **Footer**.
+- **Torrents** (`kawa-torrents`, one screen, S226.2; laid out again S234.2 and S246.7): the **Heading** (the magnet, `muted`, at column 0; `torrents`
+  `strong` from column 3; the beads to the content's last column), one blank line, the list, one blank line, the **Footer**,
+  its first key on the rows' sign column (the list's left edge).
   The **Search line** is on the screen only while you find (the keyboard on it, or a search's results): under the heading,
   after a blank line, and the list a blank line under it. Nothing else: no tabs, no pane, no sorts, no totals. The list is
-  the downloads, newest first (what comes, then what rests, then what is finished), or after Enter a search's results in
-  their place until Esc. **A row is two lines: the row and a line of air**; the band (§4 Cursor) covers only the row's own
-  line, and a list longer than the window scrolls with the cursor on the same pitch. One set of columns for the whole list,
-  computed from the whole list (it holds while the list scrolls), never per row: the pointer's cell (column 0), a space, the
-  row's sign (§5) at column 2, still (S225.18: nothing on the screen moves; it changes with the state — the download
-  arrow, the hourglass while it is looked for, asked of a site or checked, the pause, ✘ in `strong`, the check), two spaces,
-  the **name** from column 5 (a torrent's dots read as spaces; left-aligned, as wide as the longest name of the list, a
-  wide letter two cells; cut at a word where it would push the rest past the window, never "…"), four columns, the
-  **pips** (the **Meter**, ten cells, one column down the list: lit in the words' ink, `muted` while paused or stopped, the
-  rest `faint`; none, the place left empty, while nothing is known: asking, finding), three columns, and the **state**, one
-  column, every word left-aligned from the same cell and `muted`: while bytes come the speed (`12.4 MB/s`; the percent is
-  the pips'), else one lower-case word (`finding`, `asking`, `checking`, `waiting`, `queued`, `paused`, `finished`); a
-  failure says what stopped it, in words, in the same column (`the disk is full`, `could not reach it`, else `failed`).
-  The state column is 18 cells, the longest word the screen can say, and ends a column in from the content's last (§7 Row).
-  Narrower, the pips go first, then the state column shrinks; the name keeps 12 columns at least. A result's row, the same
-  grid: its sign column empty until it is added (then its download's sign), its name, its size right-aligned in the pips'
-  column, the seedling (`sprout`) and how many share it, right-aligned, in the state's; none: `faint`; the best seeded
-  first; "N found" in the state's column on the search line. A magnet on the clipboard as the window opens stands first —
+  the downloads in three groups, each under its **Section label** (the word `muted` at the content's column 0, the beads
+  on the heading's columns to its last, a line of air under it as under the heading): `active` (coming, or stopped by
+  something), `waiting` (queued, paused), `done`; newest first in each (done: the last finished first). After Enter a
+  search's results take the list's place until Esc. **A row is two lines: the row and a line of air**; the band (§4
+  Cursor) covers only the row's own line, and a list longer than the window scrolls with the cursor on the same pitch (a
+  group's first row brings its label). One set of columns for the whole list, never per row, one gutter of three columns
+  between every two: the pointer's cell (column 0), a space, the row's sign (§5) at column 2, still (S225.18: nothing on
+  the screen moves; it changes with the state — the download arrow, the hourglass while it is looked for, asked of a
+  site or checked, the pause, ✘ in `strong`, the check), two spaces, the **name** from column 5 (a torrent's dots read as
+  spaces; a wide letter two cells; it has all the width the columns on the right leave it, cut at a word, never "…");
+  then from the right, the values ending a column in from the content's last (§7 Row): **how far** (4 cells,
+  right-aligned, `muted`: `48%`, never 100 before it is done; none while nothing is known), the **state** (18 cells, the
+  longest word the screen can say, right-aligned, `muted`: while bytes come the speed, `12.4 MB/s`, else one lower-case
+  word: `finding`, `asking`, `checking`, `stalled` (no bytes come), `queued`, `paused`, `finished`; a failure says what
+  stopped it, in words: `the disk is full`, `could not reach it`, else `failed`) and the **pips** (the **Meter**, ten
+  cells: lit in the words' ink, `muted` while paused or stopped, the rest `faint`; none, the place left empty, while
+  nothing is known: asking, finding).
+  Narrower, how far goes first, then the pips, then the state column shrinks; the name keeps 12 columns at least. A
+  result's row, the same grid: its sign column empty until it is added (then its download's sign), its name, its size
+  right-aligned in the pips' column, the seedling (`sprout`) and how many share it at the state's right end; none:
+  `faint`; the best seeded first; "N found" right-aligned in the state's column on the search line. A magnet on the clipboard as the window opens stands first —
   the magnet's icon, its name in `strong`, Enter's tile and `add` in the state's column: Enter adds it, any other key leaves it
   and does its own work; the clipboard is read that once (and on Ctrl+V), never watched. `d` asks on the row itself:
   `remove NAME?`, then the tiles `y remove` `n keep`. The footer's keys: the selected download's first (`p` pause,
@@ -918,7 +920,7 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
   drawn for the sound (the clock has no wings beside it, no cava runs).
 - No icon moves (S225.18): the downloads arrow, recording's red dot (one dot while it
   records, no blink), the hourglass of a job that runs or of chess's opponent thinking
-  (`hg-0`, its one frame) and the lantern and fūrin of the levels are each one still
+  (`hg-0`, its one frame) and the sun and the speaker of the levels are each one still
   drawing, changed only when the state they show changes.
 - No caret blinks (S225.18): the terminal's block cursor (foot `blink=no`), the lock's and the
   login's caret stand still; a wrong password shakes the card (§11), it never blinks.

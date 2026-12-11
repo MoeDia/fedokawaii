@@ -36,9 +36,9 @@ after an odd number, closed after an even one.
 
 Quick settings is a menu with presence (the owner, 4 Nov: "way too simple, improve"; docs/design-system.md §4;
 no masthead since S87): the levels first, then the rows, a row a thing, under their labels:
-    the levels    brightness and sound, instruments: a paper lantern whose glow grows with the brightness, a
-                  fūrin whose sound arcs grow with the sound (faint while muted) — both still, in their
-                  resting pose (S225.18: nothing moves but windows); ← → or a click or a drag on the meter set
+    the levels    brightness and sound, instruments: the sun whose rays come out with the brightness, the
+                  speaker whose waves grow with the sound (crossed out while muted) — the icon set's own
+                  signs, still (S225.18, S246.5); ← → or a click or a drag on the meter set
                   them, the wheel ±5; a click on the picture: the brightness off and back to its last
                   level, the sound muted and back; Enter on sound, or a click on its word: the sound panel
     screen        theme · night light · do not disturb · screensaver · wallpaper: Enter or a click
@@ -214,7 +214,7 @@ INKS = {"+": "faint", "=": "edge2", "-": "edge", "*": "accent", "^": "flame", "~
 def read_pics(path=PICS):
     """The panels' own pictures, pixels by hand (configs/home/.config/fedokawaii/panel-art.txt): "@name",
     then a row of characters a line, '.' none, '#' the ink the row asks for (at rest, on, under the
-    cursor), '%' a level's ink (a lantern's glow, the lit part follows the level, from the bottom),
+    cursor), '%' a level's ink (the lit part follows the level, from the bottom),
     the others one role each (INKS) — so a picture follows the theme as every ink does."""
     out, cur = {}, None
     try:
@@ -232,72 +232,19 @@ def read_pics(path=PICS):
     return out
 
 
-# the levels' pictures (S87): drawn pixel by pixel from the level, 24 × 24 both, still in their resting
-# pose (S225.18: no flicker, no sway, nothing redrawn on a clock). Each pixel:
-# (x, y, ink, alpha) — ink a role, '#' the row's ink, or ("glow", g): the lantern's paper lit g (0…1)
-LEVEL_PIC = 24
-LANTERN_HW = (4, 6, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 6, 4)   # its paper's half widths, rows 3–19
-
-
-def lantern_px(level):
-    """A chōchin (S87): unlit and dark at 0, its paper glowing warmer from the flame out as the level
-    rises, a halo round it near 100; its flame still, upright (S225.18)."""
-    g = max(0, min(100, level)) / 100
-    out = [(11, 0, "#", 1), (12, 0, "#", 1)]
-    out += [(x, 1, "#", 1) for x in range(9, 15)] + [(x, 2, "#", 1) for x in range(8, 16)]
-    out += [(x, 20, "#", 1) for x in range(8, 16)] + [(x, 21, "#", 1) for x in range(9, 15)]
-    out += [(11, 22, "accent", 1), (12, 22, "accent", 1), (11, 23, "accent", 1)]   # (its red cord)
-    for r, hw in enumerate(LANTERN_HW):
-        y = r + 3
-        lo, hi = 12 - hw, 11 + hw
-        for x in range(lo, hi + 1):
-            if x in (lo, hi):
-                out.append((x, y, "#", 1))
-            elif y in (6, 10, 14, 17):        # (its bamboo ribs, through the paper)
-                out.append((x, y, "#", 0.3))
-            else:
-                d = min(1.0, ((x - 11.5) ** 2 / 56 + (y - 12.5) ** 2 / 64) ** 0.5)
-                out.append((x, y, ("glow", g * (1 - 0.45 * d)), 1))
-    if g:                                     # (the flame: two pixels and its tip)
-        out += [(11, 13, ("glow", 1), 1), (12, 13, ("glow", 1), 1), (11, 12, ("glow", 1), 1), (12, 11, ("glow", 0.9), 1)]
-    if g > 0.7:                               # (the halo: a ring of light outside the paper, its strength the last 30 %)
-        a = (g - 0.7) / 0.3 * 0.45
-        for r, hw in enumerate(LANTERN_HW[1:-1], 1):
-            out += [(11 - hw, r + 3, "flame", a), (12 + hw, r + 3, "flame", a)]
-        out += [(x, 1, "flame", a * 0.6) for x in (7, 8, 15, 16)] + [(x, 21, "flame", a * 0.6) for x in (7, 8, 15, 16)]
-    return out
-
-
-def furin_px(level, muted=False):
-    """A fūrin (S87): a glass bell, its clapper and paper strip hanging still (S225.18), its sound arcs
-    (one to three) growing with the level; muted, silent, its glass faint."""
-    lv = 0 if muted else max(0, min(100, level))
-    ink = "faint" if muted else "#"
-    out = [(11, 0, ink, 1), (12, 0, ink, 1), (11, 1, ink, 1), (12, 1, ink, 1)]
-    out += [(x, 2, ink, 1) for x in range(9, 15)]
-    for y in range(3, 9):
-        lo, hi = (8, 15) if y == 3 else (7, 16)
-        out += [(lo, y, ink, 1), (hi, y, ink, 1)]
-        for x in range(lo + 1, hi):
-            out.append((x, y, "asagi", 0.15 if muted else 0.35))
-    out += [(9, 4, "strong", 0.5 if muted else 0.9), (9, 5, "strong", 0.3 if muted else 0.6)]   # (the glass's light)
-    if not muted:
-        out += [(12, 6, "accent", 1), (13, 6, "accent", 1), (14, 7, "accent", 1)]               # (its painted fish)
-    out += [(x, 9, ink, 1) for x in range(6, 18)]                                               # (its lip)
-    for y in range(10, 23):                   # (the clapper's thread, the clapper, the strip: hanging from the lip)
-        if y < 12 or y == 13:
-            out += [(11, y, ink, 1)]
-        elif y == 12:
-            out += [(x, y, "gold" if not muted else "faint", 1) for x in (10, 11, 12, 13)]
-        elif 14 <= y <= 21:
-            out += [(x, y, "faint" if muted else "accent", 1) for x in (10, 11, 12, 13)]
-    for k in range(1, 4 if lv > 66 else 3 if lv > 33 else 2 if lv else 1):
-        xa, top, bot = 6 - 2 * k, 5 - k, 8 + k
-        a = 0.95 - 0.2 * k
-        for side in (0, 1):
-            for x, y in [(xa + 1, top)] + [(xa, y) for y in range(top + 1, bot)] + [(xa + 1, bot)]:
-                out.append((x if not side else 23 - x, y, "muted", a))
-    return out
+# the levels' pictures (S246.5, 11 Dec 2026: the lantern and the fūrin drawn here were pictures, not icons): the level's
+# own sign of the icon set, as the bar and the notice show it — the sun's rays (bri-0 … bri-4, a fifth of the level a
+# step, as kawa-brightness) and the speaker's waves (vol-0 … vol-4 as kawa-volume: none at 0, one to 25 %, two to 50,
+# three to 75, four above; vol-mute while muted), in the row's ink, centred by its ink on the level's two rows; still
+# (S225.18): the level's alone
+def level_sign(icon, level, muted=False):
+    """The name of the sign a level's picture is (icons.sh's, lower case)."""
+    lv = max(0, min(100, level))
+    if icon == "@bri":
+        return f"bri_{min(4, lv // 20)}"
+    if muted:
+        return "vol_mute"
+    return f"vol_{0 if lv == 0 else 1 if lv <= 25 else 2 if lv <= 50 else 3 if lv <= 75 else 4}"
 
 
 def pic_ink(rows):
@@ -1195,13 +1142,8 @@ def instrument(key, x0, y, r, pic, name, s, muted=False):
 
 
 def speaker_pic(s):
-    """The sound's picture: the fūrin (furin_px: its arcs from the level, faint while muted)."""
-    return "@furin"
-
-
-def pic_box(it):
-    """A level's picture: its 24 × 24 box's corner, centred in the picture's 32 and on the level's two rows."""
-    return it.x + GLYPH_X + (PIC_W - LEVEL_PIC) // 2, it.y + (it.h - LEVEL_PIC) // 2
+    """The sound's picture: the speaker (level_sign: its waves from the level, crossed out while muted)."""
+    return "@vol"
 
 
 def device_pic(pre, label):
@@ -1313,7 +1255,7 @@ def layout_sound(s):
 def layout_brightness(s):
     """The brightness alone, the instrument quick settings has, the size of what it holds."""
     x0, y0 = BORDER + PAD_X, BORDER + PAD_Y
-    it = instrument("brightness", x0, y0, 0, "@lantern", "brightness", s)
+    it = instrument("brightness", x0, y0, 0, "@bri", "brightness", s)
     return Layout([it], (x0, y0), [], (INNER + 2 * (PAD_X + BORDER), y0 + BIG_H + PAD_Y + BORDER))
 
 
@@ -3213,24 +3155,10 @@ def main(argv):
             cr.paint()
 
     def level_pic(cr, it, ink):
-        """A level's picture (S87), 24 × 24 centred in its column and on its two rows: the lantern or the
-        fūrin, still (S225.18) — lantern_px(), furin_px()."""
-        x, y = pic_box(it)
+        """A level's picture: its sign (level_sign), its ink centred in the icon column the rows' icons stand in
+        (GLYPH_COL: one column of icons down the panel) and on the level's two rows."""
         lv = percent(it.value) or 0
-        px = lantern_px(lv) if it.icon == "@lantern" else furin_px(lv, it.muted)
-        y += it.icon != "@lantern"                # (the fūrin's ink is 22 rows: centred by its ink, 1 px down)
-        dark = sum(pal["ground"][:3]) < 1.5
-        stops = [pal[k] for k in (("edge", "flame", "strong") if dark else ("lo", "gold", "accent_hi"))]
-        for i, j, k, a in px:
-            if isinstance(k, tuple):              # (the paper lit: unlit → the flame's warmth → white heat)
-                g = k[1]
-                c0, c1, t = (stops[0], stops[1], g / 0.6) if g < 0.6 else (stops[1], stops[2], (g - 0.6) / 0.4)
-                v = tuple(c0[n] + (c1[n] - c0[n]) * t for n in range(3))
-            else:
-                v = pal[ink if k == "#" else k]
-            cr.set_source_rgba(v[0], v[1], v[2], a)
-            cr.rectangle(x + i, y + j, 1, 1)
-            cr.fill()
+        glyph(cr, it.x + GLYPH_X, it.y, ic.get(level_sign(it.icon, lv, it.muted), ""), ink, GLYPH_COL, it.h)
 
     def row_icon(cr, x, y, ref, ink):
         """A row's or a heading's icon in its 16 px column at x on the row at y: one of the panels'

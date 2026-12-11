@@ -7619,11 +7619,13 @@ wakes as you start typing. Each result shows its name, its size and its seeds. *
 downloads it (*added: …* on the last line); the results stay, so you can take another. **Esc**
 goes back to your downloads. The same search again within five minutes answers at once.
 
-**Your downloads.** One row each, newest first: its sign (the download arrow, the hourglass
-while it is looked for, ✘ when something stopped it, the check once finished), its name, a
-meter of ten cells, its state in one word or how far it is (*finding*, *asking*, *checking*,
-*queued*, *paused*, *finished*, *48%*), and its speed while it comes. When something stopped it,
-the row says what, in words, in place of the meter.
+**Your downloads.** In three groups, each under its label: *active* (coming, or stopped by
+something), *waiting* (queued or paused) and *done*; newest first in each. One row a download:
+its sign (the download arrow, the hourglass while it is looked for, ✘ when something stopped
+it, the check once finished), its name, and at the right a meter of ten cells, its speed while
+it comes or its state in one word (*finding*, *asking*, *checking*, *stalled* when no bytes
+come, *queued*, *paused*, *finished*), and how far it is (*48%*). When something stopped it,
+the row says what, in words, in the state's place.
 
 | Keys | Does |
 |---|---|

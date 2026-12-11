@@ -26,10 +26,12 @@ from term import ACCENT, ACCENT_TEXT, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, ST
 
 PITCH = 2                                          # a row and a line of air: the band covers the row's own line
 NAME_AT, MIN_NAME = 4, 12                          # the names' column (the icons' at 1), and the least it keeps
-GAP = 3                                            # between the pips and the state: three columns
-NAME_GAP = 4                                       # between the longest name and the pips
+GAP = 3                                            # the one gutter, between every two columns (S246.7)
 PIPS_W = 10                                        # the pips, two a cell: ten cells, the same on every row
-STATE_W = 18                                       # the state's one column, left-aligned: "could not reach it" is the longest
+STATE_W = 18                                       # the state's one column, right-aligned: "could not reach it" is the longest
+PCT_W = 4                                          # how far, right-aligned: "100%"
+GROUPS = (("active", ("downloading", "finding", "asking", "checking", "moving", "failed")), ("waiting", ("queued", "paused")),
+          ("done", ("done",)))                     # the downloads' groups, each under its label (S246.7)
 INSET = 1                                          # the values end at most a column in from the content's last (§7 Row)
 BEAD = "\U000ff00e"                                # a heading's rule (§7): a bead every other column
 _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
@@ -125,7 +127,6 @@ class App:
         self.offer = None                          # the clipboard's magnet links, as the window opened
         self.confirm = None                        # the row asked about: "remove …? y n"
         self.saying = ""                           # a word said, until the next key
-        self.longest = 0                           # the longest name of the list, in cells: the columns follow it
         self.query = Line()
         self.results = {}
         self.pending = 0                           # sites still to answer
@@ -413,19 +414,19 @@ class App:
                 return [{"kind": "failure", "word": self.search_err}]
             return [] if self.pending else [{"kind": "note", "word": "nothing found"}]
         out = [{"kind": "offer", "id": "offer"}] if self.offer_shown() else []
-        coming, resting, here = [], [], []
-        for r in self.rows.values():
-            (here if r["word"] == "done" else resting if r["word"] == "paused" else coming).append(r)
-        coming.sort(key=lambda r: (-r["added"], r["id"]))
-        resting.sort(key=lambda r: (-r["added"], r["id"]))
-        here.sort(key=lambda r: (-r["at"], -r["added"], r["id"]))
-        out += [{"kind": "row", "id": r["id"], "row": r} for r in coming + resting + here]
+        for label, words in GROUPS:
+            rows = [r for r in self.rows.values() if r["word"] in words or (label == "active" and not any(
+                r["word"] in ws for _, ws in GROUPS))]
+            rows.sort(key=(lambda r: (-r["at"], -r["added"], r["id"])) if label == "done" else (lambda r: (-r["added"], r["id"])))
+            if rows:
+                out += [{"kind": "label", "word": label}] + [{"kind": "row", "id": r["id"], "row": r} for r in rows]
         if self.synced and not out:
             out.append({"kind": "note", "word": "nothing yet"})
         return out
 
     def place(self, items, h):
-        """The cursor on a row that is there (or on its way); the view where it can be seen."""
+        """The cursor on a row that is there (or on its way); the view where it can be seen (H items; a row first in its
+        group brings its label)."""
         ids = [k for k, it in enumerate(items) if "id" in it]
         if self.view == "results" and not self.moved and ids:
             self.cursor = items[ids[0]]["id"]     # (the best seeded, while the sites still answer)
@@ -442,7 +443,7 @@ class App:
         if self.cursor == self.coming:
             self.coming = None                     # (it came: from now on it is a row like the others)
         if h > 0:
-            self.top = min(self.top, at)
+            self.top = min(self.top, at - 1 if at and items[at - 1]["kind"] == "label" else at)
             self.top = max(self.top, at - h + 1)
         self.top = max(0, min(self.top, max(0, len(items) - max(1, h))))
 
@@ -458,8 +459,8 @@ class App:
         return self.on_line or self.view == "results"
 
     def geometry(self):
-        """The list's first line, and how many rows of it the window holds (a row and a line of air each; the last row
-        needs no air; a blank line above the keys)."""
+        """The list's first line, and how many items of it the window holds (a row, a group's label, each with a line of
+        air; the last needs none; a blank line above the keys)."""
         top = 4 if self.finding() else 2
         h = self.t.rows - 2 - top
         return top, ((h + 1) // PITCH if h > 0 else 0)
@@ -476,7 +477,6 @@ class App:
         frame[0] = self.heading(w)
         top, n = self.geometry()
         items = self.items()
-        self.longest = max((cells(self.name_of(it)) for it in items if it["kind"] in ("row", "result", "offer")), default=0)
         if self.finding() and rows > 3:
             frame[2] = self.search_line(w)
         self.place(items, n)
@@ -495,39 +495,36 @@ class App:
             spans += [" ", (beads(room - 1), EDGE2)]
         return spans
 
-    def name_of(self, it):
-        """The words a list item's name column holds."""
-        if it["kind"] == "offer":
-            return self.offer_name()
-        return reading(it["row"]["name"]) if it["kind"] == "row" else it["row"]["name"]
-
     def grid(self, w):
-        """The columns of every row, one set for the whole list (its longest name over ALL the rows, so it holds while the
-        list scrolls), from the content's width W (content columns): the name from NAME_AT as wide as the longest name,
-        the pips (PIPS_W cells) NAME_GAP after it, the state (STATE_W cells, its words left-aligned, all starting at one
-        column) GAP after the pips, as far as they fit a column in from the last: a longer name is cut at a word. Narrower,
-        the pips go first, then the state shrinks (a word that does not fit says "failed"); at last the name has the whole
-        row. Returns (name_w, pips_x, state_x, state_w); pips_x None: no pips; state_w 0: no state."""
+        """The columns of every row, one set for the whole list (S246.7): from the right, a column in from the content's
+        last (§7 Row), how far (PCT_W, right-aligned), the state (STATE_W, right-aligned), the pips (PIPS_W), each GAP from
+        the next; the name from NAME_AT has the rest of the width, cut at a word. Narrower, the percent goes first, then
+        the pips, then the state shrinks (a word that does not fit says "failed"); at last the name has the whole row; the
+        name keeps MIN_NAME. Returns (name_w, pips_x, state_x, state_w, pct_x); pips_x or pct_x None: not shown; state_w 0:
+        no state."""
         end = w - INSET
-        long_ = max(self.longest, MIN_NAME)
-        if end >= NAME_AT + MIN_NAME + NAME_GAP + PIPS_W + GAP + STATE_W:
-            name_w = min(long_, end - NAME_AT - NAME_GAP - PIPS_W - GAP - STATE_W)
-            pips_x = NAME_AT + name_w + NAME_GAP
-            return name_w, pips_x, pips_x + PIPS_W + GAP, STATE_W
+        if end >= NAME_AT + MIN_NAME + GAP + PIPS_W + GAP + STATE_W + GAP + PCT_W:
+            pct_x = end - PCT_W
+            state_x = pct_x - GAP - STATE_W
+            pips_x = state_x - GAP - PIPS_W
+            return pips_x - GAP - NAME_AT, pips_x, state_x, STATE_W, pct_x
+        if end >= NAME_AT + MIN_NAME + GAP + PIPS_W + GAP + STATE_W:
+            state_x = end - STATE_W
+            pips_x = state_x - GAP - PIPS_W
+            return pips_x - GAP - NAME_AT, pips_x, state_x, STATE_W, None
         sw = min(STATE_W, end - NAME_AT - MIN_NAME - GAP)
         if sw >= 10:
-            name_w = min(long_, end - NAME_AT - GAP - sw)
-            return name_w, None, NAME_AT + name_w + GAP, sw
-        return max(0, end - NAME_AT), None, end, 0
+            return end - sw - GAP - NAME_AT, None, end - sw, sw, None
+        return max(0, end - NAME_AT), None, end, 0, None
 
     def search_line(self, w):
         """The chevron at the rows' icon column (the accent's while you type there), the words at their names' and the one
         caret after them (§7: U+FF012 in the accent, still; foot's own cursor hidden; no ghost words), how many
         were found at the state's column. While the sites are asked, the hourglass stands in the chevron's place (nothing
         moves: S225.18)."""
-        _, _, state_x, state_w = self.grid(w)
+        _, _, state_x, state_w, _ = self.grid(w)
         count = f"{len(self.results)} found" if self.view == "results" and self.results and not self.pending else ""
-        count_x = state_x if state_w >= cells(count) else w - INSET - cells(count)
+        count_x = state_x + state_w - cells(count) if state_w >= cells(count) else w - INSET - cells(count)
         if count_x - GAP - NAME_AT < 8:
             count = ""
         room = (count_x - GAP if count else w - INSET) - NAME_AT
@@ -568,6 +565,10 @@ class App:
         kind = it["kind"]
         if kind == "note":
             return ["     ", (cut(it["word"], w - 4), FAINT)]
+        if kind == "label":                        # (§4 Section label: the word muted at the content's first column, the rule)
+            word = cut(it["word"], max(0, w - 1))
+            room = w - cells(word)
+            return [" ", (word, MUTED)] + ([" ", (beads(room - 1), EDGE2)] if room >= 3 else [])
         if kind == "failure":
             return ["  ", (self.icon("CROSS"), STRONG), "  ", cut(it["word"], w - 4)]
         here = it["id"] == self.cursor and not self.on_line
@@ -606,41 +607,56 @@ class App:
             return self.meter(r["done"] / r["total"], MUTED if r["word"] in ("paused", "failed") else None)
         return [" " * PIPS_W]
 
+    @staticmethod
+    def how_far(r):
+        """How far, in whole per cent, never 100 before it is done; nothing while nothing is known."""
+        if r["word"] == "done":
+            return "100%"
+        if r["total"] and r["word"] not in ("finding", "asking"):
+            return f"{min(99, int(100 * r['done'] / r['total']))}%"
+        return ""
+
     def said(self, r, room):
-        """The one word a row's state column holds: the speed while bytes come (the pips show how far), else the state in a
-        word; a failure says what stopped it, whole when it fits, else "failed"."""
+        """The one word a row's state column holds: the speed while bytes come (the pips and the percent show how far), else
+        the state in a word ("stalled": a download with no bytes coming); a failure says what stopped it, whole when it
+        fits, else "failed"."""
         word = r["word"]
         if word == "failed":
             why = (r["err"] or "failed").partition(":")[0]
             return why if cells(why) <= room else "failed"
         if word == "downloading":
-            return speed(r["down"]) or ("waiting" if r["total"] else "finding")
+            return speed(r["down"]) or ("stalled" if r["total"] else "finding")
         return STATE.get(word, word)
 
     def row_spans(self, r, w, here):
-        """A download: its icon at column 1, its name from column 4, the pips and the state each in one column down the
-        whole list (grid)."""
+        """A download: its icon at column 1, its name from column 4, then the pips, the state and how far, each in one
+        column down the whole list (grid), the last two right-aligned."""
         icon, ink = self.state_icon(r)
-        name_w, pips_x, state_x, state_w = self.grid(w)
+        name_w, pips_x, state_x, state_w, pct_x = self.grid(w)
         name = cut(reading(r["name"]), name_w)
         out = [" ", (self.icon(icon), None if here else ink), "  ", (name, FAINT if r["word"] == "queued" and not here else None),
                " " * (name_w - cells(name))]
+        at = NAME_AT + name_w
         if pips_x is not None:
-            out += [" " * (pips_x - NAME_AT - name_w), *self.pips(r)]
+            out += [" " * (pips_x - at), *self.pips(r)]
+            at = pips_x + PIPS_W
         if state_w:
             word = self.said(r, state_w)
-            out += [" " * (state_x - (pips_x + PIPS_W if pips_x is not None else NAME_AT + name_w)),
-                    (word + " " * (state_w - cells(word)), MUTED)]
-        return out + [" " * (w - state_x - state_w)]
+            out += [" " * (state_x - at), (" " * (state_w - cells(word)) + word, MUTED)]
+            at = state_x + state_w
+        if pct_x is not None:
+            out += [" " * (pct_x - at), (f"{self.how_far(r):>{PCT_W}}", MUTED)]
+            at = pct_x + PCT_W
+        return out + [" " * (w - at)]
 
     def result_spans(self, r, w, here):
         """A result: its name, its size in the pips' column where there is one (right-aligned), the seedling and how many
-        share it in the state's (the sprout first, the number right-aligned after it); none: faint. Once added, the icon
+        share it at the state's right end (the sprout first, the number right-aligned after it); none: faint. Once added, the icon
         column shows how its download goes."""
         mine = self.rows.get(r["hash"]) if r["hash"] else None
         icon, ink = self.state_icon(mine) if mine else (None, None)
         dead = not r["seeds"] and not here
-        name_w, pips_x, state_x, state_w = self.grid(w)
+        name_w, pips_x, state_x, state_w, _ = self.grid(w)
         name = cut(r["name"], name_w)
         out = [" ", (self.icon(icon) if icon else " ", None if here else ink), "  ", (name, FAINT if dead else None),
                " " * (name_w - cells(name))]
@@ -648,13 +664,13 @@ class App:
             out += [" " * (pips_x - NAME_AT - name_w), (f"{size(r['size']):>{PIPS_W}}", MUTED)]
         if state_w:
             seeds = f"{r['seeds']:>5}"
-            out += [" " * (state_x - (pips_x + PIPS_W if pips_x is not None else NAME_AT + name_w)),
-                    (self.icon("SPROUT"), FAINT if dead else MUTED), "  ", (seeds, FAINT if dead else None), " " * (state_w - 8)]
+            out += [" " * (state_x - (pips_x + PIPS_W if pips_x is not None else NAME_AT + name_w) + state_w - 8),
+                    (self.icon("SPROUT"), FAINT if dead else MUTED), "  ", (seeds, FAINT if dead else None)]
         return out + [" " * (w - state_x - state_w)]
 
     def offer_spans(self, w, here):
         """The clipboard's magnet, as the window opened: its name, and Enter's tile in the state's column."""
-        _, _, state_x, state_w = self.grid(w)
+        _, _, state_x, state_w, _ = self.grid(w)
         name_w = state_x - GAP - NAME_AT
         tail = [tile("enter"), " ", ("add", MUTED)]
         tw = sum(cells(s[0]) if isinstance(s, tuple) else cells(s) for s in tail)
@@ -699,7 +715,7 @@ class App:
         if not self.on_line:
             keys.append(("/", "find"))
         keys.append(("ctrl+v", "paste"))
-        return [" "] + keys_spans(keys, w)
+        return ["  "] + keys_spans(keys, w - 1)      # (the first key on the rows' sign column: the list's left edge)
 
     # ── keys ────────────────────────────────────────────────────────────────────────────────
     def on_tty(self):

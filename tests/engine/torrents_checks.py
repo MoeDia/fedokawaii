@@ -669,18 +669,19 @@ def one_accent(s, where):
 
 
 def layout():
-    """To the column, at 100 × 34: the heading (the sign at the content's column 0, the name at 3, the beads to the last
-    content column), a blank line, the list on a pitch of two lines (a row, a line of air) with the icon at 2 and the name
-    at 5, then — the same on every row — the pips (from column 67 here: the longest name is cut where pips, 3 columns and
-    the state still fit; a wider window puts them 4 after the longest name) and the one state column 13 after the
-    pips' start, left-aligned (the speed while bytes come, else the state's word), a failure's words in the state's
-    place, one blank line, the keys' line; no search line while not finding; one accent."""
+    """To the column, at 100 × 40 (S246.7): the heading (the sign at the content's column 0, the name at 3, the beads to
+    the last content column), a blank line, the list on a pitch of two lines (a row, a line of air), in groups (active,
+    waiting, done), each under its label (the word muted at the content's column 0, the beads to the last column, a line
+    of air under it); a row's icon at 2, its name at 5, then from the right, the same on every row: how far right-aligned
+    ending a column in from the content's last (on column 97), the state right-aligned ending three columns before it
+    (on 90), the pips three columns before that (60-69); the name has the rest, cut at a word; the keys' line from the icons' column;
+    no search line while not finding; one accent."""
     mock()
-    w = window(34, 100)
+    w = window(40, 100)
     w.has("finished")
     w.settle(0.3)
     s = w.screen
-    S0, P0 = 80, 67
+    P0, S1, C1 = 60, 91, 98                        # the pips' first column; the columns after the state's and the percent's last
     eq((s.line(0)[1], s.cells[0][1][1]), (w_icon("MAGNET"), 21), "the sign at the content's column 0, muted")
     eq((cellstr(s, 0)[4:12], s.cells[0][4][1]), ("torrents", 23), "the name from column 3 of the content, strong")
     beads = [x for x in range(s.cols) if cellstr(s, 0)[x] == "\U000ff00e"]
@@ -688,34 +689,47 @@ def layout():
     eq({s.cells[0][x][1] for x in beads}, {19}, "in edge2")
     eq(s.line(1).strip(), "", "a blank line under the heading")
     assert not s.find(w_icon("CHEVRON_RIGHT")), "no search line while the list has the keyboard and nothing is searched\n" + s.dump()
-    y = row_of(w, "Tears of Steel")
-    eq(y, 2, "the newest first, on the list's first line")
-    eq(s.cells[y][0][:3], (POINTER, 16, 24), "the one pointer (U+FF011), the accent, in the band's first cell, on the first row")
+    # the groups, each under its label: the word muted at column 1, the beads on the heading's columns, edge2; air under it
+    groups = {"active": ["Tears of Steel", "Sintel", "Night of the Living", "debian-13.1.0", "[SubsPlease]", "全十五編", "ubuntu-26.04",
+                         "The General", "Metropolis"],
+              "waiting": ["archlinux", "Nosferatu"],
+              "done": ["Big Buck Bunny", "Sita Sings", "Internet Archive", "fedora-45"]}
+    y = 2
+    for label, names in groups.items():
+        eq((cellstr(s, y)[1:1 + len(label)], s.cells[y][1][1]), (label, 21), f"the {label!r} label at the content's column 0, muted")
+        lb = [x for x in range(s.cols) if cellstr(s, y)[x] == "\U000ff00e"]
+        eq((lb[-1], {x % 2 for x in lb}, {b2 - b1 for b1, b2 in zip(lb, lb[1:], strict=False)}, {s.cells[y][x][1] for x in lb}), (98, {0}, {2}, {19}),
+           f"{label}: its beads on the heading's columns (every other one, the last on the content's last), edge2")
+        eq(s.line(y + 1).strip(), "", f"{label}: a line of air under it")
+        ys = [row_of(w, n) for n in names]
+        eq(ys, list(range(y + 2, y + 2 + 2 * len(names), 2)), f"{label}: its rows under it, a row every second line")
+        for r in ys:
+            eq(s.line(r + 1).strip(), "", f"air under row {r}")
+            assert s.cells[r + 1][0][2] != 24 and s.cells[r + 1][50][2] != 24, f"the band stays on the row's own line, not the air at {r + 1}"
+        y = ys[-1] + 2
+        if label == "active":
+            eq(ys[0], 4, "the newest first, under the first label")
+            eq(s.cells[ys[0]][0][:3], (POINTER, 16, 24), "the one pointer (U+FF011), the accent, in the band's first cell, on the first row")
     one_accent(s, "the downloads")
-    names = ["Tears of Steel", "Sintel", "Night of the Living", "debian-13.1.0", "[SubsPlease]", "全十五編", "ubuntu-26.04", "archlinux",
-             "The General", "Metropolis", "Nosferatu", "Big Buck Bunny", "Sita Sings", "Internet Archive", "fedora-45"]
-    ys = [row_of(w, n) for n in names]
-    eq(ys, list(range(2, 2 + 2 * len(names), 2)), "a row every second line: a line of air between")
-    for r in range(3, ys[-1], 2):
-        eq(s.line(r).strip(), "", f"air on line {r}")
-        assert s.cells[r][0][2] != 24 and s.cells[r][50][2] != 24, f"the band stays on the row's own line, not the air at {r}"
-    for name in ("Tears of Steel", "debian-13.1.0", "Nosferatu", "fedora-45"):
+    for name in ("Tears of Steel", "debian-13.1.0", "Nosferatu", "Big Buck Bunny"):
         r = row_of(w, name)
         assert s.cells[r][2][0] not in (" ", ""), f"{name}: its icon at column 2"
         eq(cellstr(s, r)[5:5 + len(name)], name, f"{name}: its name at column 5")
-    # one state column: every word, whatever it is, starts at column 80 and is left-aligned
-    for name, word in (("Tears of Steel", "asking"), ("Sintel", "finding"), ("Night of the Living", "12.4 MB/s"), ("debian-13.1.0", "4.2 MB/s"),
-                       ("[SubsPlease]", "waiting"), ("全十五編", "870 kB/s"), ("ubuntu-26.04", "checking"), ("archlinux", "queued"),
-                       ("The General", "the disk is full"), ("Metropolis", "could not reach it"), ("Nosferatu", "paused"),
-                       ("Big Buck Bunny", "finished"), ("fedora-45", "finished")):
+    # one state column, right-aligned: every word ends on column 90; how far on 97 (a column in from the content's last)
+    for name, word, pct in (("Tears of Steel", "asking", ""), ("Sintel", "finding", ""), ("Night of the Living", "12.4 MB/s", "43%"),
+                            ("debian-13.1.0", "4.2 MB/s", "48%"), ("[SubsPlease]", "stalled", "1%"), ("全十五編", "870 kB/s", "46%"),
+                            ("ubuntu-26.04", "checking", "68%"), ("archlinux", "queued", "0%"), ("The General", "the disk is full", "13%"),
+                            ("Metropolis", "could not reach it", ""), ("Nosferatu", "paused", "31%"), ("Big Buck Bunny", "finished", "100%"),
+                            ("fedora-45", "finished", "100%")):
         r = row_of(w, name)
-        eq(cellstr(s, r).index(word), S0, f"{name}: {word} starts in the state's column")
-        eq(s.cells[r][S0][1], 21, f"{name}: the state muted")
-    eq(end_of(s, row_of(w, "Metropolis"), "could not reach it"), 98, "the longest word ends a column in from the content's last (§7 Row)")
+        eq(end_of(s, r, word), S1, f"{name}: {word} ends at the state's column's end")
+        eq(s.cells[r][S1 - 1][1], 21, f"{name}: the state muted")
+        if pct:
+            eq((end_of(s, r, pct), s.cells[r][C1 - 1][1]), (C1, 21), f"{name}: how far, {pct}, right-aligned, muted")
+        else:
+            eq(cellstr(s, r)[S1:].strip(" "), "", f"{name}: nothing known: no percent")
     for name in ("Big Buck Bunny", "Nosferatu", "ubuntu-26.04", "Sintel"):
         assert "/s" not in s.line(row_of(w, name)), f"{name}: a speed only while bytes come"
-    for name in ("Tears of Steel", "Sintel", "debian-13.1.0", "全十五編"):
-        assert "%" not in s.line(row_of(w, name)), f"{name}: no percent: the pips say how far"
     # the pips: a level, ten cells (two a cell), those done lit, the rest faint; the same column on every row that has
     # one; none while nothing is known (asking, finding), the place left empty
     dl = row_of(w, "debian-13.1.0")
@@ -726,49 +740,36 @@ def layout():
                  "Big Buck Bunny", "fedora-45"):
         r = row_of(w, name)
         eq(cellstr(s, r).index(next(c for c in cellstr(s, r) if c in meter_letters())), P0, f"{name}: its pips from column {P0}")
+        eq(cellstr(s, r)[P0 + 10:P0 + 13], "   ", f"{name}: the one gutter, three columns, after the pips")
     x = P0
     eq((s.cells[dl][x][1], s.cells[dl][x + 9][1]), (None, 22), "lit in the words' ink, to come faint")
     eq(s.cells[row_of(w, "Nosferatu")][x][1], 21, "a paused one's lit muted")
     eq(s.cells[row_of(w, "fedora-45")][x][1], None, "a finished one's lit whole, the words' ink")
     for name in ("Sintel", "Tears of Steel", "Metropolis"):
         assert not any(c in meter_letters() for c in s.line(row_of(w, name))), f"{name}: nothing known yet: no pips at all"
-    eq(cellstr(s, row_of(w, "Sintel"))[P0:S0], " " * 13, "and the pips' place stays empty")
-    # the keys' line: tiles, what the row under the cursor takes first; one blank line above it
+    eq(cellstr(s, row_of(w, "Sintel"))[P0 - 3:P0 + 13], " " * 16, "and the pips' place stays empty")
+    names = [n for ns in groups.values() for n in ns]
+    ends = [5 + len(cellstr(s, row_of(w, n))[5:P0].rstrip(" ")) for n in names]
+    assert max(ends) <= P0 - 3, f"every name ends three columns before the pips at least: {max(ends)}"
+    # the keys' line: tiles, what the row under the cursor takes first, its first key on the icons' column; one blank line above it
     foot = last(w)
     for word in ("remove", "find", "paste"):
         assert word in foot, f"{word!r} on the keys' line: {foot!r}"
     assert "\U000ff001" in foot and "pause" not in foot, f"a link still asked of its site: no pause: {foot!r}"
+    eq(foot.index("\U000ff001"), 2, "the first key on the list's left edge: the icons' column")
     eq(s.line(s.rows - 2).strip(), "", "a blank line above the keys")
     w.keys("j", "j")
     on(w, "Night of the Living")
     assert "pause" in last(w), last(w)
-    # a wide window: the pips start NAME_GAP (4) after the longest name of the whole list (wide letters two cells), the state
-    # 3 after the pips; the longest name is cut only where pips + 3 + the state would not fit (100 columns: column 67)
-    def columns(s, anchor="Night of the Living"):
-        names = [r for r in range(2, s.rows - 2, 2) if cellstr(s, r)[5:].strip() and s.cells[r][2][0] not in (" ", "")]
-        night = row_of(w, anchor)
-        P = cellstr(s, night).index(PIP_ON)
-        ends = [5 + len(cellstr(s, r)[5:P].rstrip(" ")) for r in names]
-        return P, ends
-
-    w.resize(34, 160)
+    # a wide window: the columns stay at the right edge (how far ending a column in), the name has the rest
+    w.resize(40, 160)
     w.settle(0.3)
     s = w.screen
-    P, ends = columns(s)
-    eq(P, max(ends) + 4, "the pips start 4 columns after the longest name shown")
-    assert all(cellstr(s, r)[max(ends):P].strip(" ") == "" for r in range(2, 32, 2)), "the gap before the pips empty on every row\n" + s.dump()
-    assert P < 67 + 40, P
-    eq(cellstr(s, row_of(w, "debian-13.1.0")).index("4.2 MB/s"), P + 13, "the state 3 columns after the pips' end")
-    eq(end_of(s, row_of(w, "Internet Archive"), "1951.mp4"), max(ends) - 0, "the longest name whole")
-    w.resize(24, 160)
-    w.keys("G")
-    w.settle(0.3)
-    on(w, "fedora-45")
-    P2, _ = columns(w.screen, "fedora-45")
-    eq(P2, P, "the columns hold while the list scrolls (measured over the whole list, not the rows shown)")
-    w.keys("g")
-    w.settle(0.2)
-    # a window shorter than the list: it scrolls with the cursor, the pitch of two kept, the keys and their blank line free
+    r = row_of(w, "debian-13.1.0")
+    eq((cellstr(s, r).index(PIP_ON), end_of(s, r, "4.2 MB/s"), end_of(s, r, "48%")), (120, 151, 158), "the columns at the right edge, the same gutters")
+    eq(end_of(s, row_of(w, "Internet Archive"), "1951.mp4"), 5 + len("Internet Archive Prelinger Collection Duck and Cover 1951.mp4"), "the longest name whole")
+    # a window shorter than the list: it scrolls with the cursor, the pitch of two kept, the keys and their blank line free;
+    # a group's first row brings its label into view
     w.resize(24, 100)
     w.keys("G")
     w.settle(0.2)
@@ -776,14 +777,19 @@ def layout():
     on(w, "fedora-45")
     shown = [row_of(w, n) for n in names if s.find(n)]
     assert 5 <= len(shown) <= 10 and shown[-1] <= s.rows - 3, f"{shown}\n{s.dump()}"
-    eq({b2 - b1 for b1, b2 in zip(shown, shown[1:], strict=False)}, {2}, "still a row every second line")
     assert not s.find("Tears of Steel"), "the top scrolled out\n" + s.dump()
     eq(s.line(s.rows - 2).strip(), "", "a blank line above the keys")
     w.keys("g")
     w.settle(0.2)
     on(w, "Tears of Steel")
-    # a narrow window: the pips go first (the speed, the state's one column stay), then the state shrinks; what stopped a
-    # download is said whole while it fits, else "failed"
+    eq(cellstr(w.screen, 2)[1:7], "active", "back at the top: its label with it")
+    # narrower: how far goes first, then the pips (the speed, the state's one column stay), then the state shrinks; what
+    # stopped a download is said whole while it fits, else "failed"
+    w.resize(24, 56)
+    w.settle(0.2)
+    check_screen(w.screen, 56)
+    assert w.screen.find("the disk is full") and w.screen.find("MB/s") and not w.screen.find("43%") and any(
+        c in meter_letters() for y in range(24) for c in w.screen.line(y)), w.screen.dump()
     w.resize(24, 44)
     w.settle(0.2)
     check_screen(w.screen, 44)
@@ -849,10 +855,10 @@ def search():
     eq(y1, 4, "on the list's first line: the heading, the search line, each after a blank line")
     eq(row_of(w, "DVD x86_64"), 6, "a row every second line")
     on(w, "netinst.iso")
-    eq(cellstr(s, y1)[80], w_icon("SPROUT"), "the seedling in the state's column")
-    eq(end_of(s, y1, "1204"), 88, "how many share it right-aligned after it")
-    eq(end_of(s, y1, "754 MB"), 77, "its size right-aligned in the pips' column")
-    eq(cellstr(s, 2).index("7 found"), 80, "the count in the state's column")
+    eq(cellstr(s, y1)[83], w_icon("SPROUT"), "the seedling at the state's column's right end (S246.7)")
+    eq(end_of(s, y1, "1204"), 91, "how many share it right-aligned after it, where the state ends")
+    eq(end_of(s, y1, "754 MB"), 70, "its size right-aligned in the pips' column")
+    eq(end_of(s, 2, "7 found"), 91, "the count right-aligned in the state's column")
     eq(s.cells[dead][5][1], 22, "none seeding: faint")
     one_accent(s, "the results")
     w.keys("\r")
@@ -868,7 +874,7 @@ def search():
     w.keys("\x1b")
     w.has("Nosferatu", 3)
     assert not s.find("woody") and not s.find(w_icon("CHEVRON_RIGHT")), "Esc: the downloads, the line gone\n" + s.dump()
-    eq(row_of(w, "Tears of Steel"), 2, "the list back on its first line")
+    eq((cellstr(s, 2)[1:7], row_of(w, "Tears of Steel")), ("active", 4), "the list back on its first line, under its label")
     w.keys("/", *"debian", "\r")
     w.has("7 found", 1)                            # (the same search again: from memory, at once)
     eq(w.close(), 0, "ends clean")

@@ -224,25 +224,17 @@ eq "$(py 'fresh(); print(max(kp.FAM_LABEL + kp.px_of(i.name) for i in p.items if
 eq "$(py 'fresh(STATE + "muted\ton\n"); print(p.item("sound").value, p.item("sound").muted, p.item("brightness").muted)')" "62% True False" "muted, as kawa-quick --state says it: its level kept; the brightness does not follow"
 eq "$(py 'fresh(STATE + "muted\ton\n"); p.set_level("sound", 40); print(p.states["quick"]["muted"], p.item("sound").muted)')" "off False" "a level set unmutes here too"
 eq "$(py 'fresh(STATE.replace("70%", "no DDC/CI").replace("62%", "no output")); print(p.item("brightness").value, "|", p.item("sound").value, "|", [kp.percent(i.value) for i in p.items if i.kind == "meter"])')" "no DDC/CI | no output | [None, None]" "no level: the words"
-case_ "the instruments' pictures (the sound panel's and the brightness slider's: §4, S87): the fūrin's arcs grow with the sound, faint while muted; the lantern unlit at 0, its flame lit at any level, a halo past 70; both still (S225.18: no flicker, no sway, nothing redrawn on a clock); both 24 × 24; the meter's forty segments from under the name's first letter to the row's right inset"
-eq "$(py 'out = []
-for v in (0, 1, 33, 34, 66, 67, 100):
-    px = kp.furin_px(v); out.append(sum(1 for q in px if q[2] == "muted") // 2)
-print(*out)')" "0 6 6 14 14 24 24" "its sound arcs (both sides' pixels, a side counted) grow with the level: none, one, two, three"
-eq "$(py 'sw = lambda v, m=False: sorted({q[0] for q in kp.furin_px(v, m) if q[1] == 21})
-print(sw(0), sw(50), sw(100), sw(100, True))')" "[10, 11, 12, 13] [10, 11, 12, 13] [10, 11, 12, 13] [10, 11, 12, 13]" "its strip hangs straight down from the lip at every level, muted too"
-eq "$(py 'g = lambda v: next(k[1] for x, y, k, _ in kp.lantern_px(v) if (x, y) == (8, 12))
-flame = lambda v: sum(1 for x, y, k, _ in kp.lantern_px(v) if y in (11, 12, 13) and k == ("glow", 1))
-halo = lambda v: sum(1 for q in kp.lantern_px(v) if q[2] == "flame")
-print(g(0), g(30) < g(60) < g(100), flame(0), flame(1), halo(70), halo(100) > 0)')" "0.0 True 0 3 0 True" "the lantern: unlit at 0, its flame lit at any level, a halo only past 70"
-eq "$(py 'import inspect; print(list(inspect.signature(kp.lantern_px).parameters), list(inspect.signature(kp.furin_px).parameters), hasattr(kp, "PIC_MS"), hasattr(kp, "FLICKER"))')" "['level'] ['level', 'muted'] False False" "still: a picture is the level's (and mute's) alone — no clock, no pose, nothing to pose them with"
+case_ "the instruments' pictures (the sound panel's and the brightness slider's: §4, S246.5): the icon set's own signs — the sun's rays a fifth of the level a step (kawa-brightness's), the speaker's waves as kawa-volume's, crossed out while muted; the level's alone (S225.18: nothing redrawn on a clock); no picture drawn pixel by pixel; the meter's forty segments from under the name's first letter to the row's right inset"
+eq "$(py 'print(*[kp.level_sign("@bri", v) for v in (0, 19, 20, 50, 79, 80, 100)])')" "bri_0 bri_0 bri_1 bri_2 bri_3 bri_4 bri_4" "the brightness: a step a fifth, as the bar and the notice"
+eq "$(py 'print(*[kp.level_sign("@vol", v) for v in (0, 1, 25, 26, 50, 51, 75, 76, 100)], kp.level_sign("@vol", 60, True))')" "vol_0 vol_1 vol_1 vol_2 vol_2 vol_3 vol_3 vol_4 vol_4 vol_mute" "the sound: kawa-volume's steps, muted crossed out"
+eq "$(py 'ic = kp.icons("'"$REPO"'/configs/home/.config/fedokawaii/icons.sh"); print(all(kp.level_sign(i, v, m) in ic for i in ("@bri", "@vol") for v in range(0, 101, 5) for m in (False, True)))')" True "every sign it names is in the icon set"
+eq "$(py 'import inspect; print(list(inspect.signature(kp.level_sign).parameters), hasattr(kp, "lantern_px"), hasattr(kp, "furin_px"), hasattr(kp, "PIC_MS"), hasattr(kp, "FLICKER"))')" "['icon', 'level', 'muted'] False False False False" "still: a picture is the level's (and mute's) alone — no clock, no pose; no picture of its own"
 eq "$(grep -c 'timeout_add(PIC\|posed' "$REPO/bin/kawa-panel")" 0 "no timer redraws a picture while the panel is idle"
-eq "$(py 'print({(x, y) for x, y, *_ in kp.lantern_px(100) + kp.furin_px(100, False)} <= {(x, y) for x in range(24) for y in range(24)}, kp.LEVEL_PIC)')" "True 24" "both pictures 24 × 24"
 eq "$(py 'out = []
 for mode, st in (("sound", SOUND), ("brightness", "brightness\t70%\n")):
     opened(mode, st); m = p.item(mode); out.append((m.icon, m.big, p.slider_x(m) + (kp.BIG_SEGS - 1) * kp.CELL + kp.SEG_W == m.x + m.w - kp.RIGHT_IN, p.slider_x(m) == m.x + kp.WORD_X))
-print(out)')" "[('@furin', True, True, True), ('@lantern', True, True, True)]" "the last segment's ink on the right inset, the first under the words"
-eq "$(py 'opened("sound", SOUND.replace("62%", "no output")); a = (p.item("sound").icon, p.item("sound").value); opened("brightness", "brightness\tno DDC/CI\n"); print(*a, "|", p.item("brightness").icon, p.item("brightness").value)')" "@furin no output | @lantern no DDC/CI" "no level: the words, the picture at rest"
+print(out)')" "[('@vol', True, True, True), ('@bri', True, True, True)]" "the last segment's ink on the right inset, the first under the words"
+eq "$(py 'opened("sound", SOUND.replace("62%", "no output")); a = (p.item("sound").icon, p.item("sound").value); opened("brightness", "brightness\tno DDC/CI\n"); print(*a, "|", p.item("brightness").icon, p.item("brightness").value)')" "@vol no output | @bri no DDC/CI" "no level: the words, the picture at rest"
 case_ "the one face (art/face.txt, Sumi Face at its 12 px): FACE is the characters it draws and the space; NARROW the advances that are not a column's 8, as SumiFace.ttf has them (fontTools); every sign of the bar's set is in the font and in SIGNS; what the face lacks is set in a span of Sumi UI at its own 14 px, an icon of Sumi Icons in one of its, the face's own as they are"
 eq "$(py 'import logging, os; logging.disable(logging.WARNING)
 from fontTools.ttLib import TTFont
@@ -346,7 +338,7 @@ for st in (STATE, NO_BT):
     fresh(st); signs = [i.glyph for i in p.items if i.glyph]; a = (len(signs), len(set(signs)), [i.key for i in p.items if not i.glyph]); paged(st); b = [i.glyph for i in p.items]; out.append(a + (len(b), len(set(b)), all(b)))
 print(out)')" "[(6, 6, ['more'], 8, 8, True), (5, 5, ['more'], 7, 7, True)]" "the first page: every row its own sign but the way on; the second: every row its own"
 eq "$(py 'ic = kp.icons(); print(kp.face_runs(ic["sign_wifi_bar"] + " wi-fi") == ic["sign_wifi_bar"] + " wi-fi", all(c in kp.FACE or ord(c) in kp.SIGNS for c in ic["sign_night_bar"] + "night light"))')" "True True" "a sign and its label: the face's own, set as they are"
-case_ "every picture the sound panel's rows and headings wear is drawn in panel-art.txt (its level's by code: furin_px)"
+case_ "every picture the sound panel's rows and headings wear is drawn in panel-art.txt (its level's is the icon set's: level_sign)"
 eq "$(py 'pics = kp.read_pics("'"$PICS"'"); names = {kp.device_pic(*a) for a in (("out", "x · bluetooth"), ("out", "x · HDMI"), ("out", "analog"), ("in", "rear mic"), ("in", "Yeti"))}
 for st in (SOUND, SOUND.replace("muted\toff", "muted\ton").replace("mic\ton", "mic\tmuted"), "sound\tno output\nmuted\toff\nmic\tnone\n"):
     lay = kp.layout_sound(kp.parse_sound(st)); names |= {i.glyph for i in lay.items if i.glyph} | {h[0] for h in lay.heads}
@@ -1045,7 +1037,7 @@ eq "$(py 'opened("sound", SOUND); print(" ".join(i.key for i in p.items)); print
 eq "$(py 'opened("sound", SOUND); print(" ".join(f"{i.key}:{i.kind}:{i.x},{i.y},{i.w},{i.h}" for i in p.items), p.size, p.win)')" \
   "sound:meter:29,53,376,48 mute:row:29,101,376,24 mixer:row:29,125,376,24 out:62:row:29,205,376,24 out:73:row:29,229,376,24 in:67:row:29,309,376,24 in:90:row:29,333,376,24 mic:row:29,357,376,24 mictest:row:29,381,376,24 (434, 426) (434, 426)" \
   "its grid: 29 px from the left edge (the hairline and 28) and 21 from the top (the hairline and 20: 20 of paper all round, S232.2), a heading (its row, 24) and 8 px of air above its first row, 24 px of air above a heading that is not first, rows 24 touching, the level two rows"
-eq "$(py 'opened("sound", SOUND); print(p.item("sound").big, p.item("sound").icon, p.item("sound").fam, p.slider_x(p.item("sound")))')" "True @furin False 79" "the level an instrument (not the family's pips), the very one the brightness slider has"
+eq "$(py 'opened("sound", SOUND); print(p.item("sound").big, p.item("sound").icon, p.item("sound").fam, p.slider_x(p.item("sound")))')" "True @vol False 79" "the level an instrument (not the family's pips), the very one the brightness slider has"
 eq "$(py 'opened("sound", SOUND); print(" | ".join(f"{i.glyph} {i.name} {i.lit}" for i in p.items if i.key[:3] in ("out", "in:")))')" \
   "@jack line out · analog True | @monitor LG ULTRAGEAR · HDMI False | @jack rear mic True | @jack front mic False" "each device its own picture, by what it is; the default lit (no boxes ticked)"
 eq "$(py 'print([kp.device_pic(*a) for a in (("out", "line out · analog"), ("out", "LG ULTRAGEAR · HDMI"), ("out", "WH-1000XM4 · bluetooth"), ("out", "analog"), ("in", "rear mic"), ("in", "Yeti Stereo Microphone"), ("in", "line in"))])')" \
@@ -1054,7 +1046,7 @@ eq "$(py 'opened("sound", SOUND); print([i.lit and not i.value for i in p.items 
 eq "$(py 'opened("sound", SOUND); print(*[f"{i.glyph} {i.name} {i.keys} {i.accel}" for i in (p.item(k) for k in ("mute", "mixer", "mic", "mictest"))], sep=" | ")')" \
   "@speaker-mute mute m m | @sliders mixer x x | @mic-mute mute microphone n n | @mic-test test microphone t t" "each what it will do, its key at the row's end"
 eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton").replace("mic\ton", "mic\tmuted")); print(p.item("mute").glyph, p.item("mute").name, p.item("sound").muted, p.item("sound").value, p.item("sound").icon, "|", p.item("mic").glyph, p.item("mic").name)')" \
-  "@speaker-on unmute True 62% @furin | @mic unmute microphone" "muted: unmute (the level kept, its segments hollow), the microphone too"
+  "@speaker-on unmute True 62% @vol | @mic unmute microphone" "muted: unmute (the level kept, its segments hollow), the microphone too"
 eq "$(py 'opened("sound", "sound\tno output\nmuted\toff\nmic\tnone\n"); print(" ".join(i.key for i in p.items), p.nones, p.size)')" \
   "sound mute mixer [(29, 205), (29, 285)] (434, 330)" "no devices: each list says none; no input, no microphone to mute"
 case_ "the microphone's rows: the input's foot, the last of the panel; 20 px of pad and the hairline under them; a stray line of a kawa-quick from before draws nothing"
@@ -1131,7 +1123,7 @@ eq "$(py 'opened("sound", SOUND); p.focus = "mic"; p.key("Up"); p.key("Up"); pri
 # ── the brightness slider (--brightness) ───────────────────────────────────────────────
 case_ "the brightness slider: the instrument alone, as the sound panel has its level: that panel's width, two rows"
 eq "$(py 'opened("brightness", "brightness\t70%\n"); i = p.items[0]; print([(i.key, i.kind, i.icon, i.name, i.big, i.x, i.y, i.w, i.h)], p.size, p.win, p.slider_x(i))')" \
-  "[('brightness', 'meter', '@lantern', 'brightness', True, 29, 21, 376, 48)] (434, 90) (434, 90) 79"
+  "[('brightness', 'meter', '@bri', 'brightness', True, 29, 21, 376, 48)] (434, 90) (434, 90) 79"
 eq "$(py 'opened("sound", SOUND); print(p.slider_x(p.item("sound")))')" 79 "the sound panel's: the same column"
 case_ "its keys: ← → (h l) change it from the first press (it is all there is) — no cursor drawn for that; a click, a drag, the wheel"
 eq "$(py 'opened("brightness", "brightness\t70%\n"); p.key("Right"); p.key("h"); print(p.focus, p.state["brightness"], [c for c in u.calls if c.startswith("run")][0])')" \
