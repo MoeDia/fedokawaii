@@ -60,6 +60,10 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 - The mixer's tab names are wiremix's own, in Title Case: its configuration has no key for them (only their order
   and their marks), per its own `wiremix.toml` (wiremix 0.11.0, Fedora 45's package, `/usr/share/doc/wiremix`, read
   10 Dec 2026). The tab shown is marked as every tab here: by its ink alone.
+- The boot splash's meter (a 320 × 10 line with a glint, plymouth's script) and GRUB's timeout bar (an image-styled bar)
+  are not the desktop's pips: every bar and meter drawn by the desktop, a panel, a text screen or a notice is one
+  form (3 × 9 pips, 5 px apart, a dot unlit: `tools/pips-check.py`, `tests/static/test_pips.sh`), the two of the boot
+  are drawn before it runs.
 - Disk usage (gdu 5.32.0) draws each folder's share as a filled bar: its settings offer only that or `#` marks
   (`style.use-old-size-bar`, `/usr/share/doc/gdu/configuration.md`, read 10 Dec 2026), never the desktop's pips.
 - Agents (herdr 0.9.5) takes one set of colours for both moods, by name or hex (`[theme.custom]`; a set per mood only
