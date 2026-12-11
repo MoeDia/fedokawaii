@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 77 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 13:54, its last action: Fri 11 Dec 13:45 lane B was idle with work waiting (inbox): started
+week 77 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 13:59, its last action: Fri 11 Dec 13:45 lane B was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 13:55): 10 plan rows open: lane A 1 (fk-f); lane B 9 (s246a s246b s246c s246d s246e s246f s246g s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 75k / 235k / 27.5M, since the start 6.7M / 20.0M / 2570.6M; sonnet-5-5: 6 h 59k / 296k / 12.4M, since the start 3.2M / 26.9M / 618.0M
+ROWS LEFT (Fri 11 Dec 14:00): 10 plan rows open: lane A 1 (fk-f); lane B 9 (s246a s246b s246c s246d s246e s246f s246g s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 75k / 235k / 27.5M, since the start 6.7M / 20.0M / 2570.6M; sonnet-5-5: 6 h 84k / 345k / 15.9M, since the start 3.3M / 27.0M / 621.4M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -414,7 +414,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 13:55 Dubai
+# Round 29 pulse, Fri 11 Dec 14:00 Dubai
 
 Plan: 42 cut, 252 done, 2 now, 8 todo, 5 wait
 
@@ -702,6 +702,7 @@ Plan: 42 cut, 252 done, 2 now, 8 todo, 5 wait
 ## Last commits
 
 ```
+5a4df223c Fri 13:56 r29 B: s246a: every generated wallpaper removed (the lake, still water, kanji, old masters and the third-party pack): the list is the ten real cards; their generators, art/masters and tests gone; a saved choice for a retired picture shows the desk colour; --from gone; Guide, figure source and design-system text follow
 47a18b432 Fri 13:33 r29 B: s245a, s245c done; the renames' two leftover hunks (figures.py pack figure, design-system §1 names); ledger, plan
 1f0568fa1 Fri 13:31 r29 A: fk-f now (S245: the approval, go straight on): GO11 waits for lane B's s245a and a clean tree, then the whole suite on that HEAD and after-chain11 (fresh cut, the ISO twice, the VM chain); img/final/s245.png holds the three fixes
 a9088e61e Fri 13:29 r29 B: s245a: the card's 1 px hairline on the light desk (RULE ink, outside the card's drawn edge, along its corner steps; lock-card-rim.png, light only, the module draws it); lock proof light/dark looked at; test_generated 257/0, test_lock 207/0
@@ -716,7 +717,6 @@ bfc40472b Fri 02:18 r29 A: s234f: the wallpaper picker is one slot (S234.7): und
 fce92987f Fri 02:09 r29 B: s234i wait: the final sheet set waits for lane A's s234f and s234e (shot once at the end, S241.3)
 a3e8de65b Fri 02:03 r29 B: s232d closed as superseded: the sheet shooter left the tree in fk-e, S225/S244 end reviewer rounds; the proof chain is fk-f (lane A)
 e44f3bfbd Fri 01:57 r29 B: s233b in part: palette check 0 of 228 shots, instance finder retargeted to the S232 canon, findings and their dispositions in s233b-findings.md; row set wait over the open vendor findings
-e1fc387ea Fri 01:55 r29 B: s233b: the instance finder found the calculator drawn without frame or field: kawa-panel's Calc input mark had an eighth field after the placeholder words went (mark_ unpacks seven), so its draw raised; fixed, test_calc 55/0 (red before), shot in the kit light: hairline a84222 on all four sides, field, answer and sums
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
