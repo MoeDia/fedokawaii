@@ -3398,3 +3398,33 @@ He said: "The search box of the app launcher doesn't look right even though you 
 3. **Check it with tools/field-box.py:** two classes. The lock and login are frame A at 40 px. Every other field is a well at 32 px (panels) with `edge2` and no stairs, its edges on the content columns. Fail on any miss.
 
 **Proof:** add to `img/final/s248.png` the launcher (at rest, typed, a sum), Super+/, the calculator, the password prompt, torrents' find, yazi's new-file box, git's clone and the clipboard, plus the lock box for reference, both moods, at 2×, with field-box.py's numbers. Write "S248 READY". **fk-f waits for my "S248 approved"** (I'll answer within the hour). Budget as S248.
+
+## S250: one alignment and spacing pass over the whole system (owner, Fri 11 Dec 17:54 Dubai). This adds to S248 and S249 and lands in the same s248.png.
+
+He said: "Refine alignment and spacing overall more in the whole system."
+
+Make it measurable and do it once, by machine, not by eye:
+
+1. **One spacing scale.** Write it into design-system §4: every gap and padding is **4, 8, 12, 16 or 24 px** in panels, and whole rows or cells in text screens. The rules:
+   - a surface's inner padding is **16** on all four sides, with no exceptions;
+   - rows of one list are **20** apart;
+   - a heading and its first row are **12** apart;
+   - sections are **16** apart;
+   - icons sit **8** from their words;
+   - keycaps sit **8** from their words, with **16** between two hints.
+2. **One set of edges per surface.** In every panel, window and notice:
+   - the icons start on one column, the words on one column, and values and keycaps end on one right column;
+   - the beaded rules, the wells (S249), the row bands and the hints share those same left and right columns;
+   - text sits centred on its row.
+3. **tools/align-check.py, run over every sheet's surfaces, both moods.** For each surface it reports:
+   - the padding on each side;
+   - every distinct left and right edge, with a fail where two edges are 1 to 3 px apart, which means they meant to be one;
+   - every gap not on the scale;
+   - any row's text off its row's centre.
+   
+   Fix every finding at its source: build-themes, kawa-panel, mako, the icon font, the patches. Where a third-party program cannot do it, add a line in RELEASES' known limits with its doc.
+4. **Budget and order.** Do S248's two fixes and S249 first, then this.
+   - Stop new work at **84 %**, so that fk-f and fk-g fit before 90 %.
+   - If the pass cannot finish by then, write what's left on pulse.md's first line and wait for the reset on Tue 15 Dec 00:00. Then finish the pass and release.
+   - Never release half a pass.
+5. **Proof:** put align-check's summary in s248.png, with before and after numbers per surface, plus the surfaces it changed most, both moods.
