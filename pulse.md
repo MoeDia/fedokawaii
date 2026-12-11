@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 76 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 13:29, its last action: Fri 11 Dec 13:16 lane B was idle with work waiting (inbox): started
+week 76 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 13:34, its last action: Fri 11 Dec 13:16 lane B was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 13:30): 1 plan rows open: lane A 1 (fk-f). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 44k / 165k / 12.5M, since the start 6.7M / 19.9M / 2555.6M; sonnet-5-5: 6 h 22k / 113k / 4.4M, since the start 3.2M / 26.7M / 610.0M
+ROWS LEFT (Fri 11 Dec 13:35): 1 plan rows open: lane A 1 (fk-f). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 49k / 181k / 15.1M, since the start 6.7M / 19.9M / 2558.2M; sonnet-5-5: 6 h 24k / 115k / 4.7M, since the start 3.2M / 26.7M / 610.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -403,6 +403,8 @@ budget: lane B, Fri 11 Dec 02:24, week ≈ 69 %, sonnet: no inbox block for B; s
 budget: lane B, Fri 11 Dec 02:30, week ≈ 69 %, sonnet: s232d read: sheet run 282 shots, 6 states drew nothing (agents, dojo, saver x2 themes), cause not found, noted on the row; no open steer for B
 budget: lane B · week ≈ 69 % (r29-gate week; cap 90 %) · sonnet · Fri 11 Dec 02:50: inbox: open blocks are older overseer O blocks, none for lane B; s232d: the six empty sheet states diagnosed (kit tree home stand-ins) and fixed in pf3/sheets.sh, re-run drew all; no lane B row left (s233a/b, s234i wait)
 budget: lane A · week ≈ 70 % (r29-gate week; cap 90 %) · opus · Fri 11 Dec 03:14: s232d and s234i published, FINAL SHEETS READY (img/final, index.md 'Again, after S232 to S244', ready.md headline); an independent Opus reviewer's 9 findings fixed (485dba51 lessons' lock/picker/Super+U, 961df9e0 lessons' chord keycaps, help line, design-system, RELEASES) or named for him; both rows wait for 'final sheets approved' (s234i also s233b, lane B). No lane A row is now or todo. The whole suite runs as r29-s232d-suite* (log /dev/shm/s232d-suite.log, 0 failures at 29 files when this sitting ended); the next sitting reads it.
+budget: lane A · week ≈ 76 (r29-gate week; cap 90 %) · opus · Fri 11 Dec 13:31: S245 (13:15) read, rows s245a-c; lane B had begun s245a and s245c, so they are lane B's (split by message); lane A did s245b (80d6471b: the picker's 'notch' was the lake wallpaper's disc peeking 5 px past the border, the disc moved 12 px left, Guide figure redrawn; tests green) and assembled img/final/s245.png, ready.md's headline; fk-f now: GO11 unit starts the suite and after-chain11 once s245a is committed and the tree is clean
+budget: lane B, week ≈ 76 %, sonnet: S245 fixes 1 and 3 done (a9088e61e, 47a18b432), shots in /dev/shm/s245/out; fix 2 was lane A's (the wallpaper disc); fk-f is lane A's chain
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -411,7 +413,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 13:30 Dubai
+# Round 29 pulse, Fri 11 Dec 13:35 Dubai
 
 Plan: 42 cut, 252 done, 1 now, 5 wait
 
@@ -698,6 +700,8 @@ Plan: 42 cut, 252 done, 1 now, 5 wait
 ## Last commits
 
 ```
+47a18b432 Fri 13:33 r29 B: s245a, s245c done; the renames' two leftover hunks (figures.py pack figure, design-system §1 names); ledger, plan
+1f0568fa1 Fri 13:31 r29 A: fk-f now (S245: the approval, go straight on): GO11 waits for lane B's s245a and a clean tree, then the whole suite on that HEAD and after-chain11 (fresh cut, the ISO twice, the VM chain); img/final/s245.png holds the three fixes
 a9088e61e Fri 13:29 r29 B: s245a: the card's 1 px hairline on the light desk (RULE ink, outside the card's drawn edge, along its corner steps; lock-card-rim.png, light only, the module draws it); lock proof light/dark looked at; test_generated 257/0, test_lock 207/0
 80d6471b7 Fri 13:27 r29 A: s245b (S245.2): the wallpaper picker's red notch was stray: the lake wallpaper's disc showed its last art column (x 1471-1475, y 354-393) past the window's border at x 1470; tools/lantern-lake.py moves the disc 2 art px left (x 1230-1463, under the window with 6 px to spare), the masters redrawn and their sha256 in wallpapers.list, the Guide's picker figure redrawn from a kit on the tree. Verified: kit shots both moods (border alone at x 1470, 0 pixels changed outside the window), test_masters 8/0, test_pack 50/0, test_wallpaper 334/0. S245 rows: s245a and s245c are lane B's (begun there at 13:17 and 13:22)
 7403ee9b1 Fri 03:03 r29 A: s232d and s234i: FINAL SHEETS READY (img/final, its index section, ready.md); both wait for his 'final sheets approved' (s234i also for s233b); the proof chain after it
@@ -711,8 +715,6 @@ fce92987f Fri 02:09 r29 B: s234i wait: the final sheet set waits for lane A's s2
 a3e8de65b Fri 02:03 r29 B: s232d closed as superseded: the sheet shooter left the tree in fk-e, S225/S244 end reviewer rounds; the proof chain is fk-f (lane A)
 e44f3bfbd Fri 01:57 r29 B: s233b in part: palette check 0 of 228 shots, instance finder retargeted to the S232 canon, findings and their dispositions in s233b-findings.md; row set wait over the open vendor findings
 e1fc387ea Fri 01:55 r29 B: s233b: the instance finder found the calculator drawn without frame or field: kawa-panel's Calc input mark had an eighth field after the placeholder words went (mark_ unpacks seven), so its draw raised; fixed, test_calc 55/0 (red before), shot in the kit light: hairline a84222 on all four sides, field, answer and sums
-f945aecbe Fri 01:49 r29 A: s234d and s234h done (ledger lines, plan notes); s234f now: s242b landed, the wallpaper picker is free
-4ab0b4443 Fri 01:47 r29 A: s234d: typing, chess and the lessons open on one calm Start screen (S234.4): 'day N of T' and the Start key, nothing else; Start begins what the run chooses from the hidden record (lesson, game, colour, opponent, review, puzzles, the day's typing); no metric on any screen (WPM, accuracy, ratings, streaks, progress, history, results gone; the record kept and used); a session ends in one quiet line, then Start; Esc leaves; Super+U opens each straight onto it. One axis in all three: the key centred, the line on the cell nearest the key's ink (4 px at most, the tile's own air), the quiet line in the line's row; the key strong under the pointer. Chess: a narrow review panel says 'reading', never cut; the real-Stockfish case counts a game still going as kept (no resign); its pad 20. Docs: design-system Start screen and the arrow lines (s234h), components rows, the keys sheet. Verified: test_chess 21/0, chess_destroy 6/0, learn 213/0, learn_review 57/0, lesson_page 44/0, typing 140/0, help 141/0, system 33/0, keybinds 13/0, term 39/0, design_doc 81/0; regress learn-grid and typing held both moods; chess kit shots both moods (start, lesson, back: the line 2 px from the key's axis)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
