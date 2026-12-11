@@ -246,7 +246,7 @@ world() {   # world fresh|built [--themed]
   # the fake Fedora's commands, and the project as the user cloned it
   cp -a --no-preserve=ownership "$TI/stubs/." "$W/usr/local/bin/"
   mkdir -p "$W/home/fkuser/fedokawaii"
-  (cd "$REPO" && tar --exclude=./docs --exclude=./tests --exclude=./.git -cf - .) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"
+  (cd "$REPO" && tar --exclude=./docs --exclude=./tests --exclude=./.git --exclude-caches-all -cf - .) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (never a tool's cache: a .ruff_cache in the tree made a clone "differ from the toolkit")
   find "$W/home/fkuser/fedokawaii" -mindepth 1 -type d -empty -delete   # (as git has it: an empty folder left in a working tree made a clone "differ from the toolkit")
   (cd "$REPO" && tar -cf - ./tests/static/sete.waive) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (the static checks' report reads it)
   (cd "$REPO" && tar -cf - ./docs/lessons) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (the lessons step reads them)
