@@ -1225,6 +1225,7 @@ def layout_sound(s):
     items.append(instrument("sound", x0, y, r, speaker_pic(s), "volume", s, muted))
     y += BIG_H
     r += 1
+    y += GAP                  # (S248: the blocks stand a group apart, as quick settings' groups do — not a row of air)
     items.append(Item("mute", "row", x0, y, INNER, ROW, r, glyph="@speaker-mute" if not muted else "@speaker-on",
                       name="unmute" if muted else "mute", accel="m", keys="m", on=muted))
     y += ROW
@@ -1234,10 +1235,10 @@ def layout_sound(s):
     r += 1
     for icon, name, pre, devs in (("@headphones", "output", "out", s.get("outputs", [])),
                                   ("@mic", "input", "in", s.get("inputs", []))):
-        y += SECTION
+        y += GAP
         if not devs:             # (S246.4: a part with nothing in it is one quiet line, its heading with "none" at its end)
             heads.append((icon, name, x0, y, "none"))
-            y += HEAD_H
+            y += ROW
             continue
         heads.append((icon, name, x0, y))
         y += HEAD_H
@@ -3166,9 +3167,9 @@ def main(argv):
 
     def level_pic(cr, it, ink):
         """A level's picture: its sign (level_sign), its ink centred in the icon column the rows' icons stand in
-        (GLYPH_COL: one column of icons down the panel) and on the level's two rows."""
+        (GLYPH_COL: one column of icons down the panel) and on the level's name line (S248: not between its two rows)."""
         lv = percent(it.value) or 0
-        glyph(cr, it.x + GLYPH_X, it.y, ic.get(level_sign(it.icon, lv, it.muted), ""), ink, GLYPH_COL, it.h)
+        glyph(cr, it.x + GLYPH_X, it.y, ic.get(level_sign(it.icon, lv, it.muted), ""), ink, GLYPH_COL, ROW)
 
     def row_icon(cr, x, y, ref, ink):
         """A row's or a heading's icon in its 16 px column at x on the row at y: one of the panels'

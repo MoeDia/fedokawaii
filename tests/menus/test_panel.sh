@@ -1033,10 +1033,10 @@ has "$(cat "$REPO/bin/kawa-panel")" 'win.connect("unmap-event", lambda w, ev: (w
 # ── the sound panel (--sound) ──────────────────────────────────────────────────────────
 case_ "the sound panel: sound — the level, mute and the mixer, rows with their keys —, output and input — a row each under its own name and picture, the default lit —, the microphone's rows at the input's foot"
 eq "$(py 'opened("sound", SOUND); print(" ".join(i.key for i in p.items)); print(p.heads)')" \
-  "$(printf '%s\n' "sound mute mixer out:62 out:73 in:67 in:90 mic mictest" "[('@speaker-on', 'sound', 29, 21), ('@headphones', 'output', 29, 173), ('@mic', 'input', 29, 277)]")"
+  "$(printf '%s\n' "sound mute mixer out:62 out:73 in:67 in:90 mic mictest" "[('@speaker-on', 'sound', 29, 21), ('@headphones', 'output', 29, 165), ('@mic', 'input', 29, 253)]")"
 eq "$(py 'opened("sound", SOUND); print(" ".join(f"{i.key}:{i.kind}:{i.x},{i.y},{i.w},{i.h}" for i in p.items), p.size, p.win)')" \
-  "sound:meter:29,53,376,48 mute:row:29,101,376,24 mixer:row:29,125,376,24 out:62:row:29,205,376,24 out:73:row:29,229,376,24 in:67:row:29,309,376,24 in:90:row:29,333,376,24 mic:row:29,357,376,24 mictest:row:29,381,376,24 (434, 426) (434, 426)" \
-  "its grid: 29 px from the left edge (the hairline and 28) and 21 from the top (the hairline and 20: 20 of paper all round, S232.2), a heading (its row, 24) and 8 px of air above its first row, 24 px of air above a heading that is not first, rows 24 touching, the level two rows"
+  "sound:meter:29,53,376,48 mute:row:29,109,376,24 mixer:row:29,133,376,24 out:62:row:29,197,376,24 out:73:row:29,221,376,24 in:67:row:29,285,376,24 in:90:row:29,309,376,24 mic:row:29,333,376,24 mictest:row:29,357,376,24 (434, 402) (434, 402)" \
+  "its grid: 29 px from the left edge (the hairline and 28) and 21 from the top (the hairline and 20: 20 of paper all round, S232.2), a heading (its row, 24) and 8 px of air above its first row, 8 px of air above a heading that is not first (S248: a group's, as quick settings'), rows 24 touching, the level two rows"
 eq "$(py 'opened("sound", SOUND); print(p.item("sound").big, p.item("sound").icon, p.item("sound").fam, p.slider_x(p.item("sound")))')" "True @vol False 79" "the level an instrument (not the family's pips), the very one the brightness slider has"
 eq "$(py 'opened("sound", SOUND); print(" | ".join(f"{i.glyph} {i.name} {i.lit}" for i in p.items if i.key[:3] in ("out", "in:")))')" \
   "@jack line out · analog True | @monitor LG ULTRAGEAR · HDMI False | @jack rear mic True | @jack front mic False" "each device its own picture, by what it is; the default lit (no boxes ticked)"
@@ -1048,11 +1048,11 @@ eq "$(py 'opened("sound", SOUND); print(*[f"{i.glyph} {i.name} {i.keys} {i.accel
 eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton").replace("mic\ton", "mic\tmuted")); print(p.item("mute").glyph, p.item("mute").name, p.item("sound").muted, p.item("sound").value, p.item("sound").icon, "|", p.item("mic").glyph, p.item("mic").name)')" \
   "@speaker-on unmute True 62% @vol | @mic unmute microphone" "muted: unmute (the level kept, its segments hollow), the microphone too"
 eq "$(py 'opened("sound", "sound\tno output\nmuted\toff\nmic\tnone\n"); print(" ".join(i.key for i in p.items), p.nones, [h[1:] for h in p.heads if len(h) > 4], p.size)')" \
-  "sound mute mixer [] [('output', 29, 173, 'none'), ('input', 29, 229, 'none')] (434, 282)" "no devices: each part one quiet line (S246.4: its heading's, none at its end); no input, no microphone to mute"
+  "sound mute mixer [] [('output', 29, 165, 'none'), ('input', 29, 197, 'none')] (434, 242)" "no devices: each part one quiet line (S246.4: its heading's, none at its end); no input, no microphone to mute"
 case_ "the microphone's rows: the input's foot, the last of the panel; 20 px of pad and the hairline under them; a stray line of a kawa-quick from before draws nothing"
 eq "$(py 'opened("sound", SOUND); print(p.items[-1].key, p.items[-2].key, p.size[1] - (p.items[-1].y + p.items[-1].h))')" "mictest mic 21"
 eq "$(py 'opened("sound", SOUND.replace("mic\ton\n", "mic\ton\ncleanmic\ton\nlevel\t50%\n")); print(" ".join(i.key for i in p.items[-3:]), p.size)')" \
-  "in:90 mic mictest (434, 426)" "a stray cleanmic or level line draws nothing"
+  "in:90 mic mictest (434, 402)" "a stray cleanmic or level line draws nothing"
 case_ "mute microphone: a click switches it (kawa-quick --do micmute), the panel stays and reads back; test microphone runs on its own, the panel stays"
 eq "$(py 'opened("sound", SOUND); m = p.item("mic"); p.press(m.x + 5, m.y + 5); print(u.calls[-1]); u.answer(); print(u.calls[-1], p.visible)')" \
   "$(printf '%s\n' 'run kawa-quick --do micmute' 'run kawa-quick --state sound True')"
