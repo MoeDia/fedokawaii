@@ -315,7 +315,7 @@ PY
 )
 eq "$out" whole
 
-case_ "the panels' pointer, caret and switch as whole cells (S233 canon 4, 6, 7; kawa-panel cursor(), field, switch()): the 5 × 9 triangle tip right on rows 6–14, the caret 2 × 16 on rows 2–17 (the lock's, S246.6), the 18 × 9 outline from x 1 with its 5 × 5 knob filled right (on) or hollow left (off); the box's top row: its corner on x 9, the line on row 10, the stair from 2 px in, the far corner on x 0 of the last cell"
+case_ "the panels' pointer, caret and switch as whole cells (S233 canon 4, 6, 7; kawa-panel cursor(), field, switch()): the 5 × 9 triangle tip right on rows 6–14, the caret 2 × 16 on rows 2–17 (the lock's, S246.6), the 18 × 9 outline from x 1 with its 5 × 5 knob filled right (on) or hollow left (off); the well's three rows (S249): its top line on row 14 with the walls down from it on x 0 of the first cell and x 9 of the last, the walls whole on the row typed on, the bottom line on row 5 of the row under, square corners, no stair"
 out=$(python3 -I - "$REPO/configs/home/.local/share/fonts/SumiIconsTerm.ttf" <<'PY'
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -330,9 +330,9 @@ box = lambda x0, y0, w, h: {(x, y) for x in range(x0, x0 + w) for y in range(y0,
 frame = lambda x0, y0, w, h: box(x0, y0, w, h) - box(x0 + 1, y0 + 1, w - 2, h - 2)
 want = {"pointer": ([0xFF011], {(3 + i, 6 + j) for j in range(9) for i in range(min(j, 8 - j) + 1)}),
         "caret": ([0xFF012], box(1, 2, 2, 16)),
-        "box": ([0xFF082, 0xFF084, 0xFF083, 0xFF085, 0xFF086], {(9, y) for y in range(10, 20)} | box(9, 10, 32, 1)
-                | {(11 + i, 12 + j) for j, n in enumerate((4, 3, 2, 1)) for i in range(n)}
-                | {(38 - i, 12 + j) for j, n in enumerate((4, 3, 2, 1)) for i in range(n)} | {(40, y) for y in range(10, 20)}),
+        "well top": ([0xFF082, 0xFF083, 0xFF086], box(0, 14, 30, 1) | box(0, 14, 1, 6) | box(29, 14, 1, 6)),
+        "well walls": ([0xFF087, 0x20, 0xFF088], box(0, 0, 1, 20) | box(29, 0, 1, 20)),
+        "well bottom": ([0xFF089, 0xFF08A, 0xFF08D], box(0, 5, 30, 1) | box(0, 0, 1, 6) | box(29, 0, 1, 6)),
         "switch on": ([0xFF013, 0xFF014], frame(1, 6, 18, 9) | box(12, 8, 5, 5)),
         "switch off": ([0xFF015, 0xFF016], frame(1, 6, 18, 9) | frame(3, 8, 5, 5))}
 bad = [k for k, (cps, w) in want.items() if px(cps) != w]

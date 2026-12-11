@@ -37,17 +37,17 @@ BEAD = "\U000ff00e"                                # a heading's rule (§7): a b
 _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
 STATE = {"done": "finished", "downloading": "finding"}   # the words a row's state is said in (else the engine's own)
 POINTER, CARET = "\U000ff011", "\U000ff012"           # the one pointer and the one caret (§7), in the accent
-# the box you type in (S246.6: the lock's, screen.sh screen_read; art/icons.txt U+FF082 on): the top's corner, stair, line,
-# stair, corner; the bottom's the same; its two walls
-FIELD_T = ("\U000ff082", "\U000ff084", "\U000ff083", "\U000ff085", "\U000ff086")
-FIELD_B = ("\U000ff089", "\U000ff08b", "\U000ff08a", "\U000ff08c", "\U000ff08d")
+# the field you type in (S249: a well, screen.sh screen_read; art/icons.txt U+FF082 on): the top's corner, line, corner;
+# the bottom's the same; its two walls
+FIELD_T = ("\U000ff082", "\U000ff083", "\U000ff086")
+FIELD_B = ("\U000ff089", "\U000ff08a", "\U000ff08d")
 FIELD_L, FIELD_R = "\U000ff087", "\U000ff088"
 PIP_ON, PIP_OFF = "\U000ff00f", "\U000ff010"           # a level's pips (§4 Meter), two a cell
 
 
 def field_rule(pieces, cols, ink):
-    """The box's top or bottom row (S246.6), the window's width: its corners, the stair in the cells beside them, the line."""
-    return [(pieces[0] + pieces[1] + pieces[2] * max(0, cols - 4) + pieces[3] + pieces[4], ink)]
+    """The field's top or bottom row (S249), the window's width: its corners, the line between."""
+    return [(pieces[0] + pieces[1] * max(0, cols - 2) + pieces[2], ink)]
 
 
 def load_icons():
@@ -488,9 +488,9 @@ class App:
         top, n = self.geometry()
         items = self.items()
         if self.finding() and rows > 3:
-            ink = ACCENT if self.on_line else EDGE2      # (the accent while it holds the keys, as a window's hairline)
-            frame[1], frame[3] = (field_rule(p, cols, ink) for p in (FIELD_T, FIELD_B))
-            frame[2] = self.search_line(w, ink)
+            # (edge2 whether it holds the keys or not, S249: the caret says where the keys go)
+            frame[1], frame[3] = (field_rule(p, cols, EDGE2) for p in (FIELD_T, FIELD_B))
+            frame[2] = self.search_line(w, EDGE2)
         self.place(items, n)
         for k, it in enumerate(items[self.top:self.top + n]):
             frame[top + PITCH * k] = self.item_line(it, w)
@@ -530,8 +530,8 @@ class App:
         return max(0, end - NAME_AT), None, end, 0, None
 
     def search_line(self, w, ink):
-        """The row typed on, in its box (S246.6: the lock's — the top line on the row above, the bottom on the row under,
-        drawn by draw()): its walls at the window's first and last columns in INK, the words from the third (12 px in) and
+        """The row typed on, in its field (S249: a well — the top line on the row above, the bottom on the row under,
+        drawn by draw()): its walls at the window's first and last columns in INK, the words from the second (10 px in) and
         the one caret after them (§7: U+FF012 in the accent, still; foot's own cursor hidden; no ghost words, no chevron),
         how many were found at the state's column. While the sites are asked, the hourglass stands there (nothing moves:
         S225.18)."""
@@ -542,8 +542,8 @@ class App:
         count_x = state_x + state_w - cells(count) if state_w >= cells(count) else w - INSET - cells(count)
         if count_x - GAP - 1 < 8:
             count = ""
-        room = (count_x - GAP if count else w - INSET) - 1     # (the words from screen column 2: content column 1)
-        spans, text = [(FIELD_L, ink), " "], ""
+        room = count_x - GAP if count else w - INSET     # (the words from screen column 1: content column 0)
+        spans, text = [(FIELD_L, ink)], ""
         if self.query.text and room > 1:
             text, at = self.query.view(room - 1)
             if self.on_line:          # (the caret where the next letter goes: between two letters when you walk back)
@@ -559,7 +559,7 @@ class App:
         elif self.on_line and room > 0:
             spans.append((CARET, ACCENT))
             text = " "
-        used = 2 + cells(text)
+        used = 1 + cells(text)
         if count:
             spans += [" " * max(0, count_x + 1 - used), (count, MUTED)]
             used = max(used, count_x + 1) + cells(count)

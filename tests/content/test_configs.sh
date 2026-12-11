@@ -362,7 +362,7 @@ else
   case_ "fzf.opts: every option and colour parsed by fzf ($("$REAL_FZF" --version | cut -d' ' -f1))"
   out=$(FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts "$REAL_FZF" --filter x </dev/null 2>&1); r=$?
   eq "$r" 1 "1 = nothing matched; 2 = an option it does not know: $out"
-  case_ "fzf.opts: the search line first (no margin), in its box (S246.6: fzf's sharp input border, the accent; no chevron, no separator), the first row under it; the count on the search line; never an ellipsis; the pointer U+FF011"
+  case_ "fzf.opts: the search line first (no margin), in its box (S249: fzf's sharp input border in edge2, a well's line; no chevron, no separator), the first row under it; the count on the search line; never an ellipsis; the pointer U+FF011"
   out=$(FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts SHELL=/bin/bash python3 -I "$REPO/tests/lib/pty_run.py" \
     --cols 40 --rows 8 --hangup 1.5 -- bash -c "printf 'alpha\nbeta gamma delta epsilon zeta eta theta iota\n' | '$REAL_FZF'" \
     | python3 -I -c 'import sys,pyte; s=pyte.Screen(40,8); pyte.ByteStream(s).feed(sys.stdin.buffer.read()); print("\n".join(l.rstrip() for l in s.display))')

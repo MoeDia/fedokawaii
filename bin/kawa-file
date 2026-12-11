@@ -192,8 +192,8 @@ if [[ ${1:-} == --list ]]; then
   if locked "$f" "$k"; then
     say="its password, to see its contents (hidden as you type)"
     while :; do                                 # (a wrong one said here, and asked again)
-      # (fzf's columns, screen.sh: the heading and the words at the content's first, then the box you type in — the
-      # lock's, S246.6: screen_read; nothing shows as you type)
+      # (fzf's columns, screen.sh: the heading and the words at the content's first, then the field you type in — a
+      # well, S249: screen_read; nothing shows as you type)
       printf '\e[H\e[2J %s\n\n %s%s%s\n\n' "$(screen_heading "$ICON_FILE" "$name" "$W")" \
         "$INK_MUTED" "$say" "$INK_OFF" >/dev/tty
       screen_read PW hidden || exit 0

@@ -468,7 +468,7 @@ eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the scroll's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 111) (256, 111) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 21 + the box you type in (40, the lock's: S246.6) + 8 + a row (21) + 21 = 111, the window the box"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 107) (256, 107) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 21 + the well you type in (32, S249) + 12 + a row (21) + 21 = 107, the window the box"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the scroll clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \
@@ -1338,8 +1338,8 @@ eq "$(py 'def sheet(parts):
     L = []
     for n in range(parts): L += ["part\tI\tp%d" % n] + ["info\t\tk%d\td" % i for i in range(60 // parts)]
     return kp.layout_menu(kp.Menu(L, prompt="", fuzzy=True, caps=True, lines_shown=24))
-print({sheet(n).size[1] for n in (1, 2, 3, 6, 12)}, sheet(3).view[1], 24 * kp.ROW + 3 * (kp.HEAD_H + kp.SECTION))')" "{850} 744 744"
-eq "$(py 'print(kp.layout_menu(kp.Menu(["part\tI\tp", "info\t\tk\td"], prompt="", fuzzy=True, caps=True, lines_shown=24)).size[1])')" 162 "a sheet shorter than that: its own size (a pad, the field, a row of air, a heading and a row, a pad)"
+print({sheet(n).size[1] for n in (1, 2, 3, 6, 12)}, sheet(3).view[1], 24 * kp.ROW + 3 * (kp.HEAD_H + kp.SECTION))')" "{830} 744 744"
+eq "$(py 'print(kp.layout_menu(kp.Menu(["part\tI\tp", "info\t\tk\td"], prompt="", fuzzy=True, caps=True, lines_shown=24)).size[1])')" 142 "a sheet shorter than that: its own size (a pad, the well, its 12 px of air, a heading and a row, a pad)"
 case_ "--lines N: N lines of choices whole, their headings above them not counted"
 eq "$(py 'print(kp.layout_menu(kp.Menu(["part\t共\tshare", "row\tx\ta", "row\tx\tb", "row\tx\tc"], lines_shown=3)).view)')" None "a heading and three rows, three asked: all of it, no scrolling"
 eq "$(py 'm = kp.Menu(["part\t起\tone"] + ["row\t\tk\td"] * 5 + ["part\t写\ttwo"] + ["row\t\tk\td"] * 5, lines_shown=6)
@@ -1415,7 +1415,7 @@ case_ "a field alone (a password asked): the window ends a pad under it (20 and 
 eq "$(py 'L = kp.layout_menu(kp.Menu([], prompt="P  ", password=True, title="r.pdf · password"))
 print(L.size[1] - 2 * (kp.BORDER + kp.PAD_Y) - (kp.ROW + kp.GAP) - kp.FIELD_H)')" 0 "(the frame, the pads, the title's row and its air, the field: nothing else)"
 eq "$(py 'L = kp.layout_menu(kp.Menu(["row\tx\ta"], prompt="P  ", title="t"))
-print(L.size[1] - 2 * (kp.BORDER + kp.PAD_Y) - (kp.ROW + kp.GAP) - kp.FIELD_H - kp.SECTION - kp.ROW)')" 0 "(with rows: the row of air between the field and them stays)"
+print(L.size[1] - 2 * (kp.BORDER + kp.PAD_Y) - (kp.ROW + kp.GAP) - kp.FIELD_H - kp.FIELD_AIR - kp.ROW)')" 0 "(with rows: the well's air between the field and them stays, S249)"
 case_ "a password asked with --stay (a locked PDF, an archive — bug 10): Enter answers and the window stays; the caller's next page (\"wrong password\") in its place, the field empty, no new window; keys while it waits are not taken; done closes it at once"
 eq "$(py 'fresh(); got = []
 M = lambda t: kp.Menu([], prompt="P  ", password=True, stay=True, title=t)

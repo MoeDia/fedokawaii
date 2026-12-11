@@ -232,8 +232,8 @@ arrow); groups 8 px apart. Quick settings: brightness,
 sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
 page, in the same panel: back / theme, screensaver, wallpaper / share sound / devices, drives,
 backup / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
-function lost). The launcher: on top the box you type in, the lock's (the Field below: no sign, no rule, no
-placeholder word) —, 8 px, then what it finds: a program's own icon (16 px
+function lost). The launcher: on top the field you type in, a well (Fields below: no sign, no rule, no
+placeholder word) —, 12 px, then what it finds: a program's own icon (16 px
 as it comes, never scaled) centred on the signs' column, its name in small letters; eight rows at most. The
 selected row's band is `band` (dark `242321`, light `d9d3b1`). A row's words at its right end are read: `muted`,
 `text` on the band, `faint` only where nothing is there ("none", "no output": §5 absent). A part with nothing in it (the sound panel's output or input, the downloads, the drives, a weather with no days: S246.4) is one quiet line: its heading with "none" at the end of its rule, no block under it.
@@ -315,13 +315,32 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
   band (`band`, 21 rows of the row's 24, §3), in it the one pointer (`select_edge`, 5 × 9, its tip right), the name and the
   picture `text_on_select`; everything else keeps its own ink, so a thing that is on stays so and red never fights a band.
   It jumps, never moves by itself (no bob, S163.5). Held down by the pointer the ink goes strong.
-- **Field** (a line typed on: the launcher, Super+/, the calculator, a size, a password — S246.6, 11 Dec 2026: "the search
-  box looks the same as the login box on the lockscreen"): the lock's box everywhere — 40 px tall, as wide as the band's
-  place, frame A (a 1 px `accent` hairline, it holds the keys; the stair in `stair`, a pixel in), **no fill** (its parent's
-  ground through it), no sign, no rule under it, no placeholder word (v9-spec 4). What is typed `text` 12 px from its left
-  edge (a prompt's own words `muted` before it, a cell apart), the caret 2 × 16 in `accent` 1 px after it, still, 12 px
-  under the box's top: one inset both ways. A password's keys are the lock's dots (8 × 8, round, `accent`, 16 apart), the
-  caret on the next dot's columns 2–3, as the lock has it. Measured against `lock-box.png` by `tools/field-box.py`.
+- **Fields** (a line typed on — S249, 11 Dec 2026: "make sure overall all the boxes are consistent and intentional in
+  design"; it replaces S246.6's "the lock's box everywhere", which put a frame inside a frame). Two kinds, by where the
+  field stands:
+  1. **A surface's field** stands on the desk by itself: the lock's and the login's password box alone. It is frame A,
+     because it is a surface: 40 px tall, the 1 px `accent` hairline (it holds the keys), the stair in `stair` a pixel in,
+     **no fill**, no sign, no rule under it; the keys the lock's dots (8 × 8, round, `accent`, 16 apart), the caret 2 × 16
+     in `accent` 12 px under the top (`build-lock4.py` BOX, `kawa-lockmod`).
+  2. **A field inside a surface** is every other input — the launcher and Super+/, the calculator, the password prompt
+     (a PDF's, an archive's), torrents' find and paste, yazi's inputs, git's clone, notes' and the clipboard's search:
+     **a well**. A frame inside frame A would be the double border §3 forbids ("never a second frame inside"):
+     - **The line:** 1 px `edge2`, its square corners drawn, **no stair**, no fill (its parent's ground through it), no
+       underline. It never changes colour with focus: the caret shows where the keys go.
+     - **Height:** **32 px** in the panels — a 20 px text row, 6 px above and under it. In a text screen the same line in
+       the terminal's cells: three rows, its top line on y 14 of the row above, its bottom on y 5 of the row under —
+       32 px, the text row in the middle (Sumi Icons Term U+FF082–FF08D, art/icons.txt).
+     - **Inside:** what is typed starts **10 px** in (`text`; a prompt's own words `muted` before it, a cell apart); the
+       caret is the lock's, 2 × 16 in `accent`, centred on the text row (8 px under the line), 1 px after the last
+       letter, still. A password's keys are the lock's dots, the caret on the next dot's columns 2–3. Disabled: `faint`
+       words. No placeholder word (v9-spec 4).
+     - **Width:** exactly the surface's content: its two lines on the band's columns (where the cursor's band under it
+       starts and ends; a text screen's first and last column), so nothing pokes out or falls short.
+     - **Air:** the surface's own padding above it, **12 px** between the well and what follows.
+     - fzf's own border (the clipboard, git, a file's contents) takes a named style only: its sharpest single line,
+       `sharp`, in `edge2` (fzf.opts); where it still differs, RELEASES.md's known limits say so.
+  Measured by `tools/field-box.py`: the lock and the login frame A at 40 against `lock-box.png`, every other field a well
+  at 32 in `edge2` with no stair, its lines on the band's columns; it fails on any miss.
 - **Keycap** (wherever a key is named): a small tile, `key` paper in a 1 px `edge2` frame with its corners left out, a
   lip of `edge2` under it, its label in `muted` centred by its ink. Super is the hanging scroll, Shift its arrow, 10 × 8 and 8 × 8,
   pictures of `panel-art.txt`; a letter as the sheet writes it (case is meaning); the other keys a short word (enter, tab,
@@ -483,17 +502,16 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   A value in parts ("1 Nov 2026 · 6 days ago"): what it is in `text`, what follows — when, how long, where to
   go — `muted` unless it asks something of you (low, restart for it, repair); the dots `faint`, two columns of air
   each side where the line fits, else one.
-- **Search line** (a list long enough to filter; any line typed on — S246.6, the lock's box): three rows, the box's top
-  line on the row above (y 10), its walls on the row typed on, its bottom on the row below (y 9) — 40 px, as the lock's
-  and the panels' Field; the walls at the window's first and last columns (x 9 of the first, x 0 of the last), so what
-  is typed, from column 2, stands 12 px in; the stair a pixel in from each corner in the cell beside it, in the line's
-  ink (Sumi Icons Term U+FF082–FF08D: screen.sh `screen_read`, torrents; yazi's inputs and its help's search line inside
-  their frame, the box's top on the heading's paper: yazi.patch `frame::field_box`); the hairline `accent` while it holds the keys,
-  `edge2` when the list has them. No chevron, no sign. The count (or the hourglass while it is asked) right-aligned in
+- **Search line** (a list long enough to filter; any line typed on — S249, a well, §4 Fields): three rows, the well's
+  top line on the row above (y 14), its walls on the row typed on, its bottom on the row below (y 5) — 32 px, as the
+  panels' wells; the walls on the window's first and last columns (x 0 of the first, x 9 of the last: the band's), so
+  what is typed, from column 1, stands 10 px in; square corners, no stair (Sumi Icons Term U+FF082–FF08D: screen.sh
+  `screen_read`, torrents; yazi's inputs and its help's search line inside their frame, the well's top on the
+  heading's paper: yazi.patch `frame::field_box`); the line `edge2` whether it holds the keys or not. No chevron, no sign. The count (or the hourglass while it is asked) right-aligned in
   the state's column, `muted`. No ghost words (S233 canon 7): what a list holds the list says — empty, one `faint` row
   where a name would stand. The caret: U+FF012, the lock's 2 × 16 on rows 2–17, in `accent`, still, foot's own cursor
-  hidden. fzf draws its own: its sharp input border in `accent` (fzf.opts), the line in the middle of the cells — 41 px,
-  the words 17 px in, no stair — and foot's steady block for the caret (RELEASES.md known limits). A short list has
+  hidden. fzf draws its own: its sharp input border in `edge2` (fzf.opts), the line in the middle of the cells, no stair —
+  and foot's steady block for the caret (RELEASES.md known limits). A short list has
   none (Super+U, Super+W, the backup's drives): its letters are free for its own keys.
 - **Meter** (a quantity in a row: a torrent's progress, a lesson stage's, the lessons' parts and belts, a picture's
   steps, the first tour's pages): the panels' pips in characters (S233: one level, no segments) — Sumi Icons Term
@@ -505,8 +523,8 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
 - **Torrents** (`kawa-torrents`, one screen, S226.2; laid out again S234.2 and S246.7): the **Heading** (the magnet, `muted`, at column 0; `torrents`
   `strong` from column 3; the beads to the content's last column), one blank line, the list, one blank line, the **Footer**,
   its first key on the rows' sign column (the list's left edge).
-  The **Search line** is on the screen only while you find (the keyboard on it, or a search's results): in its box under
-  the heading (the box's top on the row under the heading, its bottom on the row above the list: S246.6). Nothing else: no tabs, no pane, no sorts, no totals. The list is
+  The **Search line** is on the screen only while you find (the keyboard on it, or a search's results): in its well under
+  the heading (the well's top on the row under the heading, its bottom on the row above the list: S249). Nothing else: no tabs, no pane, no sorts, no totals. The list is
   the downloads in three groups, each under its **Section label** (the word `muted` at the content's column 0, the beads
   on the heading's columns to its last, a line of air under it as under the heading): `active` (coming, or stopped by
   something), `waiting` (queued, paused), `done`; newest first in each (done: the last finished first). After Enter a

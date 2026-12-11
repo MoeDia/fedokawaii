@@ -93,7 +93,7 @@ open() { cd -- "$1" && printf '\e[H\e[2J' && exec lazygit; }
 # ── with none: how to get one ────────────────────────────────────────────────────────────
 # ask WHAT HINT — a line typed under the heading, printed (Enter takes it; empty or Esc: back). The
 # screen goes to the terminal itself: what is printed is the answer alone. The heading and the hint at the content's
-# first column (1), then the box you type in (screen_read: the lock's, S246.6) on the next three rows
+# first column (1), then the field you type in (screen_read: a well, S249) on the next three rows
 ask() {
   local v
   { printf '\e[H\e[2J %s\n\n' "$(screen_heading "$ICON_BRANCH" "$1" "$W")"

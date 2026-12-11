@@ -78,10 +78,10 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
   2026), and foot's cursor is a block, a beam or an underline (`man foot.ini`, [cursor], foot 1.28.0, read 10 Dec
   2026). A field a screen draws itself (git's address, a password, the torrents' search) has the lock's caret.
 - That search line's box is fzf's own sharp input border (`--input-border=sharp`; fzf takes a named border style only,
-  `man fzf`, fzf 0.74.5, read 11 Dec 2026), its lines drawn by foot in the middle of the cells: 41 px tall where the
-  lock's box is 40, the words 17 px in where the lock's are 12, and no stair. Every box the desktop draws itself — the
-  panels', the text screens' (`screen_read`, the torrents) — is the lock's to the pixel (`tools/field-box.py`).
-  A text screen's box has its stair in the line's ink, as the frames above.
+  `man fzf`, fzf 0.74.5, read 11 Dec 2026), in `edge2` as every field inside a surface (S249), its lines drawn by foot
+  in the middle of the cells: 41 px tall where a well is 32, its walls 4 px inside the band's columns, the words 16 px
+  in where a well's are 10. Every field the desktop draws itself — the panels', the text screens' (`screen_read`, the
+  torrents, yazi's inputs) — is a well to the pixel, and the lock's box frame A (`tools/field-box.py`).
 - The notes' search and their new-note line are Neovim's own command line: Neovim 0.12's message UI opens it with no
   border (`runtime/lua/vim/_core/ui2.lua`, its `cfg.border`; `ui2/cmdline.lua`, Neovim 0.12.6, read 11 Dec 2026), so
   in this release it has no box, and its caret is the terminal's.

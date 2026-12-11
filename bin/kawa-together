@@ -253,8 +253,8 @@ choose() {
 ask_pw() {
   local p
   width
-  # (fzf's columns, screen.sh: the heading and the words at the content's first, then the box you type in — the
-  # lock's, S246.6: screen_read; the key a tile, §7 Keys)
+  # (fzf's columns, screen.sh: the heading and the words at the content's first, then the field you type in — a
+  # well, S249: screen_read; the key a tile, §7 Keys)
   printf '\e[H\e[2J %s\n\n' "$(screen_heading "$ICON_TOGETHER" password "$W")"
   printf ' %s%s%s\n\n' "$INK_MUTED" "$1" "$INK_OFF"
   printf ' the password for this server, nothing shows as you type · %s alone: it has none\n\n' "$(screen_tile enter)"

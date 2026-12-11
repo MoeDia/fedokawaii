@@ -611,7 +611,7 @@ def w_icon(name):
 
 
 PIP_ON, PIP_OFF, POINTER, CARET = "\U000ff00f", "\U000ff010", "\U000ff011", "\U000ff012"
-FIELD = {chr(c) for c in range(0xFF082, 0xFF08E)}   # the box you type in (S246.6, the lock's: art/icons.txt U+FF082 on)
+FIELD = {chr(c) for c in range(0xFF082, 0xFF08E)}   # the field you type in (S249, a well: art/icons.txt U+FF082 on)
 FIELD_L, FIELD_R = "\U000ff087", "\U000ff088"
 
 
@@ -659,15 +659,14 @@ def check_screen(s, cols):
 
 
 def one_accent(s, where):
-    """The accent only on focus and selection: the cursor's pointer on its band, or the box you type in (its hairline,
-    S246.6) and its caret while you type there; never both; the brass of a meter (34, 35) nowhere."""
+    """The accent only on focus and selection: the cursor's pointer on its band, or the caret of the field you type in
+    (S249: the field's line edge2, never the accent); never both; the brass of a meter (34, 35) nowhere."""
     loud = sorted((y, x) for y in range(s.rows) for x in range(s.cols)
                   if s.cells[y][x][1] in (16, 20, 34, 35) and (s.cells[y][x][0] or " ") != " ")
     edge = [(y, x) for y, x in loud if s.cells[y][x][1] == 16 and s.cells[y][x][2] == 24 and x == 0]
-    box = [(y, x) for y, x in loud if y in (1, 2, 3) and s.cells[y][x][0] in FIELD and s.cells[y][x][1] == 16]
-    caret = [(y, x) for y, x in loud if y == 2 and s.cells[y][x][0] == CARET and s.cells[y][x][1] == 16 and box]
-    eq(loud, sorted(edge + box + caret), f"{where}: the accent only on the cursor's pointer or the focused box and its caret")
-    assert not (edge and box), f"{where}: two accents at once: {loud}"
+    caret = [(y, x) for y, x in loud if y == 2 and s.cells[y][x][0] == CARET and s.cells[y][x][1] == 16]
+    eq(loud, sorted(edge + caret), f"{where}: the accent only on the cursor's pointer or the field's caret")
+    assert not (edge and caret), f"{where}: two accents at once: {loud}"
 
 
 def layout():
@@ -839,16 +838,16 @@ def search():
     assert any("--busy" in c for c in calls("kawa-prowlarr")), "Prowlarr woken as the line takes the keyboard"
     assert 25 not in s.modes, "foot's own cursor hidden: the screen draws its caret (§7 Field)"
     eq(s.line(0)[4:12], "torrents", "the heading stays; the line under it, after a blank line")
-    eq({s.cells[1][x][:2] for x in range(2, s.cols - 2)}, {("\U000ff083", 16)}, "the box's top line on the row under the heading (S246.6)")
-    eq(cellstr(s, 1)[:2] + cellstr(s, 1)[-2:], "\U000ff082\U000ff084\U000ff085\U000ff086", "its corners, the stair beside them")
-    eq(cellstr(s, 3)[:2] + cellstr(s, 3)[-2:], "\U000ff089\U000ff08b\U000ff08c\U000ff08d", "its bottom on the row under the line")
-    eq((s.cells[2][0][:2], s.cells[2][s.cols - 1][:2]), ((FIELD_L, 16), (FIELD_R, 16)), "its walls at the window's first and last columns, in the accent: the keyboard is here")
-    eq(s.cells[2][2][:2], (CARET, 16), "the one caret (U+FF012, the accent) 12 px in from the wall, no ghost words, no chevron")
+    eq({s.cells[1][x][:2] for x in range(1, s.cols - 1)}, {("\U000ff083", 19)}, "the field's top line on the row under the heading, edge2 (S249)")
+    eq(cellstr(s, 1)[:1] + cellstr(s, 1)[-1:], "\U000ff082\U000ff086", "its corners, no stair")
+    eq(cellstr(s, 3)[:1] + cellstr(s, 3)[-1:], "\U000ff089\U000ff08d", "its bottom on the row under the line")
+    eq((s.cells[2][0][:2], s.cells[2][s.cols - 1][:2]), ((FIELD_L, 19), (FIELD_R, 19)), "its walls at the window's first and last columns, edge2 though the keyboard is here")
+    eq(s.cells[2][1][:2], (CARET, 16), "the one caret (U+FF012, the accent) 10 px in from the wall, no ghost words, no chevron")
     assert not any(s.cells[y][0][2] == 24 for y in range(s.rows)), "no cursor's band while you type"
     one_accent(s, "the line")
     for c in "debian":
         w.keys(c)
-    eq(cellstr(s, 2)[2:9], "debian" + CARET, "typed from the box's third column, the caret after it")
+    eq(cellstr(s, 2)[1:8], "debian" + CARET, "typed from the field's second column, the caret after it")
     w.keys("\r")
     w.has("debian-13.1.0-amd64-netinst.iso", 5)
     assert not s.find("Nosferatu"), "the results in the list's place\n" + s.dump()
@@ -916,8 +915,8 @@ def first_view():
     w = window()
     w.has("nothing yet", 5)
     w.settle(0.3)
-    eq(w.screen.cells[2][2][:2], (CARET, 16), "the caret in the box")
-    eq(w.screen.cells[2][0][:2], (FIELD_L, 16), "the box has the keyboard: its hairline the accent")
+    eq(w.screen.cells[2][1][:2], (CARET, 16), "the caret in the field: it has the keyboard")
+    eq(w.screen.cells[2][0][:2], (FIELD_L, 19), "the field's line edge2 all the same (S249)")
     eq(w.close(), 0, "ends clean")
 
 
@@ -961,7 +960,7 @@ def offer_other_key():
     w = window()
     w.has("From The Clipboard", 5)
     w.keys("/")
-    assert not w.screen.find("From The Clipboard") and w.screen.cells[2][2][0] == CARET, "/: left, and on to the line\n" + w.screen.dump()
+    assert not w.screen.find("From The Clipboard") and w.screen.cells[2][1][0] == CARET, "/: left, and on to the line\n" + w.screen.dump()
     eq(w.close(), 0, "ends clean")
     for text in ("magnet:?xt=urn:btih:" + "b" * 40 + "&dn=already", "https://example.org/a.torrent", "0123456789abcdef0123456789abcdef01234567"):
         clip(text)
@@ -1020,7 +1019,7 @@ def paste_key():
     w.keys("/")
     n = len(asked("add"))
     w.paste("hokusai  wave")
-    eq(cellstr(w.screen, 2)[2:14], "hokusai wave", "words pasted on the line are typed")
+    eq(cellstr(w.screen, 2)[1:13], "hokusai wave", "words pasted on the line are typed")
     eq(len(asked("add")), n, "and add nothing")
     eq(w.close(), 0, "ends clean")
 

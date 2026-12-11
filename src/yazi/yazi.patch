@@ -4,8 +4,8 @@ one of them (rename and the other inputs, trash and the other confirms, help, wh
 §4's panel drawn in whole cells of Sumi Icons Term (yazi-fm/src/frame.rs), with §7's heading inside, its keys as tiles; never a
 rounded frame, from Lua either; a confirm fits what it says; its files named under their folder. The frame is S232's frame A
 (square corners, the stair in the cells beside them); a chosen row's pointer (U+FF011) and a field's caret (U+FF012, the
-terminal's cursor hidden) are the desktop's, as the panels draw them; every field in the box you type in (S246.6: the
-lock's, frame::field_box). `yazi --version`: Patch.
+terminal's cursor hidden) are the desktop's, as the panels draw them; every field a well (S249: an edge2 line round
+the content's width, no stair, the words a column in: frame::field_box). `yazi --version`: Patch.
 Regenerate: tools/yazi-patch.sh.
 
 diff --git a/yazi-actor/src/app/quit.rs b/yazi-actor/src/app/quit.rs
@@ -962,10 +962,10 @@ index 5418ac9..2855017 100644
  		list.render(inner, buf);
 diff --git a/yazi-fm/src/frame.rs b/yazi-fm/src/frame.rs
 new file mode 100644
-index 0000000..88efbba
+index 0000000..88b429e
 --- /dev/null
 +++ b/yazi-fm/src/frame.rs
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,178 @@
 +// The desktop's pop-ups (fedokawaii, docs/design-system.md §4, §7): one frame for all of them, nothing in its
 +// rule. The frame is §4's (frame A) drawn in whole terminal cells of Sumi Icons Term (U+FF003..FF00A,
 +// art/icons.txt): the hairline, square corners, the stair inside them — in the accent where the pop-up holds
@@ -1036,21 +1036,22 @@ index 0000000..88efbba
 +	Line::from(spans).render(Rect { height: 1, ..area }, buf);
 +}
 +
-+/// The box you type in (S246.6: the lock's, as screen.sh's screen_read draws it; Sumi Icons Term U+FF082-FF08D, art/icons.txt):
++/// The field you type in (S249: a well, as screen.sh's screen_read draws it; Sumi Icons Term U+FF082-FF08D, art/icons.txt):
 +/// over three rows of AREA from its first — the top line on the first, the walls on the second, the bottom on the third —,
-+/// its walls a column outside the content's (x 9 of the cell before it, x 0 of the cell after), so the words, a column in,
-+/// stand 12 px from the wall; the stair a pixel in, in the line's ink (a cell has one). The row the words go on.
-+pub(crate) fn field_box(area: Rect, buf: &mut Buffer, style: Style) -> Rect {
-+	if area.height < 3 || area.width < 4 || area.x == 0 {
++/// its walls on the band's columns, a column outside the content's (x 0 of the cell before it, x 9 of the cell after), so
++/// the words, on the content's first column, stand 10 px from the wall; square corners, no stair, in edge2 whatever holds
++/// the keys (RULE). The row the words go on.
++pub(crate) fn field_box(area: Rect, buf: &mut Buffer) -> Rect {
++	if area.height < 3 || area.width < 2 || area.x == 0 {
 +		return Rect { height: area.height.min(1), ..area };
 +	}
 +	let (x, w) = (area.x - 1, area.width as usize + 2);
-+	let rule = |a: &str, s: &str, l: &str, t: &str, b: &str| format!("{a}{s}{}{t}{b}", l.repeat(w.saturating_sub(4)));
-+	buf.set_string(x, area.y, rule("\u{FF082}", "\u{FF084}", "\u{FF083}", "\u{FF085}", "\u{FF086}"), style);
-+	buf.set_string(x, area.y + 1, "\u{FF087}", style);
-+	buf.set_string(area.right(), area.y + 1, "\u{FF088}", style);
-+	buf.set_string(x, area.y + 2, rule("\u{FF089}", "\u{FF08B}", "\u{FF08A}", "\u{FF08C}", "\u{FF08D}"), style);
-+	Rect { x: area.x + 1, y: area.y + 1, width: area.width.saturating_sub(2), height: 1 }
++	let rule = |a: &str, l: &str, b: &str| format!("{a}{}{b}", l.repeat(w - 2));
++	buf.set_string(x, area.y, rule("\u{FF082}", "\u{FF083}", "\u{FF086}"), RULE);
++	buf.set_string(x, area.y + 1, "\u{FF087}", RULE);
++	buf.set_string(area.right(), area.y + 1, "\u{FF088}", RULE);
++	buf.set_string(x, area.y + 2, rule("\u{FF089}", "\u{FF08A}", "\u{FF08D}"), RULE);
++	Rect { y: area.y + 1, height: 1, ..area }
 +}
 +
 +/// A key as §7 draws it: a tile of whole cells (U+FF000 + its ASCII code, its two ends) in the ink it is given.
@@ -1223,7 +1224,7 @@ index a234040..89085ea 100644
  	}
  }
 diff --git a/yazi-fm/src/help/help.rs b/yazi-fm/src/help/help.rs
-index 221481a..b13c7bd 100644
+index 221481a..1a3202a 100644
 --- a/yazi-fm/src/help/help.rs
 +++ b/yazi-fm/src/help/help.rs
 @@ -1,10 +1,9 @@
@@ -1285,10 +1286,10 @@ index 221481a..b13c7bd 100644
 +			Line::from(vec![Span::raw("keys"), Span::styled(format!("  {layer}"), frame::MUTED)]),
 +		);
 +
-+		// §7's search line in the box you type in (S246.6: the lock's, frame::field_box — its top line on the heading's
++		// §7's search line in the field you type in (S249: a well, frame::field_box — its top line on the heading's
 +		// row of paper, its bottom on the search line's): what is typed, then the caret (yazi-widgets' Input), no sign, no
 +		// ghost words; the count at its end (the count first: a Line's render styles its whole room, the caret goes over it)
-+		let line = frame::field_box(Rect { y: inner.y.saturating_sub(1), height: 3, ..inner }, buf, THEME.help.border.get().into());
++		let line = frame::field_box(Rect { y: inner.y.saturating_sub(1), height: 3, ..inner }, buf);
 +		Line::styled(n.to_string(), frame::MUTED).right_aligned().render(line, buf);
 +		let field = Rect { width: line.width.saturating_sub(7), ..line };
 +		help.input.render(field, buf);
@@ -1301,7 +1302,7 @@ index 221481a..b13c7bd 100644
  	}
  }
 diff --git a/yazi-fm/src/input/input.rs b/yazi-fm/src/input/input.rs
-index 6a0b211..3787bc8 100644
+index 6a0b211..4095f1f 100644
 --- a/yazi-fm/src/input/input.rs
 +++ b/yazi-fm/src/input/input.rs
 @@ -1,11 +1,8 @@
@@ -1385,9 +1386,9 @@ index 6a0b211..3787bc8 100644
 +			Line::from(Span::styled(title, THEME.input.title.get())),
 +		);
 +
-+		// The field in the box you type in (S246.6: the lock's, frame::field_box): its top line on the heading's row of
++		// The field you type in (S249: a well, frame::field_box): its top line on the heading's row of
 +		// paper, the words on the next, its bottom under them; no sign before them
-+		let field = frame::field_box(Rect { y: inner.y.saturating_sub(1), height: 3, ..inner }, buf, THEME.input.border.get().into());
++		let field = frame::field_box(Rect { y: inner.y.saturating_sub(1), height: 3, ..inner }, buf);
 +
 +		// (a cell short: the caret takes one of its own, yazi-widgets' Input)
 +		self.core.input.main.repos(Rect { width: field.width.saturating_sub(1), ..field });

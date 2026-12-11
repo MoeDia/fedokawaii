@@ -176,9 +176,10 @@ QUICK_MARKS = 46                     # … its marks' column: a chord of three k
 ABSENT = ("none", "offline", "not set up", "never", "not offered")   # … a state that is nothing there (§5: faint)
 SECTION = ROW                        # the air above a heading (none at a panel's top)
 KEY_H = ROW                          # a key: one row high, its 1 px frame inside the row
-FIELD_H, FIELD_IN = 40, 12           # where you type (S246.6): the lock's box — 40 high, frame A (the accent hairline, the stair a
-                                     # pixel in), no fill, no sign, no rule; the words FIELD_IN from its left edge, the caret 2 × 16
-                                     # the same 12 from its top: one inset both ways (build-lock4.py BOX, kawa-lockmod)
+FIELD_H, FIELD_IN, FIELD_AIR = 32, 10, 12   # where you type in a surface (S249, §4 Fields): a well — a 1 px edge2 line, its
+                                     # corners drawn, no stair, no fill, no rule: 32 high (a 20 px text row, 6 above and under), the
+                                     # words FIELD_IN from its left line, the caret the lock's 2 × 16 on the text row; FIELD_AIR under
+                                     # it before what follows. Frame A at 40 is the lock's and the login's box alone: a surface
 KEY_DOT, KEY_PITCH = ("..####..", ".######.", "########", "########", "########", "########", ".######.", "..####.."), 16
                                      # a password's key in it: the lock's dot (build-lock4.py DOT), 8 × 8 in the accent, 16 apart
 SEGS, SEG_W, SEG_H = 20, 6, 10       # a meter: 20 segments 6 × 10 px, one a cell (2 px of air) — 5 % each
@@ -964,7 +965,7 @@ def layout_family(m):
     y, items, marks, r, gap = FAM_TOP, [], [], 0, False
     if m.prompt is not None:
         marks.append(("field", FAM_X, y, FAM_BAND_W, "", m.query, False))
-        y += FIELD_H + FAM_GROUP               # (as the launcher's: the box, a group's air)
+        y += FIELD_H + FIELD_AIR               # (as the launcher's: the well, its air)
     for i, kind, f in m.lines:
         if kind == "blank":
             gap = bool(items or marks)
@@ -998,10 +999,9 @@ def layout_menu(m):
         y += ROW + GAP
     if m.prompt is not None:
         marks.append(("field", x0 - BAND_OUT, y, w + 2 * BAND_OUT, title_parts(m.prompt)[1], m.query, m.password))
-        # (the line typed on, then a row of air before the first row — as in every text screen,
-        # one blank line between where you type and what it finds; a field alone, a password's,
-        # ends the window: the pad under it as above the title)
-        y += FIELD_H + (SECTION if m.lines else 0)
+        # (the line typed on, then the well's air before the first row; a field alone, a
+        # password's, ends the window: the pad under it as above the title)
+        y += FIELD_H + (FIELD_AIR if m.lines else 0)
     top = y
     lines = m.lines
     if m.query and m.fuzzy:
@@ -1362,16 +1362,16 @@ class Launcher(Menu):
 
 def launch_h(rows):
     """The launcher's frame showing ROWS entries, its height: the box, a group's air, the rows, the foot."""
-    return FAM_TOP + FIELD_H + FAM_GROUP + rows * ROW - (ROW - FAM_H) + FAM_FOOT
+    return FAM_TOP + FIELD_H + FIELD_AIR + rows * ROW - (ROW - FAM_H) + FAM_FOOT
 
 
 def layout_launcher(m):
-    """The launcher in the family (v9-spec 4, S171): the box you type in on top (the lock's, S246.6: 40 tall,
-    no sign) — then 8 px, then what it finds, rows 24 apart, eight at most (more scroll); 20 px of the
+    """The launcher in the family (v9-spec 4, S171): the well you type in on top (S249: 32 tall, no sign, on the
+    band's columns) — then 12 px, then what it finds, rows 24 apart, eight at most (more scroll); 20 px of the
     panel above the inset and under the last row. Its size kept while typing."""
     y = FAM_TOP
     marks = [("field", FAM_X, y, FAM_BAND_W, "", m.query, False)]
-    y += FIELD_H + FAM_GROUP
+    y += FIELD_H + FIELD_AIR
     top = y
     items, r = [], 0
     ans = m.answer_now()
@@ -1457,7 +1457,7 @@ def layout_calc(m):
     heads = [("calc", "calculator", x0, y)]
     y += HEAD_H
     marks = [("field", x0 - BAND_OUT, y, w + 2 * BAND_OUT, "", m.query, False)]
-    y += FIELD_H + GAP
+    y += FIELD_H + FIELD_AIR
     ans = m.answer_now() or (m.copied or "")
     marks.append(("answer", x0, y, w, CALC_ANSWER_H, ans, m.copied, not ans and bool(m.query) and m.none == m.query))
     y += CALC_ANSWER_H + GAP
@@ -3297,11 +3297,11 @@ def main(argv):
             lw = text_layout(cr, t).get_pixel_extents()[0]
             name = {"today": "text_on_accent", "dim": "faint", "head": "muted"}.get(state, "text")
             text(cr, x + (w - lw.width) // 2 - lw.x, y + (h - LINE) // 2, t, name)
-        elif k == "field":                        # (where you type, S246.6: the lock's box — frame A in the accent, the
-            _, x, y, w, words, query, dots = m    # stair a pixel in, no fill: its parent's ground; a prompt's words muted,
-            frame(cr, x, y, w, FIELD_H, "accent") # what is typed after them, the caret 2 × 16 after that, still; a
-            stair(cr, x, y, w, FIELD_H)           # password's keys the lock's dots, the caret in the next one's place)
-            tx, ty = x + FIELD_IN, y + (FIELD_H - LINE) // 2
+        elif k == "field":                        # (where you type, S249: a well — the edge2 line, its corners drawn, no
+            _, x, y, w, words, query, dots = m    # stair, no fill: its parent's ground; a prompt's words muted, what is
+            frame(cr, x, y, w, FIELD_H, "edge2")  # typed after them, the caret 2 × 16 on the text row after that, still;
+            tx, ty = x + FIELD_IN, y + (FIELD_H - LINE) // 2   # a password's keys the lock's dots, the caret in the next one's place)
+            cy = y + (FIELD_H - 16) // 2
             room = w - 2 * FIELD_IN - 3
             pw = text(cr, tx, ty, words, "muted", width=room) + CELL if words else 0
             if dots:
@@ -3313,7 +3313,7 @@ def main(argv):
                 qw = n * KEY_PITCH + 1 if n else 0    # (the caret on the next dot's columns 2–3, as the lock's)
             else:
                 qw = text(cr, tx + pw, ty, query, "text", width=room - pw, tail=True) if query else 0
-            box(cr, tx + pw + qw + 1, y + FIELD_IN, 2, FIELD_H - 2 * FIELD_IN, "accent")
+            box(cr, tx + pw + qw + 1, cy, 2, 16, "accent")
         elif k == "fline":                        # (the family's line: centred on the band)
             _, x, y, w, t, ink = m
             lw = text_layout(cr, t).get_pixel_extents()[0]

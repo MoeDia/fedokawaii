@@ -69,9 +69,9 @@ prepend_rules = [
 ]
 
 # The pop-ups (the patched yazi, src/yazi/yazi.patch: §4's frame, §7's heading inside it): their words lower case, no
-# colon, a heading's; their rooms fitted. An input's words in the box you type in (S246.6: the lock's), its top line on the
+# colon, a heading's; their rooms fitted. An input's words in the field you type in (S249: a well), its top line on the
 # heading's paper: six rows. Rename's words lie over the name they rename: four rows up from under the row (the ring, the
-# heading, the box's top line), one column right (the words four columns into the pop-up, the name five into the row).
+# heading, the well's top line), one column right (the words four columns into the pop-up, the name five into the row).
 [input]
 cd_title      = "go to"
 cd_offset     = [ 0, 4, 64, 6 ]
