@@ -1047,8 +1047,8 @@ eq "$(py 'opened("sound", SOUND); print(*[f"{i.glyph} {i.name} {i.keys} {i.accel
   "@speaker-mute mute m m | @sliders mixer x x | @mic-mute mute microphone n n | @mic-test test microphone t t" "each what it will do, its key at the row's end"
 eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton").replace("mic\ton", "mic\tmuted")); print(p.item("mute").glyph, p.item("mute").name, p.item("sound").muted, p.item("sound").value, p.item("sound").icon, "|", p.item("mic").glyph, p.item("mic").name)')" \
   "@speaker-on unmute True 62% @vol | @mic unmute microphone" "muted: unmute (the level kept, its segments hollow), the microphone too"
-eq "$(py 'opened("sound", "sound\tno output\nmuted\toff\nmic\tnone\n"); print(" ".join(i.key for i in p.items), p.nones, p.size)')" \
-  "sound mute mixer [(29, 205), (29, 285)] (434, 330)" "no devices: each list says none; no input, no microphone to mute"
+eq "$(py 'opened("sound", "sound\tno output\nmuted\toff\nmic\tnone\n"); print(" ".join(i.key for i in p.items), p.nones, [h[1:] for h in p.heads if len(h) > 4], p.size)')" \
+  "sound mute mixer [] [('output', 29, 173, 'none'), ('input', 29, 229, 'none')] (434, 282)" "no devices: each part one quiet line (S246.4: its heading's, none at its end); no input, no microphone to mute"
 case_ "the microphone's rows: the input's foot, the last of the panel; 20 px of pad and the hairline under them; a stray line of a kawa-quick from before draws nothing"
 eq "$(py 'opened("sound", SOUND); print(p.items[-1].key, p.items[-2].key, p.size[1] - (p.items[-1].y + p.items[-1].h))')" "mictest mic 21"
 eq "$(py 'opened("sound", SOUND.replace("mic\ton\n", "mic\ton\ncleanmic\ton\nlevel\t50%\n")); print(" ".join(i.key for i in p.items[-3:]), p.size)')" \

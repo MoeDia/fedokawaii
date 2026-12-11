@@ -237,7 +237,7 @@ function lost). The launcher: on top its search inset, a row's band 21 tall in `
 placeholder word, a 1 px rule (`accent_lo`) under it —, 8 px, then what it finds: a program's own icon (16 px
 as it comes, never scaled) centred on the signs' column, its name in small letters; eight rows at most. The
 selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b` / `f7f1cf` (design v9's). A row's words at its right end are read: `muted`,
-`text` on the band, `faint` only where nothing is there ("none", "no output": §5 absent).
+`text` on the band, `faint` only where nothing is there ("none", "no output": §5 absent). A part with nothing in it (the sound panel's output or input, S246.4) is one quiet line: its heading with "none" at the end of its rule, no block under it.
 
 | name | px | cells | use |
 |---|---|---|---|

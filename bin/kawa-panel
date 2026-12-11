@@ -1211,7 +1211,7 @@ def layout_quick(s):
 def layout_sound(s):
     """The sound panel (§4): sound — the level as quick settings has it, then mute and the mixer, rows with
     their keys · output and input: a row per device, its own name, the one in use marked (a list with
-    none says "none") · the microphone's rows at the input's foot. Each part under its heading."""
+    none says "none" in its heading's line) · the microphone's rows at the input's foot. Each part under its heading."""
     x0, y = BORDER + PAD_X, BORDER + PAD_Y
     items, heads, nones, r = [], [], [], 0
     muted = s.get("muted") == "on"
@@ -1230,11 +1230,12 @@ def layout_sound(s):
     for icon, name, pre, devs in (("@headphones", "output", "out", s.get("outputs", [])),
                                   ("@mic", "input", "in", s.get("inputs", []))):
         y += SECTION
+        if not devs:             # (S246.4: a part with nothing in it is one quiet line, its heading with "none" at its end)
+            heads.append((icon, name, x0, y, "none"))
+            y += HEAD_H
+            continue
         heads.append((icon, name, x0, y))
         y += HEAD_H
-        if not devs:
-            nones.append((x0, y))
-            y += ROW
         for dev_id, default, label in devs:
             items.append(Item(f"{pre}:{dev_id}", "row", x0, y, INNER, ROW, r, glyph=device_pic(pre, label),
                               name=label, lit=default))
