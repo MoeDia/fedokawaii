@@ -202,10 +202,10 @@ eq "$(python3 -I "$G/drive.py" "$g" "$TMP/theme" draw "$REPO/configs/home/.local
 light (1, 0, 0) (1, -277, -156) (1, -320, -140) (2, -640, -360) (2, 0, 0)"
 [[ ! -e $REPO/configs/setup/greeter && ! -e $REPO/tools/build-lk2.py ]] && _ok || _no "LK-2's parts are back"
 lacks "$(tr -d '\n' <"$g")" 'tanuki'; lacks "$(cat "$g")" 'you are back'; lacks "$(cat "$g")" 'GATE'
-case_ "…drawn (his card, S239, S241.1): the ground one colour; the card face down, 4 px an art px, centred, its top at y 230, no frame round it; the box 284 × 40 at 818,666; a dot a key (8 × 8, 16 px apart, the row centred, fourteen at most), then the caret 2 × 16 only with the keyboard and nothing moving; wrong: the card shaken, then the dots gone; the turn: nearest columns, centred; the face"
+case_ "…drawn (his card, S239, S241.1): the ground one colour; the card face down, 4 px an art px, centred, its top at y 230, no frame round it (on light its 1 px hairline, its outermost pixels: S245.1); the box 284 × 40 at 818,666; a dot a key (8 × 8, 16 px apart, the row centred, fourteen at most), then the caret 2 × 16 only with the keyboard and nothing moving; wrong: the card shaken, then the dots gone; the turn: nearest columns, centred; the face"
 out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii" "$D" <<'PY'
 import sys
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter
 art, d = sys.argv[1:]
 bad = []
 for t in ("dark", "light"):
@@ -217,7 +217,14 @@ for t in ("dark", "light"):
         c = Image.new("RGBA", (cols, h))
         for x in range(cols):
             c.paste(side.crop((min(w - 1, int((x + 0.5) * w / cols)), 0, min(w - 1, int((x + 0.5) * w / cols)) + 1, h)), (x, 0))
-        return c.resize((cols * 4, h * 4), Image.NEAREST)
+        c = c.resize((cols * 4, h * 4), Image.NEAREST)
+        if t == "light":                   # (S245.1: its hairline, the card's outermost pixels: one whose 8 neighbours are not all card)
+            a = c.getchannel("A").point(lambda v: 255 if v else 0)
+            edge = ImageChops.subtract(a, a.filter(ImageFilter.MinFilter(3)))
+            frame = Image.new("L", a.size, 255); frame.paste(0, (1, 1, a.width - 1, a.height - 1))   # (and the picture's own border)
+            edge = ImageChops.lighter(edge, ImageChops.multiply(a, frame))
+            c.paste(Image.open(f"{art}/light/lock-card-rim.png").convert("RGBA").resize(c.size), (0, 0), edge)
+        return c
     def want(k, car=True, dx=0, side=back, cols=None):
         im = ground.copy()
         c = card(side, cols)
@@ -266,6 +273,7 @@ for t in dark light; do
   for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,dot,caret,card-back,card-face}.png "$REPO/configs/home/.local/share/fonts/SumiFace.ttf"; do
     [[ -s $f ]] && _ok || _no "no $f"
   done
+  [[ $t == dark ]] || { [[ -s $REPO/configs/home/.local/share/fedokawaii/light/lock-card-rim.png ]] && _ok || _no "no light/lock-card-rim.png"; }
   while IFS= read -r u; do
     [[ $u == stair-[tb][lr].png ]] && _ok || _no "$t gtklock.css names $u: not installed beside it by setup.sh"
   done < <(grep -o 'url("[^"]*")' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" | sed 's/url("//; s/")//')
@@ -273,5 +281,6 @@ done
 fn=$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")
 has "$fn" '"$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,dot,caret,card-back,card-face}.png' "setup installs the lock's pictures beside the css"
 has "$fn" '"$REPO_DIR/configs/home/.local/share/fonts/SumiFace.ttf" "$d/"'
+has "$fn" '[[ $t == dark ]] || install -m 0644 "$REPO_DIR/configs/home/.local/share/fedokawaii/$t/lock-card-rim.png" "$d/"' "setup installs the light card's hairline ink"
 has "$fn" "find \"\$d\" -maxdepth 1 \\( -name 'greet-*' -o -name 'lock-*' \\) -delete"
 done_

@@ -12,7 +12,7 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 | Part | What you get | Key |
 |---|---|---|
 | The bar | three workspaces, the date, the clock with its seconds dead centre, the weather, the arrow to quick settings; the keyboard layout (us / ar, capitals while Caps Lock is on), sound and memory appear beside the arrow when they change | — |
-| Windows | dwl, patched: a golden spiral, columns or floating; 8 px gaps; the one motion of the desktop, a window unrolling as it opens and rolling up as it closes | Super+J/K, Super+S/T/Y |
+| Windows | dwl, patched: a golden spiral, columns or floating; 8 px gaps; a window unrolls as it opens and rolls up as it closes | Super+J/K, Super+S/T/Y |
 | Launcher | every program by name, what it does and its keywords; sums and unit conversions on the same line | Super+Space |
 | Quick settings | brightness, sound, network, Bluetooth, night light, do not disturb, the lights | Super+X |
 | The system | update, undo the last update, the daily lessons, typing, chess | Super+U |
@@ -27,9 +27,9 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 | The lights | the case's RGB and the cooler's display, one steady colour, dimmed on lock, out in sleep | quick settings |
 | Learning | the daily lessons (163 days, 210 lessons: the system, Python, Bash, Lua, git, neovim, SQL, the web, Textual, C, Rust, and a project each week), typing practice, chess | Super+U |
 | Updates | every 90 days a notice; the update is tried in a copy of the system first after a snapshot, a bad package held back, a local AI fixer mends our own configs a new version refuses (checked by the program itself, or held), undo in one press | Super+U |
-| The lock | a box with a square per key on the mood's solid ground; the screensaver the same scene, still | Super+Escape |
-| Wallpapers | the mood's solid colour by default, then ten public-domain playing and tarot cards shown whole (Wikimedia Commons, SHA-256 checked, CREDITS.md), each with a short name, in one slot that changes in place; change by itself if you like | Super+W |
+| The lock | a hand-drawn card, its red and gold back up, on the mood's solid ground, a dot per key in the box under it; a wrong password shakes the card, the right one turns it over and the desktop is there; the login the same card; the screensaver the ground alone | Super+Escape |
 | Both moods | dark (sumi ink) and light (washi paper), every app included; the switch is instant | Super+Shift+W |
+| Wallpapers | the mood's solid colour by default; ten public-domain playing and tarot cards (CREDITS.md), fetched at install and checked by SHA-256, shown whole on the desk's colour, each with a short name, in one slot that changes in place; change by itself if you like | Super+W |
 
 ## What changed in this release
 
@@ -39,10 +39,12 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 - **Rebuilt design, one source of tokens**: every word ink at 7 : 1 contrast on every ground; the accent vermilion
   only for focus, selection and what needs you; one keycap, one separator, one band; the pane that has the keys
   framed in the accent, the others quiet (lazygit, the mixer, pairing, torrents); one frame on everything — the
-  bar, every window, notices, menus, panels, dialogs, the lock: a square hairline with a small yellow stair in each
-  corner, the accent on what holds the keys, nothing round it (no shadow, no rods, no brass).
-- **Motion**: only a window opening and closing moves. A workspace, a layout change, the lock, a theme switch, a
-  menu, a notice appear and disappear at once; nothing fades; nothing loops for its own sake.
+  bar, every window, notices, menus, panels, dialogs, the lock's box: a square hairline with a small yellow stair in
+  each corner, the accent on what holds the keys, nothing round it (no shadow, no rods, no brass). One exception: the
+  lock's card keeps its own drawn border. One selection arrow everywhere, a small accent triangle at the row's left.
+- **Motion**: three moves and only these: a window unrolling as it opens and rolling up as it closes, the selection
+  arrow's nudge (a pixel or two right and back, only where the keys are), and the lock card's shake and turn. A
+  workspace, a layout change, a theme switch, a menu, a notice appear and disappear at once; nothing fades.
 - **Torrents** made one screen (search, add, the list), every feature kept and tested.
 - **Notes** made one window: the list and the page.
 - **Updates, checked against Fedora 45** (its man pages, units and sources, read 9 Dec 2026): the release move's

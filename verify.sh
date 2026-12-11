@@ -424,7 +424,7 @@ check "a login screen that cannot start is said on tty1, not a black screen (gre
 check "the health report (fedokawaii-report) is the toolkit's" cmp -s "$TK/configs/setup/fedokawaii-report" /usr/local/bin/fedokawaii-report
 ((PRE)) || check "the health report runs once, on the first start"  systemctl is-enabled --quiet fedokawaii-report.service   # (finalize enables it)
 check "the login screen (kawa-greet) installed"          test -x /usr/local/bin/kawa-greet
-check "the login screen's look, both themes (/usr/local/share/fedokawaii/greeter)" bash -c 'for t in dark light; do d=/usr/local/share/fedokawaii/greeter/$t; for f in gtklock.css SumiFace.ttf stair-{tl,tr,bl,br}.png lock-{ground,box,flower,flower-new,caret}.png; do [[ -s $d/$f ]] || exit 1; done; done'
+check "the login screen's look, both themes (/usr/local/share/fedokawaii/greeter)" bash -c 'for t in dark light; do d=/usr/local/share/fedokawaii/greeter/$t; for f in gtklock.css SumiFace.ttf stair-{tl,tr,bl,br}.png lock-{ground,box,dot,caret,card-back,card-face}.png; do [[ -s $d/$f ]] || exit 1; done; done; [[ -s /usr/local/share/fedokawaii/greeter/light/lock-card-rim.png ]]'
 check "the login screen follows your theme (/var/lib/fedokawaii-greeter is yours)" test "$(stat -c %U /var/lib/fedokawaii-greeter 2>/dev/null)" = "$TARGET_USER"
 check "the pixel font crisp for every account (/etc/fonts/conf.d)" test -s /etc/fonts/conf.d/60-fedokawaii-pixel.conf
 check "the lock says a wrong password in about 0.3 s (/etc/pam.d/gtklock)" cmp -s "$REPO_DIR/configs/setup/gtklock.pam" /etc/pam.d/gtklock
@@ -874,7 +874,7 @@ else
   check "the screensaver's scene, both themes (saver-scene.txt, its picture, its strips)" \
     bash -c 'for t in dark light; do [[ -s $1/$t/saver-scene.txt ]] || exit 1; for f in $(sed -n "s/^\(wall\|patch\|anim\) \([^ ]*\).*/\2/p" "$1/$t/saver-scene.txt"); do [[ -s $1/$t/$f ]] || exit 1; done; done' _ "$art"
   check "the lock screen's and the saver's scenes, both themes (lock-ground, lock-box, lock-dot, lock-caret, his card's two sides, saver-wall)" \
-    bash -c 'for t in dark light; do for f in lock-ground.png lock-box.png lock-dot.png lock-caret.png lock-card-back.png lock-card-face.png saver-wall.png; do [[ -s $1/$t/$f ]] || exit 1; done; done' _ "$art"
+    bash -c 'for t in dark light; do for f in lock-ground.png lock-box.png lock-dot.png lock-caret.png lock-card-back.png lock-card-face.png saver-wall.png; do [[ -s $1/$t/$f ]] || exit 1; done; done; [[ -s $1/light/lock-card-rim.png ]]' _ "$art"
   if [[ $WALLPAPER_PACK == yes ]]; then
     want=$(grep -cE '^(dark|light) ' "$art/wallpapers.list" 2>/dev/null || echo 0)
     have=$(find "$art/wallpapers" -name '*.src' 2>/dev/null | wc -l)

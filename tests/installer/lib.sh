@@ -468,10 +468,11 @@ built() {
   install -m 0755 "$REPO/configs/setup/kawa-greet" "$W/usr/local/bin/kawa-greet"
   for t in dark light; do   # the login screen's look, as greetd_config installs it
     mkdir -p "$W/usr/local/share/fedokawaii/greeter/$t"
-    cp "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,flower,flower-new,caret}.png \
+    cp "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,stair-tl.png,stair-tr.png,stair-bl.png,stair-br.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,dot,caret,card-back,card-face}.png \
       "$REPO/configs/home/.local/share/fonts/SumiFace.ttf" \
       "$W/usr/local/share/fedokawaii/greeter/$t/"
   done
+  cp "$REPO/configs/home/.local/share/fedokawaii/light/lock-card-rim.png" "$W/usr/local/share/fedokawaii/greeter/light/"
   mkdir -p "$W/var/lib/fedokawaii-greeter" "$W/etc/fonts/conf.d" "$W/usrshare/locale/fk/LC_MESSAGES"
   cp "$REPO/configs/setup/60-fedokawaii-pixel.conf" "$W/etc/fonts/conf.d/"; cp "$REPO/art/gtklock.mo" "$W/usrshare/locale/fk/LC_MESSAGES/gtklock.mo"   # (the fake /usr/share)
   mkdir -p "$W/etc/pam.d"; cp "$REPO/configs/setup/gtklock.pam" "$W/etc/pam.d/gtklock"   # (the lock's quick answer: lock_pam)

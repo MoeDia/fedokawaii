@@ -1363,6 +1363,7 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
       "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/"stair-{tl,tr,bl,br}.png \
       "$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-{ground,box,dot,caret,card-back,card-face}.png \
       "$REPO_DIR/configs/home/.local/share/fonts/SumiFace.ttf" "$d/"
+    [[ $t == dark ]] || install -m 0644 "$REPO_DIR/configs/home/.local/share/fedokawaii/$t/lock-card-rim.png" "$d/"   # (the card's hairline on the light desk, S245.1)
     rm -f "$d/padlock.png" "$d"/seal-[1-7].png
   done
   rm -f /var/lib/fedokawaii-greeter/lock-{dark,light}.png   # (the wallpaper shaded: the login before its scene)

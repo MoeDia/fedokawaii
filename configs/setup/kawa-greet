@@ -73,6 +73,8 @@ class Scene:
             raise ValueError("lock-ground.png is not 1920 x 1080")
         self.bw, self.bh = self.box.get_width(), self.box.get_height()
         self.box_y = CARD_TOP + self.back.get_height() * CARD_S + BOX_GAP
+        rim = f"{folder}/lock-card-rim.png"       # (light only: the card's hairline ink, S245.1)
+        self.rim = cairo.ImageSurface.create_from_png(rim) if os.path.exists(rim) else None
 
     def fit(self, w, h):
         """The scale (whole: every pixel one block, the screen covered) and the corner of the scene on a W × H screen."""
@@ -93,6 +95,32 @@ def narrowed(side, frac):
             dst[y * ds + 4 * c:y * ds + 4 * c + 4] = src[y * ss + 4 * f:y * ss + 4 * f + 4]
     out.mark_dirty()
     return out
+
+
+def rimmed(cr, side, x, y, sc, n, rim):
+    """The card's 1 px hairline, as kawa-lockmod's rimmed(): on its outermost screen pixels along its rounded corners (a
+    strip n px inside every exposed side of an opaque art pixel, a square in each inner corner of a step)."""
+    w, h, st = side.get_width(), side.get_height(), side.get_stride()
+    side.flush()
+    rim.flush()
+    d, r = side.get_data(), rim.get_data()
+    cr.set_source_rgb(r[2] / 255, r[1] / 255, r[0] / 255)
+    solid = lambda i, j: 0 <= i < w and 0 <= j < h and d[j * st + 4 * i + 3] != 0   # noqa: E731
+    for j in range(h):
+        for i in range(w):
+            if not solid(i, j):
+                continue
+            px, py = x + i * sc, y + j * sc
+            u, dn, lf, rt = not solid(i, j - 1), not solid(i, j + 1), not solid(i - 1, j), not solid(i + 1, j)
+            for on, rx, ry, rw, rh in ((u, px, py, sc, n), (dn, px, py + sc - n, sc, n), (lf, px, py, n, sc),
+                                       (rt, px + sc - n, py, n, sc),
+                                       (not u and not lf and not solid(i - 1, j - 1), px, py, n, n),
+                                       (not u and not rt and not solid(i + 1, j - 1), px + sc - n, py, n, n),
+                                       (not dn and not lf and not solid(i - 1, j + 1), px, py + sc - n, n, n),
+                                       (not dn and not rt and not solid(i + 1, j + 1), px + sc - n, py + sc - n, n, n)):
+                if on:
+                    cr.rectangle(rx, ry, rw, rh)
+    cr.fill()
 
 
 class Greetd:
@@ -204,7 +232,10 @@ class Greeter(Gtk.Window):
         card = self.card or s.back
         bx, by = ox + (SCENE_W - s.bw) // 2 * n, oy + s.box_y * n
         put(s.ground, ox, oy)
-        put(card, ox + (SCENE_W // 2 + self.dx) * n - card.get_width() * CARD_S * n // 2, oy + CARD_TOP * n, CARD_S)
+        cx = ox + (SCENE_W // 2 + self.dx) * n - card.get_width() * CARD_S * n // 2
+        put(card, cx, oy + CARD_TOP * n, CARD_S)
+        if s.rim:
+            rimmed(cr, card, cx, oy + CARD_TOP * n, CARD_S * n, n, s.rim)
         put(s.box, bx, by)
         k = min(self.shown, SHOWN)
         typing = not self.moving and self.entry.has_focus()

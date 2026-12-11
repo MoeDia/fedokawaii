@@ -287,8 +287,10 @@ static cairo_surface_t *narrowed(cairo_surface_t *side, double frac)
 	cairo_surface_mark_dirty(o);
 	return o;
 }
-/* the card's 1 px hairline (light only: its cream rim is lost on the light desk), outside its drawn edge and along its
-   rounded corners: a strip n px thick on every exposed side of an opaque art pixel, a square in each convex corner */
+/* the card's 1 px hairline (light only: its cream rim is lost on the light desk, S245.1), on its outermost screen pixels
+   and along its rounded corners, so the card keeps its 284 px and the box under it stays its full width: a strip n px
+   thick inside every exposed side of an opaque art pixel, and a square n px in each inner corner of a step, where two
+   strips would only touch at a point (the line 4-connected all round, as a window's hairline) */
 static void rimmed(cairo_t *cr, cairo_surface_t *s, double x, double y, int sc, int n)
 {
 	int w = cairo_image_surface_get_width(s), h = cairo_image_surface_get_height(s);
@@ -306,21 +308,21 @@ static void rimmed(cairo_t *cr, cairo_surface_t *s, double x, double y, int sc, 
 			double px = x + i * sc, py = y + j * sc;
 			gboolean u = !SOLID(i, j - 1), dn = !SOLID(i, j + 1), l = !SOLID(i - 1, j), rt = !SOLID(i + 1, j);
 			if (u)
-				cairo_rectangle(cr, px, py - n, sc, n);
+				cairo_rectangle(cr, px, py, sc, n);
 			if (dn)
-				cairo_rectangle(cr, px, py + sc, sc, n);
+				cairo_rectangle(cr, px, py + sc - n, sc, n);
 			if (l)
-				cairo_rectangle(cr, px - n, py, n, sc);
+				cairo_rectangle(cr, px, py, n, sc);
 			if (rt)
-				cairo_rectangle(cr, px + sc, py, n, sc);
-			if (u && l && !SOLID(i - 1, j - 1))
-				cairo_rectangle(cr, px - n, py - n, n, n);
-			if (u && rt && !SOLID(i + 1, j - 1))
-				cairo_rectangle(cr, px + sc, py - n, n, n);
-			if (dn && l && !SOLID(i - 1, j + 1))
-				cairo_rectangle(cr, px - n, py + sc, n, n);
-			if (dn && rt && !SOLID(i + 1, j + 1))
-				cairo_rectangle(cr, px + sc, py + sc, n, n);
+				cairo_rectangle(cr, px + sc - n, py, n, sc);
+			if (!u && !l && !SOLID(i - 1, j - 1))
+				cairo_rectangle(cr, px, py, n, n);
+			if (!u && !rt && !SOLID(i + 1, j - 1))
+				cairo_rectangle(cr, px + sc - n, py, n, n);
+			if (!dn && !l && !SOLID(i - 1, j + 1))
+				cairo_rectangle(cr, px, py + sc - n, n, n);
+			if (!dn && !rt && !SOLID(i + 1, j + 1))
+				cairo_rectangle(cr, px + sc - n, py + sc - n, n, n);
 		}
 #undef SOLID
 	cairo_fill(cr);
