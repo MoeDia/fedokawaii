@@ -254,7 +254,7 @@ for n in names:
         im = shot("dark", n)
     elif n == "pack":
         pics = {(t, m): (f, side) for t, m, side, f in wallpapers()}
-        im = pair(screen(*pics["dark", "lantern-lake-night"], 768, 432), screen(*pics["light", "lantern-lake-day"], 768, 432), DARK)
+        im = pair(screen(*pics["dark", "lights-out-lake"], 768, 432), screen(*pics["light", "lights-on-lake"], 768, 432), DARK)
     elif n == "packsheet":
         cols, tw, th, g = 14, 96, 54, 4
         rows = []

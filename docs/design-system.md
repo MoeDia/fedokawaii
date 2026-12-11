@@ -710,7 +710,7 @@ corner (`yellow`) in each corner: a stair of 4, 3, 2 and 1 px, a pixel inside th
 no shadow — the fixed frame every window wears too, tiled or floating (§4, S221, S222). Windows start at
 y 42. Wallpapers are shown untouched: no strip under the bar, no keyline round its letters. The default is no
 picture: the desk's one solid colour (§1 the desk, S206.1; Super+W's first row, "solid colour"); the woven ground
-that was the default (`kanji-night`, `kanji-day`) is one pair of the pack.
+that was the default (`ink-and-insomnia`, `ink-and-coffee`) is one pair of the pack.
 
 Its face is its own, the one exception to the desktop's one face: `art/bar-face.txt`, a 3 × 5 grid drawn 2x
 ("Sumi Bar", written by `tools/build-icons.py`) — letters 6 px wide and 10 tall, strokes 2 px, 2 px between
