@@ -57,7 +57,7 @@ lacks "$env" 'BACKUP_' "no copy of the backup settings: kawa-backup reads them f
 has "$(cat "$W$H/.config/fedokawaii/backup-exclude")" "$H/.cache" "@HOME@ in the backup's exclude list"
 has "$(cat "$W$H/.config/xdg-desktop-portal-termfilechooser/config")" "cmd=$H/.local/bin/kawa-pick" "@HOME@: the user's home"
 has "$(cat "$W$H/.config/udiskie/config.yml")" "setup_by_uid: !!int \"$FK_UID\"" "@UID@: the user's id"
-has "$(cat "$W$H/.config/fedokawaii/fzf.opts")" "$(. "$REPO/configs/home/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_CHEVRON_RIGHT")" "@ICON_CHEVRON_RIGHT@"
+has "$(cat "$W$H/.config/fedokawaii/fzf.opts")" "--input-border=sharp --header-border" "fzf's search line in its box (S246.6), no chevron"
 has "$(grep '^profile=' "$W$H/.config/mpv/mpv.conf")" "profile=high-quality" "@MPV_SCALING@: a discrete AMD card (12 GB)"
 
 case_ "render: binaries byte for byte (fonts, pictures, pointers) — never through sed"

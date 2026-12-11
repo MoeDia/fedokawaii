@@ -353,7 +353,7 @@ else skip "gdu is not installed (dnf install gdu) — gdu.yaml is checked, gdu i
 
 # ── fzf ──────────────────────────────────────────────────────────────────────
 config .config/fedokawaii/fzf.opts
-case_ "fzf.opts: the chevron filled in, three lines"
+case_ "fzf.opts: every place filled in, three lines"
 lacks "$(cat "$HOME/.config/fedokawaii/fzf.opts")" "@ICON_"
 eq "$(grep -c . "$HOME/.config/fedokawaii/fzf.opts")" 3
 if [[ -z $REAL_FZF ]]; then
@@ -362,14 +362,15 @@ else
   case_ "fzf.opts: every option and colour parsed by fzf ($("$REAL_FZF" --version | cut -d' ' -f1))"
   out=$(FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts "$REAL_FZF" --filter x </dev/null 2>&1); r=$?
   eq "$r" 1 "1 = nothing matched; 2 = an option it does not know: $out"
-  case_ "fzf.opts: the search line first (no margin), one blank line between it and the first row; the count on the search line; never an ellipsis; the pointer U+FF011"
+  case_ "fzf.opts: the search line first (no margin), in its box (S246.6: fzf's sharp input border, the accent; no chevron, no separator), the first row under it; the count on the search line; never an ellipsis; the pointer U+FF011"
   out=$(FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts SHELL=/bin/bash python3 -I "$REPO/tests/lib/pty_run.py" \
     --cols 40 --rows 8 --hangup 1.5 -- bash -c "printf 'alpha\nbeta gamma delta epsilon zeta eta theta iota\n' | '$REAL_FZF'" \
     | python3 -I -c 'import sys,pyte; s=pyte.Screen(40,8); pyte.ByteStream(s).feed(sys.stdin.buffer.read()); print("\n".join(l.rstrip() for l in s.display))')
   mapfile -t L <<<"$out"
   # (no margin of fzf's, S233 canon 10: the search line is the window's first; foot's pad is the paper)
-  has "${L[0]:-}" "2/2"; eq "${L[1]:-}" "" "the line under the search line"; has "${L[2]:-}" "alpha"; lacks "$out" "…"; lacks "$out" ".."
-  has "${L[2]:-}" $'\U000FF011'"alpha" "the pointer U+FF011 in the row's first column, the row from the next"
+  eq "${L[0]:0:1}${L[2]:0:1}" "┌└" "the box's top and bottom round the search line"; eq "${L[1]:0:2}" "│ " "what is typed from the third column, no chevron"
+  has "${L[1]:-}" "2/2"; has "${L[3]:-}" "alpha"; lacks "$out" "…"; lacks "$out" ".."
+  has "${L[3]:-}" $'\U000FF011'"alpha" "the pointer U+FF011 in the row's first column, the row from the next"
   # the windows' own command lines: fzf's stand-in runs the real one, filtering, with them
   stub fzf "exec '$REAL_FZF' \"\$@\" --filter '' >/dev/null 2>\"\$HOME/fzf.err\" </dev/null"
   stub kawa-cell 'echo 9x21'; stub cliphist

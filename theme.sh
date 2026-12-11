@@ -119,18 +119,17 @@ CONSOLE_PALETTE[0]=$INK_GROUND                 # colour 0 is the console's backg
 MPV_SCALING="# scaling: mpv's own defaults (profile=high-quality is written with a discrete AMD GPU)"
 hw_discrete_amd && MPV_SCALING="profile=high-quality              # ewa_lanczossharp scaling and debanding (discrete AMD GPU)"
 
-# the pointer of every list (the fzf options file): the icon font's chevron
-CHEVRON=$(. "$REPO_DIR/configs/home/.config/fedokawaii/icons.sh" && printf '%s' "$ICON_CHEVRON_RIGHT")
+# the band's edge (its own icon), filled into the files that draw it
 BAND_EDGE=$(. "$REPO_DIR/configs/home/.config/fedokawaii/icons.sh" && printf '%s' "$ICON_BAND_EDGE")
 
 # btop's box for the discrete AMD card: its number in ROCm SMI's order (lib/hardware.sh,
 # hw_btop_gpu) — and no card's box at all without one
 BTOP_GPU=$(hw_btop_gpu); BTOP_BOXES="cpu ${BTOP_GPU:+$BTOP_GPU }mem proc"
 
-render() {      # render SRC → stdout, with fedokawaii.conf values (and the chevron) filled in
+render() {      # render SRC → stdout, with fedokawaii.conf values (and the band's edge) filled in
   sed -e "s|@HOME@|$TARGET_HOME|g" -e "s|@MONITOR_HZ@|$MONITOR_HZ|g" \
       -e "s|@WEATHER_CITY@|$WEATHER_CITY|g" -e "s|@NIGHT_LIGHT@|$NIGHT_LIGHT|g" \
-      -e "s|@ICON_CHEVRON_RIGHT@|$CHEVRON|g" -e "s|@ICON_BAND_EDGE@|$BAND_EDGE|g" -e "s|^@MPV_SCALING@\$|$MPV_SCALING|" -e "s|@UID@|$TARGET_UID|g" \
+      -e "s|@ICON_BAND_EDGE@|$BAND_EDGE|g" -e "s|^@MPV_SCALING@\$|$MPV_SCALING|" -e "s|@UID@|$TARGET_UID|g" \
       -e "s|@BTOP_BOXES@|$BTOP_BOXES|g" -e "s|@BTOP_GPU@|${BTOP_GPU:-gpu0}|g" "$1"
 }
 

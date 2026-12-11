@@ -28,7 +28,11 @@ INK_STITCH=$'\e[38;5;19m'       # edge2: a heading's rule
 INK_OFF=$'\e[0m'                # back to the words' own ink (text)
 STITCH=$'\xf3\xbf\x80\x8e'      # a rule's bead (Sumi Icons Term U+FF00E, a whole cell: 3 px on the line's row 10)
 POINTER=$'\xf3\xbf\x80\x91'     # the cursor's pointer (U+FF011: the panels' 5 × 9 triangle, its tip right; fzf.opts too)
-CARET=$'\xf3\xbf\x80\x92'       # a field's caret (U+FF012: the panels' 7 × 11 block, still)
+CARET=$'\xf3\xbf\x80\x92'       # a field's caret (U+FF012: the lock's and the panels' 2 × 16, still)
+# the box you type in (S246.6: the lock's, 40 px over three rows — art/icons.txt U+FF082 on): its pieces
+FIELD_T=($'\xf3\xbf\x82\x82' $'\xf3\xbf\x82\x84' $'\xf3\xbf\x82\x83' $'\xf3\xbf\x82\x85' $'\xf3\xbf\x82\x86')   # top: corner, stair, line, stair, corner
+FIELD_B=($'\xf3\xbf\x82\x89' $'\xf3\xbf\x82\x8b' $'\xf3\xbf\x82\x8a' $'\xf3\xbf\x82\x8c' $'\xf3\xbf\x82\x8d')   # bottom: the same
+FIELD_L=$'\xf3\xbf\x82\x87' FIELD_R=$'\xf3\xbf\x82\x88'
 PIP_ON=$'\xf3\xbf\x80\x8f' PIP_OFF=$'\xf3\xbf\x80\x90'   # two pips a cell, lit and not (U+FF00F, FF010)
 
 # screen_rule N — a rule N columns long: a bead every other column, the last one on its last column (where the values
@@ -54,15 +58,29 @@ screen_heading() {
 # screen_pointer — the cursor's pointer in its row's first cell (a screen that draws its own cursor; fzf draws its own
 # from fzf.opts --pointer): U+FF011 in the accent; the row's cells on the band (foot's 24), its words text_on_select (25)
 screen_pointer() { printf '%s%s%s' "$INK_ACCENT" "$POINTER" "$INK_OFF"; }
-# screen_caret — a field's caret where what is typed ends (S233 canon 7): U+FF012 in the accent, still. A screen that
-# draws it hides foot's own cursor (screen_read does both); fzf's search line keeps foot's: fzf has no other
+# screen_caret — a field's caret where what is typed ends (S233 canon 7, S246.6): U+FF012 in the accent, still. A screen
+# that draws it hides foot's own cursor (screen_read does both); fzf's search line keeps foot's: fzf has no other
 screen_caret() { printf '%s%s%s' "$INK_ACCENT" "$CARET" "$INK_OFF"; }
-# screen_read VAR [hidden] — a line typed in a field the screen draws (the chevron and its two columns printed
-# before): what is typed, then the caret; foot's cursor hidden meanwhile. Enter takes it, Backspace and Ctrl+U take
-# letters back, Esc and Ctrl+D leave it (1). hidden: nothing shows as you type (a password), the caret stays put
+# screen_field_row N — a row of the box, N its first piece's place in FIELD_T or FIELD_B's name: the terminal's width
+# (the band's: column 0 to the last), its two corners, the stair in the cells beside them, the line between, in the accent
+screen_field_row() {
+  local -n _p=$1; local c n line=""
+  c=$(stty size 2>/dev/null </dev/tty) && c=${c#* }; [[ $c =~ ^[0-9]+$ ]] || c=40
+  for ((n = 0; n < c - 4; n++)); do line+=${_p[2]}; done
+  printf '\r%s%s%s%s%s%s%s' "$INK_ACCENT" "${_p[0]}" "${_p[1]}" "$line" "${_p[3]}" "${_p[4]}" "$INK_OFF"
+}
+# screen_read VAR [hidden] — a line typed in the box the screen draws (S246.6, the lock's: the screen leaves a row free
+# above the line it reads on, the cursor at that line's start; the row under it is the box's too): what is typed from
+# its third column (12 px in from the wall), then the caret; foot's cursor hidden meanwhile. Enter takes it, Backspace
+# and Ctrl+U take letters back, Esc and Ctrl+D leave it (1). hidden: nothing shows as you type (a password), the caret
+# stays put
 screen_read() {
-  local _v="" _c _r _rest
-  { printf '\e[?25l\e7%s\e[K' "$(screen_caret)" >/dev/tty; } 2>/dev/null
+  local _v="" _c _r _rest _w
+  _w=$(stty size 2>/dev/null </dev/tty) && _w=${_w#* }; [[ $_w =~ ^[0-9]+$ ]] || _w=40
+  # (the top line on the row above, the walls on this one, the bottom on the row under; then back to the words' place)
+  { printf '\e[?25l\e[A'; screen_field_row FIELD_T; printf '\n\r%s%s%s\e[K\e[%sG%s%s%s\n' "$INK_ACCENT" "$FIELD_L" "$INK_OFF" \
+      "$_w" "$INK_ACCENT" "$FIELD_R" "$INK_OFF"; screen_field_row FIELD_B; printf '\e[A\r\e[2C\e7%s' "$(screen_caret)"
+  } >/dev/tty 2>/dev/null
   while :; do
     IFS= read -rsn1 -d '' _c </dev/tty || { _r=1; break; }
     case $_c in
@@ -81,11 +99,11 @@ screen_read() {
       *) _v+=$_c ;;
     esac
     [[ ${2:-} == hidden ]] && continue
-    { printf '\e8%s%s\e[K' "$_v" "$(screen_caret)" >/dev/tty; } 2>/dev/null
+    { printf '\e8%s%s\e[K\e[%sG%s%s%s' "$_v" "$(screen_caret)" "$_w" "$INK_ACCENT" "$FIELD_R" "$INK_OFF" >/dev/tty; } 2>/dev/null
   done
   # (done: the caret goes, what was typed stays; foot's cursor back)
-  if [[ ${2:-} == hidden ]]; then { printf '\e8\e[K\e[?25h' >/dev/tty; } 2>/dev/null
-  else { printf '\e8%s\e[K\e[?25h' "$_v" >/dev/tty; } 2>/dev/null; fi
+  if [[ ${2:-} == hidden ]]; then { printf '\e8 \e[?25h' >/dev/tty; } 2>/dev/null
+  else { printf '\e8%s \e[?25h' "$_v" >/dev/tty; } 2>/dev/null; fi
   printf -v "$1" '%s' "$_v"
   return "$_r"
 }

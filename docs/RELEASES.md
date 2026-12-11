@@ -73,10 +73,15 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 - lazygit's panel titles and its `Filter:` line, and bat's `File:` header, are their own words in their own case: no
   setting names them (`lazygit --config`, lazygit 0.66.3; `bat --help`, `--style`, bat 0.26.1; read 10 Dec 2026).
 - In a list's search line (fzf: the clipboard, git, a file's contents, the together form) the caret is the terminal's
-  own steady block in the accent, a whole cell, not the panels' 7 × 11 block: fzf draws the terminal's cursor and has
+  own steady block in the accent, a whole cell, not the lock's 2 × 16 caret: fzf draws the terminal's cursor and has
   no option to hide it or draw another (`fzf --help` and `man fzf`, fzf 0.74.5, Fedora 45's package, read 10 Dec
   2026), and foot's cursor is a block, a beam or an underline (`man foot.ini`, [cursor], foot 1.28.0, read 10 Dec
-  2026). A field a screen draws itself (git's address, a password) has the panels' caret.
+  2026). A field a screen draws itself (git's address, a password, the torrents' search) has the lock's caret.
+- That search line's box is fzf's own sharp input border (`--input-border=sharp`; fzf takes a named border style only,
+  `man fzf`, fzf 0.74.5, read 11 Dec 2026), its lines drawn by foot in the middle of the cells: 41 px tall where the
+  lock's box is 40, the words 17 px in where the lock's are 12, and no stair. Every box the desktop draws itself — the
+  panels', the text screens' (`screen_read`, the torrents) — is the lock's to the pixel (`tools/field-box.py`).
+  A text screen's box has its stair in the line's ink, as the frames above.
 - Neovim's floats and completion menu are framed by eight characters, one for each side and corner: the pop-up frame's
   stair, which needs the cell beside each corner, is left out, and the left hairline stands 2 px from the text because
   a float has no padding. The completion menu's chosen row is on the band with no pointer, because the menu has no

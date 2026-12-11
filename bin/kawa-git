@@ -92,13 +92,12 @@ open() { cd -- "$1" && printf '\e[H\e[2J' && exec lazygit; }
 
 # ── with none: how to get one ────────────────────────────────────────────────────────────
 # ask WHAT HINT — a line typed under the heading, printed (Enter takes it; empty or Esc: back). The
-# screen goes to the terminal itself: what is printed is the answer alone. The columns as fzf's (screen.sh): the
-# heading and the hint at the content's first (1), the chevron at the icons' (2), what is typed at the names' (5),
-# then the caret (screen_read)
+# screen goes to the terminal itself: what is printed is the answer alone. The heading and the hint at the content's
+# first column (1), then the box you type in (screen_read: the lock's, S246.6) on the next three rows
 ask() {
   local v
   { printf '\e[H\e[2J %s\n\n' "$(screen_heading "$ICON_BRANCH" "$1" "$W")"
-    printf ' %s%s%s\n\n  %s%s%s  ' "$INK_MUTED" "$2" "$INK_OFF" "$INK_ACCENT_TEXT" "$ICON_CHEVRON_RIGHT" "$INK_OFF"; } >/dev/tty
+    printf ' %s%s%s\n\n' "$INK_MUTED" "$2" "$INK_OFF"; } >/dev/tty
   screen_read v || return 1
   [[ -n $v ]] || return 1
   printf '%s' "$v"
