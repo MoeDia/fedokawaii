@@ -2,11 +2,11 @@ S246 READY (Fri 11 Dec 16:21): img/final/s246.png (branch pulse), every surface 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 82 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 18:14, its last action: Fri 11 Dec 18:13 1 commits GitHub had not: pushed
+week 82 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 18:19, its last action: Fri 11 Dec 18:17 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 18:15): 2 plan rows open: lane A 1 (s250); lane B 1 (s248). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 424k / 1.1M / 179.0M, since the start 7.1M / 20.8M / 2722.1M; sonnet-5-5: 6 h 236k / 881k / 78.1M, since the start 3.4M / 27.5M / 683.7M
+ROWS LEFT (Fri 11 Dec 18:20): 2 plan rows open: lane A 1 (s250); lane B 1 (s248). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 435k / 1.1M / 182.6M, since the start 7.1M / 20.9M / 2725.7M; sonnet-5-5: 6 h 238k / 918k / 78.4M, since the start 3.4M / 27.5M / 684.0M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -420,6 +420,7 @@ budget: lane B, week ≈ 80 %, sonnet; s246h: sheet img/final/s246.png built and
 budget: lane A, week ≈ 81 % (r29-gate week, 16:59), opus; s246f3 done: t6's test_upkeep 12 red were the fixture copying a stray .ruff_cache (tests/installer/lib.sh --exclude-caches-all, 0a5e3997; upkeep 357/0, setup 241/0), t5's 45 files all green; the S246 sheet's inputs block gained the lock's box and field-box.py's numbers. Lane A has no now row: fk-f and fk-g wait for his approval of img/final/s246.png; 82 % line: no new rows. No open O block for lane A.
 budget: lane B, week ≈ 81 %, sonnet; S248 -> row s248 now, S249 -> row s249 todo (17:55)
 budget: lane B, week ≈ 81 %, sonnet; 18:11 s248 in part (rod-check, sound panel in tree), s249 is lane A's in the tree
+budget: lane A, week ≈ 82 % (r29-gate week, 18:18), opus; s249 done (b006e278c: every field inside a surface a well, the lock's box frame A, field-box.py two classes rc 0 both moods; section ~/.local/share/r29/shots/s249-fields.png for lane B's img/final/s248.png); S250 → row s250 (lane A, now); no O block open for lane A
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -428,7 +429,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 18:15 Dubai
+# Round 29 pulse, Fri 11 Dec 18:20 Dubai
 
 Plan: 42 cut, 263 done, 2 now, 7 wait
 
@@ -727,6 +728,7 @@ Plan: 42 cut, 263 done, 2 now, 7 wait
 ## Last commits
 
 ```
+b006e278c Fri 18:16 r29 A: s249 (S249): fields in two kinds, design-system §4 Fields: the lock's and the login's box stays frame A at 40 (a surface); every other field is a well: a 1 px edge2 line, square corners, no stair, no fill, 32 px (a 20 px text row, 6 above and under), the words 10 px in, the lock's 2 x 16 caret centred on the text row, its lines on the band's columns, 12 px of air under it, never a focus colour. kawa-panel Field (launcher, Super+/, calculator, prompt, password: FIELD_H 32, FIELD_IN 10, FIELD_AIR 12); the text screens' pieces U+FF082-FF08D redrawn (top y 14 of the row above, bottom y 5 of the row under, walls x 0 of the first column and x 9 of the last; the stair pieces gone), screen.sh screen_read in edge2 with the words from column 1, torrents' find in edge2 whatever holds the keys, yazi.patch frame::field_box on yazi's band; fzf.opts input-border edge2 (its 41 px mid-cell lines a RELEASES limit, man fzf 0.74.5). tools/field-box.py: two classes (lock: shots frame A against lock-box.png; else wells, frame A inside a surface a miss, the band checked, fzf named). Verified: kit shots both moods with yazi built from this patch: field-box.py rc 0, 13 wells a mood, the launcher's and yazi help's lines on their bands, the lock box as the lock (sheet ~/.local/share/r29/shots/s249-fields.png for img/final/s248.png); tests panel 868/0, calc 55/0, launcher 227/0, menu 84/0, quick 421/0, configs 407/0, theme 133/0, design_doc 81/0, file 297/0, torrents 47/0, generated 255/0, git 49/0, shell 224/0, clip 230/0, tiles 140/0, yazi 158/0. Lane B's sound-panel hunks in kawa-panel and test_panel left in the tree for its own commit
 7c403186d Fri 18:13 r29 B: s248 and s249 rows: S248's finding (the rods came from older-dwl shots), the sound panel's hunks waiting beside lane A's S249 in bin/kawa-panel
 b442618ba Fri 18:10 r29 B: s248: tools/rod-check.py fails a picture with a lacquer rod (the lacquer's two inks in a bar 24 px by 2 lines), tests/static/test_rods.sh 6/0 (synthetic frame passes, rod fails, a small patch passes; the patch and the panel name no rod). Found: the rods in s246.png's downloads and sound blocks came from shots of an older dwl; the repo's dwl in the kit draws none (launcher, sound and downloads shot both moods, rod-check: no rod)
 72be1b4ca Fri 17:01 r29 A: s246f3 done: t5's 45 files all green (0 failed), t7 test_upkeep 357/0, test_setup 241/0; lane A's fk-f and fk-g wait for his approval of img/final/s246.png
@@ -741,7 +743,6 @@ ea713c66c Fri 15:46 r29 B: s247a (part): tools/pips-check.py: every bar and mete
 2d10b3f48 Fri 15:34 r29 A: s246f (part 1, S246.6): every panel field is the lock's box: the launcher (its find sign and inset gone), Super+/, the calculator, a prompt and a password: 40 px, frame A in the accent with the stair a pixel in, no fill, no rule, the words 12 px in and the caret 2 x 16 12 px down (one inset both ways), a password's keys the lock's 8 px dots 16 apart; window_frame and the field share one stair(); tools/field-box.py holds every box in a shot to lock-box.png (hairline, stair, no fill, caret) and fails on a miss. Verified: kit shots both moods (launcher empty and typed, calculator, Super+/, password), field-box.py 10 boxes 'as the lock', and a filled copy fails; test_panel 868/0, calc 55/0, design_doc 81/0, generated 256/0, unused 13/0
 08edd2d88 Fri 15:30 r29 B: s247a now: survey and first step named
 6215aa25d Fri 15:28 r29 B: s246d (part 2): downloads, drives and a weather with no days are one quiet line (the heading with none or the why at its end, no off row); design-system §4; tests downloads 68/0, drives 128/0, weather 249/0, panel 868/0; kit shots both moods
-d827f866b Fri 15:17 r29 A: s246f designed (the lock's box for every input, how in panels and text screens, the fzf caution), s246g's remaining tests named green on a clean clone of 2057590e
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
