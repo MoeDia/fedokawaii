@@ -17,11 +17,14 @@ one of them (rename and the other inputs, trash and the other confirms, help, wh
 §4's panel drawn in whole cells of Sumi Icons Term (yazi-fm/src/frame.rs), with §7's heading inside, its keys as tiles; never a
 rounded frame, from Lua either; a confirm fits what it says; its files named under their folder. The frame is S232's frame A
 (square corners, the stair in the cells beside them); a chosen row's pointer (U+FF011) and a field's caret (U+FF012, the
-terminal's cursor hidden) are the desktop's, as the panels draw them. `yazi --version`: Patch.
+terminal's cursor hidden) are the desktop's, as the panels draw them; every field in the box you type in (S246.6: the
+lock's, frame::field_box). `yazi --version`: Patch.
 Regenerate: tools/yazi-patch.sh.
 
 HEAD
-  git -C "$tree" add -N . >/dev/null
+  # (new files of yours only: never cargo's home or its vendored crates — setup.sh builds with CARGO_HOME in the tree)
+  git -C "$tree" add -N -- . ':!.cargo' ':!vendor' >/dev/null
   git -C "$tree" diff --no-color
+  git -C "$tree" reset -q
 } >"$out.$$" && mv -f "$out.$$" "$out"
 echo "yazi-patch: $(grep -c '^diff ' "$out") files → src/yazi/yazi.patch"

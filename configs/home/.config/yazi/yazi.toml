@@ -69,23 +69,24 @@ prepend_rules = [
 ]
 
 # The pop-ups (the patched yazi, src/yazi/yazi.patch: §4's frame, §7's heading inside it): their words lower case, no
-# colon, a heading's; their rooms fitted. Rename's field lies over the name it renames: four rows up from under the row
-# (the ring, the heading, its paper), two columns out (the frame's own three, less the list's cell).
+# colon, a heading's; their rooms fitted. An input's words in the box you type in (S246.6: the lock's), its top line on the
+# heading's paper: six rows. Rename's words lie over the name they rename: four rows up from under the row (the ring, the
+# heading, the box's top line), one column right (the words four columns into the pop-up, the name five into the row).
 [input]
 cd_title      = "go to"
-cd_offset     = [ 0, 4, 64, 5 ]
+cd_offset     = [ 0, 4, 64, 6 ]
 create_title  = [ "new file", "new folder" ]
-create_offset = [ 0, 4, 64, 5 ]
+create_offset = [ 0, 4, 64, 6 ]
 rename_title  = "rename"
-rename_offset = [ -2, -4, 64, 5 ]
+rename_offset = [ 1, -4, 64, 6 ]
 filter_title  = "filter"
-filter_offset = [ 0, 4, 64, 5 ]
+filter_offset = [ 0, 4, 64, 6 ]
 find_title    = [ "find next", "find previous" ]
-find_offset   = [ 0, 4, 64, 5 ]
+find_offset   = [ 0, 4, 64, 6 ]
 search_title  = "search with {n}"
-search_offset = [ 0, 4, 64, 5 ]
+search_offset = [ 0, 4, 64, 6 ]
 shell_title   = [ "run", "run and wait" ]
-shell_offset  = [ 0, 4, 64, 5 ]
+shell_offset  = [ 0, 4, 64, 6 ]
 
 [confirm]
 trash_title      = "trash {n} file{s}?"

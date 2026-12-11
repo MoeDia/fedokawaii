@@ -483,13 +483,18 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   A value in parts ("1 Nov 2026 · 6 days ago"): what it is in `text`, what follows — when, how long, where to
   go — `muted` unless it asks something of you (low, restart for it, repair); the dots `faint`, two columns of air
   each side where the line fits, else one.
-- **Search line** (a list long enough to filter): the chevron in `accent_text` at the rows' icon
-  column (1), what is typed at their names' (4), then the caret; the count right-aligned to the last column, `muted`.
-  No ghost words (S233 canon 7): what a list holds the list says — empty, one `faint` row where a name would stand. The
-  caret (canon 7): in a field a screen draws itself (git's address, a password) the panels' 7 × 11 block, the cell
-  U+FF012 in `accent`, still, foot's own cursor hidden (screen.sh `screen_read`); in fzf's search line foot's own steady
-  block, `accent` (fzf draws the terminal's cursor and has no option for another: RELEASES.md known limits). A short
-  list has none (Super+U, Super+W, the backup's drives): its letters are free for its own keys.
+- **Search line** (a list long enough to filter; any line typed on — S246.6, the lock's box): three rows, the box's top
+  line on the row above (y 10), its walls on the row typed on, its bottom on the row below (y 9) — 40 px, as the lock's
+  and the panels' Field; the walls at the window's first and last columns (x 9 of the first, x 0 of the last), so what
+  is typed, from column 2, stands 12 px in; the stair a pixel in from each corner in the cell beside it, in the line's
+  ink (Sumi Icons Term U+FF082–FF08D: screen.sh `screen_read`, torrents; yazi's inputs and its help's search line inside
+  their frame, the box's top on the heading's paper: yazi.patch `frame::field_box`); the hairline `accent` while it holds the keys,
+  `edge2` when the list has them. No chevron, no sign. The count (or the hourglass while it is asked) right-aligned in
+  the state's column, `muted`. No ghost words (S233 canon 7): what a list holds the list says — empty, one `faint` row
+  where a name would stand. The caret: U+FF012, the lock's 2 × 16 on rows 2–17, in `accent`, still, foot's own cursor
+  hidden. fzf draws its own: its sharp input border in `accent` (fzf.opts), the line in the middle of the cells — 41 px,
+  the words 17 px in, no stair — and foot's steady block for the caret (RELEASES.md known limits). A short list has
+  none (Super+U, Super+W, the backup's drives): its letters are free for its own keys.
 - **Meter** (a quantity in a row: a torrent's progress, a lesson stage's, the lessons' parts and belts, a picture's
   steps, the first tour's pages): the panels' pips in characters (S233: one level, no segments) — Sumi Icons Term
   U+FF00F lit, U+FF010 not, two pips a cell, ten cells in a row's values (a level of steps or pages: a cell each);
@@ -500,8 +505,8 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
 - **Torrents** (`kawa-torrents`, one screen, S226.2; laid out again S234.2 and S246.7): the **Heading** (the magnet, `muted`, at column 0; `torrents`
   `strong` from column 3; the beads to the content's last column), one blank line, the list, one blank line, the **Footer**,
   its first key on the rows' sign column (the list's left edge).
-  The **Search line** is on the screen only while you find (the keyboard on it, or a search's results): under the heading,
-  after a blank line, and the list a blank line under it. Nothing else: no tabs, no pane, no sorts, no totals. The list is
+  The **Search line** is on the screen only while you find (the keyboard on it, or a search's results): in its box under
+  the heading (the box's top on the row under the heading, its bottom on the row above the list: S246.6). Nothing else: no tabs, no pane, no sorts, no totals. The list is
   the downloads in three groups, each under its **Section label** (the word `muted` at the content's column 0, the beads
   on the heading's columns to its last, a line of air under it as under the heading): `active` (coming, or stopped by
   something), `waiting` (queued, paused), `done`; newest first in each (done: the last finished first). After Enter a

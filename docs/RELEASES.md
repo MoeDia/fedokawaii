@@ -82,6 +82,9 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
   lock's box is 40, the words 17 px in where the lock's are 12, and no stair. Every box the desktop draws itself — the
   panels', the text screens' (`screen_read`, the torrents) — is the lock's to the pixel (`tools/field-box.py`).
   A text screen's box has its stair in the line's ink, as the frames above.
+- The notes' search and their new-note line are Neovim's own command line: Neovim 0.12's message UI opens it with no
+  border (`runtime/lua/vim/_core/ui2.lua`, its `cfg.border`; `ui2/cmdline.lua`, Neovim 0.12.6, read 11 Dec 2026), so
+  in this release it has no box, and its caret is the terminal's.
 - Neovim's floats and completion menu are framed by eight characters, one for each side and corner: the pop-up frame's
   stair, which needs the cell beside each corner, is left out, and the left hairline stands 2 px from the text because
   a float has no padding. The completion menu's chosen row is on the band with no pointer, because the menu has no
