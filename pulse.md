@@ -2,11 +2,11 @@ S246 READY (Fri 11 Dec 16:21): img/final/s246.png (branch pulse), every surface 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 81 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 17:00, its last action: Fri 11 Dec 16:58 1 commits GitHub had not: pushed
+lane B is idle: no row, no open nitpick, nothing new in the inbox | week 81 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 17:04, its last action: Fri 11 Dec 17:04 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 17:00): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 350k / 901k / 159.4M, since the start 7.0M / 20.6M / 2702.5M; sonnet-5-5: 6 h 209k / 768k / 71.3M, since the start 3.4M / 27.4M / 676.9M
+ROWS LEFT (Fri 11 Dec 17:05): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 351k / 901k / 159.6M, since the start 7.0M / 20.6M / 2702.7M; sonnet-5-5: 6 h 209k / 768k / 71.3M, since the start 3.4M / 27.4M / 676.9M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -426,7 +426,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 17:00 Dubai
+# Round 29 pulse, Fri 11 Dec 17:05 Dubai
 
 Plan: 42 cut, 262 done, 7 wait
 
@@ -722,6 +722,7 @@ Plan: 42 cut, 262 done, 7 wait
 ## Last commits
 
 ```
+72be1b4ca Fri 17:01 r29 A: s246f3 done: t5's 45 files all green (0 failed), t7 test_upkeep 357/0, test_setup 241/0; lane A's fk-f and fk-g wait for his approval of img/final/s246.png
 0a5e39975 Fri 16:58 r29 A: s246f3 in part: test_upkeep's 12 red (t6, c8fffbdb's check) were the fixture, not setup: a stray .ruff_cache in the working tree (15:55, a ruff run without --no-cache) was tarred into the fake toolkit, so every clone in 'run from a folder of yours' differed from the toolkit. tests/installer/lib.sh copies the tree with tar --exclude-caches-all (any folder holding a CACHEDIR.TAG). Verified: the failing case run alone red, then green with the cache still present; test_upkeep 357/0, test_setup 241/0, test_syntax 855/0, test_unused 13/0. The S246 sheet's inputs block now has the lock's box and tools/field-box.py's numbers (20 boxes, both moods, all as the lock; fzf's line a RELEASES known limit). t5 (45 files) still running, all green so far
 3edb5ba2a Fri 16:28 r29 A: s246f3 now: the s246f test runs still going (units r29-s246f-t5, -t6), to be read and any red fixed
 3f4209265 Fri 16:23 r29 B: s246h: the S246 close sheet img/final/s246.png (both moods, 17 blocks) built, S246 READY on the pulse's first line; the row waits for his approval
@@ -736,7 +737,6 @@ ea713c66c Fri 15:46 r29 B: s247a (part): tools/pips-check.py: every bar and mete
 d827f866b Fri 15:17 r29 A: s246f designed (the lock's box for every input, how in panels and text screens, the fzf caution), s246g's remaining tests named green on a clean clone of 2057590e
 abea1897f Fri 15:15 r29 B: s246d (part): the sound panel's empty parts are one quiet line (output and input with none: the heading with none at its end, no block): 340 to 282 px; kit shots both moods; test_panel 868/0
 2057590e7 Fri 15:08 r29 A: s246g and s246e (S246.7, S246.5): torrents in one grid from the right edge (how far 4 cells and the state 18 right-aligned, the pips, one 3-column gutter between every two, the name all the rest, cut at a word: his standing rule never '…' over the steer's '…'), the downloads grouped active / waiting / done under section labels with a line of air like the heading's, the footer's first key on the signs' column, 'stalled' for a download with no bytes (it said 'waiting', the group's name); the brightness steps redrawn as a ring whose rays come out a step a fifth (bri-0..4, 1 px strokes as the speaker; the stone lantern was a picture), the bar and the notice follow from the same blocks; the panels' coloured 24 px lantern and fūrin gone: kawa-panel level_sign() draws the set's own sun or speaker (vol-N as kawa-volume, vol-mute) in the rows' icon column (ink centre x 1522.5 as mute and mixer). design-system §7 Torrents, §4 Instrument, §0 lock and saver rows (the card lock), §15; Guide ch. 20. Verified: kit shots both moods; test_torrents 47/0, panel 868/0, generated 257/0, keycaps 5/0, quick 421/0, brightness 151/0, osd 277/0, bargaps 9/0, bar 14/0 and 235/0, design_doc 81/0, syntax 855/0
-dadb18dac Fri 15:06 r29 B: s246c: notices (S246.3): a critical notice's key line stands one blank line under its words with the keycap's wall on the words' column (a zero-width sign with a 7 px negative spacing), the card holds nine lines; icon on the title line and words in one column were already right; shots both moods in the kit (plain, long, critical, three stacked)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
