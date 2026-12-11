@@ -3314,3 +3314,36 @@ He looked at the sheets himself. Do all of this first, then shoot `img/final/s24
    - Group the rows quietly by state (active, waiting, done) with beaded section labels.
    - The footer's keys start on the list's left edge.
    - Show a before and after.
+
+## S247: every progress bar and level is the same (owner, Fri 11 Dec 13:42 Dubai). This adds to S246; it lands on s246.png too.
+
+He said: "Double check and make sure all types and kinds of progress bars are unified and consistent, and that the spacing of the ticks is proper and reasonable across them all."
+
+1. **Find every bar and meter in the system.** That includes:
+   - quick settings' brightness and sound;
+   - the level display;
+   - the brightness and sound panels at length;
+   - the mixer's sliders and its peak meters;
+   - the torrents' pips;
+   - the timer's sand;
+   - the pairing window's battery;
+   - the bars of btop, gdu and the disk usage view;
+   - the lessons' or typing's progress, if any is still on screen;
+   - downloads;
+   - recording;
+   - any bar in the update window (Super+U).
+2. **One form for all of them,** where the program lets us set it:
+   - the same pip: width, height, the gap between pips, and the lit and unlit inks (lit in ink, unlit a `faint` dot, per S229);
+   - the same rounding of a level to pips;
+   - lengths that are whole multiples of one pip pitch, so the pips sit evenly from end to end with no half or squeezed pip at either end.
+   
+   Write the pitch into `docs/design-system.md` once. Programs that only take colours keep their own bars, listed in RELEASES' known limits with their docs read that day.
+3. **Measure it with a script over the sheets.** For every bar, check:
+   - the pip width;
+   - the gap;
+   - the pitch;
+   - that there are no uneven gaps;
+   - that the first and last pip sit at equal margins from their row's content edges.
+   
+   Fail on any miss.
+4. **Put a section in s246.png:** every bar in the system, side by side at 2×, in both moods, with the script's numbers.
