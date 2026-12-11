@@ -357,7 +357,7 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
   (`text`; `muted` while muted), each one not lit a `faint` dot at its heart; a level lights its share of them, half up, as
   quick settings' twelve. No gold, no fire, no brass. The cursor's tint changes no ink of it. A click or a drag means the
   pip under the pointer and the air after it: the smallest level that lights it, the last pip 100, the air before the run 0.
-  The level display (kawa-osd) and the timer's sand (its pips running out) draw the same; in a terminal the same pips are
+  One pitch for every bar and meter (S247, 11 Dec 2026): a pip 3 × 9, 5 px from the next, an unlit one a 1 × 1 dot at its heart, every run a whole multiple of 5 px (`tools/pips-check.py`, `tests/static/test_pips.sh`). The level display (kawa-osd) and the timer's sand (its pips running out) draw the same; in a terminal the same pips are
   whole cells of Sumi Icons Term, two a cell (U+FF00F lit, U+FF010 not): the mixer's sliders (`text`) and peak meters (`muted`,
   past 0 dB `strong`), its focused stream told by the one arrow on its name's line (U+FF011, S234.9; wiremix cannot fill a
   stream's rows, so no band), its default device by the chosen dot (§5); its dropdown's chosen line the band and the pointer (U+FF011), its
