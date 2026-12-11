@@ -9,7 +9,7 @@ of its own (S236: the desk shows through), its hairline the accent (it holds the
 key's mark is an 8 px round dot in the accent, 16 px apart, the row centred, then the caret (2 x 16, the accent). Writes
 lock-ground.png (the ground alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png (the box
 alone, 284 x 40, the desk inside it), lock-dot.png, lock-caret.png, lock-card-back.png and lock-card-face.png (his art, as
-it is) into --out/<mood>/.
+it is), in light also lock-card-rim.png (1 x 1: the hairline the lock draws round the card, S245.1) into --out/<mood>/.
 """
 import argparse
 import importlib.util
@@ -76,6 +76,10 @@ def build(d, mood):
     Image.new("RGBA", (2, 16), ink["accent"] + (255,)).save(d / "lock-caret.png", optimize=True)
     for side in ("back", "face"):              # his card, as it is: the same in both moods
         Image.open(CARD_DIR / f"{side}.png").save(d / f"lock-card-{side}.png", optimize=True)
+    rim = d / "lock-card-rim.png"            # light only: the card's cream rim is lost on the light desk (S245.1); its hairline is the windows' (RULE)
+    rim.unlink(missing_ok=True)
+    if mood == "light":
+        Image.new("RGB", (1, 1), tuple(bytes.fromhex(_themes.RULE[mood]))).save(rim)
     ground.save(d / "saver-wall.png", optimize=True)   # the screensaver: the ground alone, a key brings the box
     (d / "saver-scene.txt").write_text(
         "# saver-scene.txt — for kawa-saver: tools/build-lock4.py wrote it (LOCK4: the ground alone); in the screen's pixels.\n"

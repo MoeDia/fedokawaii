@@ -206,7 +206,7 @@ static void no_icon(GObject *o, GParamSpec *p, gpointer data)
 #define TURN_STEPS 6
 #define FACE_MS 1200
 
-static cairo_surface_t *ground, *box, *dot, *caret, *back, *face;
+static cairo_surface_t *ground, *box, *dot, *caret, *back, *face, *rim;   /* rim: 1 x 1, the light desk's hairline ink (absent in dark) */
 static int bw, bh, dw, dh, cw, ch, kw, kh, fcw, fch;
 static gboolean asleep;
 static GList *looks;
@@ -247,6 +247,7 @@ static gboolean scene_load(const char *dir)
 	caret = load(dir, "lock-caret.png", &cw, &ch);
 	back = load(dir, "lock-card-back.png", &kw, &kh);
 	face = load(dir, "lock-card-face.png", &fcw, &fch);
+	rim = load(dir, "lock-card-rim.png", NULL, NULL);
 	return ground && box && dot && caret && back && face && w == SCENE_W && h == SCENE_H && kh == fch;
 }
 /* the scene's scale on this screen (whole, so every pixel stays one block) and its origin */
@@ -286,6 +287,44 @@ static cairo_surface_t *narrowed(cairo_surface_t *side, double frac)
 	cairo_surface_mark_dirty(o);
 	return o;
 }
+/* the card's 1 px hairline (light only: its cream rim is lost on the light desk), outside its drawn edge and along its
+   rounded corners: a strip n px thick on every exposed side of an opaque art pixel, a square in each convex corner */
+static void rimmed(cairo_t *cr, cairo_surface_t *s, double x, double y, int sc, int n)
+{
+	int w = cairo_image_surface_get_width(s), h = cairo_image_surface_get_height(s);
+	int st = cairo_image_surface_get_stride(s);
+	unsigned char *d, *r = cairo_image_surface_get_data(rim);
+	cairo_surface_flush(s);
+	cairo_surface_flush(rim);
+	d = cairo_image_surface_get_data(s);
+	cairo_set_source_rgb(cr, r[2] / 255.0, r[1] / 255.0, r[0] / 255.0);
+#define SOLID(i, j) ((i) >= 0 && (j) >= 0 && (i) < w && (j) < h && d[(j) * st + 4 * (i) + 3])
+	for (int j = 0; j < h; j++)
+		for (int i = 0; i < w; i++) {
+			if (!SOLID(i, j))
+				continue;
+			double px = x + i * sc, py = y + j * sc;
+			gboolean u = !SOLID(i, j - 1), dn = !SOLID(i, j + 1), l = !SOLID(i - 1, j), rt = !SOLID(i + 1, j);
+			if (u)
+				cairo_rectangle(cr, px, py - n, sc, n);
+			if (dn)
+				cairo_rectangle(cr, px, py + sc, sc, n);
+			if (l)
+				cairo_rectangle(cr, px - n, py, n, sc);
+			if (rt)
+				cairo_rectangle(cr, px + sc, py, n, sc);
+			if (u && l && !SOLID(i - 1, j - 1))
+				cairo_rectangle(cr, px - n, py - n, n, n);
+			if (u && rt && !SOLID(i + 1, j - 1))
+				cairo_rectangle(cr, px + sc, py - n, n, n);
+			if (dn && l && !SOLID(i - 1, j + 1))
+				cairo_rectangle(cr, px - n, py + sc, n, n);
+			if (dn && rt && !SOLID(i + 1, j + 1))
+				cairo_rectangle(cr, px + sc, py + sc, n, n);
+		}
+#undef SOLID
+	cairo_fill(cr);
+}
 static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 {
 	struct look *l = data;
@@ -296,6 +335,8 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 	put(cr, ground, ox, oy, n);
 	/* the card: centred on the screen's middle, its top at y 230; the narrowed turn stays centred */
 	put(cr, card, ox + (SCENE_W / 2 + l->dx) * n - cardw * CARD_S * n / 2, oy + CARD_TOP * n, CARD_S * n);
+	if (rim)
+		rimmed(cr, card, ox + (SCENE_W / 2 + l->dx) * n - cardw * CARD_S * n / 2, oy + CARD_TOP * n, CARD_S * n, n);
 	put(cr, box, bx, by, n);
 	int k = MIN(l->shown, MAX_SHOWN);
 	gboolean typing = !l->card && shake_at < 0 && gtk_widget_has_focus(l->win->input_field);

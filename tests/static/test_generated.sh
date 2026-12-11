@@ -82,7 +82,7 @@ copy
 (cd "$G" && python3 -B tools/build-lock4.py --out configs/home/.local/share/fedokawaii) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
 eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo dark/lock-* dark/saver-*)" "dark/lock-box.png dark/lock-card-back.png dark/lock-card-face.png dark/lock-caret.png dark/lock-dot.png dark/lock-ground.png dark/lock-map-shiro.png dark/saver-scene.txt dark/saver-wall.png"
-eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-box.png light/lock-card-back.png light/lock-card-face.png light/lock-caret.png light/lock-dot.png light/lock-ground.png light/saver-scene.txt light/saver-wall.png"
+eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-box.png light/lock-card-back.png light/lock-card-face.png light/lock-card-rim.png light/lock-caret.png light/lock-dot.png light/lock-ground.png light/saver-scene.txt light/saver-wall.png"
 [[ ! -e $REPO/tools/build-saver.py ]] && _ok || _no "build-saver.py is back"
 
 case_ "build-art.py on a copy: the lock's and the boot's pictures, gtklock's words, byte for byte"
