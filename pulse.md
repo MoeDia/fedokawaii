@@ -1,9 +1,9 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-lane A is idle: no row, no open nitpick, nothing new in the inbox | lane B is idle: no row, no open nitpick, nothing new in the inbox | week 70 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 12:14, its last action: Fri 11 Dec 12:10 lane A sitting ended its turn, next one started
+lane A is idle: no row, no open nitpick, nothing new in the inbox | lane B is idle: no row, no open nitpick, nothing new in the inbox | week 70 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 12:20, its last action: Fri 11 Dec 12:17 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 12:15): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+ROWS LEFT (Fri 11 Dec 12:20): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
 TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 0k / 0k / 0k, since the start 6.6M / 19.7M / 2543.1M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.2M / 26.6M / 605.6M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
@@ -409,7 +409,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 12:15 Dubai
+# Round 29 pulse, Fri 11 Dec 12:20 Dubai
 
 Plan: 42 cut, 249 done, 6 wait
 
