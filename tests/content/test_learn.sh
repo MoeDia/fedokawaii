@@ -230,11 +230,11 @@ python3 -B -c '
 import importlib.machinery, importlib.util, sys
 ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
 r = l.inline("Press Super+Escape or `Ctrl+C`.")
-assert r[1][0] == "\U000ff001\U000ff01b\U000ff02b" + "".join(chr(0xff000 + ord(c)) for c in "esc") + "\U000ff002", r
+assert r[1][0] == "\U000ff001\U0010039b\U001003ab\U001003e5\U001003f3\U001003e3\U000ff002", r   # (S246.2: the tile dropped 2 rows as a whole: its ink centred)
 assert ("Ctrl+C", l.mix("", l.BAND)) in r, r
 r = l.inline("Then [[Enter]], or [[Super+Return]]; `[[ -n $x ]]` stays code.")
 assert r[1] == ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", l.MUTED), r
-assert r[3][0] == "\U000ff001\U000ff01b\U000ff02b" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", r
+assert r[3][0] == "\U000ff001\U000ff01b\U000ff02b" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", r   # (Super and a capital-high word: not moved)
 assert ("[[ -n $x ]]", l.mix("", l.BAND)) in r and not any("[[" in t for t, _ in r if "$" not in t), r
 ' "$REPO/bin/kawa-learn" && _ok || _no "the chord's caps"
 
@@ -243,9 +243,9 @@ python3 -B -c '
 import importlib.machinery, importlib.util, sys
 ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
 t = lambda k: "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in k) + "\U000ff002"
-assert l.tiles("Super+Q") == "\U000ff001\U000ff01b\U000ff02b\U000ff071\U000ff002", l.tiles("Super+Q")
-assert l.tiles("Super+Shift+Q") == "\U000ff001\U000ff01b\U000ff02b\U000ff01c\U000ff02b\U000ff051\U000ff002", l.tiles("Super+Shift+Q")
-assert l.tiles("Ctrl+C") == t("ctrl+c") and l.tiles("+") == t("+"), (l.tiles("Ctrl+C"), l.tiles("+"))
+assert l.tiles("Super+Q") == "\U000ff001\U0010031b\U0010032b\U00100371\U000ff002", l.tiles("Super+Q")
+assert l.tiles("Super+Shift+Q") == "\U000ff001\U0010039b\U001003ab\U0010039c\U001003ab\U001003d1\U000ff002", l.tiles("Super+Shift+Q")
+assert l.tiles("Ctrl+C") == t("ctrl+c") and l.tiles("+") == "\U000ff001\U001003ab\U000ff002", (l.tiles("Ctrl+C"), l.tiles("+"))
 assert l.tiles("G") == t("G") and l.tiles("Return") == t("enter")
 assert l.tile("enter") == (t("enter"), l.MUTED), l.tile("enter")
 assert not hasattr(l, "lit") and not hasattr(l, "POINTER"), "the pointer of a row is the panels own, not one of a text screen any more"

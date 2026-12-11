@@ -29,7 +29,7 @@ format=<span foreground="#122625" line_height="20480">%s</span>\n<span line_heig
 left-edge=3 #a84222
 summary-icon-seal=#a84222
 summary-icon-color=#f8f3d8
-format=<span foreground="#122625" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span font_desc="Sumi Icons Term 16px" rise="-1024" foreground="#293936">󿀁󿀛󿀫󿀜󿀫󿁮󿀂</span><span foreground="#293936"> close</span></span>
+format=<span foreground="#122625" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span font_desc="Sumi Icons Term 16px" rise="-1024" foreground="#293936">󿀁􀎛􀎫􀎜􀎫􀏮󿀂</span><span foreground="#293936"> close</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]

@@ -3256,8 +3256,10 @@ def main(argv):
             if s is not None:
                 pic(cr, what[1:], x + (w - s.get_width()) // 2, top + (CAP_H - s.get_height()) // 2, ink)
         else:
-            nk = text_layout(cr, what).get_pixel_extents()[0]
-            text(cr, x + (w - nk.width) // 2 - nk.x, y + (ROW - LINE) // 2, what, ink)
+            # (S246.2: the label's ink centred in the frame's inside, both ways: the spare pixel on the right and below)
+            nk, lg = text_layout(cr, what).get_pixel_extents()
+            lead = nk.y - lg.y - (lg.height - LINE)         # (the ink's top below the y that text() is given)
+            text(cr, x + (w - nk.width) // 2 - nk.x, top + 1 + (CAP_H - 2 - nk.height) // 2 - lead, what, ink)
 
     def caps(cr, x, y, label, ink="muted"):
         """A sheet's keys from x, on the row at y (chord_parts); → how wide."""

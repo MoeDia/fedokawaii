@@ -3,8 +3,12 @@
 Spans: a string (the terminal's own ink, `text`) or (string, ink) or (string, ink, ground).
 Lines are lists of spans; a Row carries what a click or Enter on it means.
 """
+import os
 import re
+import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))   # (the one tile writer, keytile.py, S246.2)
+import keytile
 from term import ACCENT, ACCENT_TEXT, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, STRONG
 
 PIECE_MIN_ROWS = 18        # 320 px + the frame: the smallest board
@@ -121,7 +125,7 @@ def _cut(s, n):
 def tile(key):
     """A key on a text screen (§7 Keys): whole cells of Sumi Icons Term, U+FF001, then U+FF000 + each letter's ASCII
     code, then U+FF002: its frame, its lip and its letters one ink, no fill."""
-    return ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in key) + "\U000ff002", MUTED)
+    return (keytile.tile([ord(c) for c in key]), MUTED)
 
 
 class Hits(list):

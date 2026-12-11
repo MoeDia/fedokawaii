@@ -13,6 +13,8 @@ import sys
 import time
 import traceback
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))   # (the one tile writer, keytile.py, S246.2)
+import keytile
 from . import art, canvas, course, keys, metrics, store, term
 from .term import Flags, Focus, Key, Mood, Mouse, Pasted, Resize
 
@@ -79,7 +81,7 @@ def beads(n):
 def tile(key):
     """a key (§7 Keys, screen.sh screen_tile): whole cells of Sumi Icons Term, U+FF001, U+FF000 + each letter's ASCII
     code, U+FF002 — its frame, lip and letters one ink, muted, no fill"""
-    return fg(MUTED) + '\U000FF001' + ''.join(chr(0xFF000 + ord(c)) for c in key) + '\U000FF002' + OFF
+    return fg(MUTED) + keytile.tile([ord(c) for c in key]) + OFF
 
 
 def plan(app):

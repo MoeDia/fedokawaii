@@ -97,6 +97,7 @@ for pair in ACCENT_TEXT:20 ACCENT:16 MUTED:21 FAINT:22 STRONG:23 STITCH:19; do
 done
 
 case_ "S234.4 the Start screen: the whole window is two lines and a blank between, on the 10 × 20 cell grid, the key centred and the line on its axis (the nearest cell): day N of T (the words muted, the numbers strong), then the one keycap for enter, three spaces, start (muted); nothing else; N counts the days practised, today included, never past T"
+mkdir -p "$TMP/s1c/fedokawaii"; cp "$REPO/configs/home/.config/fedokawaii/keytile.tsv" "$TMP/s1c/fedokawaii/"
 out=$(XDG_STATE_HOME=$TMP/s1s XDG_CONFIG_HOME=$TMP/s1c python3 -I - "$KW/.." "$TMP/s1x" <<'PY'
 import re, sys, time; sys.path.insert(0, sys.argv[1])
 from kawatype import app as A, course

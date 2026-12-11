@@ -18,7 +18,9 @@ _SIX = re.compile(rb"#(\d+)(?:;2;\d+;\d+;\d+)?|!(\d+)([?-~])|([?-~])|(\$)|(-)")
 
 
 # (a keycap's cells read as its letters: U+FF000 + an ASCII code, its ends U+FF001 and U+FF002, design-system §7 Keys)
-_KEYCAPS = {0xFF000 + c: chr(c) for c in range(0x20, 0x7F)} | {0xFF001: " ", 0xFF002: " "}
+_KEYCAPS = ({0xFF000 + c: chr(c) for c in range(0x20, 0x7F)} | {0xFF001: " ", 0xFF002: " "}
+            | {0x100000 + d * 0x80 + c: chr(c) for d in range(14) for c in range(0x20, 0x7F)}      # (S246.2: a sign dropped or raised)
+            | {0x100800 + k: " " for k in range(16)})                                         # (and an end with more or less air)
 
 
 class Tty:

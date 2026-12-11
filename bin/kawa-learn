@@ -47,6 +47,8 @@ CONFIG = os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config"
 DOJO = HOME + "/dojo"
 sys.dont_write_bytecode = True
 sys.path.insert(0, LIB)
+sys.path.insert(0, os.path.join(HOME, ".local/lib/fedokawaii"))      # (keytile.py: the one writer of a key's tile, S246.2)
+import keytile  # noqa: E402
 try:
     import lessons
     import review
@@ -124,9 +126,8 @@ def pips(n, total):
 
 
 def tile(key):
-    """A key on a text screen (§7 Keys): whole cells of Sumi Icons Term, U+FF001, then U+FF000 + each letter's ASCII
-    code, then U+FF002."""
-    return ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in key) + "\U000ff002", MUTED)
+    """A key on a text screen (§7 Keys): whole cells of Sumi Icons Term, its ink centred in its frame (keytile.py)."""
+    return (keytile.tile([ord(c) for c in key]), MUTED)
 
 
 def keys_runs(*pairs):
@@ -163,18 +164,21 @@ CAP_NAME = {"escape": "esc", "return": "enter", "backspace": "bksp", "delete": "
 
 def tiles(chord):
     """a chord (Super+Shift+Print, Enter, +) as one keycap tile of Sumi Icons Term, as screen.sh's screen_tile draws it
-    (design-system §7 Keys): Super and Shift their pictures (U+FF01B, U+FF01C), the keys joined by +, one tile a chord"""
+    (design-system §7 Keys): Super and Shift their pictures (cells 27 and 28), the keys joined by +, one tile a chord, its ink
+    centred in its frame (keytile.py)"""
     keys = chord.split("+") if chord != "+" else ["+"]
     shifted = any(k.lower() == "shift" for k in keys)
-    parts = []
-    for k in keys:
+    cells = []
+    for n, k in enumerate(keys):
+        if n:
+            cells.append(ord("+"))
         if k.lower() in ("super", "shift") and len(keys) > 1:
-            parts.append("\U000FF01B" if k.lower() == "super" else "\U000FF01C")
+            cells.append(27 if k.lower() == "super" else 28)
             continue
         # (a key's name lower case; a letter as it is typed: "Super+Q" is super and q, a capital only with Shift held)
         k = k.lower() if len(k) > 1 or (len(keys) > 1 and not shifted) else k
-        parts.append("".join(chr(0xFF000 + ord(c)) for c in CAP_NAME.get(k, k)))
-    return "\U000FF001" + "\U000FF02B".join(parts) + "\U000FF002"
+        cells += [ord(c) for c in CAP_NAME.get(k, k)]
+    return keytile.tile(cells)
 
 
 def caps(s, sgr):

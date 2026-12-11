@@ -14,10 +14,13 @@ import selectors
 import signal
 import socket
 import subprocess
+import sys
 import threading
 import time
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))   # (the one tile writer, keytile.py, S246.2)
 import common
+import keytile
 from common import cells, cut, reading, size, speed
 from term import ACCENT, ACCENT_TEXT, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, STRONG, Term
 
@@ -862,7 +865,7 @@ def clipboard():
 def tile(key):
     """A key on a text screen (§7 Keys): whole cells of Sumi Icons Term, U+FF001, then U+FF000 + each letter's ASCII
     code, then U+FF002."""
-    return ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in key) + "\U000ff002", MUTED)
+    return (keytile.tile([ord(c) for c in key]), MUTED)
 
 
 def keys_spans(keys, w):

@@ -307,33 +307,30 @@ def right_air(ic):
     return ic["adv"] - ic["x"] - max(r.rindex("#") for r in ic["rows"] if "#" in r) - 1
 
 
-def key_cells():
-    """The keycaps' middles (docs/design-system.md §7 Keys; S233 canon 2: the panels' cap, kawa-panel CAP_Y 2, CAP_H
-    16): every ASCII sign a whole terminal cell, 10 × 20 — the tile's top (row 2), its bottom (row 17) and its lip
-    (row 18), the sign from Sumi UI's own pixels, its ink centred in the cell, the capitals on rows 5–14 (centred in
-    the frame's inside, rows 3–16). In one ink, on any ground: never a filled block, so tiles on two rows running
-    stand 4 px apart (a row's free rows, 0, 1 and 19)."""
+KEY_PLANE = 1 << 20               # (S246.2) a key's variants: its sign dropped or raised dy rows, and the tile's ends with
+KEY_DY = range(-8, 6)              # more or less air inside the wall — see keytile.tsv and docs/design-system.md §7 Keys
+KEY_END_AIR = (0, 1, 3, 4)         # (2 is the plain end, U+FF001 and U+FF002)
+KEYTILE = ROOT / "configs/home/.config/fedokawaii/keytile.tsv"
+
+
+def key_glyphs():
+    """Every sign a keycap's middle can hold, as ink rows 3-16 of a 10-wide cell: the ASCII signs from Sumi UI's own pixels, the
+    ink itself centred in the cell (an odd spare pixel on the right), the capitals on rows 5-14 (centred in the frame's inside,
+    rows 3-16); Super and Shift as the panels draw them (panel-art.txt, centred in the frame). → {code: set of (x, y)}"""
     from PIL import ImageFont
     face = ImageFont.truetype(str(ROOT / "configs/setup/fonts/SumiUI.ttf"), 14)
-    out = []
-    for c in range(0x20, 0x7F):
-        grid = [["."] * TERM_CELL for _ in range(20)]
-        for x in range(TERM_CELL):
-            grid[2][x] = grid[17][x] = grid[18][x] = "#"
-        if c != 0x20:
-            mask = face.getmask(chr(c), mode="1")
-            w, h = mask.size
-            left, top = face.getbbox(chr(c))[:2]
-            ox, oy = (TERM_CELL - w) // 2, top - 12 + 12 + 3  # (the em's row 0 on the cell's row 3: the frame's inside)
-            for y in range(h):
-                for x in range(w):
-                    if mask.getpixel((x, y)) and 3 <= y + oy < 17 and 0 <= x + ox < TERM_CELL:
-                        grid[y + oy][x + ox] = "#"
-        out.append({"name": f"key-{c:02x}", "rows": ["".join(r) for r in grid], "line": 0, "adv": TERM_CELL, "x": 0,
-                    "w": TERM_CELL, "h": 20, "twin": True, "code": CELLS + c})
-    # Super and Shift as the panels draw them inside a cap (kawa-panel cap(): the picture centred in the frame, rows 6–13):
-    # their pictures from panel-art.txt (@key-super 10 × 8, @key-shift 8 × 8) in a middle cell, so a chord is one tile —
-    # U+FF001, U+FF01B (super) or U+FF01C (shift), U+FF000 + '+', …, U+FF002 (S233 canon 2: screen.sh screen_tile)
+    out = {}
+    for c in range(0x21, 0x7F):
+        mask = face.getmask(chr(c), mode="1")
+        w, h = mask.size
+        top = face.getbbox(chr(c))[1]
+        on = [(x, y) for y in range(h) for x in range(w) if mask.getpixel((x, y))]
+        if not on:
+            continue
+        x0, x1 = min(x for x, _ in on), max(x for x, _ in on)
+        ox = (TERM_CELL - (x1 - x0 + 1)) // 2 - x0
+        oy = top + 3                      # (the em's row 0 on the cell's row 3: the frame's inside)
+        out[c] = {(x + ox, y + oy) for x, y in on if 3 <= y + oy < 17 and 0 <= x + ox < TERM_CELL}
     art, cur = {}, None
     for line in (ROOT / "configs/home/.config/fedokawaii/panel-art.txt").read_text(encoding="utf-8").splitlines():
         if line.startswith("@"):
@@ -344,17 +341,61 @@ def key_cells():
             cur = None
     for name, code in (("key-super", 0x1B), ("key-shift", 0x1C)):
         rows = art[name]
+        ox, oy = (TERM_CELL - len(rows[0])) // 2, 3 + (14 - len(rows)) // 2
+        out[code] = {(ox + x, oy + y) for y, r in enumerate(rows) for x, v in enumerate(r) if v == "#"}
+    return out
+
+
+def key_cells():
+    """The keycaps' middles and ends (docs/design-system.md §7 Keys; S233 canon 2: the panels' cap, kawa-panel CAP_Y 2, CAP_H
+    16): every sign a whole terminal cell, 10 × 20 — the tile's top (row 2), its bottom (row 17) and its lip (row 18), the
+    sign's ink centred in the cell. In one ink, on any ground: never a filled block, so tiles on two rows running stand 4 px
+    apart (a row's free rows, 0, 1 and 19). S246.2: the ink of a tile is centred in its frame, left and right and above
+    and below: each sign also stands as KEY_DY variants (dropped or raised, so a word of small letters, or a chord, is
+    centred as a whole), and the two ends with 0 to 4 px of air inside their wall (the writers choose them from keytile.tsv)."""
+    def cell(ink, dy=0):
         grid = [["."] * TERM_CELL for _ in range(20)]
         for x in range(TERM_CELL):
             grid[2][x] = grid[17][x] = grid[18][x] = "#"
-        ox, oy = (TERM_CELL - len(rows[0])) // 2, 3 + (14 - len(rows)) // 2
-        for y, r in enumerate(rows):
-            for x, v in enumerate(r):
-                if v == "#":
-                    grid[oy + y][ox + x] = "#"
-        out.append({"name": name, "rows": ["".join(r) for r in grid], "line": 0, "adv": TERM_CELL, "x": 0,
-                    "w": TERM_CELL, "h": 20, "twin": True, "code": CELLS + code})
+        for x, y in ink:
+            if 3 <= y + dy < 17:
+                grid[y + dy][x] = "#"
+        return ["".join(r) for r in grid]
+    out = []
+    for c, ink in sorted(key_glyphs().items()):
+        for dy in KEY_DY:
+            code = CELLS + c if dy == 0 else KEY_PLANE + (dy + 8) * 0x80 + c
+            out.append({"name": f"key-{c:02x}" if dy == 0 else f"key-{c:02x}-d{dy}", "rows": cell(ink, dy), "line": 0,
+                        "adv": TERM_CELL, "x": 0, "w": TERM_CELL, "h": 20, "twin": True, "code": code})
+    out.append({"name": "key-20", "rows": cell(()), "line": 0, "adv": TERM_CELL, "x": 0, "w": TERM_CELL, "h": 20,
+                "twin": True, "code": CELLS + 0x20})
+    for side in ("left", "right"):          # the ends: the wall (rows 3-16) with its air to the sign; the line stubs beyond it
+        for air in KEY_END_AIR:
+            grid = [["."] * TERM_CELL for _ in range(20)]
+            wall = TERM_CELL - 1 - air if side == "left" else air
+            for y in range(3, 17):
+                grid[y][wall] = "#"
+            for x in (range(wall + 1, TERM_CELL) if side == "left" else range(wall)):
+                grid[2][x] = grid[17][x] = grid[18][x] = "#"
+            code = KEY_PLANE + 0x800 + (0 if side == "left" else 8) + air
+            out.append({"name": f"key-{side}-{air}", "rows": ["".join(r) for r in grid], "line": 0, "adv": TERM_CELL, "x": 0,
+                        "w": TERM_CELL, "h": 20, "twin": True, "code": code})
     return out
+
+
+def write_keytile(path=KEYTILE):
+    """configs/home/.config/fedokawaii/keytile.tsv: for each sign of a keycap, its code (decimal: the ASCII code, 27 Super, 28 Shift),
+    the air left and right of its ink in its 10-wide cell, and its first and last ink row. A writer centres a tile with it
+    (screen.sh screen_tile, kawa-learn tiles, tools/build-themes.py)."""
+    lines = ["# generated by tools/build-icons.py from Sumi UI and panel-art.txt: code, air left, air right, first ink row, last ink row",
+             f"# S246.2: a tile's variants live at U+FF000 + code (dy 0) and U+{KEY_PLANE:X} + (dy + 8) * 0x80 + code; its ends at U+FF001/U+FF002 "
+             f"(2 px of air) and U+{KEY_PLANE:X} + 0x800 + (0 left, 8 right) + air"]
+    for c, ink in sorted(key_glyphs().items()):
+        xs = [x for x, _ in ink]
+        ys = [y for _, y in ink]
+        lines.append(f"{c}\t{min(xs)}\t{TERM_CELL - 1 - max(xs)}\t{min(ys)}\t{max(ys)}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
 
 
 def twins(icons):
@@ -485,6 +526,7 @@ def main():
     build(chunky_bar(icons), BAR_TTF, "Sumi Bar", upm=BAR_UPM, asc=CHUNKY_ASC, desc=CHUNKY_DESC, space=CHUNKY_SPACE)
     build(bar_icons(icons, small=True), FACE_TTF, "Sumi Face", upm=BAR_UPM, asc=BAR_ASC, desc=BAR_DESC, middle=BAR_MIDDLE, space=BAR_SPACE)
     write_sh(icons, [ic for ic in bar if ic.get("own")])
+    write_keytile()
     print(f"{len(icons)} icons → {TTF.relative_to(ROOT)}, {TERM_TTF.relative_to(ROOT)}, {SH.relative_to(ROOT)}; "
           f"{len(bar)} → {BAR_TTF.relative_to(ROOT)}")
     if a.preview:

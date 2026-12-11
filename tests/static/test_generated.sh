@@ -13,7 +13,7 @@ S=$(cd "$(dirname "$0")" && pwd)
 skipped() { printf '  – skipped: %s\n' "$1"; }
 sandbox
 G=$TMP/gen
-copy() { rm -rf "$G"; mkdir -p "$G"; cp -r "$REPO"/{tools,art,configs,bin,src} "$G/"; }
+copy() { rm -rf "$G"; mkdir -p "$G"; cp -r "$REPO"/{tools,art,configs,bin,src,lib} "$G/"; }
 same() {   # same — every file under configs/ of the copy is the repository's, byte for byte
   local d
   d=$(diff -rq "$REPO/configs" "$G/configs" 2>&1)

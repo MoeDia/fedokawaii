@@ -35,6 +35,9 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOME = ROOT / "configs/home"
+_kt_spec = _iu.spec_from_file_location("keytile", ROOT / "configs/home/.local/lib/fedokawaii/keytile.py")      # (keytile.py: a key's tile, S246.2)
+_keytile = _iu.module_from_spec(_kt_spec)
+_kt_spec.loader.exec_module(_keytile)
 THEMES = HOME / ".config/fedokawaii/themes"
 
 # ── the palettes ────────────────────────────────────────────────────────────────
@@ -440,8 +443,9 @@ def mako(m, p):
         """A key as the one keycap (S232.2), the text screens' tile in whole cells of Sumi Icons Term (screen.sh
         screen_tile): U+FF001, U+FF000 + each letter's ASCII (Super and Shift their pictures' cells, U+FF01B and U+FF01C), U+FF002. At the font's own size, 16 px (its em: 10 × 20
         cells, crisp), lowered a pixel (rise) so its 16 up and 4 down keep the 20 px row Sumi UI's words are set on."""
-        k = k.replace("super", "\U000FF01B").replace("shift", "\U000FF01C")   # (Super's scroll, Shift's arrow: their cells)
-        cells = "\U000FF001" + "".join(c if ord(c) > 0xFF000 else chr(0xFF000 + ord(c)) for c in k) + "\U000FF002"
+        cells = [27 if w == "super" else 28 if w == "shift" else w for w in re.split(r"\b(super|shift)\b", k) if w]
+        cells = [c for w in cells for c in ([w] if isinstance(w, int) else [ord(ch) for ch in w])]
+        cells = _keytile.tile(cells, _keytile.load(HOME / ".config/fedokawaii/keytile.tsv"))
         return f'<span font_desc="Sumi Icons Term 16px" rise="-1024" foreground="#{p["muted"]}">{cells}</span>'
     return f"""# {header('~/.config/fedokawaii/current/mako', NAMES[m] + ' colours for notifications')}
 # Included at the top of ~/.config/mako/config (mako allows include only outside a

@@ -524,7 +524,7 @@ case_ "screen.sh, the shared grammar (S233 canon): the heading's sign muted; a k
 SC=$REPO/configs/home/.config/fedokawaii/screen.sh
 sc() { bash -c '. "$1"; shift; "$@"' _ "$SC" "$@"; }
 has "$(sc screen_heading X name 20)" $'\e[38;5;21mX\e[0m  \e[38;5;23mname\e[0m '
-eq "$(sc screen_tile super+shift+s)" $'\e[38;5;21m\U000FF001\U000FF01B\U000FF02B\U000FF01C\U000FF02B\U000FF073\U000FF002\e[0m'
+eq "$(sc screen_tile super+shift+s)" $'\e[38;5;21m\U000FF001\U0010039B\U001003AB\U0010039C\U001003AB\U001003F3\U000FF002\e[0m'
 eq "$(sc screen_tile enter)" $'\e[38;5;21m\U000FF001\U000FF065\U000FF06E\U000FF074\U000FF065\U000FF072\U000FF002\e[0m'
 eq "$(sc screen_pointer)" $'\e[38;5;16m\U000FF011\e[0m'
 eq "$(sc screen_caret)" $'\e[38;5;16m\U000FF012\e[0m'

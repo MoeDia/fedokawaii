@@ -25,6 +25,8 @@ def make_home(root, mood="dark", real_engine=None, fake=True, extra=None):
     shutil.copytree(LIB, home / ".local/lib/fedokawaii/kawa-chess", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(REPO / "configs/home/.local/share/fedokawaii/chess", home / ".local/share/fedokawaii/chess", dirs_exist_ok=True)
     shutil.copy(REPO / "configs/home/.config/fedokawaii/icons.sh", home / ".config/fedokawaii/icons.sh")
+    shutil.copy(REPO / "configs/home/.config/fedokawaii/keytile.tsv", home / ".config/fedokawaii/keytile.tsv")
+    shutil.copy(REPO / "configs/home/.local/lib/fedokawaii/keytile.py", home / ".local/lib/fedokawaii/keytile.py")
     for m in ("dark", "light"):
         shutil.copytree(REPO / "configs/home/.config/fedokawaii/themes" / m, home / ".config/fedokawaii/themes" / m, dirs_exist_ok=True)
     cur = home / ".config/fedokawaii/current"

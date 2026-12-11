@@ -131,19 +131,55 @@ screen_keys() {
 }
 # screen_tile KEY [INK] — a key as a tile of whole cells (Sumi Icons Term, tools/build-icons.py CELLS; docs/design-system.md
 # §7): its frame, corners left out, its lip and its letters in one ink, on any ground; 2 px of air under and over it,
-# so tiles on rows running never touch. Three columns for a letter, a column more for each letter after it
+# so tiles on rows running never touch. Three columns for a letter, a column more for each letter after it. S246.2: its ink is
+# centred in the frame — dropped or raised as a whole (a word of small letters, a chord) and its ends with more or less air
+# inside the wall, chosen from keytile.tsv (keytile.py does the same for the lessons and the notices); where the spare is
+# one pixel, it is on the right and below. "super" and "shift" are their pictures (U+FF01B, U+FF01C), a word between "+"
+declare -gA KT_L=() KT_R=() KT_T=() KT_B=()
+KT_LOADED=
+screen_keytile_load() {
+  [[ -n $KT_LOADED ]] && return 0
+  local c l r t b
+  while IFS=$'\t' read -r c l r t b; do
+    [[ $c == "#"* || -z $c ]] && continue
+    KT_L[$c]=$l KT_R[$c]=$r KT_T[$c]=$t KT_B[$c]=$b
+  done <"${KAWA_KEYTILE:-${XDG_CONFIG_HOME:-$HOME/.config}/fedokawaii/keytile.tsv}"
+  KT_LOADED=1
+}
+screen_cell() {   # screen_cell CODEPOINT → its UTF-8 bytes in REPLY (the locale never matters)
+  printf -v REPLY '\\x%02x\\x%02x\\x%02x\\x%02x' $((0xf0 | ($1 >> 18))) $((0x80 | (($1 >> 12) & 63))) $((0x80 | (($1 >> 6) & 63))) $((0x80 | ($1 & 63)))
+  printf -v REPLY '%b' "$REPLY"
+}
 screen_tile() {
-  local k=$1 out=$'\xf3\xbf\x80\x81' n i b
-  # (super and shift as the panels draw them in a cap: their pictures, U+FF01B and U+FF01C — "super+z" is one tile)
-  [[ $k == super || $k == super+* ]] && { out+=$'\xf3\xbf\x80\x9b'; k=${k#super}; }
-  [[ $k == shift || $k == shift+* || $k == +shift || $k == +shift+* ]] && { [[ $k == +* ]] && out+=$'\xf3\xbf\x80\xab'; k=${k#+}; out+=$'\xf3\xbf\x80\x9c'; k=${k#shift}; }
-  for ((i = 0; i < ${#k}; i++)); do
-    printf -v n '%d' "'${k:i:1}"
-    printf -v b '\\xf3\\xbf\\x%02x\\x%02x' $((0x80 + (n >> 6))) $((0x80 + (n & 63)))
-    printf -v b '%b' "$b"
-    out+=$b
+  screen_keytile_load
+  local k=$1 cells=() i=0 w c top=99 bot=-1 dy al ar best=99999 sc l r gap miss
+  if [[ $k == + ]]; then cells=(43)
+  else
+    while ((i < ${#k})); do
+      w=${k:i}
+      if [[ ( $w == super || $w == super+* ) && ( $i == 0 || ${k:i-1:1} == + ) ]]; then cells+=(27) i=$((i + 5))
+      elif [[ ( $w == shift || $w == shift+* ) && ( $i == 0 || ${k:i-1:1} == + ) ]]; then cells+=(28) i=$((i + 5))
+      else printf -v c '%d' "'${w:0:1}"; cells+=("$c"); i=$((i + 1)); fi
+    done
+  fi
+  for c in "${cells[@]}"; do
+    [[ -n ${KT_T[$c]:-} ]] || continue
+    ((KT_T[$c] < top)) && top=${KT_T[$c]}; ((KT_B[$c] > bot)) && bot=${KT_B[$c]}
   done
-  printf '%s%s\xf3\xbf\x80\x82%s' "${2:-$INK_MUTED}" "$out" "$INK_OFF"
+  dy=$((3 + (14 - (bot - top + 1)) / 2 - top))
+  l=${KT_L[${cells[0]}]:-0} r=${KT_R[${cells[-1]}]:-0}
+  for al in 0 1 2 3 4; do for ar in 0 1 2 3 4; do
+    gap=$(( (ar + r) - (al + l) )); miss=0; ((gap == 0 || gap == 1)) || miss=$(( gap < 0 ? 2 * (1 - gap) - 1 : 2 * gap - 1 ))
+    sc=$(( miss * 10000 + ( (al > 2 ? al - 2 : 2 - al) + (ar > 2 ? ar - 2 : 2 - ar) ) * 10 + al ))
+    ((sc < best)) && { best=$sc; KT_AL=$al KT_AR=$ar; }
+  done; done
+  local out="" end
+  ((KT_AL == 2)) && end=$((0xFF001)) || end=$((1048576 + 0x800 + KT_AL)); screen_cell "$end"; out=$REPLY
+  for c in "${cells[@]}"; do
+    ((dy == 0)) && end=$((0xFF000 + c)) || end=$((1048576 + (dy + 8) * 128 + c)); screen_cell "$end"; out+=$REPLY
+  done
+  ((KT_AR == 2)) && end=$((0xFF002)) || end=$((1048576 + 0x800 + 8 + KT_AR)); screen_cell "$end"; out+=$REPLY
+  printf '%s%s%s' "${2:-$INK_MUTED}" "$out" "$INK_OFF"
 }
 # screen_width — the width a screen's lines have: the terminal's, less the cursor's column at each side (in fzf: its
 # pointer's column, and the band's last cell; outside fzf, a space before every line). No margin of its own (S233

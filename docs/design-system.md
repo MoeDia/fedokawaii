@@ -588,7 +588,14 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   row 18; its sides on x 7 of U+FF001 and x 2 of U+FF002, so a letter's tile is 16 px wide, 3 px of paper either side of an
   8 px letter; Super and Shift drawn as their pictures (U+FF01B, U+FF01C: panel-art's `@key-super`, `@key-shift`), so a
   chord is one tile; on rows running, tiles stand 3 px apart; on any ground, a cursor's too; a word after it starts a
-  column on.
+  column on. **The ink is centred in the frame (S246.2)**: left and right equal, above and below equal; where the pixels
+  are odd the spare one is on the right and below (the ink up and to the left), in every keycap of the desktop, the panels'
+  (`kawa-panel` cap(), centred by the label's own ink) and the notices' too. Each sign's ink is centred in its cell
+  (Sumi UI's own side air left out); a tile is dropped or raised as a whole (a word of small letters, a chord, a
+  punctuation mark: U+100000 + (dy + 8) · 0x80 + the sign's code, dy −8 to +5) and its two ends carry 0 to 4 px of air inside
+  their wall (U+100800 + 0 or 8 + the air; 2 px are U+FF001 and U+FF002) — chosen by `screen_tile`, `keytile.py`
+  (the lessons, the notices) from `keytile.tsv` (each sign's air and rows, written by `tools/build-icons.py`).
+  `python3 -I tools/keycap-centre.py` measures every key the desktop names, and any screenshot, and fails on a miss.
 - **Slot** (one of many, changed in place: the wallpaper picker, S234.7, owner, 10 Dec 2026): under the heading a row of
   air, then the picture as the screen will show it (a whole fraction of the screen: at 10 × 20 a 1080p one at half, 960 ×
   540, in a window of 98 × 33; its outermost pixel a `faint` hairline), 30 px of air either side; a row of air, then the
@@ -759,7 +766,11 @@ accented letter in a song's name) is drawn in Sumi UI.
   clock, no date. **His card** — his own drawing, face and back (the deep red and gold back he picked), resampled on its
   own pixel grid (70 × 101 the face, 71 × 101 the back) and mapped to our inks, nothing redrawn — face down, 4 screen px
   an art px (284 × 404), centred, its top at y 230. **The card keeps its own drawn border and rounded pixel corners,
-  with no frame round it: the design system's one exception to frame A (§4)** — it is his drawing. Its inks are the
+  with no frame round it: the design system's one exception to frame A (§4)** — it is his drawing. On the light desk
+  its cream rim would melt into the ground: there (light only, S245.1, 11 Dec 2026) its outermost screen pixels are a
+  1 px `hair` line (`RULE`, a window's hairline ink; `lock-card-rim.png`), following its rounded corners step by step,
+  4-connected as a window's hairline — inside its 284 px, so the box under it stays the card's full width. Dark keeps
+  the card as drawn. Its inks are the
   art's own, as the chess men's (`configs/home/.local/share/fedokawaii/card/inks.txt`, exempt from the palette check).
   32 px under it the box, the back's width (284) and 40 high at 818,666: frame A only (the accent hairline: it holds
   the keys; the stair), no fill — the desk shows through (S236). Every key puts an 8 px round dot in it, the accent,

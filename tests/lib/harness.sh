@@ -61,7 +61,8 @@ sandbox() {   # sandbox — every test file starts here (call again for a clean 
   # colours, as theme.sh installs them
   mkdir -p "$HOME/.config/fedokawaii"
   cp "$REPO/configs/home/.config/fedokawaii/icons.sh" "$REPO/configs/home/.config/fedokawaii/width.sh" "$REPO/configs/home/.config/fedokawaii/files.sh" \
-     "$REPO/configs/home/.config/fedokawaii/screen.sh" "$HOME/.config/fedokawaii/"
+     "$REPO/configs/home/.config/fedokawaii/screen.sh" "$REPO/configs/home/.config/fedokawaii/keytile.tsv" "$HOME/.config/fedokawaii/"
+  mkdir -p "$HOME/.local/lib/fedokawaii"; cp "$REPO/configs/home/.local/lib/fedokawaii/keytile.py" "$HOME/.local/lib/fedokawaii/"
   cp -r "$REPO/configs/home/.config/fedokawaii/themes" "$HOME/.config/fedokawaii/"
   ln -s themes/dark "$HOME/.config/fedokawaii/current"
   config .config/fedokawaii/env

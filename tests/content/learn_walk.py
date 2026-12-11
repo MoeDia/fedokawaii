@@ -24,6 +24,8 @@ PICT = {0xFF01B: " super ", 0xFF01C: " shift ", 0xFF02B: " "}    # (a chord's ti
 def cap(c):
     """a keycap's cell read back as what it says: its ends a space, Super and Shift their names, a letter itself"""
     n = ord(c[0])
+    if n >= 0x100000:                                   # (S246.2: a sign dropped or raised, or an end with more or less air)
+        n = 0xFF002 if n >= 0x100800 else 0xFF000 + (n - 0x100000) % 0x80
     return PICT.get(n, " " if n <= 0xFF002 else chr(n - 0xFF000))
 
 
@@ -41,7 +43,7 @@ for le in course.by_id.values():
         out = page.layout(width)
         got = set()
         for ln in out:
-            s = re.sub("[\U000FF000-\U000FF07F]", cap, k.plain(ln.runs))
+            s = re.sub("[\U000FF000-\U000FF07F\U00100000-\U00100FFF]", cap, k.plain(ln.runs))
             lines += 1
             raw = re.findall(r"\[\[[^\]\s]+\]\]", s)
             if raw:
@@ -52,7 +54,7 @@ for le in course.by_id.values():
                 print(f"{le['id']} at {width}: a line of {k.run_cols(ln.runs)}: {s[:60]}")
                 bad += 1
         # (a word longer than the line is cut across lines: compare what is left without spaces)
-        joined = re.sub("[\U000FF000-\U000FF07F]", lambda c: cap(c).strip(),
+        joined = re.sub("[\U000FF000-\U000FF07F\U00100000-\U00100FFF]", lambda c: cap(c).strip(),
                         "".join(k.plain(ln.runs).lstrip("│↳ ") for ln in out)).lower()
         lost = [w for w in want - got if w not in joined]
         if lost:

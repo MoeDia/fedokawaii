@@ -1058,7 +1058,8 @@ def remove_confirm():
     w.keys("d")
     y = row_of(w, "remove debian-13.1.0-amd64-DVD-1.iso?")
     eq(w.screen.cells[y][0][2], 24, "asked on its own row")
-    assert "\U000ff079" in w.screen.line(y) and "\U000ff06e" in w.screen.line(y), f"y and n as tiles: {w.screen.line(y)!r}"
+    tiled = "".join(chr(0xff000 + ord(c) % 0x80) if ord(c) >= 0x100000 else c for c in w.screen.line(y))   # (S246.2: a sign dropped or raised)
+    assert "\U000ff079" in tiled and "\U000ff06e" in tiled, f"y and n as tiles: {w.screen.line(y)!r}"
     w.keys("n")
     eq(asked("remove"), [], "n keeps it")
     assert w.screen.find("debian-13.1.0-amd64-DVD-1.iso") and not w.screen.find("remove debian"), w.screen.dump()
