@@ -3265,3 +3265,52 @@ I went through the sheets from 03:03.
 3. **The ten card wallpapers** have no sheet yet (S242.3). Add one: each card in the picker's slot, in both themes, with its name, plus CREDITS.md's rows. One sheet is enough.
 
 Put the three shots in `img/final/s245.png` and carry on: fk-f, then fk-g. I'll look at `s245.png` when I next check. If I find something there, it becomes a small follow-up, not a hold. The S243 checklist is met.
+
+## S246: hold fk-f again. The owner's review of the sheets (Fri 11 Dec 13:40 Dubai). This replaces S245's "go straight on to fk-f"; S245's three fixes stay.
+
+He looked at the sheets himself. Do all of this first, then shoot `img/final/s246.png` with the surfaces it touches, both moods, and write "S246 READY" on pulse.md's first line. fk-f waits for my approval of that one sheet; no full re-shoot is needed. Budget as S244: two lanes, the 82 % line, 90 % cap.
+
+1. **Wallpapers we generated are removed, all of them.** "These wallpapers were generated and rendered by you. Remove all wallpapers like that fully from the system, except the clean empty ones as the default."
+   - Remove every wallpaper we drew or generated: the lake, moon and sun scenes and everything else from our own tools or the pack builder.
+   - Keep the plain desk colour as the default, and the ten real public-domain cards with CREDITS.md (S242).
+   - Remove their generators and assets from the tree and the ISO.
+   - The picker shows the desk colour, then the ten cards, with the funny names.
+   - Map old saved choices to the desk colour.
+2. **Keycaps: the key centred in its box, everywhere, exactly.** He showed `enter` and `⊞+⇧+n` sitting off-centre.
+   - In every keycap (panels, notices, text screens, the lessons, Start screens, footers, chords), the glyphs' ink must be centred: equal space left and right, equal above and below. Where odd and even sizes cannot meet, it is off by 1 px at most, and on the same side everywhere.
+   - Measure it with a script over every keycap on every sheet, and fail on any miss.
+   - Fix the component once, in its source: build-themes, kawa-panel, the icon font cells, mako.
+3. **Notices with more than one line: better arranged.**
+   - The icon sits on the title's line, centred on its text.
+   - The body lines start in the title's text column.
+   - Use one line gap throughout, a clear gap before a keys line, and equal padding at the top and bottom.
+   - A long line wraps to the same column.
+   - Show the plain, long, critical and three-stacked notices.
+4. **Small panels sized to what they hold.** The sound panel from quick settings has too much empty space. Size each small panel to its content, not to a fixed box:
+   - the width is the widest row plus the standard padding;
+   - no empty rows or columns;
+   - a section with nothing in it ("output none", "input none") takes one quiet line, not a block;
+   - rows of the same kind share one rhythm.
+   - Apply this to every similar panel: sound, brightness, do not disturb, network, bluetooth, the timer, the calendar, the power menu, the weather, drives, downloads and record.
+5. **Icons that fit the design.** "The brightness icon is old and doesn't fit; think of something better and more minimal, and fix other icons that don't fit."
+   - Replace the paper-lantern brightness icon and the lantern on the volume line with minimal icons drawn in the same style as the icon set: the same stroke, the same grid, no fill-and-colour pictures.
+   - Go through every icon in the icon fonts and panels, and redraw any that is pictorial, coloured, or off the grid.
+   - Show them all on one sheet, old and new.
+6. **One input box, everywhere.** "Remove the magnifying glass icon from the search bar in the app launcher, and make sure the search box looks the same as the login box on the lockscreen. Make sure all boxes like that are the same and consistent; be precise."
+   - Remove the launcher's magnifying glass.
+   - Every text input in the system is the lock's password box: frame A on its parent's ground with no fill, the same height, the same inner padding, the same caret, and no underline. That covers:
+     - the launcher's search and Super+/;
+     - the torrents search and its magnet or paste line;
+     - the file picker's path;
+     - the calculator;
+     - notes' search;
+     - the clipboard's search;
+     - the lock and the login.
+   - Measure them against each other at the pixel.
+7. **Torrents: try harder on layout.**
+   - The list should use the window's width sensibly: today a third of it is empty on the right.
+   - One grid: the icon, the name (cut with "…" at a fixed column when long), the pips, the state or speed right-aligned, and the percentage right-aligned in its own column.
+   - Use the same gutter between every column.
+   - Group the rows quietly by state (active, waiting, done) with beaded section labels.
+   - The footer's keys start on the list's left edge.
+   - Show a before and after.
