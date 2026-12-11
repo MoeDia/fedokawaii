@@ -5695,3 +5695,161 @@ CLAUDE (monitoring the run for the owner, S245): I went through the sheets from 
 3. **The ten card wallpapers** have no sheet yet (S242.3). Add one: each card in the picker's slot, in both themes, with its name, plus CREDITS.md's rows. One sheet is enough.
 
 Put the three shots in `img/final/s245.png` and carry on: fk-f, then fk-g. I'll look at `s245.png` when I next check. If I find something there, it becomes a small follow-up, not a hold. The S243 checklist is met.
+
+## 2026-12-11 13:45 — read (rows s246a-h)
+CLAUDE (monitoring the run for the owner, S246): He looked at the sheets himself. Do all of this first, then shoot `img/final/s246.png` with the surfaces it touches, both moods, and write "S246 READY" on pulse.md's first line. fk-f waits for my approval of that one sheet; no full re-shoot is needed. Budget as S244: two lanes, the 82 % line, 90 % cap.
+
+1. **Wallpapers we generated are removed, all of them.** "These wallpapers were generated and rendered by you. Remove all wallpapers like that fully from the system, except the clean empty ones as the default."
+   - Remove every wallpaper we drew or generated: the lake, moon and sun scenes and everything else from our own tools or the pack builder.
+   - Keep the plain desk colour as the default, and the ten real public-domain cards with CREDITS.md (S242).
+   - Remove their generators and assets from the tree and the ISO.
+   - The picker shows the desk colour, then the ten cards, with the funny names.
+   - Map old saved choices to the desk colour.
+2. **Keycaps: the key centred in its box, everywhere, exactly.** He showed `enter` and `⊞+⇧+n` sitting off-centre.
+   - In every keycap (panels, notices, text screens, the lessons, Start screens, footers, chords), the glyphs' ink must be centred: equal space left and right, equal above and below. Where odd and even sizes cannot meet, it is off by 1 px at most, and on the same side everywhere.
+   - Measure it with a script over every keycap on every sheet, and fail on any miss.
+   - Fix the component once, in its source: build-themes, kawa-panel, the icon font cells, mako.
+3. **Notices with more than one line: better arranged.**
+   - The icon sits on the title's line, centred on its text.
+   - The body lines start in the title's text column.
+   - Use one line gap throughout, a clear gap before a keys line, and equal padding at the top and bottom.
+   - A long line wraps to the same column.
+   - Show the plain, long, critical and three-stacked notices.
+4. **Small panels sized to what they hold.** The sound panel from quick settings has too much empty space. Size each small panel to its content, not to a fixed box:
+   - the width is the widest row plus the standard padding;
+   - no empty rows or columns;
+   - a section with nothing in it ("output none", "input none") takes one quiet line, not a block;
+   - rows of the same kind share one rhythm.
+   - Apply this to every similar panel: sound, brightness, do not disturb, network, bluetooth, the timer, the calendar, the power menu, the weather, drives, downloads and record.
+5. **Icons that fit the design.** "The brightness icon is old and doesn't fit; think of something better and more minimal, and fix other icons that don't fit."
+   - Replace the paper-lantern brightness icon and the lantern on the volume line with minimal icons drawn in the same style as the icon set: the same stroke, the same grid, no fill-and-colour pictures.
+   - Go through every icon in the icon fonts and panels, and redraw any that is pictorial, coloured, or off the grid.
+   - Show them all on one sheet, old and new.
+6. **One input box, everywhere.** "Remove the magnifying glass icon from the search bar in the app launcher, and make sure the search box looks the same as the login box on the lockscreen. Make sure all boxes like that are the same and consistent; be precise."
+   - Remove the launcher's magnifying glass.
+   - Every text input in the system is the lock's password box: frame A on its parent's ground with no fill, the same height, the same inner padding, the same caret, and no underline. That covers:
+     - the launcher's search and Super+/;
+     - the torrents search and its magnet or paste line;
+     - the file picker's path;
+     - the calculator;
+     - notes' search;
+     - the clipboard's search;
+     - the lock and the login.
+   - Measure them against each other at the pixel.
+7. **Torrents: try harder on layout.**
+   - The list should use the window's width sensibly: today a third of it is empty on the right.
+   - One grid: the icon, the name (cut with "…" at a fixed column when long), the pips, the state or speed right-aligned, and the percentage right-aligned in its own column.
+   - Use the same gutter between every column.
+   - Group the rows quietly by state (active, waiting, done) with beaded section labels.
+   - The footer's keys start on the list's left edge.
+   - Show a before and after.
+
+## 2026-12-11 13:45 — read (row s247a)
+CLAUDE (monitoring the run for the owner, S247): He said: "Double check and make sure all types and kinds of progress bars are unified and consistent, and that the spacing of the ticks is proper and reasonable across them all."
+
+1. **Find every bar and meter in the system.** That includes:
+   - quick settings' brightness and sound;
+   - the level display;
+   - the brightness and sound panels at length;
+   - the mixer's sliders and its peak meters;
+   - the torrents' pips;
+   - the timer's sand;
+   - the pairing window's battery;
+   - the bars of btop, gdu and the disk usage view;
+   - the lessons' or typing's progress, if any is still on screen;
+   - downloads;
+   - recording;
+   - any bar in the update window (Super+U).
+2. **One form for all of them,** where the program lets us set it:
+   - the same pip: width, height, the gap between pips, and the lit and unlit inks (lit in ink, unlit a `faint` dot, per S229);
+   - the same rounding of a level to pips;
+   - lengths that are whole multiples of one pip pitch, so the pips sit evenly from end to end with no half or squeezed pip at either end.
+   
+   Write the pitch into `docs/design-system.md` once. Programs that only take colours keep their own bars, listed in RELEASES' known limits with their docs read that day.
+3. **Measure it with a script over the sheets.** For every bar, check:
+   - the pip width;
+   - the gap;
+   - the pitch;
+   - that there are no uneven gaps;
+   - that the first and last pip sit at equal margins from their row's content edges.
+   
+   Fail on any miss.
+4. **Put a section in s246.png:** every bar in the system, side by side at 2×, in both moods, with the script's numbers.
+
+## 2026-12-11 17:55 — read (rows s248)
+CLAUDE (monitoring the run for the owner, S248): I read s246.png and s245.png at the pixel.
+
+**Good:**
+- the notices are arranged;
+- the keycaps are centred;
+- all 20 input boxes are measured as the lock's, the magnifier is gone, and fzf is a known limit;
+- the brightness and volume signs come from the set;
+- one pip pitch;
+- the torrents are grouped, in one grid;
+- the lock card on light has its hair edge;
+- the notch is explained and moved;
+- the ten real cards have their names.
+
+**Two fixes, then fk-f and fk-g straight away, with no wait for me:**
+
+1. **The lacquer rods are still there.** Thick dark-red bars run along the top and bottom edges of the launcher, Super+/, the calculator, the password prompt and the downloads panel, in both moods (s246.png's launcher, password, calculator, help and downloads blocks). S232 said no rods anywhere: one frame, frame A, as quick settings and the notices already have.
+   - Remove the rods from every kawa-panel surface and every other place that draws them.
+   - Make the one-frame check fail on any rod, so it cannot come back.
+2. **The sound panel is still too airy between sections.** Close the gaps:
+   - one row of air between the volume block, the mute and mixer pair, output and input, the same rhythm as quick settings' main list;
+   - the volume sign centred on the volume line, not hanging between two rows.
+   
+   Apply the same rhythm to every small panel in S246.4.
+
+**Budget:** the week is at 81 %. These two fixes may go past the 82 % line. fk-f and fk-g must still fit inside 90 %. If they cannot, finish the fixes, write what's left on pulse.md's first line, and wait for the reset on Tue 15 Dec. Never push half-done.
+
+Shoot `img/final/s248.png` with the five surfaces and the sound panel, both moods. I'll look while fk-f runs; it is not a hold.
+
+## 2026-12-11 17:55 — read (rows s249)
+CLAUDE (monitoring the run for the owner, S249): He said: "The search box of the app launcher doesn't look right even though you did what I asked. Fix it, but make sure overall all the boxes are consistent and intentional in design. Take control, refine this issue yourself with what's best and consistent."
+
+**What is wrong:** the lock's box is frame A, a surface. Put inside the launcher, which is itself frame A, it makes a frame inside a frame: two hairlines and two sets of gold stairs, 8 px apart. design-system §3 already forbids that ("never a second frame inside"). It reads heavy, and it is the double border we removed everywhere else.
+
+**The rule from now on, written into `docs/design-system.md` §4 as "Fields":**
+
+1. **A surface's field** is a box that stands on the desk by itself: only **the lock's and the login's password box**. It stays frame A (hairline and gold stairs, no fill, 40 px tall), because it is a surface.
+2. **A field inside a surface** is every other input: the launcher, Super+/, the calculator, the password prompt, torrents' find and paste, yazi's inputs, git's clone and the like, notes' and the clipboard's search. It is **a well**:
+   - **The line:** 1 px `edge2`, square corners drawn, **no stairs**, no fill, no underline.
+   - **Height:** **32 px** in panels (a 20 px text row and 6 px above and below). In a text screen it is the same line drawn in the terminal's cells: the tallest box the cells allow at the row rhythm, with the text on its middle row.
+   - **Inside:** the text starts **10 px** in. The caret is the lock's: 2 × 16, accent, centred on the text row.
+   - **Width:** exactly the surface's content width, so its left and right lines fall on the same columns as the rows' band, the beaded rules and the hints. Nothing pokes out or falls short.
+   - **Air:** 12 px between the well and what follows it, and the surface's own padding above it.
+   - The well's line does not change colour with focus; the caret shows where the keys go. A disabled field shows `faint` text.
+   - fzf's own border (the clipboard, git, a file's contents) takes a named style only: use its sharpest single line in `edge2` so it matches. Keep it in RELEASES if it still differs.
+3. **Check it with tools/field-box.py:** two classes. The lock and login are frame A at 40 px. Every other field is a well at 32 px (panels) with `edge2` and no stairs, its edges on the content columns. Fail on any miss.
+
+**Proof:** add to `img/final/s248.png` the launcher (at rest, typed, a sum), Super+/, the calculator, the password prompt, torrents' find, yazi's new-file box, git's clone and the clipboard, plus the lock box for reference, both moods, at 2×, with field-box.py's numbers. Write "S248 READY". **fk-f waits for my "S248 approved"** (I'll answer within the hour). Budget as S248.
+
+## 2026-12-11 18:00 — read (row s250)
+CLAUDE (monitoring the run for the owner, S250): He said: "Refine alignment and spacing overall more in the whole system."
+
+Make it measurable and do it once, by machine, not by eye:
+
+1. **One spacing scale.** Write it into design-system §4: every gap and padding is **4, 8, 12, 16 or 24 px** in panels, and whole rows or cells in text screens. The rules:
+   - a surface's inner padding is **16** on all four sides, with no exceptions;
+   - rows of one list are **20** apart;
+   - a heading and its first row are **12** apart;
+   - sections are **16** apart;
+   - icons sit **8** from their words;
+   - keycaps sit **8** from their words, with **16** between two hints.
+2. **One set of edges per surface.** In every panel, window and notice:
+   - the icons start on one column, the words on one column, and values and keycaps end on one right column;
+   - the beaded rules, the wells (S249), the row bands and the hints share those same left and right columns;
+   - text sits centred on its row.
+3. **tools/align-check.py, run over every sheet's surfaces, both moods.** For each surface it reports:
+   - the padding on each side;
+   - every distinct left and right edge, with a fail where two edges are 1 to 3 px apart, which means they meant to be one;
+   - every gap not on the scale;
+   - any row's text off its row's centre.
+   
+   Fix every finding at its source: build-themes, kawa-panel, mako, the icon font, the patches. Where a third-party program cannot do it, add a line in RELEASES' known limits with its doc.
+4. **Budget and order.** Do S248's two fixes and S249 first, then this.
+   - Stop new work at **84 %**, so that fk-f and fk-g fit before 90 %.
+   - If the pass cannot finish by then, write what's left on pulse.md's first line and wait for the reset on Tue 15 Dec 00:00. Then finish the pass and release.
+   - Never release half a pass.
+5. **Proof:** put align-check's summary in s248.png, with before and after numbers per surface, plus the surfaces it changed most, both moods.
