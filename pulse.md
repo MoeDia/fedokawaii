@@ -2,11 +2,11 @@ S246 READY (Fri 11 Dec 16:21): img/final/s246.png (branch pulse), every surface 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 81 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 16:49, its last action: Fri 11 Dec 16:32 lane A sitting ended its turn, next one started
+lane B is idle: no row, no open nitpick, nothing new in the inbox | week 81 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 16:54, its last action: Fri 11 Dec 16:32 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 16:50): 1 plan rows open: lane A 1 (s246f3). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 346k / 895k / 158.2M, since the start 7.0M / 20.6M / 2701.2M; sonnet-5-5: 6 h 209k / 768k / 71.3M, since the start 3.4M / 27.4M / 676.9M
+ROWS LEFT (Fri 11 Dec 16:55): 1 plan rows open: lane A 1 (s246f3). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 347k / 896k / 158.4M, since the start 7.0M / 20.6M / 2701.5M; sonnet-5-5: 6 h 209k / 768k / 71.3M, since the start 3.4M / 27.4M / 676.9M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -425,11 +425,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 16:50 Dubai
+# Round 29 pulse, Fri 11 Dec 16:55 Dubai
 
 Plan: 42 cut, 261 done, 1 now, 7 wait
 
-- **now** lane A s246f3: s246f's and s246f2's remaining test runs read and any red fixed: unit r29-s246f-t5 (/dev/shm/s246f/t5.log: the 45 files r29-commit named for 32a5001c that had not run, ending ALL-DONE) and r29-s246f-t6 (/dev/shm/s246f/t6.log and t6-*.out: test_upkeep, syntax, unused for c8fffbdb); then the S246 sheet's inputs part checked against ~/.local/share/r29/s246f/s246f-inputs.png when lane B's s246h lands (Fri 11 Dec 16:27 (lane A): started 16:08 and 16:19 as user units; at 16:27 t5 was 7 files in, all green (agents 10, backup 224, typing 140, copy 77, front 157, check 87, common 149))
+- **now** lane A s246f3: s246f's and s246f2's remaining test runs read and any red fixed: unit r29-s246f-t5 (/dev/shm/s246f/t5.log: the 45 files r29-commit named for 32a5001c that had not run, ending ALL-DONE) and r29-s246f-t6 (/dev/shm/s246f/t6.log and t6-*.out: test_upkeep, syntax, unused for c8fffbdb); then the S246 sheet's inputs part checked against ~/.local/share/r29/s246f/s246f-inputs.png when lane B's s246h lands (Fri 11 Dec 16:27 (lane A): started 16:08 and 16:19 as user units; at 16:27 t5 was 7 files in, all green (agents 10, backup 224, typing 140, copy 77, front 157, check 87, common 149) | Fri 11 Dec 16:50 (lane A): t6's test_upkeep 345/12 red: all twelve in 'run from a folder of yours', a fixture fault: a .ruff_cache (15:55, a ruff run without --no-cache) in the working tree was tarred into the fake toolkit, so every clone 'differed from the toolkit'; tests/installer/lib.sh tars with --exclude-caches-all (any folder with a CACHEDIR.TAG), the stray cache removed; test_upkeep 357/0 with the cache present (t7), test_setup running; test_syntax 855/0, test_unused 13/0. The S246 sheet's inputs part checked: it had no lock box and no numbers; appended a block (s246f-inputs.png beside the lock's box + tools/field-box.py over the kit shots: 20 boxes both moods all as the lock, the torrents line not holding the keys measured in edge2; fzf's line a known limit, named) to img/final/s246.png and its pulse copy (2200 x 11883; the sheet before: ~/.local/share/r29/s246f/s246-before-s246f3.png). t5 still running)
 
 ## Audit (r29-audit.tsv)
 
