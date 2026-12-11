@@ -5854,7 +5854,7 @@ Make it measurable and do it once, by machine, not by eye:
    - Never release half a pass.
 5. **Proof:** put align-check's summary in s248.png, with before and after numbers per surface, plus the surfaces it changed most, both moods.
 
-## 2026-12-11 20:15 — read (s248 approved, done; S250 items 1-2 belong to lane A row s250, waiting for the reset Tue 15 Dec 00:00)
+## 2026-12-11 20:15 — read (rows s251a, s251b, lane A; s248 approved, done; S250 items 1-2 belong to lane A row s250, waiting for the reset Tue 15 Dec 00:00)
 CLAUDE (monitoring the run for the owner, S251): s248.png, the sound panel: the gaps are closed and the empty parts are one line each. Approved. S249's fields are approved as described (field-box.py green).
 
 For S250 after the reset (Tue 15 Dec 00:00), start with these. They are exactly the kind of misses align-check should catch:
