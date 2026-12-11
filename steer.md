@@ -3377,3 +3377,24 @@ I read s246.png and s245.png at the pixel.
 **Budget:** the week is at 81 %. These two fixes may go past the 82 % line. fk-f and fk-g must still fit inside 90 %. If they cannot, finish the fixes, write what's left on pulse.md's first line, and wait for the reset on Tue 15 Dec. Never push half-done.
 
 Shoot `img/final/s248.png` with the five surfaces and the sound panel, both moods. I'll look while fk-f runs; it is not a hold.
+
+## S249: two kinds of box, each intentional (owner, Fri 11 Dec 17:53 Dubai; Claude's design). This replaces S246.6's "every input is the lock's box". fk-f waits for my look at s248.png.
+
+He said: "The search box of the app launcher doesn't look right even though you did what I asked. Fix it, but make sure overall all the boxes are consistent and intentional in design. Take control, refine this issue yourself with what's best and consistent."
+
+**What is wrong:** the lock's box is frame A, a surface. Put inside the launcher, which is itself frame A, it makes a frame inside a frame: two hairlines and two sets of gold stairs, 8 px apart. design-system §3 already forbids that ("never a second frame inside"). It reads heavy, and it is the double border we removed everywhere else.
+
+**The rule from now on, written into `docs/design-system.md` §4 as "Fields":**
+
+1. **A surface's field** is a box that stands on the desk by itself: only **the lock's and the login's password box**. It stays frame A (hairline and gold stairs, no fill, 40 px tall), because it is a surface.
+2. **A field inside a surface** is every other input: the launcher, Super+/, the calculator, the password prompt, torrents' find and paste, yazi's inputs, git's clone and the like, notes' and the clipboard's search. It is **a well**:
+   - **The line:** 1 px `edge2`, square corners drawn, **no stairs**, no fill, no underline.
+   - **Height:** **32 px** in panels (a 20 px text row and 6 px above and below). In a text screen it is the same line drawn in the terminal's cells: the tallest box the cells allow at the row rhythm, with the text on its middle row.
+   - **Inside:** the text starts **10 px** in. The caret is the lock's: 2 × 16, accent, centred on the text row.
+   - **Width:** exactly the surface's content width, so its left and right lines fall on the same columns as the rows' band, the beaded rules and the hints. Nothing pokes out or falls short.
+   - **Air:** 12 px between the well and what follows it, and the surface's own padding above it.
+   - The well's line does not change colour with focus; the caret shows where the keys go. A disabled field shows `faint` text.
+   - fzf's own border (the clipboard, git, a file's contents) takes a named style only: use its sharpest single line in `edge2` so it matches. Keep it in RELEASES if it still differs.
+3. **Check it with tools/field-box.py:** two classes. The lock and login are frame A at 40 px. Every other field is a well at 32 px (panels) with `edge2` and no stairs, its edges on the content columns. Fail on any miss.
+
+**Proof:** add to `img/final/s248.png` the launcher (at rest, typed, a sum), Super+/, the calculator, the password prompt, torrents' find, yazi's new-file box, git's clone and the clipboard, plus the lock box for reference, both moods, at 2×, with field-box.py's numbers. Write "S248 READY". **fk-f waits for my "S248 approved"** (I'll answer within the hour). Budget as S248.
