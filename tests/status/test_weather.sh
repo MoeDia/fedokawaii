@@ -216,19 +216,19 @@ cached; touch -d '-3 hours' "$CACHE"; answers esc
 stub curl '/bin/sleep 1; : >"$TMP/curl.done"; exit 6'
 kawa-weather --menu; has "$(args)" "--title 3 h old "
 fetched
-case_ "nothing cached, offline: the heading and one faint row of why, nothing to choose, no days made up"
+case_ "nothing cached, offline: the heading alone, why at its end (one line, S246.4), nothing to choose, no days made up"
 setup; echo offline >"$HOME/.cache/kawa-weather.failed"; answer '' 6; answers esc
 kawa-weather --menu
-eq "$(rows)" "part${T}$ICON_CLOUD${T}sharjah"$'\n'"off${T}$ICON_OFFLINE${T}offline"
+eq "$(rows)" "part${T}$ICON_CLOUD${T}sharjah${T}offline"
 eq "$(args)" "--drop --index --title  " "no cursor to place"
 fetched
 case_ "nothing cached, Open-Meteo down: that, said"
 setup; echo "Open-Meteo down" >"$HOME/.cache/kawa-weather.failed"; answer '' 22; answers esc
-kawa-weather --menu; eq "$(row 1)" "off${T}$ICON_OFFLINE${T}Open-Meteo down"
+kawa-weather --menu; eq "$(row 0)" "part${T}$ICON_CLOUD${T}sharjah${T}Open-Meteo down"
 fetched
 case_ "nothing cached, the first fetch still going: said so"
 setup; stub curl '/bin/sleep 1; cat "$TMP/answer"; : >"$TMP/curl.done"'; answers esc
-kawa-weather --menu; eq "$(row 1)" "off${T}$ICON_HOURGLASS${T}the forecast is coming"
+kawa-weather --menu; eq "$(row 0)" "part${T}$ICON_CLOUD${T}sharjah${T}the forecast is coming"
 fetched
 case_ "a day Open-Meteo has no numbers for yet, or no WMO code: left out, never guessed"
 setup; forecast '.daily.temperature_2m_mean[6] = null | .daily.weather_code[5] = 42'; kawa-weather >/dev/null; fetched

@@ -388,7 +388,7 @@ menu() {   # the drives' dropdown; the cursor's first key on the first drive
   local -a rows=() acts=() order=()
   local -A named=()
   line() { local IFS=$'\t'; rows+=("$*"); }
-  line part "$ICON_DRIVE" drives; acts+=(-)
+  line part "$ICON_DRIVE" drives; acts+=(-)       # (nothing plugged in: "none" at this heading's end, S246.4)
   while IFS=$'\t' read -r dev disk label size fs folder; do
     if [[ -n $folder ]]; then line on "$ICON_DRIVE" "$label" open "$size"
     else line row "$ICON_DRIVE" "$label" closed "$size"; fi
@@ -399,7 +399,7 @@ menu() {   # the drives' dropdown; the cursor's first key on the first drive
     line part "$ICON_EJECT" eject; acts+=(-)
     for disk in "${order[@]}"; do line row "$ICON_EJECT" "${named[$disk]}"; acts+=("eject $disk"); done
   else
-    line off "" none; acts+=(-)
+    rows[0]+=$'\tnone'
   fi
   local -a sel=()                               # (nothing plugged in: nothing to put the cursor on)
   ((${#order[@]})) && sel=(--select 1)

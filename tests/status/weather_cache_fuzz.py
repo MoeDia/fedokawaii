@@ -9,7 +9,7 @@ this holds the cache's lock, so a background refresh gives up at once.
 Checks, each mode: exit 0, nothing on stderr. The line: "ICON  CITY  T°  WORDS" for a forecast
 that is good (by the rules below), else the city alone. The bar: JSON, its text ending in a
 whole degree of at most two digits or "-°", the tooltip one line of text. The menu: the city's
-heading, then at most 7 days "info ICON Ddd N FEEL T°" or one "off" row.
+heading, then at most 7 days "info ICON Ddd N FEEL T°" or none (the heading alone, why at its end).
 A good forecast: for this place, the temperature now a number under 1000° either way, its code a
 WMO code, is_day 0 or 1, an offset of at most 18 h, 1+ dates, three arrays as long. A day is
 shown when its three values are numbers, its temperatures under 1000° and its code a WMO code.
@@ -217,10 +217,9 @@ for i in range(a.rounds):
             rows = open(os.path.join(MENU, "rows.1"), encoding="utf-8", errors="replace").read().split("\n")[:-1]
         except OSError:
             rows = []
-        if not rows or rows[0] != "part\t\t%s" % CITY.lower() and not re.fullmatch(r"part\t\S+\t%s" % CITY.lower(), rows[0]):   # (a menu: lower case)
+        if not rows or not re.fullmatch(r"part\t\S*\t%s(\t[^\t]{1,99})?" % CITY.lower(), rows[0]):   # (a menu: lower case)
             errs.append("menu: heading %r" % rows[:1])
-        elif not (len(rows) == 2 and rows[1].startswith("off\t") and len(rows[1]) < 100
-                  or 2 <= len(rows) <= 8 and all(INFO.fullmatch(x) for x in rows[1:])):
+        elif not (len(rows) == 1 or 2 <= len(rows) <= 8 and all(INFO.fullmatch(x) for x in rows[1:])):
             errs.append("menu: rows %r" % rows[1:])
     if errs:
         bad += 1

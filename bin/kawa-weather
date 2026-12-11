@@ -194,7 +194,7 @@ fi
 #                                         day feels (a column of its own), its mean temperature
 #                                         (the value, right-aligned); lower case, as every
 #                                         menu's words (v9 rule 1)
-#   off   ⊘  offline                      no days at all: why, faint, nothing to choose
+#   part  ☁  dubai       offline          no days at all: the heading with why at its end, nothing to choose
 # Days over an hour old say so in the quiet line above the heading (--title): why no newer
 # came, and their age — "offline · 3 h old".
 rows=()
@@ -208,10 +208,8 @@ for d in "${days[@]}"; do
 done
 title=""
 if ((${#rows[@]} == 1)); then
-  case $failed in
-    "") line off "$ICON_HOURGLASS" "the forecast is coming" ;;   # (the first fetch, still going)
-    *)  line off "$ICON_OFFLINE" "$failed" ;;
-  esac
+  # (no day to show: why, at the heading's end — one line, S246.4)
+  rows[0]+=$'\t'"${failed:-the forecast is coming}"
 elif ((age > OLD)); then
   old "$age"; title="${failed:+$failed · }$old"
 fi

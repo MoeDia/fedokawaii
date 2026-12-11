@@ -370,7 +370,7 @@ not_called 'udiskie'
 case_ "menu with nothing plugged in: one quiet row"
 printf '{"blockdevices": []}\n' >"$FAKE_DISKS"
 stub kawa-menu 'cat >"$TMP_MENU"; exit 1'
-reset_calls; kawa-drives menu; eq "$(cat "$TMP_MENU" | tr '\n' '|')" "part	$ICON_DRIVE	drives|off		none|" "the word of what is not there (§16 ABSENT), no second drive beside the heading's (§15.3): faint, nothing to choose"
+reset_calls; kawa-drives menu; eq "$(cat "$TMP_MENU" | tr '\n' '|')" "part	$ICON_DRIVE	drives	none|" "the word of what is not there (§16 ABSENT) at the heading's end, one line (S246.4): nothing to choose"
 called 'kawa-menu --drop --index$' "no cursor place: nothing to choose"
 
 # ── ~/Drives: a folder per open drive ────────────────────────────────────────
