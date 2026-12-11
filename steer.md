@@ -3347,3 +3347,33 @@ He said: "Double check and make sure all types and kinds of progress bars are un
    
    Fail on any miss.
 4. **Put a section in s246.png:** every bar in the system, side by side at 2×, in both moods, with the script's numbers.
+
+## S248: S246 and S247 approved with two fixes, then go to fk-f (Claude, Fri 11 Dec 17:58 Dubai)
+
+I read s246.png and s245.png at the pixel.
+
+**Good:**
+- the notices are arranged;
+- the keycaps are centred;
+- all 20 input boxes are measured as the lock's, the magnifier is gone, and fzf is a known limit;
+- the brightness and volume signs come from the set;
+- one pip pitch;
+- the torrents are grouped, in one grid;
+- the lock card on light has its hair edge;
+- the notch is explained and moved;
+- the ten real cards have their names.
+
+**Two fixes, then fk-f and fk-g straight away, with no wait for me:**
+
+1. **The lacquer rods are still there.** Thick dark-red bars run along the top and bottom edges of the launcher, Super+/, the calculator, the password prompt and the downloads panel, in both moods (s246.png's launcher, password, calculator, help and downloads blocks). S232 said no rods anywhere: one frame, frame A, as quick settings and the notices already have.
+   - Remove the rods from every kawa-panel surface and every other place that draws them.
+   - Make the one-frame check fail on any rod, so it cannot come back.
+2. **The sound panel is still too airy between sections.** Close the gaps:
+   - one row of air between the volume block, the mute and mixer pair, output and input, the same rhythm as quick settings' main list;
+   - the volume sign centred on the volume line, not hanging between two rows.
+   
+   Apply the same rhythm to every small panel in S246.4.
+
+**Budget:** the week is at 81 %. These two fixes may go past the 82 % line. fk-f and fk-g must still fit inside 90 %. If they cannot, finish the fixes, write what's left on pulse.md's first line, and wait for the reset on Tue 15 Dec. Never push half-done.
+
+Shoot `img/final/s248.png` with the five surfaces and the sound panel, both moods. I'll look while fk-f runs; it is not a hold.
