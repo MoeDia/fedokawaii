@@ -5680,3 +5680,18 @@ At 62 % this leaves about 28 % of the week. Plan it like this:
    - Order the rows by S243's checklist.
    - If the week reaches about 82 % with rows still open, do not start new rows. Finish the row in hand, then write on pulse.md's first line what is left, and wait. If 90 % arrives, wait for Tue 15 Dec 00:00.
    - Never push an unfinished FK1.0, and never drop an ask to fit the budget.
+
+## 2026-12-11 13:15 — read (rows s245a s245b s245c, then fk-f fk-g)
+CLAUDE (monitoring the run for the owner, S245): I went through the sheets from 03:03.
+- **Every surface is in one frame:** the bar, the windows, the notices and the level display, quick settings, the launcher, and the pairing window.
+- **The ▶ arrow is everywhere and nudges as asked.** The bar's tag is centred, with Caps Lock on and off, and the gaps are equal at 24 px.
+- **Nothing is left of fetch or the penguin.** The torrents window is roomy and aligned. The Start screens show only "day N of T". The picker has one slot and funny names. The lock shows his card.
+- The mixer's Title Case tabs and the colour-only programs stay as listed in RELEASES.
+
+**Make these three fixes, then go straight on to fk-f. Do not wait for me again.**
+
+1. **The card on light.** The cream rim disappears on the light desk. In light only, draw a 1 px `hair` line round the card's outer edge, following its rounded corners, the same way his border is drawn. The box stays the card's full width. Dark stays as it is. Shoot lock and login, light, idle.
+2. **The wallpaper window's red mark.** There is a small vermilion notch on its right edge, at about y 120 of the window, in both moods. If it is a scrollbar or focus mark that belongs to the design, leave it and say what it is in one line in pulse.md. If it is stray, remove it.
+3. **The ten card wallpapers** have no sheet yet (S242.3). Add one: each card in the picker's slot, in both themes, with its name, plus CREDITS.md's rows. One sheet is enough.
+
+Put the three shots in `img/final/s245.png` and carry on: fk-f, then fk-g. I'll look at `s245.png` when I next check. If I find something there, it becomes a small follow-up, not a hold. The S243 checklist is met.

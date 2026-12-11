@@ -27,7 +27,7 @@ LN = [
     "...#########...",
 ]
 HOR = 118
-DISC = (226, 62, 19)
+DISC = (224, 62, 19)   # cx 224: its right edge (art col 243, screen x 1463) under the wallpaper picker, whose border stands at x 1470 (S245.2)
 
 
 def ridge(points):

@@ -19,7 +19,7 @@ dark  night-shift              day-shift                center  f7ee97b726eb11da
 # the woven ground — the default until S206.1 (the default is now the desk's solid colour), by night and by day (pixel art of this project)
 dark  ink-and-insomnia         ink-and-coffee           center  ceefaf199296883b89e21f7e93c89099fbf714740a6880e263943a19cea78224  toolkit:art/masters/out/kanji-night.png  Original pixel art for this project, 640 x 360 shown 3x (tools/kanji.py), no outside source
 # the lantern lake — one view by night and by day (pixel art of this project)
-dark  lights-out-lake          lights-on-lake           center  afdc520c670c527f49ab0e74c5b64b1786da93c836c786ab7a42bf613c71b2d8  toolkit:art/masters/out/lantern-lake-night.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source
+dark  lights-out-lake          lights-on-lake           center  4188b2850f36bb6054c110e73f00ec1039e0974dbaf9246f47f067431226db65  toolkit:art/masters/out/lantern-lake-night.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source
 # the still water — one disc over still water and its mirror, by night and by day (pixel art of this project; S179.1a, in the pack since S180.3)
 dark  moon-in-a-bowl           sun-in-a-bowl            center  76757955fdcb5fcfa1ad30cda175a1696d861beaf56d471630e40f28da1ba92e  toolkit:art/masters/out/still-water-night.png  Original pixel art for this project, 320 x 180 shown 6x (tools/still-water.py), no outside source
 # the old masters — the desktop's own pixel art after public-domain prints and paintings: demons, ghosts, the thunder and wind gods
@@ -162,7 +162,7 @@ dark  ship-happens             ship-happens             fit     fb35fa16956d2c75
 # the woven ground — the default until S206.1 (the default is now the desk's solid colour), by night and by day (pixel art of this project)
 light ink-and-coffee           ink-and-insomnia         center  52409c47569302160b8e745409772053584e2bc392e33a9a3b5664531356db40  toolkit:art/masters/out/kanji-day.png  Original pixel art for this project, 640 x 360 shown 3x (tools/kanji.py), no outside source
 # the lantern lake — one view by night and by day (pixel art of this project)
-light lights-on-lake           lights-out-lake          center  dad31028ddeea0d49e103b6b232a7ce5a86a024cb557343c35626026b58a78f1  toolkit:art/masters/out/lantern-lake-day.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source
+light lights-on-lake           lights-out-lake          center  450f697231f84db97f4dc323133a34e7d64cc50c6765a32ca1cbd0912823fb0b  toolkit:art/masters/out/lantern-lake-day.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source
 # the still water — one disc over still water and its mirror, by night and by day (pixel art of this project; S179.1a, in the pack since S180.3)
 light sun-in-a-bowl            moon-in-a-bowl           center  17dba0db8670bd4cb10132d2be1bebcb3e78f5be38928c4d85617f8f6b1905b3  toolkit:art/masters/out/still-water-day.png  Original pixel art for this project, 320 x 180 shown 6x (tools/still-water.py), no outside source
 # Hokusai: Thirty-six Views of Mount Fuji, bridges and poems
