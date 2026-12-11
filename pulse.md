@@ -2,11 +2,11 @@ S246 READY (Fri 11 Dec 16:21): img/final/s246.png (branch pulse), every surface 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 82 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 18:04, its last action: Fri 11 Dec 17:56 lane A was idle with work waiting (inbox): started
+week 82 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 18:09, its last action: Fri 11 Dec 17:56 lane A was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 18:05): 2 plan rows open: lane A 1 (s249); lane B 1 (s248). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 393k / 1.0M / 167.6M, since the start 7.0M / 20.8M / 2710.7M; sonnet-5-5: 6 h 228k / 860k / 75.9M, since the start 3.4M / 27.5M / 681.5M
+ROWS LEFT (Fri 11 Dec 18:10): 3 plan rows open: lane A 2 (s249 s250); lane B 1 (s248). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 419k / 1.1M / 178.1M, since the start 7.1M / 20.8M / 2721.2M; sonnet-5-5: 6 h 234k / 875k / 77.4M, since the start 3.4M / 27.5M / 683.0M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -427,9 +427,9 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 18:05 Dubai
+# Round 29 pulse, Fri 11 Dec 18:10 Dubai
 
-Plan: 42 cut, 262 done, 2 now, 7 wait
+Plan: 42 cut, 262 done, 2 now, 1 todo, 7 wait
 
 - **now** lane B s248: S248.1 no lacquer rods on any kawa-panel surface (launcher, Super+/, calculator, password prompt, downloads, anything else drawing them), one frame A; the one-frame check fails on any rod; S248.2 sound panel gaps closed (one row of air between volume, mute+mixer, output, input; volume sign centred on its line), same rhythm on every small panel of S246.4; shoot img/final/s248.png both moods (Fri 11 Dec 17:55 (lane B): from S248 (owner via monitor) now)
 - **now** lane A s249: S249 fields: design-system.md section 4 Fields (lock/login box = frame A 40 px; every other input = a well: 1 px edge2, no stairs, no fill, 32 px, text 10 px in, content width exactly); apply to launcher, Super+/, calculator, password prompt, torrents find/paste, yazi inputs, git clone, notes/clipboard search; tools/field-box.py two classes; add to img/final/s248.png at 2x both moods with its numbers; write S248 READY; fk-f waits for his S248 approved (Fri 11 Dec 17:55 (lane B): from S249 (owner via monitor); after s248 | Fri 11 Dec 17:56 (S216.5): lane A had nothing left, from lane B)
