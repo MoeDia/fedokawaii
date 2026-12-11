@@ -28,6 +28,7 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 | Learning | the daily lessons (163 days, 210 lessons: the system, Python, Bash, Lua, git, neovim, SQL, the web, Textual, C, Rust, and a project each week), typing practice, chess | Super+U |
 | Updates | every 90 days a notice; the update is tried in a copy of the system first after a snapshot, a bad package held back, a local AI fixer mends our own configs a new version refuses (checked by the program itself, or held), undo in one press | Super+U |
 | The lock | a box with a square per key on the mood's solid ground; the screensaver the same scene, still | Super+Escape |
+| Wallpapers | the mood's solid colour by default, then ten public-domain playing and tarot cards shown whole (Wikimedia Commons, SHA-256 checked, CREDITS.md), each with a short name, in one slot that changes in place; change by itself if you like | Super+W |
 | Both moods | dark (sumi ink) and light (washi paper), every app included; the switch is instant | Super+Shift+W |
 
 ## What changed in this release

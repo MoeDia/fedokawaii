@@ -18,6 +18,7 @@ need magick python3 flock
 
 setup() {
   look
+  cat "$REPO/tests/look/wallpapers-fixture.list" >>"$HOME/.local/share/fedokawaii/wallpapers.list"
   unset WAYLAND_DISPLAY FAKE_SWAYBG
   SHARE=$HOME/.local/share/fedokawaii; PACK=$SHARE/wallpapers CACHE=$HOME/.cache/fedokawaii
   SCREENS=$CACHE/wallpaper-screens PREVIEWS=$CACHE/wallpaper-previews
@@ -87,7 +88,7 @@ choose() { mkdir -p "$HOME/.local/state/fedokawaii"; echo "pack:$1" >"$HOME/.loc
 desk_of() { printf '%s' "$SCREENS/${2:-1920x1080}/desk-${1:-$DD}.png"; }       # desk_of [RRGGBB] [WxH]: the default's drawing
 list_add() { printf 'dark  %s  -  %s  %s  https://x/%s.jpg  Test\n' "$1" "${3:-center}" "${2:-0}" "$1" >>"$SHARE/wallpapers.list"; }
 
-# ── the desktop's own pictures (art/masters: the old masters as pixel art) ──────────────
+# ── pictures from the toolkit (toolkit:PATH, a mechanism of the list; none ships now: S246.1) ──────────────
 case_ "the desktop's own pictures: in the toolkit (toolkit:PATH), copied and checked by their SHA-256 as a download is; a picture 640 × 360 enlarged by whole pixels — 3 × 3 at 1080p, each one square, never smoothed"
 setup
 export KAWA_TOOLKIT=$TMP/tk; mkdir -p "$KAWA_TOOLKIT/art/masters/out"
@@ -96,7 +97,7 @@ python3 -I -c 'import sys; from PIL import Image
 im = Image.new("P", (640, 360)); im.putpalette([0x18, 0x17, 0x15, 0xeb, 0x53, 0x24] + [0] * 762)
 im.putdata([(x + y) % 2 for y in range(360) for x in range(640)]); im.save(sys.argv[1])' "$KAWA_TOOLKIT/art/masters/out/own-demon.png"
 sum=$(sha256sum "$KAWA_TOOLKIT/art/masters/out/own-demon.png" | cut -d' ' -f1)
-printf 'dark  own-demon  -  center  %s  toolkit:art/masters/out/own-demon.png  ours (CC0 source)\n' "$sum" >>"$SHARE/wallpapers.list"
+printf 'dark  own-demon  -  center  %s  toolkit:art/masters/out/own-demon.png  ours (CC0 source)\n' "$sum" >"$SHARE/wallpapers.list"
 kawa-wallpaper --pack >/dev/null 2>&1
 cmp -s "$PACK/dark/own-demon.src" "$KAWA_TOOLKIT/art/masters/out/own-demon.png" && _ok || _no "not fetched from the toolkit"
 printf 'x' >>"$KAWA_TOOLKIT/art/masters/out/own-demon.png"; rm -f "$PACK/dark/own-demon.src"
@@ -120,24 +121,12 @@ eq "$DD $DL" "100e0d f1ebd7" "C_DESK in colors.sh: his numbers, (16, 14, 13) and
 for th in dark light; do
   setup; ln -sfn "themes/$th" "$HOME/.config/fedokawaii/current"
   d=$DD; [[ $th == light ]] && d=$DL
-  mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/kanji-night.png" "$PACK/$th/ink-and-insomnia.src"
+  mkdir -p "$PACK/$th"; magick -size 64x36 xc:#336699 "PNG24:$PACK/$th/ink-and-insomnia.src"
   rc 0 kawa-wallpaper --restore
   eq "$(python3 -I -c 'import sys; from PIL import Image
 a = Image.open(sys.argv[1]).convert("RGB"); print(a.size, sorted(a.getcolors(1 << 22)))' "$(shown)")" \
     "(1920, 1080) [(2073600, ($((16#${d:0:2})), $((16#${d:2:2})), $((16#${d:4:2}))))]" "$th: every pixel the desk's"
   same "$(shown)" "$(desk_of "$d")" "$th: not its drawing in the cache"
-done
-
-case_ "the woven ground, a pair of the pack (kanji, art/masters/out) at 1080p: every screen pixel the colour of its master pixel, 6 × 6, both themes (no smoothing, no shift, nothing laid over it)"
-for th in dark light; do
-  setup; ln -sfn "themes/$th" "$HOME/.config/fedokawaii/current"
-  nm=ink-and-insomnia mf=kanji-night; [[ $th == light ]] && nm=ink-and-coffee mf=kanji-day
-  mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/$mf.png" "$PACK/$th/$nm.src"
-  choose "$nm" "$th"
-  rc 0 kawa-wallpaper --restore
-  eq "$(python3 -I -c 'import sys; from PIL import Image, ImageChops
-a = Image.open(sys.argv[1]).convert("RGB"); m = Image.open(sys.argv[2]).convert("RGB").resize((1920, 1080), Image.NEAREST)
-print(a.size, ImageChops.difference(a, m).getbbox())' "$(shown)" "$REPO/art/masters/out/$mf.png")" "(1920, 1080) None" "$th: $nm shown is its master 6 x, pixel for pixel"
 done
 
 case_ "a picture rebuilt under the same name (a new hash in the list): the next --pack replaces it; one that cannot be had as listed goes — never the old picture under the new one's name"
@@ -658,7 +647,7 @@ case_ "the slot opens on the current choice, your own too"
 echo "$WP/p0500.png" >"$STATE/wallpaper-dark"
 tui 'l\r'; eq "$(names | head -n1)" "$D p0500"; eq "$(picked)" "$WP/p0501.png"
 
-case_ "the setting: r (or a click on its line) goes round off, 1 h, 4 h, daily; its line says so at once (the key a tile, the words muted, the state strong); --rotate, --order, --from on the command line"
+case_ "the setting: r (or a click on its line) goes round off, 1 h, 4 h, daily; its line says so at once (the key a tile, the words muted, the state strong); --rotate, --order on the command line"
 kawa-state unset wallpaper-rotate
 tui; has "$(cat "$TMP/screen")" $'change by itself\e[0m  \e[38;5;23moff'
 tui 'r'; has "$(cat "$TMP/screen")" $'change by itself\e[0m  \e[38;5;23m1 h'; eq "$(kawa-state get wallpaper-rotate)" 1h
@@ -666,8 +655,7 @@ tui '\e[<0;10;33M'; has "$(cat "$TMP/screen")" $'change by itself\e[0m  \e[38;5;
 tui 'r'; eq "$(kawa-state get wallpaper-rotate)" daily; tui 'r'; eq "$(kawa-state get wallpaper-rotate)" off "round to off again"
 kawa-state set wallpaper-rotate on; tui; has "$(cat "$TMP/screen")" $'\e[38;5;23m4 h' "an earlier version's on: every 4 hours"; kawa-state unset wallpaper-rotate
 rc 0 kawa-wallpaper --order cycle; eq "$(kawa-state get wallpaper-order)" shuffle; rc 0 kawa-wallpaper --order cycle; eq "$(kawa-state get wallpaper-order)" turn
-rc 0 kawa-wallpaper --from masters; rc 0 kawa-wallpaper --from cycle; eq "$(kawa-state get wallpaper-from)" scenes; rc 0 kawa-wallpaper --from both
-rc 2 kawa-wallpaper --rotate maybe; rc 2 kawa-wallpaper --order maybe; rc 2 kawa-wallpaper --from maybe
+rc 2 kawa-wallpaper --rotate maybe; rc 2 kawa-wallpaper --order maybe
 
 case_ "--next (its timer, every hour): nothing while off; on, when its time has passed, the next picture after the one shown, round again at the end"
 setup
@@ -684,15 +672,7 @@ kawa-state set wallpaper-rotate 1h; kawa-state set wallpaper-changed $((EPOCHSEC
 kawa-state set wallpaper-rotate daily; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:ink-and-insomnia "daily: not yet"
 grep -q 'OnUnitActiveSec=1h' "$REPO/configs/home/.config/systemd/user/kawa-wallpaper-next.timer" && _ok || _no "the timer: not every hour"
 grep -q 'kawa-wallpaper-next.timer' "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "the timer is not started with the session"
-case_ "--next from a set: the old masters only, or all but them; shuffled: never the one shown"
-art "$PACK/dark/hot-take.src" 1920x1080; art "$PACK/dark/drum-solo.src" 1920x1080
-kawa-state set wallpaper-rotate 1h; kawa-state set wallpaper-from masters; kawa-state unset wallpaper-changed
-rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:hot-take "the first old master"
-kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:drum-solo "the next"
-kawa-state set wallpaper-from scenes; kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; [[ $(cat "$STATE/wallpaper-dark") != pack:@(hot-take|drum-solo) ]] && _ok || _no "scenes: an old master"
-kawa-state set wallpaper-from masters; kawa-state set wallpaper-order shuffle
-for _ in 1 2 3 4; do was=$(cat "$STATE/wallpaper-dark"); kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --next; now=$(cat "$STATE/wallpaper-dark"); [[ $now != "$was" && $now == pack:@(hot-take|drum-solo) ]] && _ok || _no "shuffled: $was then $now"; done
-kawa-state set wallpaper-rotate off; kawa-state set wallpaper-from both; kawa-state set wallpaper-order turn
+kawa-state set wallpaper-rotate off; kawa-state set wallpaper-order turn
 case_ "a pick of yours counts: the time runs from it"
 kawa-state unset wallpaper-changed; rc 0 kawa-wallpaper --set pack:lone-ride; v=$(kawa-state get wallpaper-changed); ((EPOCHSECONDS - v < 60)) && _ok || _no "wallpaper-changed: $v"
 

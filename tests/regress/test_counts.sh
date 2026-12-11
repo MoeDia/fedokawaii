@@ -3,23 +3,12 @@
 # Counted in the files that make it.
 . "$(dirname "$0")/lib.sh"
 
-case_ "a hundred wallpapers: the pack's list, both moods"
-n=$(grep -cE '^(dark|light) ' "$REPO/configs/home/.local/share/fedokawaii/wallpapers.list")
-d=$(grep -cE '^dark ' "$REPO/configs/home/.local/share/fedokawaii/wallpapers.list")
-l=$(grep -cE '^light ' "$REPO/configs/home/.local/share/fedokawaii/wallpapers.list")
-((n >= 100)) && _ok || _no "$n wallpapers in the list (he asked for 100)"
-((d > 0 && l > 0)) && _ok || _no "dark $d, light $l: a mood with none"
-item r24-20 "$n wallpapers: $d dark, $l light"
-
-case_ "ten demons and ten angels from the old masters"
-read -r dm am < <(python3 -I - "$REPO/art/masters/masters.toml" <<'PY'
-import sys, tomllib
-t = tomllib.load(open(sys.argv[1], "rb"))
-print(*(sum(isinstance(r, dict) and r.get("theme") == m for r in t.values()) for m in ("dark", "light")))
-PY
-)
-((${dm:-0} >= 10)) && _ok || _no "$dm demons (he asked for about ten)"
-((${am:-0} >= 10)) && _ok || _no "$am angels (he asked for about ten)"
-item "r27-dec-4f r27-18-walls" "$dm demons, $am angels"
+case_ "the wallpapers (S246.1): the ten real cards in each mood, nothing of the project's own (no toolkit picture)"
+L="$REPO/configs/home/.local/share/fedokawaii/wallpapers.list"
+d=$(grep -cE '^dark ' "$L"); l=$(grep -cE '^light ' "$L"); n=$((d + l))
+((d == 10 && l == 10)) && _ok || _no "dark $d, light $l: ten each"
+! grep -qE '^(dark|light) .*toolkit:' "$L" && _ok || _no "a toolkit picture in the list"
+! awk '$1 == "dark" || $1 == "light" { print $4 }' "$L" | grep -qv '^fit$' && _ok || _no "a picture not shown whole (fit)"
+item "r24-20 r27-dec-4f r27-18-walls" "$n wallpapers: $d dark, $l light, the ten cards each"
 
 done_

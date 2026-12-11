@@ -6,7 +6,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   terminal colors app-yazi app-nvim app-lazygit app-btop yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes wallpaper-picker
   app-visidata app-wiremix app-bluetui app-torrents osd lock drives menu-drives menu-change yazi-drives app-share
-  app-filechooser app-zathura app-mpv app-brave pack packsheet icons pointers grub)
+  app-filechooser app-zathura app-mpv app-brave pack icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -31,10 +31,9 @@ app-brave: Firefox's window (firefox.png, a kit play), dark beside light: its ta
 palette at 1:1 (the crop measured again when the figure is drawn from Firefox: O36's figure row).
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui, app-torrents) is cut where it differs from the ground
 (app-torrents: kawa-torrents after a search, the mock Prowlarr answering seven results; a column a theme).
-The art takes no kit (KITDIR -): pack, the pack's own pair (lantern-lake by night and by day), and packsheet, every picture of the
-list (configs/…/wallpapers.list, in its order, dark then light), each cropped to the screen as
-kawa-wallpaper crops it (its side) and reduced (Lanczos), from the fetched pack
-(~/.local/share/fedokawaii/wallpapers) or, for the desktop's own (toolkit:), from the repo;
+The art takes no kit (KITDIR -): pack, the ten cards of the list (configs/…/wallpapers.list, in its order, a row a theme),
+each whole on the theme's desk colour as kawa-wallpaper shows it (Lanczos), from the fetched pack
+(~/.local/share/fedokawaii/wallpapers);
 icons and pointers, the builders' own sheets (build-icons.py, build-cursors.py --preview), drawn
 from a copy of HEAD so the committed fonts stay untouched. grub: KITDIR/grub.png, the boot menu as GRUB
 draws it (docs/build/render/grub.sh, the theme from render/grub-theme.sh), halved. Each is saved with a palette when its
@@ -61,18 +60,7 @@ def wallpapers():
     for line in open(os.path.join(ROOT, "configs/home/.local/share/fedokawaii/wallpapers.list")):
         f = line.split()
         if f and f[0] in ("dark", "light"):
-            own = f[5].startswith("toolkit:")
-            yield f[0], f[1], f[3], os.path.join(ROOT, f[5][8:]) if own else os.path.join(PACK, f[0], f[1] + ".src")
-
-
-def screen(path, side, w, h):
-    """the picture cropped to W×H's shape from the middle (north: from the top), reduced to W×H"""
-    im = Image.open(path).convert("RGB")
-    k = max(w / im.width, h / im.height)
-    cw, ch = round(w / k), round(h / k)
-    x0 = (im.width - cw) // 2
-    y0 = 0 if side == "north" else (im.height - ch) // 2
-    return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((w, h), Image.LANCZOS)
+            yield f[0], f[1], f[3], os.path.join(PACK, f[0], f[1] + ".src")
 
 
 def built(tool):
@@ -252,21 +240,21 @@ for n in names:
     elif n in ("app-yazi", "app-nvim", "app-lazygit", "app-btop", "yazi-preview", "nvim-split", "nvim-picker",
                "nvim-whichkey", "nvim-grep", "nvim-lsp", "lazygit-stage", "lazygit-commit", "lazygit-log"):
         im = shot("dark", n)
-    elif n == "pack":
-        pics = {(t, m): (f, side) for t, m, side, f in wallpapers()}
-        im = pair(screen(*pics["dark", "lights-out-lake"], 768, 432), screen(*pics["light", "lights-on-lake"], 768, 432), DARK)
-    elif n == "packsheet":
-        cols, tw, th, g = 14, 96, 54, 4
-        rows = []
-        for theme in ("dark", "light"):
-            pics = [screen(f, side, tw, th) for t, m, side, f in wallpapers() if t == theme]
-            band = Image.new("RGB", (cols * (tw + g) - g, -(-len(pics) // cols) * (th + g) - g), DARK)
-            for i, p in enumerate(pics):
-                band.paste(p, ((i % cols) * (tw + g), (i // cols) * (th + g)))
-            rows.append(band)
-        im = Image.new("RGB", (rows[0].width, rows[0].height + GAP + rows[1].height), DARK)
-        im.paste(rows[0], (0, 0))
-        im.paste(rows[1], (0, rows[0].height + GAP))
+    elif n == "pack":    # the ten cards, each whole on the theme's desk colour as kawa-wallpaper shows it (crop "fit"), a row a theme
+        tw, th, g = 96, 54, 4
+        bands = []
+        for theme, desk in (("dark", (16, 14, 13)), ("light", (241, 235, 215))):
+            pics = [f for t, m, side, f in wallpapers() if t == theme]
+            band = Image.new("RGB", (len(pics) * (tw + g) - g, th), desk)
+            for i, f in enumerate(pics):
+                c = Image.open(f).convert("RGB")
+                k = min((tw - 8) / c.width, (th - 4) / c.height)
+                c = c.resize((max(1, round(c.width * k)), max(1, round(c.height * k))), Image.LANCZOS)
+                band.paste(c, (i * (tw + g) + (tw - c.width) // 2, (th - c.height) // 2))
+            bands.append(band)
+        im = Image.new("RGB", (bands[0].width, th * 2 + GAP), DARK)
+        im.paste(bands[0], (0, 0))
+        im.paste(bands[1], (0, th + GAP))
     elif n == "grub":    # GRUB's own screen (docs/build/render/grub.sh KITDIR/grub.png), halved: its pixels are 2 px
         im = Image.open(os.path.join(kit, "grub.png")).convert("RGB").resize((960, 540), Image.BOX)
     elif n == "icons":
@@ -277,7 +265,7 @@ for n in names:
         sys.exit(f"figures: no recipe for {n}")
     if im.getcolors(256):
         im = im.quantize(256, dither=Image.Dither.NONE)                     # exact: every colour kept
-    elif n in ("pack", "packsheet", "app-mpv"):
+    elif n in ("pack", "app-mpv"):
         im = im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
     im.save(os.path.join(out, n + ".png"), optimize=True)
     print(n, im.size, os.path.getsize(os.path.join(out, n + ".png")))

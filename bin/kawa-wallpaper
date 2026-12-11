@@ -8,10 +8,9 @@
 # kawa-wallpaper --set C     show choice C and remember it (what the picker runs)
 # kawa-wallpaper --next      the next picture, when it is time: the picker's one setting (its key
 #                            r) says how often — kawa-state wallpaper-rotate off|1h|4h|daily; from
-#                            which set and in what order, kawa-state wallpaper-from
-#                            masters|scenes|both and wallpaper-order turn|shuffle (both, in turn,
+#                            in what order, kawa-state wallpaper-order turn|shuffle (in turn,
 #                            unless set here); its timer looks every hour
-# kawa-wallpaper --rotate off|1h|4h|daily|cycle  --from masters|scenes|both|cycle
+# kawa-wallpaper --rotate off|1h|4h|daily|cycle
 # kawa-wallpaper --order turn|shuffle|cycle      those settings (the picker's key r: the first)
 # kawa-wallpaper --pack      fetch the wallpaper pack, then draw it for the screen (theme.sh)
 # kawa-wallpaper --cache     draw whatever of the pack is not drawn yet, for every screen
@@ -20,11 +19,9 @@
 #
 # Each theme (dark, light) remembers its own wallpaper. The choices are:
 #   default   the desk's one solid colour (S206.1: C_DESK, the lock's, the screensaver's and the login's ground
-#             too), shown as a picture like any other; the woven ground it replaced is in the pack (ink-and-insomnia,
-#             ink-and-coffee)
-#   the pack  pictures listed in ~/.local/share/fedokawaii/wallpapers.list, fetched from
-#             GitHub (checked by SHA-256) and kept as they came. Some come in pairs (the
-#             same place by day and by night): choosing one sets both themes.
+#             too), shown as a picture like any other
+#   the pack  the ten cards listed in ~/.local/share/fedokawaii/wallpapers.list, fetched from
+#             Wikimedia Commons (checked by SHA-256) and kept as they came.
 #   your own  anything in ~/.local/share/fedokawaii/wallpapers, on either theme
 # Every picture is shown at full quality on each monitor: scaled with a Lanczos filter (the
 # sharpest clean one) to cover the screen exactly, and cropped to it — from the middle, or
@@ -127,23 +124,15 @@ screen_sizes() {   # every screen size to draw for, the first screen's first: th
 }
 
 # ── the list and the pictures' keys ───────────────────────────────────────────────────
-declare -A L_CROP=() L_SUM=() L_PAIR=() L_SEC=()
+declare -A L_CROP=() L_SUM=() L_PAIR=()
 L_NAMES=()
-read_list() {   # read_list THEME — that theme's part of the list (L_NAMES, L_CROP, L_SUM, L_PAIR) and the
-  # section each is under (L_SEC: the list's comment over it, "# ── dark: …" starting a theme's part)
-  local mode name pair crop sum rest here="" sec=""
-  L_CROP=() L_SUM=() L_PAIR=() L_NAMES=() L_SEC=()
+read_list() {   # read_list THEME — that theme's part of the list (L_NAMES, L_CROP, L_SUM, L_PAIR)
+  local mode name pair crop sum rest
+  L_CROP=() L_SUM=() L_PAIR=() L_NAMES=()
   [[ -r $LIST ]] || return 0
   while read -r mode name pair crop sum rest; do
-    if [[ $mode == "#" ]]; then
-      if [[ $name == ── ]]; then here=${pair%:}; sec=""
-      elif [[ $here == "$1" ]]; then
-        sec="$name $pair $crop $sum $rest"; sec=${sec%% — *}; sec=${sec%%:*}; sec=${sec%"${sec##*[! ]}"}; sec=${sec#the }
-      fi
-      continue
-    fi
     [[ $mode == "$1" ]] || continue
-    L_NAMES+=("$name"); L_CROP[$name]=$crop L_SUM[$name]=$sum L_PAIR[$name]=$pair L_SEC[$name]=$sec
+    L_NAMES+=("$name"); L_CROP[$name]=$crop L_SUM[$name]=$sum L_PAIR[$name]=$pair
   done <"$LIST"
 }
 read_list "$THEME"
@@ -190,7 +179,7 @@ source_of() {   # source_of pack:NAME|FILE → SRC, the picture file, GRAV, its 
 
 cover() {   # cover WxH → SRC reduced to cover WxH and cropped to it (drawn once)
   # Lanczos, in linear light (the colours mix as light does: no darkened edges). A picture
-  # smaller than the screen is pixel art — the desktop's own, 640 × 360 (art/masters) —:
+  # smaller than the screen is pixel art:
   # enlarged by the smallest whole number that covers it, each pixel a square of the screen's
   # (3 × 3 at 1080p), never smoothed. A picture replaced under the same name since (newer than
   # its drawing) is drawn again
@@ -394,8 +383,7 @@ pack() {   # download and check every pack picture not here as listed; it is kep
     for ((j = i; j < i + batch && j < cnt; j++)); do
       read -r mode name sum url <<<"${todo[j]}"
       mkdir -p "$PACK/$mode"
-      # (the desktop's own pictures — the old masters as pixel art, art/masters — come with the
-      # toolkit: "toolkit:PATH", copied and checked as a download is)
+      # (a picture of the toolkit — "toolkit:PATH", none ships now — is copied and checked as a download is)
       if [[ $url == toolkit:* ]]; then ( cp -- "$TK/${url#toolkit:}" "$tmp/$j.src" 2>/dev/null; echo $? >"$tmp/$j.rc" ) &
       else ( curl -fsSL --proto '=https' --retry 2 --max-time 180 -o "$tmp/$j.src" "$url" 2>/dev/null; echo $? >"$tmp/$j.rc" ) &
       fi
@@ -647,7 +635,6 @@ rotation() {   # off · 1h · 4h · daily (an earlier version's "on" was every 4
   case $r in 1h|4h|daily) printf '%s' "$r" ;; on) printf 4h ;; *) printf off ;; esac
 }
 order() { local r; r=$(kawa-state get wallpaper-order 2>/dev/null); [[ $r == shuffle ]] && printf shuffle || printf turn; }
-from() { local r; r=$(kawa-state get wallpaper-from 2>/dev/null); [[ $r == @(masters|scenes) ]] && printf '%s' "$r" || printf both; }
 rot_words() { case $(rotation) in 1h) printf '1 h' ;; 4h) printf '4 h' ;; daily) printf daily ;; *) printf off ;; esac; }
 cycle() {   # cycle KEY NOW VALUE… — the next value after NOW, kept
   local key=$1 now=$2 v next=""; shift 2
@@ -669,12 +656,6 @@ case ${1:-menu} in
       cycle) cycle wallpaper-order "$(order)" turn shuffle ;;
       *) echo "usage: kawa-wallpaper --order turn|shuffle|cycle" >&2; exit 2 ;;
     esac ;;
-  --from)
-    case ${2:-} in
-      masters|scenes|both) kawa-state set wallpaper-from "$2" ;;
-      cycle) cycle wallpaper-from "$(from)" masters scenes both ;;
-      *) echo "usage: kawa-wallpaper --from masters|scenes|both|cycle" >&2; exit 2 ;;
-    esac ;;
   --next)      # the timer's, every hour: when the time set has passed since the last change, the next picture
     # of the set chosen, for this theme: after the one shown, or any other but it
     case $(rotation) in 1h) every=3600 ;; 4h) every=14400 ;; daily) every=86400 ;; *) exit 0 ;; esac
@@ -683,10 +664,8 @@ case ${1:-menu} in
     ((EPOCHSECONDS - last >= every - 120)) || exit 0          # (the timer's own minute of slack, and a little)
     cur=$(cat "$STATE_DIR/wallpaper-$THEME" 2>/dev/null)
     [[ $cur == default || -z $cur ]] && cur=$(resolve default)
-    have=() set=$(from)
+    have=()
     for name in "${L_NAMES[@]}"; do
-      [[ $set == masters && ${L_SEC[$name]} != "old masters" ]] && continue
-      [[ $set == scenes && ${L_SEC[$name]} == "old masters" ]] && continue
       source_of "pack:$name" && have+=("$name")
     done
     ((${#have[@]})) || exit 0
@@ -701,6 +680,10 @@ case ${1:-menu} in
     # a choice not there now (deleted, or on a drive not plugged in yet) shows the default,
     # but stays the choice: it comes back with its picture
     c=$(cat "$STATE_DIR/wallpaper-$THEME" 2>/dev/null)
+    # (a choice saved for a picture the list no longer names — the pack of before S246.1 — is the desk's colour now)
+    if [[ $c == pack:* && -z ${L_SUM[${c#pack:}]:-} ]]; then
+      c=default; printf 'default\n' >"$STATE_DIR/wallpaper-$THEME.$$" && mv -f "$STATE_DIR/wallpaper-$THEME.$$" "$STATE_DIR/wallpaper-$THEME"
+    fi
     apply "${c:-default}" || apply default || ground || exit 1
     took "restore ${c:-default}"
     behind ;;

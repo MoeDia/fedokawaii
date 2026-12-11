@@ -1,0 +1,9 @@
+# stand-in pictures for tests/look/test_wallpaper.sh (S246.1: the shipped list holds only the cards; these names are fixtures, nothing is fetched)
+dark night-shift day-shift center 0000000000000000000000000000000000000000000000000000000000000000 https://x/night-shift.jpg Test
+dark ink-and-insomnia ink-and-coffee center 0000000000000000000000000000000000000000000000000000000000000000 https://x/ink-and-insomnia.jpg Test
+dark lone-ride - center 0000000000000000000000000000000000000000000000000000000000000000 https://x/lone-ride.jpg Test
+dark soft-focus - center 0000000000000000000000000000000000000000000000000000000000000000 https://x/soft-focus.jpg Test
+dark slow-train-by-sea - center 0000000000000000000000000000000000000000000000000000000000000000 https://x/slow-train-by-sea.jpg Test
+light ink-and-coffee ink-and-insomnia center 0000000000000000000000000000000000000000000000000000000000000000 https://x/ink-and-coffee.jpg Test
+light fuji-blushes - center 0000000000000000000000000000000000000000000000000000000000000000 https://x/fuji-blushes.jpg Test
+light day-shift night-shift center 0000000000000000000000000000000000000000000000000000000000000000 https://x/day-shift.jpg Test

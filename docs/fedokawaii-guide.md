@@ -1122,7 +1122,7 @@ GPU="amd"` — and so is a setting written twice or missing. After the install, 
 | `WEATHER_CITY` | `Sharjah` | the name the weather goes by: the heading of the week's menu, the bar's tooltip |
 | `NIGHT_LIGHT` | `25.35:55.40` | where you are, latitude:longitude (north and east are positive; within ±90 and ±180): the weather is Open-Meteo's forecast for it (free, no key) |
 | `THEME` | `dark` | the theme a new install starts in; afterwards it is whatever you last switched to |
-| `WALLPAPER_PACK` | `yes` | fetch the wallpaper pack once (216 pictures, about 590 MB, kept as they came); with `no`, each theme shows its plain ground until you add pictures of your own |
+| `WALLPAPER_PACK` | `yes` | fetch the ten wallpaper cards once (about 3 MB, kept as they came); with `no`, each theme shows its plain ground until you add pictures of your own |
 | `BOOT_MENU_SECONDS` | `5` | how long the themed boot menu shows at every start (0–10), the snapshots one entry down; `0` (about 5 s faster) = hidden: hold Shift or press F8 as the machine starts to see it (it also shows by itself after a failed boot) |
 | `DNF_PARALLEL` | `10` | parallel downloads (1–20) |
 | `DWL_TAG`, `DWL_COMMIT`, `DWL_WLROOTS` | `v0.9`, pinned, `0.20` | dwl is built from exactly this commit, against wlroots 0.20; should the tag point anywhere else, setup refuses to build |
@@ -2481,7 +2481,7 @@ crests rise; both windows are light now, and so is the bar. Press it again for t
 
 ## 9.2 Wallpapers
 
-<!-- fig:pack | One place by night and by day, the pack's own pair: lights-out-lake on the dark theme, lights-on-lake on the light. The desktop starts on the desk's one colour. -->
+<!-- fig:pack | The ten cards, each as the picker shows it. The desktop starts on the desk's one colour. -->
 
 **Super+W** (or *wallpaper* in quick settings) opens the picker: a window of one slot. Under
 its heading is one picture, as your screen will show it at half the size, with its name
@@ -2489,13 +2489,13 @@ under it. **→** (or **l**, **↓**, the wheel, a click on the picture's right 
 puts the next picture in the same place; **←** (or **h**, **↑**, a click on the left half or
 on ‹) brings back the one before. From the last picture it goes round to the first. There is
 no list and there are no categories: every picture is in one ring, starting with the desk's
-plain colour (*clean desk*), then the pack, then your own. The picker opens on the wallpaper
+plain colour (*clean desk*), then the ten cards, then your own. The picker opens on the wallpaper
 you have now, which has a dot before its name. **Enter** sets the picture shown; **Esc**
 leaves everything as it was.
 
 The last line is the one setting, **r** *change by itself* (a click on the line works too).
-It goes round off, 1 h, 4 h and daily. When it is on, the pack's next picture for the theme
-in use goes up at that pace (both themes for a place with a pair), under the same wash as a
+It goes round off, 1 h, 4 h and daily. When it is on, the next card for the theme
+in use goes up at that pace (both themes at once), under the same wash as a
 choice of yours. It stays as you left it across logins and restarts (`kawa-state get
 wallpaper-rotate`), and the timer is `kawa-wallpaper-next.timer`.
 
@@ -2511,60 +2511,30 @@ press **Enter**, and it is on your desktop at once.
 
 Each theme remembers its own wallpaper. The choices:
 
-* **default** — the theme's own picture from the pack, one place by night and by day:
-  **night-shift** on the dark theme (layers of ink-wash ridges under a pale moon) and
-  **day-shift** on the light one (the same ridges on paper, under a vermilion sun) — quiet,
-  sparing, in the themes' own ink, paper and vermilion. Before the pack is
-  fetched — or with `WALLPAPER_PACK="no"` — the screen shows the theme's plain ground.
-* **the pack** (`WALLPAPER_PACK="yes"`) — 216 pictures (106 for the dark theme, 110 for the
-  light), about 590 MB, fetched once from GitHub at pinned commits and checked by SHA-256. They
-  are kept exactly as they came (`~/.local/share/fedokawaii/wallpapers/dark/` and `light/`,
-  each `NAME.src`), nothing redrawn. Offline, the fetch stops after three pictures that could
-  not reach GitHub and leaves the rest for the next run. Every one is Japanese, and the picker
-  lists them grouped by kind, the theme's default first:
-
-    - *dark*: ink and brush (the ink ridges, a ronin by the waves, a dragon in grey on black,
-      moonlit fields and a moonlit road in pen and ink); woodblock prints by night
-      (Hiroshige's Tōkaidō in twilight, mist, night snow and rain, a departure by lantern
-      before dawn, a bridge in a shower, Kyoto's Shimabara at dawn, the autumn moon over Tamachi, Ushiwakamaru by
-      moonlight; Hokusai's storm beneath Fuji and a fire by a snowbound hut; Kuniyoshi's
-      Nichiren on the stormy sea; Shōtei's Fuji at dusk and junks under a crescent moon,
-      Kiyosu Bridge at dusk, Kōhō's moonlit beach, Hasui's rain at the Sakurada Gate and
-      Ryūga Island at dusk, Yoshida's Fuji at first light); towns, trains and streets by night
-      (a train by the sea, laundry on old Tokyo houses, pylons and power lines at dusk,
-      vending machines in the snow, level crossings, hydrangeas in the rain, a moonlit bay,
-      lamps on the wires, windows and balconies over the town at dusk, a cat at the window,
-      an old street corner, a ramen stall at dusk, a late train, lanterns before a shrine); and
-      anime film (Totoro, Your Name, 5 Centimeters per Second, Chainsaw Man, a Shinjuku
-      corner at dusk, rain at a crossing signal).
-    - *light*: Hokusai (Red Fuji, the Great Wave, snow at Koishikawa, cranes at Umezawa, the
-      Mishima pass, the sawyers of Tōtōmi, Ejiri in the wind, Mannen Bridge, Lake Suwa, Lower
-      Meguro, the teahouse at Yoshida, the bridges of Hida, Yatsuhashi and Mount Gyōdō,
-      Akahito's coast); Hiroshige (the *Fifty-three Stations of the Tōkaidō* from Shinagawa to
-      Kyoto's Sanjō Bridge, Motoyama on the Kiso Kaidō, the Kiso mountains in snow, Yase
-      village) and a Meiji iron bridge; shin-hanga by day (Hasui's Mount Asahi, Kōhō's torii
-      in a river); ink and brush (ink ridges, three ink dragons, a plum branch, Musashi and
-      Kojirō, koi, a tiger, a gold flower screen, a stork on silk, a town street in sepia
-      line); streets and towns by day (a Tokyo street under power lines, a riverside, a
-      crossing by the sea, a wet street after rain, a garden well); and anime film (Frieren,
-      Your Name, The Wind Rises, a girl with an umbrella, a shiba by the sea wall, a train
-      under a mountain of cloud).
-
-    One comes in a pair — the ink ridges, the same place by night and by day — and choosing
-    it sets the other theme's too. Sources and licences, one line each:
-    `~/.local/share/fedokawaii/wallpapers.list`. Nothing is stored in the repository; the files
-    are fetched for your own use. A picture dropped from a later list is deleted from your pack
-    the next time it is fetched.
+* **default** — the desk's one solid colour, no picture (*clean desk*): the same colour the lock, the
+  screensaver and the login stand on. With `WALLPAPER_PACK="no"`, or before the pack is fetched, it is
+  all there is.
+* **the cards** (`WALLPAPER_PACK="yes"`) — ten real public-domain pictures, about 3 MB in all, fetched once
+  from Wikimedia Commons and checked by SHA-256, each shown whole on the theme's desk colour at the largest
+  whole factor that fits: never cut, repainted or recoloured. They are kept exactly as they came
+  (`~/.local/share/fedokawaii/wallpapers/dark/` and `light/`, each `NAME.src`). Six are tarot trumps
+  from the 1909 Rider–Waite–Smith deck (**bad-influence**, the Devil; **rough-landing**, the Tower;
+  **howl-at-it**, the Moon; **good-morning**, the Sun; **make-a-wish**, the Star; **watch-your-step**,
+  the Fool) and four are nineteenth- and early-twentieth-century playing cards (**in-the-doghouse**, the
+  Imperial Bower; **sword-ish**, a Khanhoo joker; **gold-medal-grin**, a New York joker; **ship-happens**,
+  a Rhode Island souvenir joker). Each name is the same on both themes, so choosing one sets both. The
+  title, the file page and the licence of each are in `CREDITS.md`, and one line each in
+  `~/.local/share/fedokawaii/wallpapers.list`. A picture dropped from a later list is deleted from your
+  pack the next time it is fetched, and a choice saved for it shows the clean desk.
 
 * **your own** — anything in `~/.local/share/fedokawaii/wallpapers`, shown as it is on either theme. One that is not there at login (deleted, or on a drive not plugged in yet) leaves the theme's default up meanwhile; the choice is kept and comes back with the picture.
 
-Every picture is shown at full quality on each monitor. It is scaled to **cover** the screen
-exactly — no bars at the sides — and what sticks out is cropped:
+A card is shown whole: reduced (or enlarged) by the largest whole factor that fits the screen and centred on the theme's desk colour, with nothing cut. Your own pictures are shown at full quality, scaled to **cover** the screen exactly — no bars at the sides — and what sticks out is cropped:
 
 | Step | What happens |
 |---|---|
-| scale | a Lanczos filter, the sharpest clean one, in linear light, so colours mix as light does and edges do not darken; the pack's pictures are all at least as large as a 1080p screen, so there they are only ever made smaller |
-| crop | from the middle — or, for the five pictures whose subject sits high, from the top: the *crop* column of `wallpapers.list` says `north` for those |
+| scale | a Lanczos filter, the sharpest clean one, in linear light, so colours mix as light does and edges do not darken |
+| crop | your own pictures, from the middle; a card is not cropped (the *crop* column of `wallpapers.list` says `fit`) |
 | keep | drawn once per screen size and kept: `~/.cache/fedokawaii/wallpaper-screens/<size>/`, with the picker's previews in `wallpaper-previews/` |
 
 Your own pictures are scaled and cropped the same way, from the middle. A new choice dissolves
@@ -2584,7 +2554,7 @@ A file's name holds the picture's name, the first 16 hex digits of its SHA-256 (
 the pack; your own pictures' are read once and remembered by size and date in
 `wallpaper-sums`) and its crop — so a changed picture is drawn again, and drawings of pictures
 that are gone (retired from the pack, deleted from your folder) are tidied away. A screen size
-not used for a month goes too. About 300 MB for the pack at 1080p, plus some 35 MB of
+not used for a month goes too. About 20 MB for the cards at 1080p, plus a little for the
 previews. The originals stay exactly as they came: everything here is made again from them.
 
 | Command | What it does |
@@ -2599,8 +2569,6 @@ starts on the new wallpaper. How long each change took is kept in
 
 **Tip:** `~/.cache/fedokawaii/wallpaper-screens` and `wallpaper-previews` can be deleted at any
 time; `kawa-wallpaper --cache` draws them again (or the next login does, in the background).
-
-<!-- fig:packsheet | The whole pack: the dark theme's pictures first, then the light theme's. -->
 
 ## 9.3 Recipe: switch the theme and the wallpaper
 
