@@ -177,7 +177,7 @@ built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, 
   # margin: margin=8 inside it hung a scroll's rods 8 px out from the notice on each side, the right knob off the screen)
   has "$cfg" $'\nouter-margin=8,8,0,0\n' "8 px to the bar and the edge: the right hairline on x 1911, a window's"
   has "$cfg" $'\nhanging-indent=23\n' "the body under the title's words (the icon's 13 px, 10 of air: x 53, a panel heading's name)"
-  eq "$(( $(sed -n 's/^height=//p' <<<"$cfg") - 2 - 40 ))" 140 "whole rows: seven of 20"
+  eq "$(( $(sed -n 's/^height=//p' <<<"$cfg") - 2 - 40 ))" 180 "whole rows: nine of 20"
   for t in dark light; do
     # (S232: the frame of the bar and every window — the hairline in a window's unfocused border, never the accent: a
     # notice never holds the keyboard; the stair in dwl's own ink; no shadow, no brass, critical ones too)

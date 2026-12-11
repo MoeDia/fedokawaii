@@ -30,8 +30,9 @@ hanging-indent=23
 margin=0,0,8,0
 outer-margin=8,8,0,0
 width=434
-# seven lines at most (2 of hairline, 40 of pad, 7 × 20): a longer notice keeps whole lines
-height=182
+# nine lines at most (2 of hairline, 40 of pad, 9 × 20: a critical notice's title, its words, one blank line and its key): a
+# longer notice keeps whole lines
+height=222
 default-timeout=5000
 layer=overlay
 max-icon-size=40

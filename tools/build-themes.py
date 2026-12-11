@@ -446,7 +446,9 @@ def mako(m, p):
         cells = [27 if w == "super" else 28 if w == "shift" else w for w in re.split(r"\b(super|shift)\b", k) if w]
         cells = [c for w in cells for c in ([w] if isinstance(w, int) else [ord(ch) for ch in w])]
         cells = _keytile.tile(cells, _keytile.load(HOME / ".config/fedokawaii/keytile.tsv"))
-        return f'<span font_desc="Sumi Icons Term 16px" rise="-1024" foreground="#{p["muted"]}">{cells}</span>'
+        # (S246.3: the frame's wall stands 7 px into its first cell: a zero-width sign with a 7 px negative spacing puts the wall
+        # on the words' column, the keys' row's first ink under the body's)
+        return f'<span letter_spacing="-7168">\u200b</span><span font_desc="Sumi Icons Term 16px" rise="-1024" foreground="#{p["muted"]}">{cells}</span>'
     return f"""# {header('~/.config/fedokawaii/current/mako', NAMES[m] + ' colours for notifications')}
 # Included at the top of ~/.config/mako/config (mako allows include only outside a
 # [section]); this file starts at the top level again, so it can have sections of its own.
@@ -478,7 +480,7 @@ format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span lin
 left-edge=3 #{p['accent']}
 summary-icon-seal=#{p['accent']}
 summary-icon-color=#{p['text_on_accent']}
-format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480">{tile('super+shift+n')}<span foreground="#{p['muted']}"> close</span></span>
+format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480">\u00a0</span>\\n<span line_height="20480">{tile('super+shift+n')}<span foreground="#{p['muted']}"> close</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]
