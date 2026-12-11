@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 79 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 15:29, its last action: Fri 11 Dec 15:21 lane A sitting ended its turn, next one started
+week 79 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 15:34, its last action: Fri 11 Dec 15:33 lane B sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 15:30): 3 plan rows open: lane A 1 (s246f); lane B 2 (s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 194k / 555k / 95.8M, since the start 6.8M / 20.3M / 2638.9M; sonnet-5-5: 6 h 174k / 569k / 64.6M, since the start 3.4M / 27.2M / 670.1M
+ROWS LEFT (Fri 11 Dec 15:35): 3 plan rows open: lane A 1 (s246f); lane B 2 (s247a s246h). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 206k / 578k / 99.1M, since the start 6.8M / 20.3M / 2642.2M; sonnet-5-5: 6 h 183k / 631k / 65.6M, since the start 3.4M / 27.3M / 671.1M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -419,7 +419,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 15:30 Dubai
+# Round 29 pulse, Fri 11 Dec 15:35 Dubai
 
 Plan: 42 cut, 258 done, 2 now, 1 todo, 6 wait
 
@@ -713,6 +713,8 @@ Plan: 42 cut, 258 done, 2 now, 1 todo, 6 wait
 ## Last commits
 
 ```
+2d10b3f48 Fri 15:34 r29 A: s246f (part 1, S246.6): every panel field is the lock's box: the launcher (its find sign and inset gone), Super+/, the calculator, a prompt and a password: 40 px, frame A in the accent with the stair a pixel in, no fill, no rule, the words 12 px in and the caret 2 x 16 12 px down (one inset both ways), a password's keys the lock's 8 px dots 16 apart; window_frame and the field share one stair(); tools/field-box.py holds every box in a shot to lock-box.png (hairline, stair, no fill, caret) and fails on a miss. Verified: kit shots both moods (launcher empty and typed, calculator, Super+/, password), field-box.py 10 boxes 'as the lock', and a filled copy fails; test_panel 868/0, calc 55/0, design_doc 81/0, generated 256/0, unused 13/0
+08edd2d88 Fri 15:30 r29 B: s247a now: survey and first step named
 6215aa25d Fri 15:28 r29 B: s246d (part 2): downloads, drives and a weather with no days are one quiet line (the heading with none or the why at its end, no off row); design-system §4; tests downloads 68/0, drives 128/0, weather 249/0, panel 868/0; kit shots both moods
 d827f866b Fri 15:17 r29 A: s246f designed (the lock's box for every input, how in panels and text screens, the fzf caution), s246g's remaining tests named green on a clean clone of 2057590e
 abea1897f Fri 15:15 r29 B: s246d (part): the sound panel's empty parts are one quiet line (output and input with none: the heading with none at its end, no block): 340 to 282 px; kit shots both moods; test_panel 868/0
@@ -726,8 +728,6 @@ dadb18dac Fri 15:06 r29 B: s246c: notices (S246.3): a critical notice's key line
 a9088e61e Fri 13:29 r29 B: s245a: the card's 1 px hairline on the light desk (RULE ink, outside the card's drawn edge, along its corner steps; lock-card-rim.png, light only, the module draws it); lock proof light/dark looked at; test_generated 257/0, test_lock 207/0
 80d6471b7 Fri 13:27 r29 A: s245b (S245.2): the wallpaper picker's red notch was stray: the lake wallpaper's disc showed its last art column (x 1471-1475, y 354-393) past the window's border at x 1470; tools/lantern-lake.py moves the disc 2 art px left (x 1230-1463, under the window with 6 px to spare), the masters redrawn and their sha256 in wallpapers.list, the Guide's picker figure redrawn from a kit on the tree. Verified: kit shots both moods (border alone at x 1470, 0 pixels changed outside the window), test_masters 8/0, test_pack 50/0, test_wallpaper 334/0. S245 rows: s245a and s245c are lane B's (begun there at 13:17 and 13:22)
 7403ee9b1 Fri 03:03 r29 A: s232d and s234i: FINAL SHEETS READY (img/final, its index section, ready.md); both wait for his 'final sheets approved' (s234i also for s233b); the proof chain after it
-961df9e01 Fri 02:59 r29 A: s232d, the independent reviewer's findings fixed: the lessons draw a chord as one keycap with Super and Shift as their pictures, as screen_tile and design-system §7 Keys (they wrote 'super' in its own cap); the help sheet's Super+W line tells the slot (not r, o, s); design-system: no typing board or progress page (S234.4), Super+U without play, no power-dialog silk; RELEASES: the programs that keep their own words (gdu's header and footer, nmtui's, VisiData's messages box, Firefox's page words and tab fade), sources read 11 Dec. Verified: test_learn 213/0 (learn_walk reads the pictures back), help 141/0, panel 869/0, lesson_page 44/0, learn_review 57/0, design_doc 81/0
-8d4507e9d Fri 02:52 r29 B: s232d: the six empty sheet states drawn (cause: the kit tree home's stand-ins for kawa-saver, herdr, dojo; round tooling uses the real ones); ledger, plan
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
