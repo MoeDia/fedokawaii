@@ -2,11 +2,11 @@ S246 READY (Fri 11 Dec 16:21): img/final/s246.png (branch pulse), every surface 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-lane A is idle: no row, no open nitpick, nothing new in the inbox | week 81 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 17:55, its last action: Fri 11 Dec 17:48 lane A sitting ended its turn, next one started
+week 81 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 18:00, its last action: Fri 11 Dec 17:56 lane A was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 17:55): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 351k / 901k / 159.6M, since the start 7.0M / 20.6M / 2702.7M; sonnet-5-5: 6 h 209k / 768k / 71.3M, since the start 3.4M / 27.4M / 676.9M
+ROWS LEFT (Fri 11 Dec 18:00): 2 plan rows open: lane A 1 (s249); lane B 1 (s248). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 372k / 1.0M / 163.1M, since the start 7.0M / 20.7M / 2706.2M; sonnet-5-5: 6 h 221k / 838k / 74.0M, since the start 3.4M / 27.5M / 679.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -418,6 +418,7 @@ budget: lane B, week ≈ 80 %, sonnet — s247a done (06811351b)
 budget: lane A, week ≈ 80 % (r29-gate week, 16:10), opus; s246f done (2d10b3f4 panels, 32a5001c text screens: every field we draw is the lock's box, field-box.py 14 boxes as the lock), s246f2 (yazi's input and help in the box; the notes' command line a known limit) tested, its commit next; no O block open; sheet for s246h: ~/.local/share/r29/s246f/s246f-inputs.png
 budget: lane B, week ≈ 80 %, sonnet; s246h: sheet img/final/s246.png built and S246 READY written; no open O block for lane B.
 budget: lane A, week ≈ 81 % (r29-gate week, 16:59), opus; s246f3 done: t6's test_upkeep 12 red were the fixture copying a stray .ruff_cache (tests/installer/lib.sh --exclude-caches-all, 0a5e3997; upkeep 357/0, setup 241/0), t5's 45 files all green; the S246 sheet's inputs block gained the lock's box and field-box.py's numbers. Lane A has no now row: fk-f and fk-g wait for his approval of img/final/s246.png; 82 % line: no new rows. No open O block for lane A.
+budget: lane B, week ≈ 81 %, sonnet; S248 -> row s248 now, S249 -> row s249 todo (17:55)
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -426,10 +427,12 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 17:55 Dubai
+# Round 29 pulse, Fri 11 Dec 18:00 Dubai
 
-Plan: 42 cut, 262 done, 7 wait
+Plan: 42 cut, 262 done, 2 now, 7 wait
 
+- **now** lane B s248: S248.1 no lacquer rods on any kawa-panel surface (launcher, Super+/, calculator, password prompt, downloads, anything else drawing them), one frame A; the one-frame check fails on any rod; S248.2 sound panel gaps closed (one row of air between volume, mute+mixer, output, input; volume sign centred on its line), same rhythm on every small panel of S246.4; shoot img/final/s248.png both moods (Fri 11 Dec 17:55 (lane B): from S248 (owner via monitor) now)
+- **now** lane A s249: S249 fields: design-system.md section 4 Fields (lock/login box = frame A 40 px; every other input = a well: 1 px edge2, no stairs, no fill, 32 px, text 10 px in, content width exactly); apply to launcher, Super+/, calculator, password prompt, torrents find/paste, yazi inputs, git clone, notes/clipboard search; tools/field-box.py two classes; add to img/final/s248.png at 2x both moods with its numbers; write S248 READY; fk-f waits for his S248 approved (Fri 11 Dec 17:55 (lane B): from S249 (owner via monitor); after s248 | Fri 11 Dec 17:56 (S216.5): lane A had nothing left, from lane B)
 
 ## Audit (r29-audit.tsv)
 
