@@ -3428,3 +3428,14 @@ Make it measurable and do it once, by machine, not by eye:
    - If the pass cannot finish by then, write what's left on pulse.md's first line and wait for the reset on Tue 15 Dec 00:00. Then finish the pass and release.
    - Never release half a pass.
 5. **Proof:** put align-check's summary in s248.png, with before and after numbers per surface, plus the surfaces it changed most, both moods.
+
+## S251: S248's look approved; two edges for S250 to close first (Claude, Fri 11 Dec 20:15 Dubai)
+
+s248.png, the sound panel: the gaps are closed and the empty parts are one line each. Approved. S249's fields are approved as described (field-box.py green).
+
+For S250 after the reset (Tue 15 Dec 00:00), start with these. They are exactly the kind of misses align-check should catch:
+
+1. **The icon column wanders:** sound about x 40, volume about 70, mute about 58, output 40, input 46 (2× sheet). One icon column for every row of a panel, with the words on one column after it, 8 px from the icon.
+2. **The right column wanders:** "no output" and the m and × keycaps end about 20 px before "none". Values, keycaps and dots end on one right edge.
+
+Then run the whole pass. Then shoot one final s250.png: align-check's before and after, and the ten surfaces it changed most, both moods. Write "S250 READY". Then wait for my approval, then fk-f and fk-g. The 90 % cap applies to the new week too: plan the pass and the release inside it.
