@@ -468,7 +468,7 @@ eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the scroll's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 93) (256, 93) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 21 + the search inset (21) and its rule (1) + 8 + a row (21) + 21 = 93, the window the box"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 111) (256, 111) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 21 + the box you type in (40, the lock's: S246.6) + 8 + a row (21) + 21 = 111, the window the box"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the scroll clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \
@@ -813,7 +813,7 @@ lacks "$d" 'rod(cr' "no rods, no silk, no caps (a dialog's frame is the same)"
 # window_frame's pixels, run: the code's own text against a recorder (the hairline's box, then the stair's 4 × 10 px, nothing else)
 eq "$(py 'import re, textwrap
 src = open(sys.argv[1], encoding="utf-8").read()
-m = re.search(r"^    def window_frame\(cr, W, H, hair\):\n.*?(?=^    def )", src, re.S | re.M)
+m = re.search(r"^    def window_frame\(cr, W, H, hair\):\n.*?(?=^    def text_layout)", src, re.S | re.M)   # (and the stair it calls)
 rec = []
 ns = {"STAIR": kp.STAIR, "box": lambda cr, x, y, w, h, name: rec.append(("box", x, y, w, h, name)),
       "frame": lambda cr, x, y, w, h, name, **k: rec.append(("frame", x, y, w, h, name, k))}
@@ -1338,8 +1338,8 @@ eq "$(py 'def sheet(parts):
     L = []
     for n in range(parts): L += ["part\tI\tp%d" % n] + ["info\t\tk%d\td" % i for i in range(60 // parts)]
     return kp.layout_menu(kp.Menu(L, prompt="", fuzzy=True, caps=True, lines_shown=24))
-print({sheet(n).size[1] for n in (1, 2, 3, 6, 12)}, sheet(3).view[1], 24 * kp.ROW + 3 * (kp.HEAD_H + kp.SECTION))')" "{834} 744 744"
-eq "$(py 'print(kp.layout_menu(kp.Menu(["part\tI\tp", "info\t\tk\td"], prompt="", fuzzy=True, caps=True, lines_shown=24)).size[1])')" 146 "a sheet shorter than that: its own size (a pad, the field, a row of air, a heading and a row, a pad)"
+print({sheet(n).size[1] for n in (1, 2, 3, 6, 12)}, sheet(3).view[1], 24 * kp.ROW + 3 * (kp.HEAD_H + kp.SECTION))')" "{850} 744 744"
+eq "$(py 'print(kp.layout_menu(kp.Menu(["part\tI\tp", "info\t\tk\td"], prompt="", fuzzy=True, caps=True, lines_shown=24)).size[1])')" 162 "a sheet shorter than that: its own size (a pad, the field, a row of air, a heading and a row, a pad)"
 case_ "--lines N: N lines of choices whole, their headings above them not counted"
 eq "$(py 'print(kp.layout_menu(kp.Menu(["part\t共\tshare", "row\tx\ta", "row\tx\tb", "row\tx\tc"], lines_shown=3)).view)')" None "a heading and three rows, three asked: all of it, no scrolling"
 eq "$(py 'm = kp.Menu(["part\t起\tone"] + ["row\t\tk\td"] * 5 + ["part\t写\ttwo"] + ["row\t\tk\td"] * 5, lines_shown=6)
@@ -1413,9 +1413,9 @@ eq "$(py 'w = "a long name of a locked file, a report.pdf · wrong password"
 print(kp.Menu([], prompt="P  ", title=w).inner() == kp.Menu([], prompt="P  ", title="X\t" + w).inner())')" True "(the mark takes no width: it stands in the icon column)"
 case_ "a field alone (a password asked): the window ends a pad under it (20 and the hairline), as above the title — no row of air kept for rows that never come (bug 10's window: 37 px under the field, 22 above the title)"
 eq "$(py 'L = kp.layout_menu(kp.Menu([], prompt="P  ", password=True, title="r.pdf · password"))
-print(L.size[1] - 2 * (kp.BORDER + kp.PAD_Y) - (kp.ROW + kp.GAP) - kp.KEY_H)')" 0 "(the frame, the pads, the title's row and its air, the field: nothing else)"
+print(L.size[1] - 2 * (kp.BORDER + kp.PAD_Y) - (kp.ROW + kp.GAP) - kp.FIELD_H)')" 0 "(the frame, the pads, the title's row and its air, the field: nothing else)"
 eq "$(py 'L = kp.layout_menu(kp.Menu(["row\tx\ta"], prompt="P  ", title="t"))
-print(L.size[1] - 2 * (kp.BORDER + kp.PAD_Y) - (kp.ROW + kp.GAP) - kp.KEY_H - kp.SECTION - kp.ROW)')" 0 "(with rows: the row of air between the field and them stays)"
+print(L.size[1] - 2 * (kp.BORDER + kp.PAD_Y) - (kp.ROW + kp.GAP) - kp.FIELD_H - kp.SECTION - kp.ROW)')" 0 "(with rows: the row of air between the field and them stays)"
 case_ "a password asked with --stay (a locked PDF, an archive — bug 10): Enter answers and the window stays; the caller's next page (\"wrong password\") in its place, the field empty, no new window; keys while it waits are not taken; done closes it at once"
 eq "$(py 'fresh(); got = []
 M = lambda t: kp.Menu([], prompt="P  ", password=True, stay=True, title=t)
@@ -1559,7 +1559,7 @@ eq "$(py 'c, m = kp.menu_request("kawa-help\n2\n--prompt\n\ninfo\t\tq\tquit\n");
 has "$(cat "$REPO/bin/kawa-menu")" '--caps)   pargs+=(--caps)'; lacks "$(cat "$REPO/bin/kawa-menu")" '--dim'; lacks "$(cat "$REPO/bin/kawa-menu")" '--ghost'
 lacks "$(cat "$REPO/bin/kawa-panel")" 'kawa-dim'; lacks "$(cat "$REPO/bin/kawa-panel")" 'kawa-dialog'; lacks "$(cat "$REPO/bin/kawa-panel")" 'seal_tile'
 case_ "a key sheet's rows: --caps draws its names as keys, the keys' column as wide as the longest chord, from the heading's words; the field holds what is typed alone (no placeholder words, S232)"
-eq "$(py 'm = kp.Menu(["part\tI\tlaunch", "info\t\tSuper+Shift+E\tpower", "info\t\tq\tquit"], prompt="", caps=True); print(m.inner() % 8, kp.columns([("", "Super+Shift+E", "power", "")], kp.px_of, kp.HEAD_X, kp.chord_w)[0], kp.layout_menu(m).marks[0][-1])')" "0 86 " "the details 16 px after the keys: 24 + 46 + 16"
+eq "$(py 'm = kp.Menu(["part\tI\tlaunch", "info\t\tSuper+Shift+E\tpower", "info\t\tq\tquit"], prompt="", caps=True); print(m.inner() % 8, kp.columns([("", "Super+Shift+E", "power", "")], kp.px_of, kp.HEAD_X, kp.chord_w)[0], kp.layout_menu(m).marks[0][5])')" "0 86 " "the details 16 px after the keys: 24 + 46 + 16"
 has "$(cat "$REPO/bin/kawa-help")" '--caps'
 case_ "the grid (S207.2b): every row of every menu a whole number of 8 px steps from the one before, its left edge on the columns of 8 from x 21 (20 + 1, the family's band's edge: x ≡ 5 mod 8) — the family's and every other panel's the same grid, one spacing (S232.2) —, its top on the same rows from y 21; each kind of line a menu can hold"
 eq "$(py 'out = []

@@ -232,11 +232,10 @@ arrow); groups 8 px apart. Quick settings: brightness,
 sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
 page, in the same panel: back / theme, screensaver, wallpaper / share sound / devices, drives,
 backup / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
-function lost). The launcher: on top its search inset, a row's band 21 tall in `inset` — the find sign
-`faint` in the signs' column, what is typed from the labels', a 7 × 11 block cursor in `accent` after it, no
-placeholder word, a 1 px rule (`accent_lo`) under it —, 8 px, then what it finds: a program's own icon (16 px
+function lost). The launcher: on top the box you type in, the lock's (the Field below: no sign, no rule, no
+placeholder word) —, 8 px, then what it finds: a program's own icon (16 px
 as it comes, never scaled) centred on the signs' column, its name in small letters; eight rows at most. The
-selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b` / `f7f1cf` (design v9's). A row's words at its right end are read: `muted`,
+selected row's band is `band` (dark `242321`, light `d9d3b1`). A row's words at its right end are read: `muted`,
 `text` on the band, `faint` only where nothing is there ("none", "no output": §5 absent). A part with nothing in it (the sound panel's output or input, the downloads, the drives, a weather with no days: S246.4) is one quiet line: its heading with "none" at the end of its rule, no block under it.
 
 | name | px | cells | use |
@@ -316,10 +315,13 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
   band (`band`, 21 rows of the row's 24, §3), in it the one pointer (`select_edge`, 5 × 9, its tip right), the name and the
   picture `text_on_select`; everything else keeps its own ink, so a thing that is on stays so and red never fights a band.
   It jumps, never moves by itself (no bob, S163.5). Held down by the pointer the ink goes strong.
-- **Field** (a line typed on: the launcher, Super+/, the calculator, a size, a password): the launcher's inset everywhere — a
-  band's place filled with `inset`, a 1 px `accent_lo` rule under it, the find sign `faint` in the icon column (the
-  calculator's equals, a password's lock; none where words of its own lead: "under "), what is typed from the names' column,
-  a 7 × 11 block cursor in `accent` after it, still. No placeholder word (v9-spec 4).
+- **Field** (a line typed on: the launcher, Super+/, the calculator, a size, a password — S246.6, 11 Dec 2026: "the search
+  box looks the same as the login box on the lockscreen"): the lock's box everywhere — 40 px tall, as wide as the band's
+  place, frame A (a 1 px `accent` hairline, it holds the keys; the stair in `stair`, a pixel in), **no fill** (its parent's
+  ground through it), no sign, no rule under it, no placeholder word (v9-spec 4). What is typed `text` 12 px from its left
+  edge (a prompt's own words `muted` before it, a cell apart), the caret 2 × 16 in `accent` 1 px after it, still, 12 px
+  under the box's top: one inset both ways. A password's keys are the lock's dots (8 × 8, round, `accent`, 16 apart), the
+  caret on the next dot's columns 2–3, as the lock has it. Measured against `lock-box.png` by `tools/field-box.py`.
 - **Keycap** (wherever a key is named): a small tile, `key` paper in a 1 px `edge2` frame with its corners left out, a
   lip of `edge2` under it, its label in `muted` centred by its ink. Super is the hanging scroll, Shift its arrow, 10 × 8 and 8 × 8,
   pictures of `panel-art.txt`; a letter as the sheet writes it (case is meaning); the other keys a short word (enter, tab,

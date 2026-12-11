@@ -74,10 +74,10 @@ has "$(cat "$REPO/bin/kawa-menu")" 'ask "toggle calc"'; has "$(cat "$REPO/config
 lacks "$(cat "$REPO/bin/kawa-calc")" "stty"; lacks "$(cat "$REPO/configs/home/.local/share/applications/kawa-calc.desktop")" "kawa-term"
 case_ "a sum typed: asked of qalc as it is typed, the line and the answer in their marks, the size never moves"
 eq "$(pc 'typed("5 ft to cm"); print([c for c in u.calls if c.startswith("calc")][-1]); s0 = p.size; ans("5 ft to cm", "152.4 cm")
-print([m[5] for m in p.marks if m[0] == "answer"], [m[6] for m in p.marks if m[0] == "input"], p.size == s0)')" \
+print([m[5] for m in p.marks if m[0] == "answer"], [m[5] for m in p.marks if m[0] == "field"], p.size == s0)')" \
   "$(printf '%s\n' 'calc 5 ft to cm' "['152.4 cm'] ['5 ft to cm'] True")"
-case_ "the input mark is the seven fields mark_ draws (an eighth stopped the panel's draw: no frame, no field, found on the 11 Dec sheets)"
-eq "$(pc 'typed("5 ft"); print([len(m) for m in p.marks if m[0] == "input"])')" "[7]"
+case_ "the field mark is the seven fields mark_ draws (an eighth stopped the panel's draw: no frame, no field, found on the 11 Dec sheets)"
+eq "$(pc 'typed("5 ft"); print([len(m) for m in p.marks if m[0] == "field"])')" "[7]"
 case_ "an answer's figures: all of them while the row holds them (2^64's twenty), past that the power of ten, a unit kept, never a number cut; the panel's qalc asked for every figure"
 eq "$(pc 'for a in ("18446744073709551616", "152.4 cm", "AED 440.70", "0xFF", "2/3", "1000000000000000000000000000000000 g", "-2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376", "0.00000000003333333333"): print(kp.figures(a))')" \
   "$(printf '%s\n' 18446744073709551616 '152.4 cm' 'AED 440.70' 0xFF 2/3 '1E33 g' -2.037035976E90 3.333333333E-11)"
@@ -146,7 +146,7 @@ case_ "B4 G1-01: the launcher hangs by its top, so the line you type on never mo
 eq "$(lp 'print(p.mode, p.what)')" "menu launcher"
 src=$(sed -n '/    def make_window():/,/        area.set_size_request/p' "$REPO/bin/kawa-panel")
 has "$src" 'if panel.what == "launcher":'; lacks "$src" 'panel.mode == "launcher"'
-eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 261" "hung where its eight rows are centred: the frame 261 tall, its window the frame (S232: nothing round it), y 410 to 671 on 1080, as dwl centres it, the odd row under it"
+eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 279" "hung where its eight rows are centred: the frame 279 tall (the box you type in the lock's 40, S246.6), its window the frame (S232: nothing round it), y 401 to 680 on 1080, as dwl centres it, the odd row under it"
 has "$src" 'full = launch_h(LAUNCH_ROWS)  '; lacks "$src" 'SHADOW'; has "$src" '(mon.get_geometry().height - full + 1) // 2'
 case_ "misuse is 2"
 rc 2 kawa-calc --frob
