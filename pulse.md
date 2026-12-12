@@ -2,10 +2,10 @@ S249 done (Fri 11 Dec 18:22, b006e278c): every field inside a surface is a well 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-lane A is idle: no row, no open nitpick, nothing new in the inbox | week 84 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sat 12 Dec 08:55, its last action: Sat 12 Dec 08:47 lane A sitting ended its turn, next one started
+lane A is idle: no row, no open nitpick, nothing new in the inbox | lane B is idle: no row, no open nitpick, nothing new in the inbox | week 84 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sat 12 Dec 09:00, its last action: Sat 12 Dec 09:00 the day's line written
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Sat 12 Dec 08:55): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+ROWS LEFT (Sat 12 Dec 09:00): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
 TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 0k / 0k / 0k, since the start 7.1M / 21.0M / 2734.2M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.4M / 27.6M / 686.2M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
@@ -16,6 +16,7 @@ TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the sta
 - **Wed 09 Dec 09:00, the day before:** 20 rows and -956 nitpicks settled; open now: 0 rows, 0 nitpicks; week 39 % until Tue 15 Dec 00:00; login good; disk 508 GB free; highest CPU temperature 82 °C
 - **Thu 10 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 0 rows, 0 nitpicks; week 47 % until Tue 15 Dec 00:00; login good; disk 484 GB free; highest CPU temperature 81 °C
 - **Fri 11 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 0 rows, 0 nitpicks; week 70 % until Tue 15 Dec 00:00; login good; disk 481 GB free; highest CPU temperature 85 °C
+- **Sat 12 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 0 rows, 0 nitpicks; week 84 % until Tue 15 Dec 00:00; login good; disk 481 GB free; highest CPU temperature 84 °C
 
 **S245 (Fri 11 Dec): the three fixes on one sheet: img/final/s245.png.** 1, the card on light: a 1 px hair line round its edge, its corners followed (lane B, lock and login shot light, idle). 2, the picker's red notch: stray, not a mark of the design. It was the lake wallpaper's moon by night and sun by day showing 5 px past the window's right border; the disc moved 12 px left, now hidden under the window (80d6471b). 3, the ten card wallpapers in the picker's slot, both moods, with CREDITS.md's rows (lane B). Then fk-f: a fresh cut, the ISO built twice, the VM chain, the push and the release.
 
@@ -436,7 +437,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 12 Dec 08:55 Dubai
+# Round 29 pulse, Sat 12 Dec 09:00 Dubai
 
 Plan: 42 cut, 264 done, 10 wait
 
