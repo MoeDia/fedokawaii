@@ -10,7 +10,10 @@ export FK_PURE=1
 skip() { printf '  - skipped: %s\n' "$*"; }
 sandbox
 A=$TMP/art
-SOURCE_DATE_EPOCH=1 python3 -B "$REPO/tools/build-iso-art.py" "$A" >/dev/null && _ok || _no "the pictures"
+# the pictures drawn from the paths build-iso.sh copies alone: a module outside them stops the ISO's build (keytile.py, 12 Dec)
+read -ra src_paths <<<"$(sed -n 's/^git -C "\$repo" archive "\$commit" -- \(.*\) | tar .*/\1/p' "$REPO/tools/build-iso.sh")"
+mkdir "$TMP/src" && ((${#src_paths[@]} >= 5)) && (cd "$REPO" && cp -r --parents "${src_paths[@]}" "$TMP/src") &&
+  SOURCE_DATE_EPOCH=1 python3 -B "$TMP/src/tools/build-iso-art.py" "$A" >/dev/null && _ok || _no "the pictures (from build-iso.sh's paths alone)"
 
 case_ "the inputs: every one pinned by its sha256; the release is a number"
 (

@@ -64,7 +64,16 @@ state() { rm -rf "$XDG_STATE_HOME"; }
 # (the page is put where the picture is wholly in sight: from the top, j until a sixel comes)
 seen=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!sixels' '!dump')
 case_ "the picture is drawn as a sixel, its first step alone; the footer says the key (S234.4: no count of steps on it, the pips under the picture are the level)"
-has "$seen" "sixel "; has "$seen" $'\U000ff001\U000ff073\U000ff070\U000ff061\U000ff063\U000ff065\U000ff002\U000ff001\U000ff062\U000ff06b\U000ff073\U000ff070\U000ff002 step'; lacks "$seen" "of 3"; lacks "$seen" "<svg"; lacks "$seen" "data-step"
+# (the keys' tiles by keytile.py itself: each sign dropped or raised with its tile, S246.2)
+caps=$(python3 -B - "$REPO" <<'P'
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("keytile", sys.argv[1] + "/configs/home/.local/lib/fedokawaii/keytile.py")
+kt = importlib.util.module_from_spec(spec); spec.loader.exec_module(kt)
+table = kt.load(sys.argv[1] + "/configs/home/.config/fedokawaii/keytile.tsv")
+print("".join(kt.tile([ord(c) for c in k], table) for k in ("space", "bksp")))
+P
+)
+has "$seen" "sixel "; has "$seen" "$caps step"; lacks "$seen" "of 3"; lacks "$seen" "<svg"; lacks "$seen" "data-step"
 case_ "nothing moves by itself: a second later no new sixel"
 s=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!sixels' '!wait' 1 '!dump' '!sixels')
 eq "$(grep -c '^sixel' <<<"${s##*--- cursor}")" 0 "a sixel by itself"

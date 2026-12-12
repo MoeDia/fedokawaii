@@ -6,10 +6,10 @@
 #     `yellow` stair (4, 3, 2, 1) a pixel inside each corner; round it the screen untouched (no strip, no keyline)
 #   · every letter, sign and box on rows 16–25 (the arrow 18–23)
 #   · the workspaces: 10 × 10 boxes on x 21, 37, 53, the one you are on in `accent`, the others `text`
-#   · the clock's ink on x 923–996 (its AM/PM in `accent`), the date's ink ending on 906 and the sky's
-#     sign starting on 1013 (16 px either side), both `muted`
+#   · the clock's ink on x 923–996 (its AM/PM in `accent`), the date's ink ending on 898 and the sky's
+#     sign starting on 1021 (24 px either side, S234.8), both `muted`
 #   · the arrow (quick settings) 10 × 6 on x 1889–1898 in `accent`; the keyboard's layout (two layouts,
-#     Caps Lock off: "us", small, `muted`) ending 16 px before it, on 1872
+#     Caps Lock off: "us", small, `muted`, lifted to rows 18–23, S234.8) ending 16 px before it, on 1872
 #   bash tools/regress/bar-geometry.sh [KIT OPTION…]   (e.g. --bin bin --repo-art before an apply)
 # Exit 0 held · 1 broken (a line an item: "bar-geometry (THEME): what") · 2 the kit could not run
 set -u
@@ -38,11 +38,11 @@ for th in dark light; do
   want "53 62 16 25 text" "the third box not on x 53"
   want "923 976 16 25 text" "the clock's figures not on x 923–976"
   want "983 996 16 25 accent" "AM/PM not on x 983–996 in the accent (the clock's ink ends on 996)"
-  grep -q '^[0-9]* 906 16 25 muted$' <<<"$items" || no "the date's ink does not end on x 906 (16 px before the clock), muted"
-  grep -q '^1013 [0-9]* [0-9]* 25 muted$' <<<"$items" || no "the sky's sign does not start on x 1013 (16 px after the clock), muted"
+  grep -q '^[0-9]* 898 16 25 muted$' <<<"$items" || no "the date's ink does not end on x 898 (24 px before the clock), muted"
+  grep -q '^1021 [0-9]* [0-9]* 25 muted$' <<<"$items" || no "the sky's sign does not start on x 1021 (24 px after the clock), muted"
   want "1889 1898 18 23 accent" "the arrow not 10 × 6 on x 1889–1898, rows 18–23, in the accent"
   kb=$(awk '$2 < 1889 { l = $0 } END { print l }' <<<"$items")
-  [[ $(cut -d' ' -f2 <<<"$kb") == 1872 && $kb == *" 25 muted" ]] || no "the layout (\"us\", muted) does not end 16 px before the arrow, on x 1872: ${kb:-nothing}"
+  [[ $(cut -d' ' -f2- <<<"$kb") == "1872 18 23 muted" ]] || no "the layout (\"us\", muted, rows 18–23) does not end 16 px before the arrow, on x 1872: ${kb:-nothing}"
 done
 ((fail)) && exit 1
-echo "bar-geometry: held — the box on 8–1911 × 8–33 in the rule's ink, its ground, the yellow stairs, nothing round it, the ink on rows 16–25, the boxes on 21 37 53, the clock on 923–996, 16 px to the date and the sky, the arrow on 1889–1898, the layout 16 px before it, both themes"
+echo "bar-geometry: held — the box on 8–1911 × 8–33 in the rule's ink, its ground, the yellow stairs, nothing round it, the ink on rows 16–25, the boxes on 21 37 53, the clock on 923–996, 24 px to the date and the sky, the arrow on 1889–1898, the layout 16 px before it, both themes"
