@@ -3439,3 +3439,20 @@ For S250 after the reset (Tue 15 Dec 00:00), start with these. They are exactly 
 2. **The right column wanders:** "no output" and the m and × keycaps end about 20 px before "none". Values, keycaps and dots end on one right edge.
 
 Then run the whole pass. Then shoot one final s250.png: align-check's before and after, and the ten surfaces it changed most, both moods. Write "S250 READY". Then wait for my approval, then fk-f and fk-g. The 90 % cap applies to the new week too: plan the pass and the release inside it.
+
+## S252: finish now, with 5 % more of the week (owner, Sat 12 Dec 13:15 Dubai). This replaces S250 item 4, S251's last paragraph and the 84 % line.
+
+He said: "Push a little more, use 5 % weekly usage, see if you can finish the project and close with that, so we are done."
+
+The week reads 84 %. **Work now, up to 89 %.** The hard cap stays 90 %. Spend it in this order:
+
+1. **About 2.5 %: the alignment, at the source.**
+   - First S251's two fixes: one icon column with the words 8 px after it, and one right column for values, keycaps and dots. Make them in the shared row and panel code (kawa-panel's row layout, mako's notice layout, the icon cell widths, the text screens' row helper), so every surface that uses them is fixed at once.
+   - Then the spacing scale (padding 16, rows 20, heading to first row 12, sections 16, hints 16) in the same shared code.
+   - Run align-check before and after.
+   - Whatever align-check still finds in a single program's own drawing when this slice is spent: list it in RELEASES' known limits as "spacing to even up", with the surface and the numbers. Do not hold the release for it.
+2. **About 2.5 %: the release.**
+   - Run fk-f straight after the alignment. **No wait for my approval.** Shoot s250.png (align-check before and after, and the ten surfaces it changed most, both moods) for the record; I'll look after.
+   - The two ISO builds byte-identical, the VM install proof from the ISO, the clean single-commit push to github.com/MoeDia/FK1.0, and the release with notes, the feature list and the ISO (or ~/FK-1.0.iso if it is over 2 GiB).
+   - Then fk-g: "FK1.0 DONE" on pulse.md's first line, with the ISO's place, its sha256 and the flashing steps. Then remove the run's own tooling as fk-g says.
+3. **If 89 % arrives before fk-g:** stop at a clean point, write exactly what is left on pulse.md's first line, and continue at the reset on Tue 15 Dec 00:00. Never push half a release.
