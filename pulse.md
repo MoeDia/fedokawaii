@@ -2,11 +2,11 @@ S249 done (Fri 11 Dec 18:22, b006e278c): every field inside a surface is a well 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-lane B is idle: no row, no open nitpick, nothing new in the inbox | week 86 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sat 12 Dec 19:50, its last action: Sat 12 Dec 19:48 lane A sitting ended its turn, next one started
+lane B is idle: no row, no open nitpick, nothing new in the inbox | week 86 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sat 12 Dec 19:54, its last action: Sat 12 Dec 19:48 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Sat 12 Dec 19:50): 1 plan rows open: lane A 1 (fk-f). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 6k / 51k / 1.3M, since the start 7.1M / 21.2M / 2738.4M; sonnet-5-5: 6 h 12k / 44k / 2.9M, since the start 3.5M / 27.8M / 698.5M
+ROWS LEFT (Sat 12 Dec 19:55): 1 plan rows open: lane A 1 (fk-f). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 16k / 81k / 3.7M, since the start 7.1M / 21.2M / 2740.8M; sonnet-5-5: 6 h 3k / 32k / 794k, since the start 3.5M / 27.8M / 698.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -440,7 +440,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 12 Dec 19:50 Dubai
+# Round 29 pulse, Sat 12 Dec 19:55 Dubai
 
 Plan: 42 cut, 268 done, 1 now, 6 wait
 
@@ -743,6 +743,7 @@ Plan: 42 cut, 268 done, 1 now, 6 wait
 ## Last commits
 
 ```
+b87b72a08 Sat 19:54 r29 A: fk-f: GO13's three reds, fixed: (1) the ISO build stopped at its pictures: build-themes.py loads keytile.py (s246b) and build-iso.sh copied neither it nor keytile.tsv into its source tree; both copied now, and test_iso_tools draws the pictures from build-iso.sh's paths alone (red on the old line, 82/0 on the new); (2) the VM's update steps (update-green, update-button, probation) went red on one cause: tools/regress/bar-geometry.sh still wanted 16 px round the clock and the layout on rows 16-25, the bar is S234.8's 24 px (date ink to x 898, sky from 1021, us lifted to 18-23, design-system §8): held both themes on the GPU kit (--bin bin --repo-art); (3) test_lesson_page's footer literal predates s246b's raised and dropped tiles: the expected keys now come from keytile.py itself, 44/0
 bebafb820 Sat 13:56 r29 B: s252a (S252.1): the alignment at the source: one icon column (every icon's ink on one left edge in kawa-panel's rows, headings, level, family and launcher; a program's icon by its ink), the words 8 px after it, headings' values on the rows' right inset, the scale's padding (PAD_X 24, PAD_Y 16, FAM_PAD 16, mako 426 wide); align-check learns the icon, word and right columns and the pad rule: on the sheets (118 surfaces, both moods) column fails 12 to 2, on the scale 40 to 62; the record sheet img/final/s250.png (the ten surfaces changed most) goes to the pulse's img folder; test_panel 868/0, design_doc 81/0, launcher 227/0, calc 55/0; the rest (rows 20, heading 12, sections 16) in RELEASES known limits
 fdfe47f64 Sat 13:26 r29 A: fk-f: GO13 waits for s252a (S252.2: no wait for his approval), then the whole suite and after-chain13 (fresh cut, ISO twice, VM proof) and sets fk-f now for the push; s250 s251a s251b wait, absorbed by s252a
 390e996aa Fri 20:21 r29 A: s251a s251b rows (S251): one icon column with the words 8 px after it, one right column for values, keycaps and dots; both wait for the reset Tue 15 Dec 00:00 ahead of S250's pass; align-check today misses this kind (quick/sound 0 boxes, edges failed only 1-3 px apart), taught first; s250's note: one final s250.png, S250 READY, his approval, then fk-f and fk-g
@@ -757,7 +758,6 @@ b442618ba Fri 18:10 r29 B: s248: tools/rod-check.py fails a picture with a lacqu
 0a5e39975 Fri 16:58 r29 A: s246f3 in part: test_upkeep's 12 red (t6, c8fffbdb's check) were the fixture, not setup: a stray .ruff_cache in the working tree (15:55, a ruff run without --no-cache) was tarred into the fake toolkit, so every clone in 'run from a folder of yours' differed from the toolkit. tests/installer/lib.sh copies the tree with tar --exclude-caches-all (any folder holding a CACHEDIR.TAG). Verified: the failing case run alone red, then green with the cache still present; test_upkeep 357/0, test_setup 241/0, test_syntax 855/0, test_unused 13/0. The S246 sheet's inputs block now has the lock's box and tools/field-box.py's numbers (20 boxes, both moods, all as the lock; fzf's line a RELEASES known limit). t5 (45 files) still running, all green so far
 3edb5ba2a Fri 16:28 r29 A: s246f3 now: the s246f test runs still going (units r29-s246f-t5, -t6), to be read and any red fixed
 3f4209265 Fri 16:23 r29 B: s246h: the S246 close sheet img/final/s246.png (both moods, 17 blocks) built, S246 READY on the pulse's first line; the row waits for his approval
-a632f947b Fri 16:21 r29 A: s246h now: its wait (s246f, s246g) is over; the inputs' sheet named on the row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
