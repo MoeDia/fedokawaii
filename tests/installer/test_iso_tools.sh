@@ -10,10 +10,16 @@ export FK_PURE=1
 skip() { printf '  - skipped: %s\n' "$*"; }
 sandbox
 A=$TMP/art
-# the pictures drawn from the paths build-iso.sh copies alone: a module outside them stops the ISO's build (keytile.py, 12 Dec)
-read -ra src_paths <<<"$(sed -n 's/^git -C "\$repo" archive "\$commit" -- \(.*\) | tar .*/\1/p' "$REPO/tools/build-iso.sh")"
+# the pictures drawn from the paths build-iso.sh copies alone, and the console's from those iso-final.sh freezes for
+# vm-iso-test.sh: a module outside them stops the ISO's build or its proof (keytile.py, 12 Dec)
+# (copied_paths FILE: the paths of its 'git -C "$repo" archive "$commit" … | tar', its continued lines joined)
+copied_paths() { sed -e ':a' -e '/\\$/{N; s/\\\n */ /; ba' -e '}' "$1" | sed -n 's/^git -C "\$repo" archive "\$commit" \(-- \)\{0,1\}\(.*\) | tar .*/\2/p'; }
+read -ra src_paths <<<"$(copied_paths "$REPO/tools/build-iso.sh")"
 mkdir "$TMP/src" && ((${#src_paths[@]} >= 5)) && (cd "$REPO" && cp -r --parents "${src_paths[@]}" "$TMP/src") &&
   SOURCE_DATE_EPOCH=1 python3 -B "$TMP/src/tools/build-iso-art.py" "$A" >/dev/null && _ok || _no "the pictures (from build-iso.sh's paths alone)"
+read -ra frozen_paths <<<"$(copied_paths "$REPO/tools/iso-final.sh")"
+mkdir "$TMP/frozen" && ((${#frozen_paths[@]} >= 5)) && (cd "$REPO" && cp -r --parents "${frozen_paths[@]}" "$TMP/frozen") &&
+  SOURCE_DATE_EPOCH=1 python3 -B "$TMP/frozen/tools/build-iso-art.py" --console "$TMP/console" >/dev/null && _ok || _no "the console's pictures (from iso-final.sh's frozen paths alone)"
 
 case_ "the inputs: every one pinned by its sha256; the release is a number"
 (
