@@ -25,6 +25,12 @@
 #     · a finished install: a home whose path has spaces, your own dotfiles kept in a backup
 #       before theme replaces them; theme twice: the second changes nothing; repair after a
 #       partial loss (packages and a release tool gone): back
+# (a Ctrl+C reaches setup.sh as in his terminal: a run started in the background (`cmd &` in a script)
+# hands SIGINT down ignored, and bash never traps a signal ignored at its start: the Ctrl+C cases
+# went red that way under GO13's suite, 12 Dec. Ignored here: this file again with SIGINT as it should be)
+if (((0x$(awk '/^SigIgn:/ { print $2 }' /proc/$$/status) & 2) && ${FK_INT_DFL:-0} == 0)); then
+  FK_INT_DFL=1 exec python3 -I -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); os.execvp("bash", ["bash"] + sys.argv[1:])' "$0" "$@"
+fi
 . "$(dirname "$0")/lib.sh"
 CLONE=/home/fkuser/fedokawaii
 TK=/usr/local/lib/fedokawaii
