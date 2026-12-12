@@ -2,11 +2,11 @@ S249 done (Fri 11 Dec 18:22, b006e278c): every field inside a surface is a well 
 
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 85 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sat 12 Dec 13:24, its last action: Sat 12 Dec 13:21 lane A was idle with work waiting (inbox): started
+week 85 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sat 12 Dec 13:29, its last action: Sat 12 Dec 13:21 lane A was idle with work waiting (inbox): started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Sat 12 Dec 13:25): 1 plan rows open: lane B 1 (s252a). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 14k / 86k / 2.1M, since the start 7.1M / 21.1M / 2736.3M; sonnet-5-5: 6 h 14k / 89k / 2.1M, since the start 3.4M / 27.7M / 688.3M
+ROWS LEFT (Sat 12 Dec 13:30): 1 plan rows open: lane B 1 (s252a). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 15k / 91k / 2.6M, since the start 7.1M / 21.1M / 2736.8M; sonnet-5-5: 6 h 23k / 111k / 4.2M, since the start 3.5M / 27.7M / 690.4M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -429,6 +429,7 @@ budget: lane B, week ≈ 83 %, sonnet; S251 read (s248 approved -> done; S250's 
 budget: lane A, week ≈ 83 % (r29-gate week, 20:25), opus; S251 read → rows s251a (one icon column, words 8 px after) and s251b (one right column), both wait for the reset Tue 15 Dec 00:00 ahead of the S250 pass; s249 approved (S251); finding: align-check misses S251's kind (quick/sound '0 boxes', edges only failed 1-3 px apart) — taught first after the reset; then s250.png, 'S250 READY', his approval, fk-f, fk-g inside the new week's 90 %. No O block open for lane A
 budget: lane B, week ≈ 83 % (r29-gate week, 20:23), sonnet; inbox: no open steer or O block; every lane B row is wait (s233a/b, s232d, s234i, s246h); fk-f/fk-g are lane A's and wait for his approval of s250.png; nothing started
 budget: lane A, week ≈ 84 % (r29-gate week, 20:30), opus; inbox: no open steer, no O block for lane A; S250.4's 84 % line reached: new work stopped, every lane A row waits for the reset Tue 15 Dec 00:00 (s251a, s251b, then s250, fk-f, fk-g); the pulse headline now says so; sitting ended.
+budget: lane A, week ≈ 85 % (r29-gate week, 13:26), opus; inbox: no open steer or O block for lane A (S252 already read by lane B: rows s252a, then fk-f/fk-g); s250 was handed to lane A by the conductor (S216.5) though s252a absorbs it: set wait with s251a/s251b so lane A never works lane B's files; fk-f: GO13 unit started (waits for s252a done + clean tree, then the whole suite + after-chain13: fresh cut, ISO twice, VM proof; sets fk-f now at its end for the push and release); lane A idles until then, spending nothing
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -437,7 +438,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 12 Dec 13:25 Dubai
+# Round 29 pulse, Sat 12 Dec 13:30 Dubai
 
 Plan: 42 cut, 264 done, 1 now, 10 wait
 
@@ -736,6 +737,7 @@ Plan: 42 cut, 264 done, 1 now, 10 wait
 ## Last commits
 
 ```
+fdfe47f64 Sat 13:26 r29 A: fk-f: GO13 waits for s252a (S252.2: no wait for his approval), then the whole suite and after-chain13 (fresh cut, ISO twice, VM proof) and sets fk-f now for the push; s250 s251a s251b wait, absorbed by s252a
 390e996aa Fri 20:21 r29 A: s251a s251b rows (S251): one icon column with the words 8 px after it, one right column for values, keycaps and dots; both wait for the reset Tue 15 Dec 00:00 ahead of S250's pass; align-check today misses this kind (quick/sound 0 boxes, edges failed only 1-3 px apart), taught first; s250's note: one final s250.png, S250 READY, his approval, then fk-f and fk-g
 c454a4a7d Fri 20:19 r29 B: s248 row done (approved in S251); S251 marked read
 7de025baa Fri 18:37 r29 A: s250 in part (S250): tools/align-check.py measures a surface from its shot: what a state drew over its area's empty desktop, framed by its hairline; the ink padding on each side against the scale's 16, every left and right edge (two 1-3 px apart, each held twice, a fail), the gaps between boxes one above the other (4, 8, 12, 16, 24), a band's words centred by capital top and baseline. Before numbers: sheets.sh launcher, quick, menus, notices, system, both moods: 118 surfaces, all off the new scale (ink padding 20-41, quick's toggles 15 apart, 30 bands' words off centre; ~/.local/share/r29/s250/before-align.txt). The re-metric (pad 16, rows 20, heading 12, sections 16, hints 16 across kawa-panel, mako, the level display) waits for the reset Tue 15 Dec 00:00: S250.4's 84 % line, the week at 82 %; row s250 wait (its note in 8eee1108), the pulse's first line says so
@@ -750,7 +752,6 @@ b442618ba Fri 18:10 r29 B: s248: tools/rod-check.py fails a picture with a lacqu
 3f4209265 Fri 16:23 r29 B: s246h: the S246 close sheet img/final/s246.png (both moods, 17 blocks) built, S246 READY on the pulse's first line; the row waits for his approval
 a632f947b Fri 16:21 r29 A: s246h now: its wait (s246f, s246g) is over; the inputs' sheet named on the row
 c8fffbdbf Fri 16:16 r29 A: s246f2 (S246.6): yazi's inputs (go to, new, rename, filter, find, search, run) and its help's search line in the lock's box inside their frame: yazi.patch frame::field_box (U+FF082-FF08D, the top line on the heading's paper, the walls a column outside the content, the words 12 px in, no sign, no ghost words, the caret U+FF012), the inputs 6 rows in yazi.toml, rename's words still on the name's column; tools/yazi-patch.sh never sweeps up the tree's .cargo; design-system §7 Search line, RELEASES (the notes' command line is Neovim 0.12 ui2's, no border: a known limit). Verified: kit shots both moods with yazi built from the tag + this patch (applies clean to 8dd895c), tools/field-box.py --term: input and help 'as the lock', caret at +12; rename's words on the name's column (shot); test_yazi 158/0, pick 106/0, config 106/0, syncplay 86/0; test_upkeep still running
-06811351b Fri 16:02 r29 B: s247a: the one pitch in design-system §4 Meter and pips-check in README-tools; the 2x shot kept in the round's shots (the repo has no img dir)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
