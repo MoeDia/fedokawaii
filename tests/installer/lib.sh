@@ -638,7 +638,7 @@ exit 0
   printf 'PROWLARR_API_KEY=a1b2c3d4e5f60718293a4b5c6d7e8f90\n' >"$U/.config/fedokawaii/secrets.sh"; chmod 600 "$U/.config/fedokawaii/secrets.sh"
   cp "$REPO/configs/setup/prowlarr.container" "$U/.config/containers/systemd/prowlarr.container"
   echo '{}' >"$U/.config/nvim/lazy-lock.json"; echo 'x' >"$U/.config/nvim/init.lua"
-  printf 'static const unsigned int gappx = 5;\nstatic float bordercolor[3][4];\n' >"$U/.local/src/dwl/config.h"
+  printf 'static const unsigned int outergappx = 8;\nstatic const unsigned int gappx = 8;\nstatic float bordercolor[] = COLOR(0x444444ff);\n' >"$U/.local/src/dwl/config.h"
   echo "ref: refs/heads/main" >"$U/.local/src/dwl/.git/HEAD"              # (a repository git can read)
   : >"$U/.local/src/dwl/dwl.c"
   mkdir -p "$W/runuser/$FK_UID"; chmod 700 "$W/runuser/$FK_UID"

@@ -18,6 +18,12 @@ for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed '
     && grep -q "^static const unsigned int anim_close_ms *= 140;" <<<"$c" && grep -q '^static const unsigned int anim_wash_hold_ms *= 3000;' <<<"$c" \
     && ! grep -q 'anim_slide_ms\|anim_tag_ms\|anim_lock_ms\|anim_unlock_ms\|anim_wash_ms\|layeranims\|anim_tag_wave\|anim_unroll_ms\|anim_rollup_ms' <<<"$c" && _ok || _no "animations, anim_*_ms"
 done
+case_ "setup.sh's check of a kept config.h (3.02) knows the patch's own: its two marks are in config.def.h as patched and in config.h (a stale mark stopped every fresh install in phase 3: GO14's ISO proof, 13 Dec 2026)"
+marks=$(grep -o "grep -q '\^static[^']*'" "$REPO/setup.sh" | sed "s/^grep -q '//; s/'$//")
+[[ $(wc -l <<<"$marks") == 2 ]] && _ok || _no "setup.sh's two marks not found: $marks"
+for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^[+ ]//')"; do
+  while read -r m; do grep -q "$m" <<<"$c" && _ok || _no "the mark $m is in neither"; done <<<"$marks"
+done
 case_ "one curve, de 1 − (1 − p)³ (the unroll and the roll-up); no second curve, no spring, no bounce, no linear move; every other move's code gone"
 has "$(added de)" 'return 1.0 - (1.0 - p) * (1.0 - p) * (1.0 - p);'
 for gone in nagare stripmove stripstart tagdx tagleaving slidenow slideok layerroll layerstop layerpicture layeranim layerok ghostrollup lockroll washinit washframe glshader glprogram spring scrollopen scrollshut cellease smooth tagwave clientdissolve layerdissolve dissolveshow; do

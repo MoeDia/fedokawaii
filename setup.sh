@@ -1312,7 +1312,8 @@ s_dwl() {
   as_user git -C "$src" apply - <"$REPO_DIR/src/dwl/dwl.patch"
   # upstream defaults until theme.sh installs src/dwl/config.h; both define what the patch adds
   [[ -f $src/config.h ]] || as_user cp "$src/config.def.h" "$src/config.h"
-  if ! { grep -q '^static const unsigned int gappx' "$src/config.h" && grep -q 'bordercolor\[3\]\[4\]' "$src/config.h"; }; then
+  # (the patch's marks in it: the gaps, and the frame's colours made writable for a theme switch)
+  if ! { grep -q '^static const unsigned int outergappx' "$src/config.h" && grep -q '^static float bordercolor\[' "$src/config.h"; }; then
     die "$src/config.h predates src/dwl/dwl.patch (gaps, frames) — run Theme, or delete it to start from upstream defaults"
   fi
   local args; mapfile -t args < <(dwl_make_args)

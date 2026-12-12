@@ -35,7 +35,7 @@ case $1 in
            exit 0
          fi
          if [[ " $* " == *@(Syncplay/syncplay|/syncplay.bundle)* ]]; then fake_syncplay_source "$d"
-         else printf 'static const unsigned int gappx = 5;\nstatic float bordercolor[3][4];\n' >"$d/config.def.h"; fi
+         else printf 'static const unsigned int outergappx = 8;\nstatic const unsigned int gappx = 8;\nstatic float bordercolor[] = COLOR(0x444444ff);\n' >"$d/config.def.h"; fi
          exit 0 ;;
   fetch) bundle "$@" || net_on || { echo "fatal: unable to access 'https://codeberg.org/dwl/dwl.git/'" >&2; exit 128; }
          countdown git-fetch && { echo "fatal: unable to access 'https://codeberg.org/dwl/dwl.git/': Operation timed out" >&2; exit 128; }
