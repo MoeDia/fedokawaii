@@ -8,12 +8,14 @@ overall more in the whole system" — by machine, not by eye; design-system §3 
 A surface is what a state drew over its area's empty desktop (the bounding box of the difference), framed by its 1 px
 hairline. Inside it, the ground is the commonest colour; ink is anything else but the stair in the four corners. Measured,
 in pixels at 1x, as the eye sees them (ink, not layout boxes):
-  pad      the air from the hairline's inside to the nearest ink, on each side — the scale's 16 on all four (a fail else)
+  pad      the air from the hairline's inside to the nearest ink, on each side — at least the scale's 16 on all four, the sides equal (a fail else)
   edges    every block's left and right edge — a block is a band (the cursor's, a well, a keycap's paper: a box of one ink
            other than the ground, at least 8 px each way) or a run of ink on its own rows outside a band; two distinct
            edges 1 to 3 px apart, each held by two blocks or more, meant to be one (a fail)
   gaps     the air between two boxes one above the other in the same columns (bands, wells, keycaps) — on the scale
            4, 8, 12, 16 or 24 (a fail else)
+  columns  the icons' left edges (first 16 px of the ink), the words' (to 40) and the right edges (last 40): each one value,
+           1 px (the words' 2: a letter's own bearing) of spread, more a fail (S251)
   centre   a band's words: the air over their capitals' tops and under their baseline, equal within 1 px (a fail else;
            words without a capital or a tall letter are not judged)
 One line a surface with its numbers and every fail; --json: all of it also in ./align-check.json (for a sheet). Exit 0 all on the scale · 1 a fail · 2 misuse."""
@@ -86,7 +88,9 @@ def measure(base_path, path):
         return out
     pad = {"left": cols[0] - ix0, "right": ix1 - 1 - cols[-1], "top": rows[0] - iy0, "bottom": iy1 - 1 - rows[-1]}
     out["pad"] = pad
-    fails = [f"pad {k} {v}" for k, v in pad.items() if v != PAD] if framed else []
+    fails = [f"pad {k} {v}" for k, v in pad.items() if v < PAD] if framed else []   # (a band stands 16 clear; words are further in)
+    if framed and abs(pad["left"] - pad["right"]) > 1:
+        fails.append(f"pad left {pad['left']} and right {pad['right']} differ")
     bands = boxes_of(px, ix0, iy0, ix1, iy1, ground)
     out["bands"] = [(x, y, e - x, b - y) for x, y, e, b, _ in bands]
 
@@ -111,6 +115,33 @@ def measure(base_path, path):
         for a, b in zip(es, es[1:], strict=False):
             if 1 <= b - a <= 3:
                 fails.append(f"{side} edges {a - ix0} and {b - ix0} ({b - a} px apart)")
+    # columns (S251): the first ink of each row's runs (merged where under 8 px apart) in the surface's two left zones —
+    # the icons' (the first 16 px) and the words' (to 40) — and the last ink in its right zone (40 px): one value each
+    # (1 px for a letter's own bearing), a spread is a fail
+    first, word, last = [], [], []
+    for y0, y1, _, _ in lines:
+        xs = sorted({x for x in range(ix0, ix1) if not inband(x, y0) and any(ink(x, y) and not inband(x, y) for y in range(y0, y1 + 1))})
+        runs = []
+        for x in xs:
+            if runs and x - runs[-1][1] < 8:
+                runs[-1][1] = x
+            else:
+                runs.append([x, x])
+        if len(runs) > 4:                           # (a grid, a calendar's days: not rows)
+            continue
+        for a_, b_ in runs:
+            if b_ - a_ < 4 or y1 - y0 < 4:        # (a bead of a rule, a hairline: not a column's ink)
+                continue
+            if a_ - cols[0] < 16:
+                first.append(a_)
+            elif a_ - cols[0] < 40:
+                word.append(a_)
+            if cols[-1] - b_ < 40 and b_ - a_ < 120:   # (a value, a keycap, a dot: not the end of a long line)
+                last.append(b_)
+    for name, vs in (("icon column", first), ("word column", word), ("right column", last)):
+        if len(vs) >= 3 and max(vs) - min(vs) > (2 if name == "word column" else 1):   # (a letter's own bearing: up to 2 in the face)
+            fails.append(f"{name}: {len(vs)} edges over {max(vs) - min(vs)} px ({min(vs) - ix0} to {max(vs) - ix0})")
+    out["columns"] = {"icon": sorted(set(first)), "word": sorted(set(word)), "right": sorted(set(last))}
     gaps = []
     bs = sorted(bands, key=lambda b: b[1])
     for i, (x, y, e, b, _) in enumerate(bs):

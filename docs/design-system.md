@@ -223,9 +223,9 @@ on the one face's grid (v9-spec 1.2, S171): 8 px a column — a letter's advance
 12 px em: capitals 9 tall) — and 24 px a row. What the face lacks (·, —, kana, an accented letter) is drawn in
 Sumi UI at its own 14 px, an old icon in Sumi Icons at its 14 px: each run in its own face at its own size.
 **The family** (quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no rule;
-rows 24 apart, the selected one a band 21 tall from x 21 to the box's width less 21 (214 wide: 20 px of paper from
-the hairline either side, and 20 px above the first row and under the last: the one spacing, S232.2), the one pointer (5 × 9) centred on x 29, a row's sign (9 × 9) from x 41, its label from x 61, its
-control ending on x 215 — 20 px before the band's right end, the mirror of the sign's 20 px after its left —,
+rows 24 apart, the selected one a band 21 tall from x 17 to the box's width less 17 (222 wide: 16 px of paper from
+the hairline either side, and 16 px above the first row and under the last: the one spacing, S252), the one pointer (5 × 9) centred on x 25, a row's sign (9 × 9 at most, its ink's left edge on x 37: one icon column, S251.1) and its label from x 57, its
+control ending 20 px before the band's right end —,
 a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
 the right when on, hollow at the left and faint when off; on the band what is off or absent is `muted`, `faint` there being 2.8 : 1 in the light theme) with its words before it, the way on (a small
 arrow); groups 8 px apart. Quick settings: brightness,
@@ -244,18 +244,18 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`). A row's words at 
 | row | 24 | 1 row | a list row; a line of words in a panel or a notice; a terminal line; the bar's paper |
 | words in a row | — | — | the em on the row's rows 3–16: capitals on 5–14 (5 rows of air above and below), the rule on 10 |
 | gap | 8 | 1 | between tiles and keys; an icon's column and its words; between windows; windows from the screen's edges |
-| pad | 20 | — | one spacing (S232.2): 20 px of paper from a frame's hairline to its content's box, all round — a panel's, a menu's, a notice's, the level display's (at the sides its words stand 28 in: a row's band reaches a cell past them); a terminal window: foot's pad 20 |
+| pad | 16 | — | one spacing (S252, the scale 4 · 8 · 12 · 16 · 24): 16 px of paper from a frame's hairline to a band's or a box's edge at the top and the foot, 16 at the sides to a row's band (a row's words stand 24 in: the band reaches a cell past them) — a panel's, a menu's, a notice's, the level display's; a terminal window: foot's pad 20 |
 | hairline | 1 | — | the one frame, everywhere (§4): square, the stair in its corners, nothing round it |
 | icon | 12 × 12 | — | beside words, on the em's rows 1–12 (centred on the capitals) |
 | icon alone | 14 × 14 | — | where no words follow: the layouts, an icon-only key |
 | emblem | 16 × 16 | — | the bar's workspace stamp (glyphs) |
-| icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
+| icon column | 16 | 2 | a row's picture (16 × 16 at most), its ink's left edge on the column's left (S251.1): one column of icons down a panel, the words 8 px after it (a heading's icon in the same column, its name on the rows' names) |
 | right inset | 8 | 1 | a row's value, keycap, switch or dot ends this far inside the cursor's band: as its icon starts (§4) |
 | band | 21 | — | the cursor's: from a cell left of the row to a cell right of it (8 px of paper to the hairline), the one pointer (5 × 9) centred 8 px in it, so the row's picture stands 24 px in and its name 40, as the family's |
 | indent | 8 | 1 | a heading's rows start one cell further in than the heading |
 | heading, GUI | 20 + 8 | — | its row, then 8 px of air; 20 px above it (none at the top of a panel) |
 | heading, TUI | 1 + 1 lines | — | its line, then a blank line; two blank lines above it (none at the top) |
-| content | 376 | 47 | a panel's inner width: the sound panel, a notice (434 with pad and hairlines: one column under the bar's right end) |
+| content | 376 | 47 | a panel's inner width: the sound panel, a notice (426 with pad and hairlines: one column under the bar's right end) |
 | key | 24 high | 1 row | a key button: its 1 px frame inside the row |
 | keycap | 16 + 1 high | — | a key named (§4): rows 2–17 of its row, a lip on 18; 14 wide (a letter, a picture), a word its letters and 4 either side; 2 apart in a chord, 4 between two |
 | switch | 18 × 9 | 1 | a state on or off (§4): 6 rows into the row's band, at the right inset, or against the row's key, 2 px apart |
@@ -778,7 +778,7 @@ accented letter in a song's name) is drawn in Sumi UI.
 
 ## 9. Notices, the level display, the lock, login, screensaver, boot
 
-- **Notice** (mako): a panel 47 cells wide (434 px), the sound panel's width (one column with it, S232.2), at the top right — its right hairline on
+- **Notice** (mako): a panel 47 cells wide (426 px), the sound panel's width (one column with it, S232.2), at the top right — its right hairline on
   x 1911, its top on y 42 — the next one 8 below; solid `surface`; its first row the app's icon
   (12 px, `muted`, a sign at rest; the bell for an app that sends none of ours) and the title in `text`, then the body in `muted` on 20 px lines (v9 §7: name in ink, its line muted; F26),
   aligned with the title; both on a panel heading's columns, inside the panels' pad of 20 above and under and 28 at the sides (S232.2; mako's padding 20,28,20,29: a 29th px on the left, as the icon glyph's ink stands a pixel into its advance; the icon's ink x 31–42 from the hairline, the words x 53); progress: the meter (§4). Its frame

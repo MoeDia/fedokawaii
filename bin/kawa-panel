@@ -132,7 +132,7 @@ DROP_POKE = {"kawa-calendar": "19", "kawa-drives": "13", "kawa-weather": "18",
 # ── the grid (pixels): docs/design-system.md §3–§4 — every column on 8 px, every row 24 (v9-spec 1.2, S171) ──
 CELL, ROW = 8, 24                    # the cell: a letter's advance in the one face, and a row
 HAIR = 1                             # the frame's hairline
-PAD_X, PAD_Y = 28, 20                # the paper from it to the content (S232.2, one spacing: the family's): 20 px to the
+PAD_X, PAD_Y = 24, 16                # the paper from it to the content (S252, the scale: bands 16 clear of the hairline at the sides, 16 above and under):
                                      # content's box all round — at the sides a row's band reaches BAND_OUT past its words
 BORDER = HAIR                        # (the content starts BORDER + PAD_X, BORDER + PAD_Y from the frame's outer edge)
 STAIR = (4, 3, 2, 1)                 # the stair in each corner (a window's, S232): its rows from 2,2 of the corner, mirrored
@@ -158,7 +158,7 @@ SIGNS = range(0xFEF00, 0xFF000)      # the face's own signs (art/icons-bar.txt's
 # four sides (x 21 to 235, 214 wide); rows 24
 # apart, the selected one a band 21 tall; the one pointer centred 8 px in the band, a row's sign 20 px in (its
 # 9 px ink), its label 40 in, its control ending 20 px before the band's right end — the sign's mirror; groups 8 apart
-FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 21, 20, 21, 8
+FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 17, 16, 21, 8
 FAM_TOP, FAM_FOOT = HAIR + FAM_PAD, FAM_PAD + HAIR       # the first band's y; the foot below the last band
 FAM_BAND_W = FAM_W - 2 * FAM_X       # 214: from x 21 to 235, the same air (20 beyond the hairline) either side
 FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = FAM_X + 8, FAM_X + 24, FAM_X + 40, FAM_X + FAM_BAND_W - 20
@@ -168,7 +168,7 @@ MORE = [False]                       # quick settings shows its second page (the
 METER_H, METER_GAP = ROW, 0          # a row, and the rows' air between them: none (theirs is inside)
 GLYPH_COL = 2 * CELL                 # the icon column: 16 px, an icon centred in it (2 px either side)
 GLYPH_X, NAME_X = CELL, 4 * CELL     # a row's icon column (cell 1: the icon on x 10–21) · its name (cell 4)
-HEAD_X = 3 * CELL                    # a heading's name (cell 3: its icon in the column at cell 0)
+HEAD_X = GLYPH_X                     # a keycap column's left (a menu of keys: S251.1, the icon column the headings' icons stand in)
 HEAD_H = ROW + GAP                   # a heading: its row, then 8 px of air
 BEAD = 20                            # … its rule's beads apart: a text screen's two columns (S229.4)
 QUICK_VALUE = 20 * CELL              # … a state's words at most this wide
@@ -187,7 +187,7 @@ SPAN = SEGS * CELL                   # 160: the segments' run
 BIG_SEGS = 40                        # an instrument's meter (§4): the same segments, 40 of them: 2.5 % each
 BIG_H = 2 * ROW                      # an instrument: its name and number, then its meter
 PIC_W = 32                           # an instrument's picture: 32 wide (x0 + 8 to x0 + 40)
-WORD_X = 6 * CELL + 2                # … its words, on its meter's first segment (the meter's run ends on the right inset)
+WORD_X = NAME_X                      # … its words, on the rows' name column (S251.1); its meter's run ends on the right inset
 QUICK_ROW = ROW + 4                  # quick settings (S87: more air): a row 24 high, its contents on its middle
 QUICK_AIR, QUICK_UNDER = 2 * CELL, 4  # … 16 px of air above a section's label, 4 under it
 BAND_OUT = CELL                      # the cursor's band (v9-spec 4: the family's, everywhere): a cell past the row either
@@ -795,7 +795,7 @@ class Menu:
             elif k == "plain":
                 need.append(NAME_X + px_of(f[0]) + RIGHT_IN)
             elif k == "part":
-                need.append(HEAD_X + px_of(fld(f, 1)) + GAP + 4 * CELL + (GAP + px_of(fld(f, 2)) if fld(f, 2) else 0))
+                need.append(NAME_X + px_of(fld(f, 1)) + GAP + 4 * CELL + (GAP + px_of(fld(f, 2)) + RIGHT_IN if fld(f, 2) else 0))
             elif k == "cell":
                 need.append(7 * CELL_W + 6 * GAP)
             elif k == "note":
@@ -3118,14 +3118,14 @@ def main(argv):
         font's ascent is not Sumi UI's: its line box would set it a pixel low)."""
         return y + baseline(cr) - lay.get_baseline() // Pango.SCALE
 
-    def glyph(cr, x, y, ch, name, box_w=None, box_h=None):
+    def glyph(cr, x, y, ch, name, box_w=None, box_h=None, left=False):
         """An icon (or any character), its ink centred in a box_w × box_h box at x, y — on a
         line (no box_h): centred in box_w (the icon column: GLYPH_COL) and set on the line's
         baseline, as the letters are (an icon's middle on the capitals')."""
         lay = text_layout(cr, ch)
         ink, log = lay.get_pixel_extents()
         col(cr, name)
-        gx = x + (((box_w or GLYPH_COL) - ink.width) // 2 - ink.x)
+        gx = x - ink.x if left else x + (((box_w or GLYPH_COL) - ink.width) // 2 - ink.x)
         gy = y + (box_h - ink.height) // 2 - ink.y if box_h else on_line(cr, lay, y)
         cr.move_to(gx, gy)
         PangoCairo.show_layout(cr, lay)
@@ -3169,7 +3169,7 @@ def main(argv):
         """A level's picture: its sign (level_sign), its ink centred in the icon column the rows' icons stand in
         (GLYPH_COL: one column of icons down the panel) and on the level's name line (S248: not between its two rows)."""
         lv = percent(it.value) or 0
-        glyph(cr, it.x + GLYPH_X, it.y, ic.get(level_sign(it.icon, lv, it.muted), ""), ink, GLYPH_COL, ROW)
+        glyph(cr, it.x + GLYPH_X, it.y, ic.get(level_sign(it.icon, lv, it.muted), ""), ink, GLYPH_COL, ROW, left=True)
 
     def row_icon(cr, x, y, ref, ink):
         """A row's or a heading's icon in its 16 px column at x on the row at y: one of the panels'
@@ -3179,9 +3179,9 @@ def main(argv):
             box_ = pic_ink(pics.get(ref[1:]))
             if box_:
                 ix, iy, iw, ih = box_
-                pic(cr, ref[1:], x + (GLYPH_COL - iw) // 2 - ix, y + (ROW - ih) // 2 - iy, ink)
+                pic(cr, ref[1:], x - ix, y + (ROW - ih) // 2 - iy, ink)
         elif ref:
-            glyph(cr, x, y + (ROW - LINE) // 2, ref, ink)
+            glyph(cr, x, y + (ROW - LINE) // 2, ref, ink, left=True)
 
     def cap(cr, x, y, what, w, ink):
         """One keycap (§4; S225.15: one keycap, the text screens' tile, screen.sh screen_tile), on the row
@@ -3248,17 +3248,17 @@ def main(argv):
         """A part of a panel or a menu (§4): its icon (12 px, muted) in the icon column at
         the content's first cell, its name strong from cell 3, 8 px, then the rule — waku, on
         the row's row 10 — to the content's right edge (or 8 px before a value at its end, muted)."""
-        right = panel.size[0] - PAD_X - BORDER
+        right = panel.size[0] - PAD_X - BORDER - RIGHT_IN     # (S251.2: the right column the rows' values, keycaps and dots end on)
         ty = y + (ROW - LINE) // 2
-        row_icon(cr, x, y, ic.get(icon, icon), "muted")
-        w = text(cr, x + HEAD_X, ty, name, "strong")
+        row_icon(cr, x + GLYPH_X, y, ic.get(icon, icon), "muted")
+        w = text(cr, x + NAME_X, ty, name, "strong")
         if value:
             if "+" in value and chord_parts(value)[0][0] == "cap":   # (a chord that opens it: its keycaps, §4)
                 caps(cr, right - chord_w(value), y, value)
                 right -= chord_w(value) + GAP
             else:
                 right -= text(cr, right, ty, value, "muted", right=True) + GAP
-        sx = x + HEAD_X + w + GAP
+        sx = x + NAME_X + w + GAP
         if right > sx:
             waku(cr, sx, y + 10, right - sx)
 
@@ -3270,7 +3270,7 @@ def main(argv):
             _, x, y, w, t = m
             ty, (mark, words) = y + (ROW - LINE) // 2, title_parts(t)
             if mark:
-                glyph(cr, x + GLYPH_X, ty, mark, "accent_text")
+                glyph(cr, x + GLYPH_X, ty, mark, "accent_text", left=True)
             text(cr, x + NAME_X, ty, words, "text" if mark else "muted", width=w - NAME_X)
         elif k == "lead":
             _, x, y, w, t = m
@@ -3522,7 +3522,7 @@ def main(argv):
         cr.set_operator(cairo.OPERATOR_OVER)
         x0, y0 = HAIR + PAD_X, HAIR + PAD_Y
         ty = y0 + (ROW - LINE) // 2
-        glyph(cr, x0, ty, lvl["icon"], "muted")
+        glyph(cr, x0, ty, lvl["icon"], "muted", left=True)
         segments(cr, lvl["off"], x0 + LEVEL_SEG_X, y0 + (ROW - LINE) // 2, lvl["pct"])
         text(cr, x0 + LEVEL_CONTENT, ty, "off" if lvl["off"] else f"{lvl['pct']}%",
              "faint" if lvl["off"] else "muted", right=True)
@@ -3626,7 +3626,7 @@ def main(argv):
             if isinstance(pic_, str):             # (one of ours: a character of the icon font)
                 # (the row's own ink, as quick settings' rows: a column of vermilion icons was the one loud thing
                 # among the menus — S114.9, S114.4; the row under the cursor carries the vermilion)
-                glyph(cr, it.x + GLYPH_X, ty, pic_, lk["glyph"])
+                glyph(cr, it.x + GLYPH_X, ty, pic_, lk["glyph"], left=True)
             else:
                 Gdk.cairo_set_source_pixbuf(cr, pic_, ix, iy)
                 cr.paint()
@@ -3678,6 +3678,17 @@ def main(argv):
             else:
                 glyph(cr, it.x, it.y, g, lk["glyph"], it.w, it.h)
 
+    INK_X = {}
+
+    def pixbuf_ink_x(pb):
+        """The first column of a program's icon that has ink (a quarter opaque or more): the icon column holds every icon
+        by its ink, a picture's own margin aside (S251.1)."""
+        k = id(pb)
+        if k not in INK_X:
+            px, n, rs, w, h = pb.get_pixels(), pb.get_n_channels(), pb.get_rowstride(), pb.get_width(), pb.get_height()
+            INK_X[k] = next((x for x in range(w) if n == 4 and any(px[y * rs + x * n + 3] >= 64 for y in range(h))), 0)
+        return INK_X[k]
+
     def fam_row(cr, it, focused, lk):
         """A row of the family (v9-spec 4): under the cursor its band, the one pointer, its sign and label in the
         selected ink; its sign centred on x 40, its label from x 56; at its right end its control — a level's
@@ -3691,15 +3702,15 @@ def main(argv):
         if it.kind == "app":                      # (the launcher's: a program's own icon, 16 px as it comes, or one of
             pic_ = ic["calc"] if it.app is None else it.app.pic   # ours — centred on the signs' column; the answer's "copy")
             if isinstance(pic_, str):
-                glyph(cr, FAM_SIGN - 8, ty, pic_, lk["glyph"] if focused else "muted", 16)
+                glyph(cr, FAM_SIGN - 8, ty, pic_, lk["glyph"] if focused else "muted", left=True)
             else:
-                Gdk.cairo_set_source_pixbuf(cr, pic_, FAM_SIGN - APP_ICON // 2, it.y + (it.h - APP_ICON) // 2)
+                Gdk.cairo_set_source_pixbuf(cr, pic_, FAM_SIGN - 8 - pixbuf_ink_x(pic_), it.y + (it.h - APP_ICON) // 2)
                 cr.paint()
             vw = text(cr, FAM_END, ty, it.value, "text" if focused else "muted", right=True) + CELL if it.value else 0
             text(cr, FAM_LABEL, ty, it.name, ink, width=FAM_END - FAM_LABEL - vw)
             return
         if sign:
-            glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted", 9)
+            glyph(cr, FAM_SIGN - 8, ty, sign, lk["glyph"] if focused else "muted", left=True)   # (S251.1: one icon column, ink left)
         # (a row that asks a second press: at the first its question in its name's place)
         asking = it.confirm and panel.armed == it.key
         text(cr, FAM_LABEL, ty, it.confirm if asking else it.name, ink, width=FAM_END - FAM_LABEL)

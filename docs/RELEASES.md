@@ -54,6 +54,12 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 
 ## Known limits
 
+- Spacing to even up (S252, found by `tools/align-check.py` on the sheets, the rest of S250's scale): the rows are still
+  24 px (the scale's 20), a heading's first row is 8 px under it (12), sections stand 24 apart (16); the notices'
+  and the text screens' own drawing were not re-measured; the calendar's days, the key sheet's long lines and the file
+  picker's panes are grids, not columns, so their edges are not held to one icon and one right column; a program's own
+  icon keeps its own art (its ink is aligned, not redrawn); the instruments' meters (40 segments) end on the right inset
+  and start where their run starts, not on the name column.
 - A frame drawn in a terminal's cells (a pop-up in files, the pairing window) has its stair in the frame's own ink,
   not the windows' yellow: a cell takes one colour, and the stair shares its cell with the hairline.
 - Firefox's first start shows the Proton Pass extension's own welcome tab.

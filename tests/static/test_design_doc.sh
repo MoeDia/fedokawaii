@@ -130,8 +130,8 @@ got = {"cell": f"{kp.CELL} × {kp.ROW}", "row": str(kp.ROW), "pad": str(kp.PAD_Y
 bad = [f"{k}: doc {row(k)}, kawa-panel {v}" for k, v in got.items() if row(k) != v]
 print(bad, kp.SEGS, kp.SEG_W, kp.DOT, kp.PAD_X - kp.PAD_Y == kp.BAND_OUT, hasattr(kp, "SHADOW_R"), kp.NAME_X // kp.CELL, kp.HEAD_X // kp.CELL)
 PY
-)" "[] 20 6 6 True False 4 3" "the doc's grid (§3) in kawa-panel: cell, row, pad (20: one spacing, S232.2; at the sides the band's cell more), hairline, icon column, content, key, meter, gap; 20 segments of 6; the dot 6; no shadow; a row's name at cell 4, a heading's at cell 3"
-  has "$(cat "$REPO/configs/home/.config/mako/config")" "width=434" "a notice as wide as the sound panel (S232.2: 434 with pad and hairlines)"
+)" "[] 20 6 6 True False 4 1" "the doc's grid (§3) in kawa-panel: cell, row, pad (16: one spacing, S252; at the sides the band's cell more), hairline, icon column, content, key, meter, gap; 20 segments of 6; the dot 6; no shadow; a row's name at cell 4, a keycap column (a heading's icon) at cell 1"
+  has "$(cat "$REPO/configs/home/.config/mako/config")" "width=426" "a notice as wide as the sound panel (S252: 426 with pad and hairlines)"
   lacks "$(grep -n 'part[^a-z]*[一-龯]' "$REPO"/bin/kawa-* 2>/dev/null)" "part" "no kanji heading in any menu (§13)"
 }
 built_bar() {   # §3, §8, §12: the bar's rows and spacing — the doc's numbers in waybar's config and its style
@@ -170,14 +170,14 @@ built_windows() {   # §4, §12: the windows' frame — the doc's numbers in dwl
 built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, the frame in the desktop's mako
   local doc cfg
   doc=$(cat "$DOC"); cfg=$(cat "$REPO/configs/home/.config/mako/config")
-  has "$doc" "a panel 47 cells wide (434 px)" "the doc's width"
-  has "$cfg" $'\nwidth=434\n' "434 wide"; has "$cfg" $'\nborder-size=1\n' "a 1 px hairline"
-  has "$cfg" $'\npadding=20,28,20,29\n' "the panels' pad (S232.2: 20 above and under, 28 at the sides), and its icon's 12 px centred in the icon column's 16 as a panel heading's (x 31 to 42)"; has "$cfg" $'\nmargin=0,0,8,0\n' "8 px to the next, nothing else in the surface (S232: no shadow)"
+  has "$doc" "a panel 47 cells wide (426 px)" "the doc's width"
+  has "$cfg" $'\nwidth=426\n' "426 wide"; has "$cfg" $'\nborder-size=1\n' "a 1 px hairline"
+  has "$cfg" $'\npadding=16,24,16,25\n' "the panels' pad (S252: 16 above and under, 24 at the sides), and its icon's 12 px centred in the icon column's 16 as a panel heading's (x 27 to 38)"; has "$cfg" $'\nmargin=0,0,8,0\n' "8 px to the next, nothing else in the surface (S232: no shadow)"
   # (x02: the surface is the frame and nothing more; the 8 px to the bar and the screen's edge outside it, a layer-shell
   # margin: margin=8 inside it hung a scroll's rods 8 px out from the notice on each side, the right knob off the screen)
   has "$cfg" $'\nouter-margin=8,8,0,0\n' "8 px to the bar and the edge: the right hairline on x 1911, a window's"
   has "$cfg" $'\nhanging-indent=23\n' "the body under the title's words (the icon's 13 px, 10 of air: x 53, a panel heading's name)"
-  eq "$(( $(sed -n 's/^height=//p' <<<"$cfg") - 2 - 40 ))" 180 "whole rows: nine of 20"
+  eq "$(( $(sed -n 's/^height=//p' <<<"$cfg") - 2 - 32 ))" 180 "whole rows: nine of 20"
   for t in dark light; do
     # (S232: the frame of the bar and every window — the hairline in a window's unfocused border, never the accent: a
     # notice never holds the keyboard; the stair in dwl's own ink; no shadow, no brass, critical ones too)

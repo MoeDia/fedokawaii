@@ -18,7 +18,7 @@ border-radius=0
 # its foot on the first line's. A 29th on the left: the title's icon (12 px, its ink a pixel into
 # its advance) in the middle of a panel heading's 16 px icon column (ink x 31–42 from the
 # hairline), its words on that heading's name (x 53)
-padding=20,28,20,29
+padding=16,24,16,25
 # the body under the title's words, not under its icon (the icon's 13 px and 10 of air: 23)
 hanging-indent=23
 # 8 px from the screen's edge and below the bar: the windows' gap (dwl's gappx), so a notice
@@ -29,10 +29,10 @@ hanging-indent=23
 # the right hairline on x 1911, as a window's; 8 px between two notices
 margin=0,0,8,0
 outer-margin=8,8,0,0
-width=434
+width=426
 # nine lines at most (2 of hairline, 40 of pad, 9 × 20: a critical notice's title, its words, one blank line and its key): a
 # longer notice keeps whole lines
-height=222
+height=214
 default-timeout=5000
 layer=overlay
 max-icon-size=40

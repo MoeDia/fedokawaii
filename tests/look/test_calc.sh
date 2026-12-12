@@ -146,7 +146,7 @@ case_ "B4 G1-01: the launcher hangs by its top, so the line you type on never mo
 eq "$(lp 'print(p.mode, p.what)')" "menu launcher"
 src=$(sed -n '/    def make_window():/,/        area.set_size_request/p' "$REPO/bin/kawa-panel")
 has "$src" 'if panel.what == "launcher":'; lacks "$src" 'panel.mode == "launcher"'
-eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 275" "hung where its eight rows are centred: the frame 275 tall (the well you type in 32 and its 12 of air, S249), its window the frame (S232: nothing round it), y 403 to 678 on 1080, as dwl centres it, the odd row under it"
+eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 267" "hung where its eight rows are centred: the frame 267 tall (the well you type in 32 and its 12 of air, S249; 16 of pad, S252), its window the frame (S232: nothing round it), y 407 to 674 on 1080, as dwl centres it, the odd row under it"
 has "$src" 'full = launch_h(LAUNCH_ROWS)  '; lacks "$src" 'SHADOW'; has "$src" '(mon.get_geometry().height - full + 1) // 2'
 case_ "misuse is 2"
 rc 2 kawa-calc --frob
