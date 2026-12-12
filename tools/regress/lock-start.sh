@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # tools/regress/lock-start.sh — the lock comes up (every update proves it: lib/guard.sh
 # desktop_starts): kawa-lock in a headless kit — gtklock with its layout and kawa-lockmod, the
-# installed ones — locks the session within 3 s, and the screen shows the mood's lock (design LOCK4,
-# kawa-lockmod.c's head) at whole pixels, pixel for pixel: lock-ground.png covering the screen, lock-box.png
-# at 780,520 of it (the box's inside aside: the caret and the keys' squares) — the instant the lock is
+# installed ones — locks the session within 3 s, and the screen shows the mood's scene (his card: kawa-lockmod.c's
+# draw(), tools/build-lock4.py) at whole pixels, pixel for pixel: lock-ground.png covering the screen, the card's back
+# 4 px an art px, centred, its top at y 230 (in light its 1 px rim, lock-card-rim.png's ink, as rimmed() draws it),
+# lock-box.png centred 32 px under it (the box's inside aside: the caret and the keys' dots) — the instant the lock is
 # up and a second later: not the desktop, not gtklock's own line for a single frame (the master's T20
 # review 1: it eased in for ~140 ms). Both moods, a kit each.
 # Nothing is written to the journal (logger stood in for). Headless (tools/kit.sh, the real GPU).
@@ -18,7 +19,7 @@ out=$(mktemp -d /dev/shm/regress-lock.XXXXXX)
 src=${LOCK_HOME:-$HOME}
 for mood in dark light; do
   a=$src/.local/share/fedokawaii/$mood
-  [[ -s $a/lock-ground.png && -s $a/lock-box.png ]] || { echo "lock-start: no $mood lock in $a (fedokawaii apply)" >&2; exit 1; }
+  [[ -s $a/lock-ground.png && -s $a/lock-box.png && -s $a/lock-card-back.png ]] || { echo "lock-start: no $mood lock in $a (fedokawaii apply)" >&2; exit 1; }
 done
 cat >"$out/play.sh" <<'PLAY'
 mkdir -p "$HOME/.local/share/fedokawaii" "$HOME/.local/lib" "$KIT_OUT/stub"
@@ -47,16 +48,40 @@ for mood in dark light; do
   ((rc == 0)) || { echo "lock-start: kawa-lock failed in $mood (exit $rc): $(tail -n 1 "$o/kawa-lock.log")" >&2; exit 1; }
   ((ms <= 3000)) || { echo "lock-start: $mood locked only after $ms ms" >&2; exit 1; }
   [[ -s $o/first.png && -s $o/lock.png ]] || { echo "lock-start: no shot ($mood)" >&2; exit 2; }
-  # (each shot against the ground and the box at the screen's whole scale, the box's inside left out)
+  # (each shot against the scene at the screen's whole scale, the box's inside left out)
   verdict=$(python3 -I - "$o" "$art" <<'PY'
-import sys
+import os, sys
 import numpy as np
 from PIL import Image
 o, art = sys.argv[1], sys.argv[2]
-img = Image.open(f"{art}/lock-ground.png").convert("RGB")
-box = Image.open(f"{art}/lock-box.png").convert("RGB")
-BX, BY, IN = 780, 520, 6                               # (kawa-lockmod: the box at 780,520 of the ground; its frame and stair 6 px)
-img.paste(box, (BX, BY))
+SCENE_W, CARD_S, CARD_TOP, BOX_GAP, IN = 1920, 4, 230, 32, 6   # (kawa-lockmod.c; the box's frame and stair 6 px)
+img = Image.open(f"{art}/lock-ground.png").convert("RGBA")
+back = Image.open(f"{art}/lock-card-back.png").convert("RGBA")
+box = Image.open(f"{art}/lock-box.png").convert("RGBA")
+kw, kh = back.size
+cx, cy = SCENE_W // 2 - kw * CARD_S // 2, CARD_TOP
+img.alpha_composite(back.resize((kw * CARD_S, kh * CARD_S), Image.NEAREST), (cx, cy))
+if os.path.exists(f"{art}/lock-card-rim.png"):      # (rimmed(): 1 px inside each exposed side of an art pixel, a square in each inner step)
+    ink = Image.open(f"{art}/lock-card-rim.png").convert("RGB").getpixel((0, 0))
+    a = np.pad(np.asarray(back)[:, :, 3] > 0, 1)
+    px = np.asarray(img).copy()
+    S = CARD_S
+    for j, i in zip(*np.nonzero(a[1:-1, 1:-1])):
+        J, I = j + 1, i + 1
+        u, dn, l, rt = not a[J - 1, I], not a[J + 1, I], not a[J, I - 1], not a[J, I + 1]
+        x, y = cx + i * S, cy + j * S
+        if u: px[y, x:x + S, :3] = ink
+        if dn: px[y + S - 1, x:x + S, :3] = ink
+        if l: px[y:y + S, x, :3] = ink
+        if rt: px[y:y + S, x + S - 1, :3] = ink
+        if not u and not l and not a[J - 1, I - 1]: px[y, x, :3] = ink
+        if not u and not rt and not a[J - 1, I + 1]: px[y, x + S - 1, :3] = ink
+        if not dn and not l and not a[J + 1, I - 1]: px[y + S - 1, x, :3] = ink
+        if not dn and not rt and not a[J + 1, I + 1]: px[y + S - 1, x + S - 1, :3] = ink
+    img = Image.fromarray(px, "RGBA")
+BX, BY = (SCENE_W - box.width) // 2, CARD_TOP + kh * CARD_S + BOX_GAP
+img.alpha_composite(box, (BX, BY))
+img = img.convert("RGB")
 out = []
 for name in ("first", "lock"):
     shot = np.asarray(Image.open(f"{o}/{name}.png").convert("RGB"))
@@ -66,13 +91,13 @@ for name in ("first", "lock"):
     want = np.asarray(img.resize((img.width * n, img.height * n), Image.NEAREST))
     got = shot[oy:oy + want.shape[0], ox:ox + want.shape[1]]
     keep = np.ones(want.shape[:2], bool)
-    keep[n * (BY + IN):n * (BY + box.height - IN), n * (BX + IN):n * (BX + box.width - IN)] = False   # (the caret, the squares)
-    out.append(str(int((~(got == want).all(axis=2))[keep].sum())))   # (pixels off the lock)
+    keep[n * (BY + IN):n * (BY + box.height - IN), n * (BX + IN):n * (BX + box.width - IN)] = False   # (the caret, the dots)
+    out.append(str(int((~(got == want).all(axis=2))[keep].sum())))   # (pixels off the scene)
 print(*out, n)
 PY
   ) || { echo "lock-start: the shots could not be read ($mood)" >&2; exit 2; }
   read -r first last n <<<"$verdict"
-  ((first == 0 && last == 0)) || { echo "lock-start: the $mood screen is not the lock — $first pixels off it at once, $last a second later (×$n)" >&2; exit 1; }
+  ((first == 0 && last == 0)) || { echo "lock-start: the $mood screen is not the scene — $first pixels off it at once, $last a second later (×$n)" >&2; exit 1; }
   said+=("$mood in $ms ms")
 done
-echo "lock-start: held — the ground and the box ×$n, not a pixel off them at once nor a second later: ${said[*]}"
+echo "lock-start: held — the ground, the card and the box ×$n, not a pixel off them at once nor a second later: ${said[*]}"

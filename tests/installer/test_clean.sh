@@ -14,6 +14,9 @@ resume() { fkrun bash "$TK/setup.sh" --resume "$@"; }
 case_ "wait_until: quiet while it waits, 0 once the thing comes, 1 when it never does — and no attempt lines"
 o=$(LOG_FILE=/dev/null bash -c '. "$1/lib/common.sh"; sleep() { :; }; k=0; up() { k=$((k + 1)); ((k >= 3)); }; wait_until 20 up; echo "rc=$? n=$k"; wait_until 4 false; echo "rc=$?"' _ "$REPO" 2>&1)
 has "$o" "rc=0 n=3"; has "$o" "rc=1"; lacks "$o" "attempt"
+case_ "wait_until: the clock set years on in the middle (chrony stepping a clock left in 2020) does not end the wait: it is timed since boot"
+o=$(LOG_FILE=/dev/null bash -c '. "$1/lib/common.sh"; sleep() { :; }; k=0; up() { k=$((k + 1)); SECONDS=220000000; ((k >= 3)); }; wait_until 30 up; echo "rc=$? n=$k"' _ "$REPO" 2>&1)
+eq "$o" "rc=0 n=3"
 case_ "dnf_why: COPR's \"Chroot not found\" is a name no repository has (no new try mends it)"
 eq "$(LOG_FILE=/dev/null bash -c '. "$1/lib/common.sh"; dnf_why "Chroot not found in the given Copr project (fedora-47-x86_64)."' _ "$REPO")" missing
 

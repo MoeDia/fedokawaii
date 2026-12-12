@@ -125,12 +125,16 @@ retry() {
 # succeeds, for SECONDS at most: the wait for something that comes by itself (the network as
 # the machine starts, your own systemd once linger is on, a service answering). Quiet: waiting
 # is no failure, so it writes no "attempt" line (the run's summary counts those as retries).
-# 1 when it never came — the caller says why
+# 1 when it never came — the caller says why. Timed by the time since boot (/proc/uptime), not
+# by $SECONDS: bash counts that on the wall clock, and a clock set right in the middle (chrony
+# stepping a clock years off, the very case the network's wait has to survive) ended the wait
+# at once (the VM proof's clock row, 12 Dec 2026: 30 s cut to one try)
 wait_until() {
-  local step=${WAIT_STEP:-2}
-  local end=$((SECONDS + $1)) n=$(($1 / step)); shift
+  local step=${WAIT_STEP:-2} up
+  IFS=" " read -r up _ </proc/uptime
+  local end=$((${up%.*} + $1)) n=$(($1 / step)); shift
   # (the time is the bound; the count of tries one too, should a pause ever be cut short)
-  until "$@"; do ((SECONDS < end && --n > 0)) || return 1; sleep "$step"; done
+  until "$@"; do IFS=" " read -r up _ </proc/uptime; ((${up%.*} < end && --n > 0)) || return 1; sleep "$step"; done
 }
 
 # HTTPS only (a redirect too: a mirror list may send a download to any mirror), TLS ≥ 1.2,
