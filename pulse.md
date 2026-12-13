@@ -1,3 +1,5 @@
+**FK1.0 re-publish in progress** (Sun 13 Dec 18:52): S253 figures and S255 README done (e199dd50). Left, from Tue 15 Dec 00:00: the rest of S250's alignment, the leftover sweep (597 hits to triage; GRUB's generated moon scene is a real one), the proof chain, then v1.0 recreated with a new ISO. The v1.0 now on GitHub (sha256 5e61d1e1…) is the old one: wait for the new sha256 before flashing.
+
 **FK1.0 DONE** (Sun 13 Dec 07:06). The code: github.com/MoeDia/FK1.0 (one commit 1903562, tag v1.0). The ISO: `/home/dia/fedokawaii-installer-v1.0/FK-1.0.iso` and on the release github.com/MoeDia/FK1.0/releases/tag/v1.0, sha256 `5e61d1e1f341eca4a79f0b612762a2291d64c0e8b7074729c1d369572ada7627`.
 To flash it: 1. `cd /home/dia/fedokawaii-installer-v1.0 && sha256sum -c FK-1.0.iso.sha256` 2. `lsblk` names the stick, then `sudo dd if=FK-1.0.iso of=/dev/sdX bs=4M oflag=direct status=progress` 3. start the PC from the stick (UEFI, Secure Boot off), answer the one page, confirm the disk.
 
