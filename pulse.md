@@ -1,12 +1,11 @@
-S249 done (Fri 11 Dec 18:22, b006e278c): every field inside a surface is a well (1 px edge2, 32 px, no stair, words 10 px in, its lines on the band), the lock's and the login's box frame A; tools/field-box.py checks both kinds, both moods, all green; its section for img/final/s248.png is ~/.local/share/r29/shots/s249-fields.png. S248 (lane B) in work; 'S248 READY' comes with its sheet. S250 (the alignment pass): tools/align-check.py and its before numbers are in (118 surfaces, both moods: ~/.local/share/r29/s250/before-align.txt). The pass itself, one scale for every panel, notice and the level display (padding 16, rows 20, a heading 12 over its first row, sections 16, hints 16), does not fit before the 84 % line (the week at 84 %, Fri 11 Dec 20:30: new work stopped): it continues after the reset, Tue 15 Dec 00:00, S251's icon column and right column first (rows s251a, s251b; S248 approved), then the whole pass, s250.png, 'S250 READY', your approval, fk-f and fk-g. Nothing is released half done.
+**FK1.0 DONE** (Sun 13 Dec 07:06). The code: github.com/MoeDia/FK1.0 (one commit 1903562, tag v1.0). The ISO: `/home/dia/fedokawaii-installer-v1.0/FK-1.0.iso` and on the release github.com/MoeDia/FK1.0/releases/tag/v1.0, sha256 `5e61d1e1f341eca4a79f0b612762a2291d64c0e8b7074729c1d369572ada7627`.
+To flash it: 1. `cd /home/dia/fedokawaii-installer-v1.0 && sha256sum -c FK-1.0.iso.sha256` 2. `lsblk` names the stick, then `sudo dd if=FK-1.0.iso of=/dev/sdX bs=4M oflag=direct status=progress` 3. start the PC from the stick (UEFI, Secure Boot off), answer the one page, confirm the disk.
 
-**GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
-
-lane B is idle: no row, no open nitpick, nothing new in the inbox | week 87 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sun 13 Dec 07:05, its last action: Sun 13 Dec 06:59 lane A sitting ended its turn, next one started
+lane B is idle: no row, no open nitpick, nothing new in the inbox | week 87 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Sun 13 Dec 07:06, its last action: Sun 13 Dec 06:59 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Sun 13 Dec 07:05): 1 plan rows open: lane A 1 (fk-f). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 30k / 110k / 8.5M, since the start 7.2M / 21.4M / 2756.6M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.5M / 27.8M / 698.5M
+ROWS LEFT (Sun 13 Dec 07:06): 1 plan rows open: lane A 1 (fk-f). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 27k / 108k / 8.2M, since the start 7.2M / 21.5M / 2757.6M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.5M / 27.8M / 698.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -443,7 +442,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 13 Dec 07:05 Dubai
+# Round 29 pulse, Sun 13 Dec 07:06 Dubai
 
 Plan: 42 cut, 268 done, 1 now, 6 wait
 
