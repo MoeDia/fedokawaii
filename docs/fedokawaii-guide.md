@@ -4,7 +4,7 @@ subtitle: "Learning Linux on a hand-drawn Fedora desktop, from the first USB sti
 date: "November 2026 · Fedora 45 · dwl 0.9 · wlroots 0.20"
 ---
 
-<!-- fig:desktop-dark | The desktop on the dark theme: the bar on top, a terminal with the prompt and a listing. -->
+<!-- fig:desktop-dark | The desktop on the dark theme: the bar on top, a tiled terminal with the prompt, and the launcher open with the arrow on a row. -->
 
 <!-- fig:desktop-light | The same desktop on the light theme — switched live with Super+Shift+W. -->
 
@@ -4466,7 +4466,7 @@ heading comment says how entries are ranked); the entries are the `.desktop` fil
 
 ## 14.2 Firefox, the browser
 
-<!-- fig:app-brave | Firefox on both themes: its toolbar in the desktop's colours, uBlock Origin and Proton Pass in the extensions button. -->
+<!-- fig:app-firefox | Firefox on both themes: its toolbar in the desktop's colours, uBlock Origin and Proton Pass in the extensions button. -->
 
 **Super+B**. Firefox is Fedora's own package, held to a policy this desktop writes
 (`/etc/firefox/policies/policies.json`; every setting and its reason in `docs/firefox-policy.md`):
@@ -6223,7 +6223,7 @@ margin. Here four kinds of file have one, each starting with its first file: Pyt
 and ruff), Rust (rust-analyzer), Lua (lua-language-server), TOML (taplo). `:checkhealth vim.lsp`
 shows which servers serve the current file.
 
-<!-- fig:nvim-lsp | A language server at work: a problem underlined with its note, and the documentation that K shows. -->
+<!-- fig:nvim-lsp | A language server at work: a problem underlined, its note at the end of the line (K on a name shows its documentation). -->
 
 | Keys | Does |
 |---|---|
@@ -12341,7 +12341,7 @@ These words come up throughout this Part. The ones Part IV taught are there for 
 
 ## 35.1 The menu, entry by entry
 
-<!-- fig:system | Super+U, the short menu, on both themes: update, undo last update, then learn, typing, chess and play, each with its sign. -->
+<!-- fig:system | Super+U, the short menu, on both themes: update, undo last update, then learn, typing and chess, each with its sign. -->
 
 **Super+U** opens a short menu of six rows, each with its sign and its own letter: *update* (**u**),
 *undo last update* (**n**), then *learn* (**l**), *typing* (**t**), *chess* (**c**) and *play* (**p**).

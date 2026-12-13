@@ -6,7 +6,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   terminal colors app-yazi app-nvim app-lazygit app-btop yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes wallpaper-picker
   app-visidata app-wiremix app-bluetui app-torrents osd lock drives menu-drives menu-change yazi-drives app-share
-  app-filechooser app-zathura app-mpv app-brave pack icons pointers grub)
+  app-filechooser app-zathura app-mpv app-firefox pack icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -27,7 +27,7 @@ around it. app-share: kawa-share's menu (share.png, four portal lines, wlr-randr
 app-filechooser: kawa-pick's dialog, a PDF previewed (pick.png), each cut where it differs from base2.png.
 app-zathura: a PDF (zathura's own manual, groff -man -Tps | ps2pdf) as it opens (zathura.png) beside the same
 page after Ctrl+R (zathura-r.png), its top at 1:1, the dark theme; app-mpv: mpv paused on a video, its controller shown (mpv.png), the whole screen halved.
-app-brave: Firefox's window (firefox.png, a kit play), dark beside light: its tab strip and toolbar in the
+app-firefox: Firefox's window (firefox.png, a kit play), dark beside light: its tab strip and toolbar in the
 palette at 1:1 (the crop measured again when the figure is drawn from Firefox: O36's figure row).
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui, app-torrents) is cut where it differs from the ground
 (app-torrents: kawa-torrents after a search, the mock Prowlarr answering seven results; a column a theme).
@@ -213,7 +213,7 @@ for n in names:
         im = pair(*(shot("dark", z).crop((539, 43, 1381, 523)) for z in ("zathura", "zathura-r")), shot("dark", "zathura").getpixel((300, 600)))
     elif n == "app-mpv":    # the whole screen halved: the video's own colours, the bar and frame in the dark theme
         im = shot("dark", "mpv").resize((960, 540), Image.BOX)
-    elif n == "app-brave":    # the tab list, the centred address and the new tab's block, at 1:1
+    elif n == "app-firefox":    # the tab list, the centred address and the new tab's block, at 1:1
         im = pair(*(shot(t, "firefox").crop((0, 46, 1336, 690)) for t in ("dark", "light")), shot("dark", "firefox").getpixel((0, 1079)))
     elif n == "lock":    # the whole screen, halved (a 2x2 box each pixel: the scene's pixels are 2 px)
         im = pair(*(shot(t, "lock2").resize((960, 540), Image.BOX) for t in ("dark", "light")), shot("dark", "lock2").getpixel((0, 1079)))

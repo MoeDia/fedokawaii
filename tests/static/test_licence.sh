@@ -11,8 +11,12 @@ case_ "the README names the licence and points to the file"
 grep -qE '^## Licence$' "$REPO/README.md" && _ok || _no "README has no Licence section"
 grep -q 'MIT.*Mohamed Eldoush.*LICENSE' "$REPO/README.md" && _ok || _no "README's licence line must say MIT, the holder and LICENSE"
 
-case_ "the README stays one screen: install, update, undo, learn, licence"
-for h in Install Update Undo Learn Licence; do grep -qx "## $h" "$REPO/README.md" && _ok || _no "README lacks '## $h'"; done
-[[ $(wc -l <"$REPO/README.md") -le 60 ]] && _ok || _no "README is longer than 60 lines"
+case_ "the README is super minimal (S255): name, one shot, install, use, licence; 25 lines, no table, no badge"
+for h in Install Use Licence; do grep -qx "## $h" "$REPO/README.md" && _ok || _no "README lacks '## $h'"; done
+[[ $(grep -c '^## ' "$REPO/README.md") -eq 3 ]] && _ok || _no "README has headings beyond Install, Use and Licence"
+[[ $(wc -l <"$REPO/README.md") -le 25 ]] && _ok || _no "README is longer than 25 lines"
+[[ $(grep -c '!\[' "$REPO/README.md") -eq 1 ]] && grep -q 'figures/desktop-dark.png' "$REPO/README.md" && _ok || _no "README's one picture is the dark desktop"
+! grep -qE '^\|' "$REPO/README.md" && ! grep -qiE 'shields\.io|badge' "$REPO/README.md" && _ok || _no "README has a table or a badge"
+[[ $(grep -c '^[0-9]\. ' "$REPO/README.md") -eq 3 ]] && _ok || _no "README's install is not three numbered lines"
 
 done_

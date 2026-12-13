@@ -53,9 +53,9 @@ class Adapter(ServiceInterface):
     @dbus_property(access=PropertyAccess.READ)
     def Address(self) -> "s": return "AC:80:0A:00:00:01"
     @dbus_property(access=PropertyAccess.READ)
-    def Name(self) -> "s": return "fedokawaii"
+    def Name(self) -> "s": return "desk"
     @dbus_property()
-    def Alias(self) -> "s": return "fedokawaii"
+    def Alias(self) -> "s": return "desk"
     @Alias.setter
     def Alias(self, v: "s"): pass
     @dbus_property()
@@ -144,7 +144,7 @@ async def main():
         a = Adapter()
         bus.export("/org/bluez/hci0", a)
         objects["/org/bluez/hci0"] = {"org.bluez.Adapter1": props({
-            "Address": ("s", "AC:80:0A:00:00:01"), "Name": ("s", "fedokawaii"), "Alias": ("s", "fedokawaii"),
+            "Address": ("s", "AC:80:0A:00:00:01"), "Name": ("s", "desk"), "Alias": ("s", "desk"),
             "Powered": ("b", True), "Discoverable": ("b", False), "Pairable": ("b", True),
             "Discovering": ("b", False), "UUIDs": ("as", [])})}
         for path, addr, name, icon, paired, trusted, connected in DEVICES:
