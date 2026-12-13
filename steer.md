@@ -3483,3 +3483,24 @@ He said: "The screenshot in the README is outdated, see it for yourself. Also yo
 6. **Budget:** the week is at 88 %. Items 1, 2 and 4 fit before 90 %, so do them now and stop there.
    - The alignment and the new proof chain run when the week resets, Tue 15 Dec 00:00, unless my next steer raises the cap.
    - Never publish a half-done release.
+
+## S254: the cap is 94 %; finish S253 today, with a leftover sweep (owner, Sun 13 Dec 12:15 Dubai). This replaces S253 item 6.
+
+He said: "Raise the cap to 94% and go, and make sure you didn't leave any old leftovers or anything not updated properly."
+
+1. **The weekly cap is 94 %** for this week, a hard stop. Do all of S253 now, in this order: the figures, the alignment, the leftover sweep (item 2), the proof chain, the re-publish, then fk-close. If 94 % arrives first, stop at a clean point, write what's left, and continue at Tue 15 Dec 00:00.
+2. **The leftover sweep,** run on the tree that will be published, before the proof chain. A script greps the tree, the docs and the figures for every retired name and thing, and fails on any hit outside RELEASES' history line and the tests that guard against them:
+   - **Retired names and things:** fetch, penguin, logo, tanuki, lantern, furin, kanagu, brass, rods or lacquer, washi scroll, Asobi, Books (Super+R), Jellyfin, cava, Brave, Helium, the lake/moon/sun wallpapers and their generators, the old pack's names, the old lock (squares, LOCK4, dmg, stone lantern), the joker figure art, Scriptorium, fedokawai (one i), triad, the overseer, ultrareview.
+   - **Personal data:** dia, /home/dia, the PC's hostname, LAN addresses, his city in examples.
+   - **Things that must not be stale:**
+     - every Guide section, lesson and figure caption describes today's system (the card lock, the one-slot picker, the wells, the arrow, no fetch);
+     - the Super+/ key sheet;
+     - the launcher's entries;
+     - the README's feature list;
+     - RELEASES' tables;
+     - PACKAGES.md (nothing listed that setup no longer installs, nothing installed that it misses);
+     - CREDITS.md (the ten cards, one-md, the fonts);
+     - the tests (none pins old pixels or old names as expected).
+   - **Dead code:** files, functions and config no setup step, unit or binding reaches (`tests/static/test_unused.sh` widened to the whole tree).
+   - Put the sweep's result, zero hits or each one with its reason, on pulse.md before the proof chain starts.
+3. **Then the proof chain and the re-publish as S253 item 5:** one new commit on main, never a force-push. Release v1.0 and its tag are recreated on that commit, with the new ISO and its sha256. Then "FK1.0 DONE" with the new sha256, then fk-close.
