@@ -3456,3 +3456,30 @@ The week reads 84 %. **Work now, up to 89 %.** The hard cap stays 90 %. Spend it
    - The two ISO builds byte-identical, the VM install proof from the ISO, the clean single-commit push to github.com/MoeDia/FK1.0, and the release with notes, the feature list and the ISO (or ~/FK-1.0.iso if it is over 2 GiB).
    - Then fk-g: "FK1.0 DONE" on pulse.md's first line, with the ISO's place, its sha256 and the flashing steps. Then remove the run's own tooling as fk-g says.
 3. **If 89 % arrives before fk-g:** stop at a clean point, write exactly what is left on pulse.md's first line, and continue at the reset on Tue 15 Dec 00:00. Never push half a release.
+
+## S253: finish properly, then publish again (owner, Sun 13 Dec 12:12 Dubai). Do not close the round yet: hold fk-close.
+
+He said: "The screenshot in the README is outdated, see it for yourself. Also you didn't finish everything. Finish it and post properly to GitHub, and then I will flash. Do it quickly."
+
+1. **Stop fk-close.** Keep the round's tooling until this is done. If anything is already removed, put back only what this step needs.
+2. **Figures, now (small):**
+   - README's `docs/figures/desktop-dark.png` and `desktop-light.png` show `fetch`, the penguin and `dia@fedokawaii`. All three are gone from the system, and the user name and host do not belong in a public repo. Replace both with fresh shots from the final tree: the bar, a tiled terminal and the launcher open with the arrow on a row, on the desk colour, in each mood.
+   - Re-shoot **every** file in `docs/figures/` that shows a surface as it was before S232 to S252. That includes `app-brave.png`, which should be renamed to `app-firefox.png`, and every other figure.
+   - No figure may show fetch, a logo, a lantern, rods, brass, a generated wallpaper, a user or host name, or a LAN address.
+   - Check with a script: rod-check, the palette check, and a grep of the figures' alt text and of the guide for "brave", "fetch" and "penguin".
+3. **The rest of S250, now:** the known limit "spacing to even up" goes.
+   - Rows 20, a heading's first row 12 under it, sections 16, as S250 set.
+   - The notices and the text screens measured too.
+   - Grids (the calendar, the key sheet, the file picker) held to their own column edges.
+   - align-check clean on every surface.
+   - Remove that entry from RELEASES' known limits.
+4. **one-md:** it is in, at `vendor/one-md` pinned to 03045a04, which is its latest (checked 13 Dec 12:20). No change.
+5. **Publish again, properly.**
+   - Run the whole proof chain on the new tree: the suite, the ISO twice byte-identical, the VM install from the ISO.
+   - Then push to github.com/MoeDia/FK1.0 as **one new commit on main** ("FK 1.0"). Never force-push.
+   - Move the release to it: delete release v1.0 and its tag (nobody has downloaded it; he hasn't flashed), then recreate v1.0 on the new commit with the new ISO and its sha256 file, and the notes from RELEASES.
+   - Write "FK1.0 DONE" again with the new sha256.
+   - Then, and only then, run fk-close.
+6. **Budget:** the week is at 88 %. Items 1, 2 and 4 fit before 90 %, so do them now and stop there.
+   - The alignment and the new proof chain run when the week resets, Tue 15 Dec 00:00, unless my next steer raises the cap.
+   - Never publish a half-done release.
