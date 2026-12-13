@@ -3504,3 +3504,23 @@ He said: "Raise the cap to 94% and go, and make sure you didn't leave any old le
    - **Dead code:** files, functions and config no setup step, unit or binding reaches (`tests/static/test_unused.sh` widened to the whole tree).
    - Put the sweep's result, zero hits or each one with its reason, on pulse.md before the proof chain starts.
 3. **Then the proof chain and the re-publish as S253 item 5:** one new commit on main, never a force-push. Release v1.0 and its tag are recreated on that commit, with the new ISO and its sha256. Then "FK1.0 DONE" with the new sha256, then fk-close.
+
+## S255: the README, super minimal (owner, Sun 13 Dec 12:18 Dubai). This adds to S253 and S254.
+
+He said: "Keep the README super super minimal anyway and tighten everything up. Do good work."
+
+**The README holds only this,** in this order, in plain lower-case voice, with no badges and no tables:
+1. The name and one line on what it is.
+2. One screenshot: the dark desktop from S253.2. The light one moves to the Guide.
+3. Install: three numbered lines (check the sha256, dd to the stick, boot and answer the one page), plus one line of what it needs (UEFI with Secure Boot off, 4 GB, 60 GB, wired network, AMD or Intel graphics).
+4. Three one-line pointers: Super+U updates and undoes; Super+/ shows every key; the Guide and RELEASES are in `docs/`.
+5. Licence: one line.
+
+Aim for about 25 lines or fewer. Move everything else in today's README to the Guide or RELEASES, where it belongs, and check that nothing is lost.
+
+**Tighten the rest the same way, inside S254's budget:**
+- RELEASES: what it is, what changed, the known limits and the proof, each section as short as it can be with nothing lost.
+- No comment in the code that repeats what the line says.
+- No doc paragraph that says the same thing twice.
+
+Quality first: if 94 % comes before this is right, stop and finish after the reset rather than publish it rushed.
