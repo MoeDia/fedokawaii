@@ -168,7 +168,7 @@ eq "$RC" 1; has "$OUT" "already running"; not_called "^kmscon-launch-gui"
 case_ "leftovers of a session that crashed (Wayland socket and lock, the bar's folder, a float lock): a normal start$n"
 setup; dwl dwl
 mkdir -p "$XDG_RUNTIME_DIR/dwl-bar/DP-1"; : >"$XDG_RUNTIME_DIR/wayland-0"; : >"$XDG_RUNTIME_DIR/wayland-0.lock"
-: >"$XDG_RUNTIME_DIR/kawa-term-books.lock"; start
+: >"$XDG_RUNTIME_DIR/kawa-term-demo.lock"; start
 eq "$RC" 0; called "^dwl -s"; not_called "^bash"
 
 case_ "a home folder with a space, or a space and a quote: the autostart still runs$n"

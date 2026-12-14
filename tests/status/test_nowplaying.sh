@@ -217,7 +217,7 @@ setup; step "$(P chromium Playing 'Some Channel' '')" "$(P chromium Playing 'Som
 eq "$(last "$(bar)")" "|"
 
 # ── several players ──────────────────────────────────────────────────────────
-case_ "music plays, then a video in a Helium tab (a wide picture) is paused: the music stays on the bar, its cassette"
+case_ "music plays, then a video in a Firefox tab (a wide picture) is paused: the music stays on the bar, its cassette"
 setup; bv=$(P chromium.instance42 Paused 'Some Channel' 'A video' '' "$(art 1280 720)")
 step "$(P spotify Playing Artist Song)" "$(P spotify Playing Artist Song)"
 step "$bv" "$bv" "$(P spotify Playing Artist Song)"

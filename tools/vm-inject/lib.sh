@@ -4,7 +4,7 @@
 # hand, and reads the end state: the report, the notice, the machine's facts.
 #   inj_init VM SRC NAME   the VM, the frozen tree the toolkit comes from, the evidence's folder
 #   inj_from STATE         that state, started, at low priority (the PC comes first)
-#   run CMD… | run --wait  in the VM, as dia (tools/vm-run.sh)
+#   run CMD… | run --wait  in the VM, as fkuser (tools/vm-run.sh)
 #   press [ARGS]           the button: fedokawaii.sh update (or upgrade ARGS), detached, followed to
 #                          its end; INJ_RC its status, INJ_OUT its words without colours
 #   press_bg [ARGS]        the same, not followed (press_wait: until the unit is gone)
@@ -70,7 +70,7 @@ inj_desktop_always() {
   run 'cat | sudo tee /usr/local/sbin/fk-inject-autologin >/dev/null; sudo chmod 755 /usr/local/sbin/fk-inject-autologin' <<'SH' >>"$log" 2>&1
 #!/bin/sh
 f=/etc/greetd/fedokawaii.toml
-grep -q '^\[initial_session\]' "$f" || printf '\n[initial_session]\ncommand = "/usr/local/bin/start-dwl"\nuser = "dia"\n' >>"$f"
+grep -q '^\[initial_session\]' "$f" || printf '\n[initial_session]\ncommand = "/usr/local/bin/start-dwl"\nuser = "fkuser"\n' >>"$f"
 SH
   run 'sudo mkdir -p /etc/systemd/system/greetd.service.d; printf "%s\n" "[Service]" "ExecStartPre=/usr/local/sbin/fk-inject-autologin" | sudo tee /etc/systemd/system/greetd.service.d/fk-inject.conf >/dev/null; sudo systemctl daemon-reload' >>"$log" 2>&1
 }

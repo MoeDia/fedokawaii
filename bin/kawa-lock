@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # kawa-lock — locks the screen (Super+Escape, before sleep, the power menu) with gtklock: the
-# mood's scene (by the clock: light from sunrise to sunset where the PC is, else dark — kawa-sun) on every screen, at whole pixels (design-system §9) — design LOCK4:
+# mood's scene (by the clock: light from sunrise to sunset where the PC is, else dark — kawa-sun) on every screen, at whole pixels (design-system §9):
 # the desk's one colour, a box in the middle, a square in it for each character you type. No date, no time, no
 # words, no keys. A wrong password: its squares in the accent, still, until the next key (S225.18).
 # The scene and its marks are kawa-lockmod's (src/kawa-lockmod), drawn from
-# ~/.local/share/fedokawaii/<mood>/lock-ground.png, lock-box.png, lock-dot.png, lock-caret.png and his card's two sides, lock-card-back.png and lock-card-face.png (tools/build-lock4.py; S239);
+# ~/.local/share/fedokawaii/<mood>/lock-ground.png, lock-box.png, lock-dot.png, lock-caret.png and his card's two sides, lock-card-back.png and lock-card-face.png (tools/build-lock.py; S239);
 # gtklock's own line takes the keys, unseen (~/.config/fedokawaii/lock.ui, current/gtklock.css).
 #
 # `kawa-lock --sleep` (Super+Escape, the power menu's "lock"): a lock you asked for — still

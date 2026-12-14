@@ -2,7 +2,7 @@
 # tools/regress/lock-start.sh — the lock comes up (every update proves it: lib/guard.sh
 # desktop_starts): kawa-lock in a headless kit — gtklock with its layout and kawa-lockmod, the
 # installed ones — locks the session within 3 s, and the screen shows the mood's scene (his card: kawa-lockmod.c's
-# draw(), tools/build-lock4.py) at whole pixels, pixel for pixel: lock-ground.png covering the screen, the card's back
+# draw(), tools/build-lock.py) at whole pixels, pixel for pixel: lock-ground.png covering the screen, the card's back
 # 4 px an art px, centred, its top at y 230 (in light its 1 px rim, lock-card-rim.png's ink, as rimmed() draws it),
 # lock-box.png centred 32 px under it (the box's inside aside: the caret and the keys' dots) — the instant the lock is
 # up and a second later: not the desktop, not gtklock's own line for a single frame (the master's T20

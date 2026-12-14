@@ -84,7 +84,7 @@ for k in km:
 print(f"{total / sum(hours):.1f} km/h")
 ```
 ```do
-cd trip && git init -q -b main && git config user.name Dia && git config user.email dia@example.org && git add trip.py && git commit -q -m "add trip"
+cd trip && git init -q -b main && git config user.name Ada && git config user.email ada@example.org && git add trip.py && git commit -q -m "add trip"
 ```
 ```file trip/trip.py
 km = [120, 80, 100]

@@ -47,7 +47,7 @@ class UI:
     def calc_now_(self, m, q): self.calls.append(f"now {q}")
     def start(self, app): self.calls.append(f"start {app.id}")
     def command(self, text): self.calls.append(f"command {text}")
-apps = [kp.App("helium.desktop", "Helium", "Web browser", ["internet"], None, None),
+apps = [kp.App("firefox.desktop", "Firefox", "Web browser", ["internet"], None, None),
         kp.App("kawa-calc.desktop", "Calculator", "Sums and conversions", ["math"], "calc", None)]
 u = UI(); p = kp.Panel(u)
 def typed(text):
@@ -60,7 +60,7 @@ exec(sys.argv[3])
 PY
 }
 case_ "A to Z, always: no most-used-first (no count is kept); equal matches in name order"
-eq "$(lp 'print([a.name for a in p.menu.found] if hasattr(p, "menu") else [a.name for a in p.states["menu"].found])')" "['Calculator', 'Helium']" "no query: A to Z"
+eq "$(lp 'print([a.name for a in p.menu.found] if hasattr(p, "menu") else [a.name for a in p.states["menu"].found])')" "['Calculator', 'Firefox']" "no query: A to Z"
 # the calculator (kawa-panel's Calc): a panel as the launcher, its own keys
 pc() { lp "#calc
 def typed(text):
@@ -137,7 +137,7 @@ src=$(sed -n '/        def copy_answer(self, text):/,/^$/p' "$REPO/bin/kawa-pane
 script=$(python3 -c 'import ast, sys; print("".join(ast.literal_eval("(" + sys.argv[1] + ")")))' "$src")
 bash -c "$script" _ 360; eq "$(cat "$TMP/clip" 2>/dev/null)" 360 "the answer on the clipboard"; called notify-send "copied 360"
 case_ "the launcher: an entry picked (a click or Enter) starts it; text that finds nothing runs as a command"
-eq "$(lp 'typed("heli"); print([i.name for i in p.items]); p.key("Return"); print(u.calls[-1], p.visible)')" "$(printf '%s\n' "['helium']" 'start helium.desktop False')"
+eq "$(lp 'typed("fire"); print([i.name for i in p.items]); p.key("Return"); print(u.calls[-1], p.visible)')" "$(printf '%s\n' "['firefox']" 'start firefox.desktop False')"
 eq "$(lp 'typed("math"); print([i.name for i in p.items])')" "['calculator']" "found by its keywords (the family's rows: names in small letters)"
 eq "$(lp 'typed("htop -d 5"); print([i.key for i in p.items]); p.key("Return"); print(u.calls[-1], p.visible)')" "$(printf '%s\n' '[]' 'command htop -d 5 False')"
 lacks "$(cat "$REPO/bin/kawa-menu")" "fuzzel" "kawa-menu --launcher asks the panel, nothing else"
@@ -146,7 +146,7 @@ case_ "B4 G1-01: the launcher hangs by its top, so the line you type on never mo
 eq "$(lp 'print(p.mode, p.what)')" "menu launcher"
 src=$(sed -n '/    def make_window():/,/        area.set_size_request/p' "$REPO/bin/kawa-panel")
 has "$src" 'if panel.what == "launcher":'; lacks "$src" 'panel.mode == "launcher"'
-eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 267" "hung where its eight rows are centred: the frame 267 tall (the well you type in 32 and its 12 of air, S249; 16 of pad, S252), its window the frame (S232: nothing round it), y 407 to 674 on 1080, as dwl centres it, the odd row under it"
+eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 237" "hung where its eight rows are centred: the frame 237 tall (the well you type in 32 and its 12 of air, S249; 16 of pad, S252), its window the frame (S232: nothing round it), y 422 to 659 on 1080, as dwl centres it, the odd row under it"
 has "$src" 'full = launch_h(LAUNCH_ROWS)  '; lacks "$src" 'SHADOW'; has "$src" '(mon.get_geometry().height - full + 1) // 2'
 case_ "misuse is 2"
 rc 2 kawa-calc --frob

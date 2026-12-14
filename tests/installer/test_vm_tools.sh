@@ -13,9 +13,9 @@ stub ssh 'echo ran'
 stub virsh 'case "$*" in *domstate*) echo "shut off" ;; *dumpxml*) echo "<nvram template=\"x\">'"$TMP"'/vars.fd</nvram>" ;; esac'
 stub qemu-img 'for a; do f=$a; done; echo fresh-overlay >"$f"'
 
-case_ "vm-run: ssh as dia to 127.0.0.1 on the VM's port with the harness key — and nothing else"
+case_ "vm-run: ssh as fkuser to 127.0.0.1 on the VM's port with the harness key — and nothing else"
 rc 0 bash "$T/vm-run.sh" t1 uname -a
-called "ssh -q -o BatchMode=yes .* -i $H/id_ed25519 -p 2299 dia@127.0.0.1 uname -a"
+called "ssh -q -o BatchMode=yes .* -i $H/id_ed25519 -p 2299 fkuser@127.0.0.1 uname -a"
 not_called "\.ssh/id_"
 case_ "vm-snap: save keeps the overlay and the UEFI variables; revert puts them back; fresh = a new overlay"
 rc 0 bash "$T/vm-snap.sh" t1 save s1

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build-lock4.py — the lock's pictures (design LOCK4, then the owner's card: S238, S239, S241.1, 10 Dec 2026).
+"""build-lock.py — the lock's pictures (the owner's card: S238, S239, S241.1, 10 Dec 2026).
 
 The ground is the desk's one solid colour (S206.1: DESK in tools/build-themes.py, the wallpaper's default too). On it his
 card (tools/card/gem.py: configs/home/.local/share/fedokawaii/card/back.png and face.png, 71 and 70 x 101 art px), drawn
@@ -82,12 +82,12 @@ def build(d, mood):
         Image.new("RGB", (1, 1), tuple(bytes.fromhex(_themes.RULE[mood]))).save(rim)
     ground.save(d / "saver-wall.png", optimize=True)   # the screensaver: the ground alone, a key brings the box
     (d / "saver-scene.txt").write_text(
-        "# saver-scene.txt — for kawa-saver: tools/build-lock4.py wrote it (LOCK4: the ground alone); in the screen's pixels.\n"
+        "# saver-scene.txt — for kawa-saver: tools/build-lock.py wrote it (the ground alone); in the screen's pixels.\n"
         "size 1920 1080\nwall saver-wall.png   # the lock's ground: the desk's solid colour (S206.1)\nplain   # nothing but it\n")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="the lock's pictures, LOCK4")
+    ap = argparse.ArgumentParser(description="the lock's pictures")
     ap.add_argument("--out", type=pathlib.Path, required=True)
     a = ap.parse_args()
     for m in _themes.DESK:

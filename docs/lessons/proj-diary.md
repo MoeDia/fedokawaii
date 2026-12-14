@@ -21,8 +21,8 @@ A branch holds a day that main has not seen yet. The merge brings it in, and the
 ```bash
 git init -q -b main d
 cd d
-git config user.name "Dia"
-git config user.email "dia@example.org"
+git config user.name "Ada"
+git config user.email "ada@example.org"
 echo "monday: quiet" > diary.txt
 git add diary.txt
 git commit -q -m "add diary"
@@ -87,7 +87,7 @@ The diary, its branch, the merge and the bare remote, in the order of the pieces
 monday: quiet
 ```
 ```do
-cd diary && git init -q -b main && git config user.name Dia && git config user.email dia@example.org && git add diary.txt && git commit -q -m "add diary" && git switch -q -c tuesday
+cd diary && git init -q -b main && git config user.name Ada && git config user.email ada@example.org && git add diary.txt && git commit -q -m "add diary" && git switch -q -c tuesday
 ```
 ```file diary/diary.txt
 monday: quiet

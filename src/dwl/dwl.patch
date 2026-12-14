@@ -2516,8 +2516,8 @@
 +}
 +
 +/* the frame (docs/design-system.md §4, §12): a 1 px hairline round the window, the bar's (S221, the
-+ * owner's pick A, 6 Dec 2026; S222, 8 Dec: floating windows too — the brass and the shadow are our own
-+ * panels' and notices') — square corners, the stair, no shadow. The picture
++ * owner's pick A, 6 Dec 2026; S222, 8 Dec: floating windows too — nothing but the hairline
++ * and its stair) — square corners, the stair, no shadow. The picture
 + * cut to the frame's inside. No frame at all for a window without
 + * a border (fullscreen). Of it, only what the window's move shows: the top rows of an
 + * unrolling one (its foot the edge), what is inside the window area of a sliding one */

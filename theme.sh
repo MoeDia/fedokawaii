@@ -106,8 +106,8 @@ DWL_MINE=1; [[ -n $DESK_USER && $DESK_USER != "$TARGET_USER" ]] && DWL_MINE=0
 # THEME= line cannot touch this script's settings — and checked before anything changes.
 ink() { ( . "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh" && for v; do printf '%s ' "${!v}"; done ); }
 IFS=' ' read -r -a CONSOLE_PALETTE <<<"$(ink C_ANSI)"            # (this script's IFS is \n\t)
-IFS=' ' read -r INK_GROUND INK_SURFACE INK_EDGE INK_EDGE2 INK_FAINT INK_TEXT INK_STRONG INK_ACCENT \
-  <<<"$(ink C_GROUND C_SURFACE C_EDGE C_EDGE2 C_FAINT C_TEXT C_STRONG C_ACCENT)"
+IFS=' ' read -r INK_DESK INK_GROUND INK_SURFACE INK_EDGE INK_EDGE2 INK_FAINT INK_TEXT INK_STRONG INK_ACCENT \
+  <<<"$(ink C_DESK C_GROUND C_SURFACE C_EDGE C_EDGE2 C_FAINT C_TEXT C_STRONG C_ACCENT)"
 ((${#CONSOLE_PALETTE[@]} == 16)) && [[ -n ${INK_ACCENT:-} ]] \
   || die "the dark theme's colors.sh is incomplete (run tools/build-themes.py)"
 CONSOLE_PALETTE[0]=$INK_GROUND                 # colour 0 is the console's background
@@ -348,7 +348,7 @@ for _m in dark light; do   # (the lock LK-2's parts and its sleep: the lock is t
     retire ".local/share/fedokawaii/$_m/$_p" ''
   done
 done
-for _m in dark light; do   # (the lock of design v9, replaced by LOCK4: ground, box, flower, caret)
+for _m in dark light; do   # (the lock: ground, box, dot, caret, his card)
   for _p in lock-lantern.png lock-opens.png lock-scene.png lock-scene.txt lock-typed.png saver-ember.png; do
     retire ".local/share/fedokawaii/$_m/$_p" ''
   done
@@ -510,11 +510,9 @@ boot_and_console() {
   # the hem: five rows of the 48×24 wave tile in a quiet line colour, masked by a gradient
   # turned into an 8×8 ordered dither, enlarged ×GS and laid along the bottom
   HW=$(( ${MODE%x*} / GS + 1 )) HH=$((24 * 5))
-  python3 -B "$REPO_DIR/tools/grub-scene.py" "$GT/scene.png" "$((${MODE%x*} / GS))" "$((MH / GS))" \
-    "$INK_GROUND" "$INK_SURFACE" "$INK_EDGE" "$INK_EDGE2" "$INK_ACCENT"
-  magick "$GT/scene.png" -scale "$((GS * 100))%" \
+  magick -size "${MODE}" "xc:#$INK_DESK" \
     \( -size "${HW}x$HH" "tile:$REPO_DIR/art/grub/pattern.xpm" \
-       -colorspace gray -auto-level -colorspace sRGB +level-colors "#$INK_GROUND,#$INK_EDGE2" \
+       -colorspace gray -auto-level -colorspace sRGB +level-colors "#$INK_DESK,#$INK_EDGE2" \
        \( -size "${HW}x$HH" gradient:black-white -ordered-dither o8x8 \) \
        -alpha off -compose CopyOpacity -composite -scale "$((GS * 100))%" \) \
     -gravity south -compose over -composite "${PNG[@]}" "PNG24:$GT/background.png"
@@ -548,7 +546,7 @@ boot_and_console() {
   {
     printf '# /boot/grub2/themes/sumi/theme.txt — written by theme.sh for a %s screen;\n' "$MODE"
     printf '# re-run theme.sh after changing monitors.\n'
-    printf 'desktop-image: "background.png"\ndesktop-color: "#%s"\ntitle-text: ""\n' "$INK_GROUND"
+    printf 'desktop-image: "background.png"\ndesktop-color: "#%s"\ntitle-text: ""\n' "$INK_DESK"
     # (the terminal GRUB shows once an entry is picked: the whole screen, no border — its default is a black box
     # of 70 % over the menu, the "black box" of S114.15; GRUB manual, Theme file format: terminal-left, -top,
     # -width, -height, -border, gnu.org/software/grub/manual/grub/html_node/Theme-file-format.html, read 16 Nov 2026)
@@ -725,7 +723,7 @@ BOOT_FAILED=0
 # beside dwl's mark): --check counts that part as optional until one of these changes
 BOOT_MARK=/var/lib/fedokawaii/boot.failed
 boot_sum() {
-  { cat "$REPO_DIR/theme.sh" "$REPO_DIR/tools/grub-scene.py" "$REPO_DIR"/art/grub/* "$REPO_DIR"/configs/setup/plymouth/sumi/* "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh"
+  { cat "$REPO_DIR/theme.sh" "$REPO_DIR"/art/grub/* "$REPO_DIR"/configs/setup/plymouth/sumi/* "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh"
     printf '%s\n' "$BOOT_MENU_SECONDS"; } 2>/dev/null | sha256sum | cut -d' ' -f1
 }
 run_boot() {   # boot_and_console in a subshell with errexit on; what it changed or found comes back

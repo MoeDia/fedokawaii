@@ -1263,7 +1263,7 @@
 .#........#.
 .##########.
 
-# the brightness, five steps as the volume's speaker has (S246.5, 11 Dec 2026: the stone lantern that stood here was a
+# the brightness, five steps as the volume's speaker has (S246.5, 11 Dec 2026: the picture that stood here was a
 # picture, not an icon): one ring, its rays coming out a step at a time, 1 px strokes as the speaker's; full, the ring
 # filled (so bri-4 is never the weather's sun, which stays hollow)
 @bri-0
@@ -2566,7 +2566,7 @@
 ..##.##.##..
 ....####....
 
-# a book's reading, a tenth a segment (Super+R): a cell each in the terminal, 6 × 10 on its
+# a book's reading, a tenth a segment: a cell each in the terminal, 6 × 10 on its
 # 8 px pitch — the panel's meter in characters, as tall as its segments and the capitals;
 # read (solid, accent_text — muted once the book is done) or still to read (hollow, edge2):
 # the cursor's row strips the inks, the shapes still say it

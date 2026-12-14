@@ -39,7 +39,7 @@ has "$OUT" "✔  Bluetooth dongle power saving off (btusb)"; has "$OUT" "✔  sh
 has "$OUT" "✔  your own systemd runs (user@$FK_UID)"; has "$OUT" "✔  every user's systemd left as it came, but the shutdown's wait"
 has "$OUT" "✔  the sound card never naps (no click at a volume change)"
 
-case_ "your own systemd: not running, or a drop-in for every user@ beside the shutdown's (4 Nov: it kept dia's manager from starting): each said"
+case_ "your own systemd: not running, or a drop-in for every user@ beside the shutdown's (4 Nov: it kept fkuser's manager from starting): each said"
 cp "$FKH/units" "$FKH/units.keep"; sed -i "/^active user@$FK_UID\.service\$/d" "$FKH/units"
 echo x >"$W/etc/systemd/system/user@.service.d/50-walls.conf"
 V; eq "$RC" 3; has "$OUT" "✘  your own systemd runs (user@$FK_UID)"; has "$OUT" "✘  every user's systemd left as it came, but the shutdown's wait"

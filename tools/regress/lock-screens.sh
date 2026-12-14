@@ -35,14 +35,14 @@ echo "$(date +%s.%N) locked" >>"$KIT_OUT/screens.log"
 for i in 1 2 3 4 5 6; do
   nap $((i % 2 ? 6 : 9))
   echo "$(date +%s.%N) key" >>"$KIT_OUT/screens.log"; key x      # (pressed ~0.3 s after the line)
-  nap 0.4; shot "k$i" 780,520 360x40   # (the box, LOCK4: kawa-lockmod.c's BOX_X, BOX_Y, lock-box.png's size)
+  nap 0.4; shot "k$i" 780,520 360x40   # (the box: kawa-lockmod.c's BOX_X, BOX_Y, lock-box.png's size)
 done
 PLAY
 sed -i "1i REAL=$src CALLER=$HOME" "$out/play.sh"
 bash "$here/../kit.sh" --theme dark "$@" --out "$out" --play "$out/play.sh" --time 150 play >"$out/kit.log" 2>&1 || { echo "lock-screens: the kit failed: $(tail -n 2 "$out/kit.log")" >&2; exit 2; }
 [[ -s $out/screens.log && -s $out/k6.png ]] || { echo "lock-screens: the play left no log or shots" >&2; exit 2; }
 # (each key: the moment of the last input before it, the dark's start, the light's; typed or not by
-# the squares in the box (LOCK4: 10 x 10, 16 apart, the row centred): runs of 8 or more columns off the empty
+# the squares in the box (8 x 8 dots, 16 apart, the row centred): runs of 8 or more columns off the empty
 # box in its middle rows, so the 2 px caret is none)
 python3 -I - "$out" "$art" <<'PY'
 import sys

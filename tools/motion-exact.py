@@ -5,8 +5,6 @@ is measured and compared with the formula.
     freeze                       (inside the play) the clock stopped at now
     frames DIR COUNT             (inside the play) COUNT frames into DIR: a shot, then 1/60 s on
     edge RUN KIND CURVE MS       every event of RUN (its folders NN-name, in order) against CURVE (de, nagare) over MS:
-                                 KIND rod   the lock's rod rising off the screen (its top row at x 960, the inks of dwl's lockroll):
-                                            at (H + 12) · (1 − curve) − 12
                                  KIND right a window's right edge on row 540 (the last pixel of the colour it has at rest), carried
                                             a screen's width to the left and back: from where it rests, to W to the left, and back
                                  KIND foot  a tiled window's foot (its bottom hairline, column W/2) unrolling from closed — its two
@@ -24,7 +22,6 @@ import time
 
 FRAME = 1000 / 60
 REFRESH = 1000 / 144   # (the headless output's mode: tools/hl-dwl.sh)
-ROD = ((63, 11, 0), (150, 73, 63))   # (dwl's lockroll: its first two rows)
 
 
 def clockfile():
@@ -84,13 +81,7 @@ def edge(run, kind, curve, ms):
         for k, im in enumerate(ev):
             p = min(1.0, (k * FRAME + REFRESH) / (ms2 if kind == "foot" and e else ms))
             c = curve(p)
-            if kind == "rod":
-                want = round((H + 12) * (1 - c)) - 12
-                px = im.load()
-                got = next((y for y in range(H - 1) if px[W // 2, y] == ROD[0] and px[W // 2, y + 1] == ROD[1]), None)
-                if not 0 <= want < H - 1:
-                    continue
-            elif kind == "foot":
+            if kind == "foot":
                 if e and p >= 1:          # (rolled up: gone)
                     continue
                 want = top + lo + round((h - lo) * (1 - c if e else c)) - 1

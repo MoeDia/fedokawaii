@@ -67,7 +67,7 @@ print(a(), a(), b())
 
 Press [[Esc]], type :wq and press [[Enter]]. Type lua warm.lua and press [[Enter]]. Compare with your prediction.
 
-Real: Type nvim greet.lua and press [[Enter]], then i. Write local function greet(name) that returns "hello, " .. name. Print greet("Dia"). Then write local function double(n) that returns n * 2 and print double(21). Save with [[Esc]], :wq, [[Enter]]. Type lua greet.lua and press [[Enter]].
+Real: Type nvim greet.lua and press [[Enter]], then i. Write local function greet(name) that returns "hello, " .. name. Print greet("Ada"). Then write local function double(n) that returns n * 2 and print double(21). Save with [[Esc]], :wq, [[Enter]]. Type lua greet.lua and press [[Enter]].
 
 Stretch: Write local function adder(k) that returns a function adding k to its argument. Make local plus5 = adder(5) and print plus5(10). Which name does the inner function keep?
 
@@ -82,7 +82,7 @@ The inner function keeps k. adder is finished, yet plus5 still sees k as 5, beca
 ```check
 run: lua greet.lua
 in: lua
-expect: hello, Dia
+expect: hello, Ada
 expect: 42
 ```
 
@@ -96,7 +96,7 @@ end
 local function double(n)
   return n * 2
 end
-print(greet("Dia"))
+print(greet("Ada"))
 print(double(21))
 ```
 

@@ -200,15 +200,15 @@ printf '%s\n' "$HOME/.cache" >"$HOME/.config/fedokawaii/backup-exclude"; run "BA
 
 case_ "PERF-02, PERF-08: the sample PERF-01 leaves — the desktop's wake-ups and the bar's CPU judged, apps listed only"
 WB=4242; printf '%s\n' "4242	0.30	4.0	60000	waybar" "5350	0.01	0.3	3500	bash /home/u/.local/bin/kawa-mem" \
-  "5351	0.02	1.0	3500	bash /home/u/.local/bin/kawa-timer bar" "7000	9.00	900.0	900000	/opt/helium/helium --type=renderer" >"/tmp/fk-perf-sample.$UID"
-run "PERF-02 the desktop's wake-ups"; eq "$RC" 0 "$OUT"; has "$OUT" "app    /opt/helium"
+  "5351	0.02	1.0	3500	bash /home/u/.local/bin/kawa-timer bar" "7000	9.00	900.0	900000	/opt/firefox/firefox --type=renderer" >"/tmp/fk-perf-sample.$UID"
+run "PERF-02 the desktop's wake-ups"; eq "$RC" 0 "$OUT"; has "$OUT" "app    /opt/firefox"
 run "PERF-08 the bar at rest"; eq "$RC" 0 "$OUT"; has "$OUT" "0.33 % in all"
 printf '%s\n' "4242	2.50	40.0	60000	waybar" >"/tmp/fk-perf-sample.$UID"
 run "PERF-02 the desktop's wake-ups"; eq "$RC" 1 "40 a second is too many"; has "$OUT" "TOO MANY"
 run "PERF-08 the bar at rest"; eq "$RC" 1 "2.5 % of a core"
 rm -f "/tmp/fk-perf-sample.$UID"; run "PERF-02 the desktop's wake-ups"; eq "$RC" 1 "no sample: a finding, never a pass"; WB=""
 case_ "PERF-03: each helper under its limit; an app is listed, never judged"
-stub ps "printf '%s\n' ' 90000 waybar' ' 3000 bash /h/.local/bin/kawa-mem' ' 2500000 /opt/helium/helium'"
+stub ps "printf '%s\n' ' 90000 waybar' ' 3000 bash /h/.local/bin/kawa-mem' ' 2500000 /opt/firefox/firefox'"
 run "PERF-03 every session process's memory (RSS)"; eq "$RC" 0 "$OUT"; has "$OUT" "app"
 stub ps "printf '%s\n' ' 300000 waybar'"; run "PERF-03 every session process's memory (RSS)"; eq "$RC" 1; has "$OUT" "OVER"
 rm -f "$STUBS/ps"
@@ -269,11 +269,11 @@ run "FONT-17 the terminal's face at its pin"; eq "$RC" 1 "the Nerd Font before i
 run "UPK-22 the timing harness is the toolkit's and runs"; eq "$RC" 0 "$OUT"
 
 case_ "every row the report adds this round parses as checks() splits it (mode, level, seven fields)"
-for n in $(grep -oE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|FETCH-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT" | sort -u); do
+for n in $(grep -oE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|PROMPT-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT" | sort -u); do
   l=$(grep -E "^$n " "$RPT"); f=${l#* | }; m=${f%% | *}; f=${f#* | }; v=${f%% | *}
   [[ $m =~ ^(user|ses|root)(\+full)?(\+solo)?(/[0-9]+)?$ && $v =~ ^(fail|warn|info)$ ]] && _ok || _no "$n: mode [$m] level [$v]"
 done
-eq "$(grep -cE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|FETCH-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT")" 115 "115 rows added this round (SPOT-08 folded into SPOT-07, O35)"
+eq "$(grep -cE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|PROMPT-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT")" 115 "115 rows added this round (SPOT-08 folded into SPOT-07, O35)"
 eq "$(grep -oE '^[A-Z0-9]+-[0-9]+[a-z]? ' "$RPT" | sort | uniq -d)" "" "no ID twice"
 
 case_ "BOOT-22: the start that made the disk's layout keeps no shutdown in its journal; any other start does"
@@ -353,15 +353,15 @@ r=$(row "KEY-11 Super+U is the system menu"); r=${r#*grep -q \'}; r=${r%%\'*}
 grep -q "$r" "$REPO/src/dwl/config.h" && _ok || _no "KEY-11's pattern is not in src/dwl/config.h: $r"
 has "$(row "FONT-02 the dot faces are crisp")" 'JetBrainsMono Nerd Font'
 
-case_ "FETCH-01: the shell asked on a terminal of its own (python's pty: no util-linux-script on a Server install) — never stopped, never without a terminal"
+case_ "PROMPT-01: the shell asked on a terminal of its own (python's pty: no util-linux-script on a Server install) — never stopped, never without a terminal"
 mkdir -p "$HOME/.local/share/blesh"
 printf '[[ -t 0 && -t 1 ]] && BLE_VERSION=0.4.0\n' >"$HOME/.bashrc"
-run "FETCH-01 the prompt (ble.sh)"; eq "$RC" 0 "$OUT"; has "$OUT" "BLE=0.4.0"
-lacks "$(row "FETCH-01 the prompt (ble.sh)")" "script -" "util-linux-script is no package of the desktop's"
+run "PROMPT-01 the prompt (ble.sh)"; eq "$RC" 0 "$OUT"; has "$OUT" "BLE=0.4.0"
+lacks "$(row "PROMPT-01 the prompt (ble.sh)")" "script -" "util-linux-script is no package of the desktop's"
 printf '[[ -t 0 && -t 1 ]] && BLE_VERSION=0.4.0\nprintf "\\033]133;C\\033\\\\"\n' >"$HOME/.bashrc"
-run "FETCH-01 the prompt (ble.sh)"; eq "$RC" 0 "$OUT"   # (ble.sh's OSC 133 mark sits right before the answer)
+run "PROMPT-01 the prompt (ble.sh)"; eq "$RC" 0 "$OUT"   # (ble.sh's OSC 133 mark sits right before the answer)
 printf 'echo "ble.sh: syntax error near x"\nBLE_VERSION=0.4.0\n' >"$HOME/.bashrc"
-run "FETCH-01 the prompt (ble.sh)"; eq "$RC" 1
+run "PROMPT-01 the prompt (ble.sh)"; eq "$RC" 1
 rm -f "$HOME/.bashrc"
 
 case_ "the bar as the toolkit writes it: BAR-10 (one click per item), BAR-11 (no hover box, no bottom line), NOTE-07 (every mako section names a sender)"

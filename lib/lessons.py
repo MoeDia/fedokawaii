@@ -265,7 +265,7 @@ def prose_words(section):
 
 
 def plain_words(section, key, name):
-    """short sentences; every key drawn as a keycap, [[Super+R]]"""
+    """short sentences; every key drawn as a keycap, [[Super+B]]"""
     _, prose = fences(section)
     text = " ".join(prose)
     for sentence in re.split(r"(?<=[.!?])\s+", text):

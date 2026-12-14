@@ -72,14 +72,10 @@ copy
 same
 has "$(python3 -c 'import sys; from PIL import Image; print(Image.open(sys.argv[1]).size)' "$REPO/configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png")" "(640, 360)"
 [[ $(cd "$REPO/configs/home/.local/share/fedokawaii" && echo */lock-map-*) == dark/lock-map-shiro.png ]] && _ok || _no "a lock map besides shiro is still there"
-case_ "the old lock's builders write nothing shipped (build-lock.py and build-heads.py retired, d1d): build-ink.py wants --out"
-for t in build-ink; do
-  (cd "$REPO" && python3 -B "tools/$t.py") >"$TMP/log" 2>&1 && _no "$t.py ran with no folder" || has "$(cat "$TMP/log")" "required"
-done
 
-case_ "build-lock4.py on a copy: the lock (ground, his card's two sides, the box, the dot, the caret, the saver's wall and scene), byte for byte; nothing of the v9 lock left"
+case_ "build-lock.py on a copy: the lock (ground, his card's two sides, the box, the dot, the caret, the saver's wall and scene), byte for byte; nothing of the v9 lock left"
 copy
-(cd "$G" && python3 -B tools/build-lock4.py --out configs/home/.local/share/fedokawaii) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
+(cd "$G" && python3 -B tools/build-lock.py --out configs/home/.local/share/fedokawaii) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
 eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo dark/lock-* dark/saver-*)" "dark/lock-box.png dark/lock-card-back.png dark/lock-card-face.png dark/lock-caret.png dark/lock-dot.png dark/lock-ground.png dark/lock-map-shiro.png dark/saver-scene.txt dark/saver-wall.png"
 eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-box.png light/lock-card-back.png light/lock-card-face.png light/lock-card-rim.png light/lock-caret.png light/lock-dot.png light/lock-ground.png light/saver-scene.txt light/saver-wall.png"

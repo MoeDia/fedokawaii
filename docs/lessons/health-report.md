@@ -22,7 +22,7 @@ fedokawaii report                your password, then a few minutes of checks
 nvim ~/fedokawaii-report.txt     the report opens at its first line
 ```
 ```output
-fedokawaii health report — 2026-11-08 21:10:04 +04 — fedokawaii — for dia
+fedokawaii health report — 2026-11-08 21:10:04 +04 — fedokawaii — for you
 made by fedokawaii-report in 118 s: 706 checks in tables, and the logs
 
 VERDICT: WORKS, WITH WARNINGS — 2 warnings

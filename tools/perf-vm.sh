@@ -19,7 +19,7 @@ RANDOM=$seed
 { bash "$here/vm-snap.sh" "$vm" revert pressed && bash "$here/vm-snap.sh" "$vm" start \
     && run --wait 600 && run --apply "$tree"; } >"$out/apply.log" 2>&1 \
   || { echo "perf-vm: $vm could not be reached or applied ($out/apply.log)" >&2; exit 2; }
-printf '%s\n' '' '[initial_session]' 'command = "/usr/local/bin/start-dwl"' 'user = "dia"' \
+printf '%s\n' '' '[initial_session]' 'command = "/usr/local/bin/start-dwl"' 'user = "fkuser"' \
   | run 'grep -q "^\[initial_session\]" /etc/greetd/fedokawaii.toml || sudo tee -a /etc/greetd/fedokawaii.toml >/dev/null'
 { echo "perf-vm $vm · runs $runs · seed $seed · tree $(git -C "$tree" rev-parse --short HEAD) · $(date '+%F %T %z')"
   run 'echo "kernel $(uname -r) · $(nproc) cpus · $(free -m | awk "/^Mem/{print \$2}") MiB · fedora $(rpm -E %fedora) · mood $(cat ~/.config/fedokawaii/mood 2>/dev/null || echo default)"'

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tests/session/test_term_float.sh — kawa-term --float, the small floating terminal window every popup of
-# the desktop opens in (books, notes, clipboard, wallpaper, network, system, file dialog): the
+# the desktop opens in (demo, notes, clipboard, wallpaper, network, system, file dialog): the
 # terminal server's window (never a second terminal beside it), one at a time with --once
 # — its key again closes it (a dialog's never) — and its exit status (0 opened · 1 no window · 2 misuse · 3
 # toggled closed, or closed a moment ago).
@@ -34,8 +34,8 @@ mkinside() { stub inside '[ -e /proc/self/fd/9 ] && echo "inside holds fd 9" >>"
 
 case_ "the terminal server opens it: app-id float, the title, the size; the command runs inside; exit 0"
 setup; mkinside
-rc 0 kawa-term --float books 100x27 -- inside --tui "a b" 'c"d'
-called '^footclient -a float -T books -W 100x27 -- sh -c : >"\$1"; m=\$1; shift; "\$@"; r=\$\?; echo ended >"\$m"; exit \$r kawa-term .*/kawa-term\.[A-Za-z0-9]+ inside --tui a b c"d$'
+rc 0 kawa-term --float demo 100x27 -- inside --tui "a b" 'c"d'
+called '^footclient -a float -T demo -W 100x27 -- sh -c : >"\$1"; m=\$1; shift; "\$@"; r=\$\?; echo ended >"\$m"; exit \$r kawa-term .*/kawa-term\.[A-Za-z0-9]+ inside --tui a b c"d$'
 called '^inside --tui a b c"d$'; not_called '^foot '
 m=("$RUN"/kawa-term.*); [[ ! -e ${m[0]} ]] && _ok || _no "its mark is left behind: ${m[*]}"
 case_ "the command's own exit status is not kawa-term --float's: it opened (exit 0)"
@@ -52,7 +52,7 @@ case_ "no terminal server (footclient opens nothing): no window, exit 1 — neve
 setup; mkinside; term footclient fail; rc 1 kawa-term --float --locked-title notes 80x25 -- inside x
 not_called '^foot '; not_called '^inside'
 case_ "the window was opened and then closed (Super+Q): never a second one"
-setup; mkinside; term footclient closed; rc 0 kawa-term --float books 100x27 -- inside; not_called '^foot '
+setup; mkinside; term footclient closed; rc 0 kawa-term --float demo 100x27 -- inside; not_called '^foot '
 eq "$(grep -c '^inside' "$CALLS")" 1
 case_ "the terminal server not listening yet (just after login, or being started again): footclient asked again until it opens — one window, exit 0 (the file dialog's \"no terminal window opened\")"
 setup; mkinside; export WAYLAND_DISPLAY=wayland-test
@@ -70,7 +70,7 @@ setup; mkinside; unset WAYLAND_DISPLAY; stub footclient 'exit 220'
 rc 1 kawa-term --float --dialog t 100x31 -- inside; eq "$(grep -c '^footclient' "$CALLS")" 1
 case_ "no terminal installed at all (command not found): exit 1, quiet"
 setup; stub footclient 'echo "footclient: not found" >&2; exit 127'; mkinside
-eq "$(kawa-term --float books 100x27 -- inside 2>&1; echo "rc=$?")" "rc=1"
+eq "$(kawa-term --float demo 100x27 -- inside 2>&1; echo "rc=$?")" "rc=1"
 
 # inside_up — how many "inside" run now (what runs in a window); opened NAME — wait until
 # "inside NAME" has started
@@ -82,13 +82,13 @@ outside() {   # outside NAME — the window of "inside NAME" closed from outside
 }
 case_ "--once: one window at a time — its key again closes it at once (exit 3; the call that opened it: 0), what ran in it hung up, its mark gone; another name opens its own"
 setup; mkinside; export KF_WAIT=$TMP/close
-kawa-term --float --once books books 100x27 -- inside first & p=$!; opened first
+kawa-term --float --once demo demo 100x27 -- inside first & p=$!; opened first
 rc 0 kawa-term --float --once notes notes 80x25 -- true "another name: its own window"
 not_called 'inside holds fd 9'
-eq "$(cat "$RUN/kawa-term-books.open" 2>/dev/null)" "$p" "its mark: its pid"
-rc 3 kawa-term --float --once books books 100x27 -- inside second
+eq "$(cat "$RUN/kawa-term-demo.open" 2>/dev/null)" "$p" "its mark: its pid"
+rc 3 kawa-term --float --once demo demo 100x27 -- inside second
 not_called '^inside second'
-[[ -e $RUN/kawa-term-books.open ]] && _no "the mark stayed (the bar's button lit)" || _ok
+[[ -e $RUN/kawa-term-demo.open ]] && _no "the mark stayed (the bar's button lit)" || _ok
 for ((i = 0; i < 300; i++)); do kill -0 "$p" 2>/dev/null || break; nap 0.01; done
 kill -0 "$p" 2>/dev/null && { _no "the open one did not close"; : >"$KF_WAIT"; } || _ok
 wait "$p"; eq "$?" 0 "the call that opened it: it opened (and is closed now)"
@@ -101,10 +101,10 @@ for n in 1 2 3 4 5 8 9; do
 /bin/sleep 0.15'"
 $WINDOW"                                          # (a window that takes its time to come up)
   pids=()
-  for ((i = 1; i <= n; i++)); do kawa-term --float --once books books 100x27 -- inside "n$i" & pids+=($!); nap 0.02; done
+  for ((i = 1; i <= n; i++)); do kawa-term --float --once demo demo 100x27 -- inside "n$i" & pids+=($!); nap 0.02; done
   for ((t = 0; t < 100; t++)); do   # (settled: as it ends up, within 5 s)
     up=0; for p in "${pids[@]}"; do kill -0 "$p" 2>/dev/null && ((up++)); done
-    lit=0; [[ -e $RUN/kawa-term-books.open ]] && lit=1
+    lit=0; [[ -e $RUN/kawa-term-demo.open ]] && lit=1
     got="$up $(inside_up) $lit"; [[ $got == "$((n % 2)) $((n % 2)) $((n % 2))" ]] && break; nap 0.05
   done
   eq "$got" "$((n % 2)) $((n % 2)) $((n % 2))" "$n presses: [calls waiting, what runs in windows, lit]"
@@ -112,30 +112,30 @@ $WINDOW"                                          # (a window that takes its tim
 done
 case_ "--once: the click on its bar button that just closed it (by clicking outside) does not open it again; the next click, or a key, does"
 setup; mkinside; export KF_WAIT=$TMP/close; press
-kawa-term --float --once books books 100x27 -- inside third & p=$!; opened third
+kawa-term --float --once demo demo 100x27 -- inside third & p=$!; opened third
 nap 0.05; press; outside third; wait "$p"   # (the press closes the popup)
-rc 3 kawa-term --float --once books books 100x27 -- inside fourth; not_called '^inside fourth'
+rc 3 kawa-term --float --once demo demo 100x27 -- inside fourth; not_called '^inside fourth'
 unset KF_WAIT
-rc 0 kawa-term --float --once books books 100x27 -- inside fifth; called '^inside fifth'
+rc 0 kawa-term --float --once demo demo 100x27 -- inside fifth; called '^inside fifth'
 case_ "--once: … but only that click, and only for a moment: a second later its key opens it"
 setup; mkinside; export KF_WAIT=$TMP/close; press
-kawa-term --float --once books books 100x27 -- inside a & p=$!; opened a
+kawa-term --float --once demo demo 100x27 -- inside a & p=$!; opened a
 nap 0.05; press; outside a; wait "$p"; unset KF_WAIT
-touch -d '2 seconds ago' "$RUN/kawa-term-books.closed"
-rc 0 kawa-term --float --once books books 100x27 -- inside b; called '^inside b'
+touch -d '2 seconds ago' "$RUN/kawa-term-demo.closed"
+rc 0 kawa-term --float --once demo demo 100x27 -- inside b; called '^inside b'
 case_ "--once: closed from outside with no press on the bar since it opened (another window opened, Super+Q): its key opens it again at once"
 setup; mkinside; export KF_WAIT=$TMP/close; press; touch -d '1 second ago' "$RUN/dwl-pointer"
-kawa-term --float --once books books 100x27 -- inside c & p=$!; opened c
+kawa-term --float --once demo demo 100x27 -- inside c & p=$!; opened c
 outside c; wait "$p"; unset KF_WAIT
-[[ ! -e $RUN/kawa-term-books.closed ]] && _ok || _no "marked closed by a click"
-rc 0 kawa-term --float --once books books 100x27 -- inside d; called '^inside d'
+[[ ! -e $RUN/kawa-term-demo.closed ]] && _ok || _no "marked closed by a click"
+rc 0 kawa-term --float --once demo demo 100x27 -- inside d; called '^inside d'
 case_ "--once: a window that ended by itself (Esc) opens again at once with the same key"
 setup; mkinside
-rc 0 kawa-term --float --once books books 100x27 -- inside fifth
-[[ ! -e $RUN/kawa-term-books.closed ]] && _ok || _no "a window that ended by itself is marked closed from outside"
-rc 0 kawa-term --float --once books books 100x27 -- inside sixth; called '^inside sixth'
-KF_RC=1 rc 0 kawa-term --float --once books books 100x27 -- inside seventh   # (Esc in a menu: its own non-zero end)
-rc 0 kawa-term --float --once books books 100x27 -- inside eighth; called '^inside eighth'
+rc 0 kawa-term --float --once demo demo 100x27 -- inside fifth
+[[ ! -e $RUN/kawa-term-demo.closed ]] && _ok || _no "a window that ended by itself is marked closed from outside"
+rc 0 kawa-term --float --once demo demo 100x27 -- inside sixth; called '^inside sixth'
+KF_RC=1 rc 0 kawa-term --float --once demo demo 100x27 -- inside seventh   # (Esc in a menu: its own non-zero end)
+rc 0 kawa-term --float --once demo demo 100x27 -- inside eighth; called '^inside eighth'
 
 case_ "--once --dialog: its key again leaves it open (exit 3) — a job in it is never cut short; app-id kawa-dialog"
 setup; mkinside; export KF_WAIT=$TMP/close
@@ -147,19 +147,19 @@ nap 0.3; kill -0 "$p" 2>/dev/null && _ok || _no "the dialog's key again closed i
 : >"$KF_WAIT"; wait "$p"; eq "$?" 0 "it ran to its end"; unset KF_WAIT
 
 case_ "--once after a run that was killed (its lock file left behind): opens as usual"
-setup; mkinside; : >"$RUN/kawa-term-books.lock"; rc 0 kawa-term --float --once books books 100x27 -- inside
+setup; mkinside; : >"$RUN/kawa-term-demo.lock"; rc 0 kawa-term --float --once demo demo 100x27 -- inside
 called '^inside'
 
 case_ "misuse: exit 2, no window (and never a hang)"
 setup; mkinside
-for args in "" "books" "books 100x27" "books 100x27 --" "books 100x27 inside" "books 100 -- inside" "books 100x -- inside" \
-            "books x27 -- inside" "books 100x27x2 -- inside" "books -1x5 -- inside" "--bogus books 100x27 -- inside" \
-            "--once" "--once books" "--once Books books 100x27 -- inside" "--once ../x books 100x27 -- inside" \
-            "--once  books 100x27 -- inside"; do
+for args in "" "demo" "demo 100x27" "demo 100x27 --" "demo 100x27 inside" "demo 100 -- inside" "demo 100x -- inside" \
+            "demo x27 -- inside" "demo 100x27x2 -- inside" "demo -1x5 -- inside" "--bogus demo 100x27 -- inside" \
+            "--once" "--once demo" "--once Books demo 100x27 -- inside" "--once ../x demo 100x27 -- inside" \
+            "--once  demo 100x27 -- inside"; do
   # shellcheck disable=SC2086  # the words are the arguments
   rc 2 timeout 10 kawa-term --float $args
 done
-rc 2 timeout 10 kawa-term --float --once "" books 100x27 -- inside
+rc 2 timeout 10 kawa-term --float --once "" demo 100x27 -- inside
 rc 2 timeout 10 kawa-term --float "" 100x27 -- inside
 not_called '^footclient'; not_called '^inside'
 case_ "--help: what it does, exit 0"
@@ -174,9 +174,9 @@ called "^footclient -a float -T -x \\\$\\(touch .*pwned\\) \`touch .*pwned\` \"q
 called "^inside \\\$\\(touch .*pwned\\)   sp \$"
 [[ ! -e $P ]] && _ok || _no "a title ran as a command"
 case_ "a runtime folder with a space; none at all (exit 1, no window)"
-setup; mkinside; mkdir -p "$TMP/run time"; XDG_RUNTIME_DIR="$TMP/run time" rc 0 kawa-term --float --once books books 100x27 -- inside
-[[ -e "$TMP/run time/kawa-term-books.lock" ]] && _ok || _no "the lock is not in the runtime folder"
-reset_calls; rc 1 env -u XDG_RUNTIME_DIR kawa-term --float books 100x27 -- inside; not_called '^footclient'
+setup; mkinside; mkdir -p "$TMP/run time"; XDG_RUNTIME_DIR="$TMP/run time" rc 0 kawa-term --float --once demo demo 100x27 -- inside
+[[ -e "$TMP/run time/kawa-term-demo.lock" ]] && _ok || _no "the lock is not in the runtime folder"
+reset_calls; rc 1 env -u XDG_RUNTIME_DIR kawa-term --float demo 100x27 -- inside; not_called '^footclient'
 
 case_ "a Turkish locale (where [a-z] leaves out i): the clipboard, the what-changed (diff) and the wallpaper windows still open"
 wait "$LOCPID" 2>/dev/null

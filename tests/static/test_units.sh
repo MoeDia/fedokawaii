@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tests/static/test_units.sh — B4 G3-13: sizes as the SI writes them (docs/design-system.md §16 Units: kB, MB, GB, a
-# thousand bytes each). Every size the desktop shows — yazi's list and card, books, downloads, file tools, shrink,
+# thousand bytes each). Every size the desktop shows — yazi's list and card, downloads, file tools, shrink,
 # torrents — says kB, never KB, and counts in thousands, never 1024.
 . "$(dirname "$0")/../lib/harness.sh"
 

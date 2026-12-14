@@ -66,7 +66,7 @@ the functions a program offers for other code to call
 ## exercise
 Warm-up: Predict first. The three lines below make a group, an autocommand in it, and fire the event once. How many times does x print? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type three lines. First: local g = vim.api.nvim_create_augroup("w", { clear = true }). Second: vim.api.nvim_create_autocmd("User", { group = g, pattern = "X", callback = function() print("x") end }). Third: vim.api.nvim_exec_autocmds("User", { pattern = "X" }). Press [[Esc]], type :wq and press [[Enter]]. Type nvim --clean -l warm.lua 2>&1 and press [[Enter]]. Compare with your prediction.
 
-Real: Type nvim cmds.lua and press [[Enter]], then i. Make an augroup "mine". In it, an autocommand on the User event with pattern "Saved" whose callback prints "saved". Make the user command Greet with nargs = 1 that prints "hi " .. o.args. Fire the event with vim.api.nvim_exec_autocmds and run vim.cmd("Greet dia"). Save with [[Esc]], :wq, [[Enter]]. Type nvim --clean -l cmds.lua 2>&1 and press [[Enter]].
+Real: Type nvim cmds.lua and press [[Enter]], then i. Make an augroup "mine". In it, an autocommand on the User event with pattern "Saved" whose callback prints "saved". Make the user command Greet with nargs = 1 that prints "hi " .. o.args. Fire the event with vim.api.nvim_exec_autocmds and run vim.cmd("Greet ada"). Save with [[Esc]], :wq, [[Enter]]. Type nvim --clean -l cmds.lua 2>&1 and press [[Enter]].
 
 Stretch: Run the user command twice, and fire the event twice. Does saved print twice? Why is clear = true safe here?
 
@@ -82,7 +82,7 @@ Yes, twice: two events, two calls. clear = true only matters when the group is m
 run: nvim --clean -l cmds.lua 2>&1
 in: lua
 expect: saved
-expect: hi dia
+expect: hi ada
 ```
 
 ## answer
@@ -101,7 +101,7 @@ vim.api.nvim_create_user_command("Greet", function(o)
   print("hi " .. o.args)
 end, { nargs = 1 })
 vim.api.nvim_exec_autocmds("User", { pattern = "Saved" })
-vim.cmd("Greet dia")
+vim.cmd("Greet ada")
 ```
 
 ## behind

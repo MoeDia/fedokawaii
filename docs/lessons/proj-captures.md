@@ -19,8 +19,8 @@ A tiny project, saved in three commits. Its log tells how it was made:
 ```bash
 git init -q -b main captures
 cd captures
-git config user.name "Dia"
-git config user.email "dia@example.org"
+git config user.name "Ada"
+git config user.email "ada@example.org"
 echo 'from captures import month' > test_names.py
 git add test_names.py
 git commit -q -m "add tests"
@@ -60,7 +60,7 @@ On this PC that folder is /usr/local/lib/fedokawaii/docs/projects. The finished 
 ## exercise
 Warm-up: Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/captures and press [[Enter]], then cd ~/dojo/projects/captures and [[Enter]]. Type git init -b main and press [[Enter]]. Predict: what does git log say before any commit? Type git log and press [[Enter]].
 
-Real: Type git config user.name "Dia" and press [[Enter]], then git config user.email "dia@example.org" and [[Enter]]. The test comes first. Type nvim test_names.py and press [[Enter]], then i. Type:
+Real: Type git config user.name "Ada" and press [[Enter]], then git config user.email "ada@example.org" and [[Enter]]. The test comes first. Type nvim test_names.py and press [[Enter]], then i. Type:
 
 ```python
 from captures import month
@@ -106,8 +106,8 @@ Three commits, in the order of the story.
 ```do
 mkdir -p captures
 git -C captures init -q -b main
-git -C captures config user.name "Dia"
-git -C captures config user.email "dia@example.org"
+git -C captures config user.name "Ada"
+git -C captures config user.email "ada@example.org"
 ```
 ```file captures/test_names.py
 from captures import month

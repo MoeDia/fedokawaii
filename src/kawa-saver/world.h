@@ -11,8 +11,8 @@
  *   the air        1/2 size: embers rising (dark), gold dust and petals falling (light)
  *   the seal       the time, stamped at another third of the frame every minute, its digits cut out: the painting shows faintly through them
  *
- * A scene that says `plain` (design v9, 17 Nov 2026: tools/build-lock4.py — the night with its lantern out but for an ember,
- * the sun a ring) is the painting and its strips and nothing else: no shade, haze, air or seal, nothing soft, nothing
+ * A scene that says `plain` (design v9, 17 Nov 2026: tools/build-lock.py — the desk's solid colour alone,
+ * no sun) is the painting and its strips and nothing else: no shade, haze, air or seal, nothing soft, nothing
  * moving (S225.18: its strips stand at their first frame). It comes at once, as the lock does, and leaves
  * at once: dwl rolls it up off the desktop, or lets the lock under it — the same picture, awake — show.
  */
@@ -60,7 +60,7 @@ static const struct mood {
 	float rest, deep; /* what the sleeping figure's own light gives at its middle: on the breath out, how much more on the breath in */
 } moods[2] = {
 	{ 0.86f, 0.62f, 1.25f, 0.13f, 0.06f },     /* the dark: hard, a dungeon carved out of black by its fire, the mask a dim shape breathing in it */
-	{ 0.18f, 0.70f, 1.0f, 0.20f, 0.10f },      /* the light: the gold hour in the sky, the lanterns warm against it */
+	{ 0.18f, 0.70f, 1.0f, 0.20f, 0.10f },      /* the light: the gold hour in the sky, the torches warm against it */
 };
 static const struct mood *M;
 
@@ -228,7 +228,7 @@ static bool read_palette(const char *home)
 	return true;
 }
 
-/* the mood (current's link), its words (saver-scene.txt: tools/build-lock4.py) and its strips */
+/* the mood (current's link), its words (saver-scene.txt: tools/build-lock.py) and its strips */
 static bool read_art(const char *home)
 {
 	char cur[4096], link[64], p[4200], line[256];

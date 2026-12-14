@@ -120,7 +120,7 @@ case_ "as you: the commands meant for your session run as you, in your home (nev
 lacks "$REP" "failed to run command ‘runuser’"; lacks "$REP" "failed to run command ‘asu’"
 has "$(grep -A3 '^── the fonts the desktop uses (as fkuser)' <<<"$REP")" "Sumi UI"
 grep -qP '^INFO\t18\. screen sharing and the file dialog\tSHARE-05 the share log\t\(no screen shared yet: /home/fkuser/\.cache/kawa-share\.log\)$' <<<"$REP" && _ok || _no "a row as you did not see your home: $(grep -P '\tSHARE-05 the share log\t' <<<"$REP")"
-l=$(grep -P '^(ok|FAIL)\t27\. applications\tFETCH-01 the prompt \(ble\.sh\)\t' <<<"$REP"); [[ -n $l && $l != *"not installed"* ]] && _ok || _no "ble.sh (a file in your home, not a program) not found: $l"
+l=$(grep -P '^(ok|FAIL)\t27\. applications\tPROMPT-01 the prompt \(ble\.sh\)\t' <<<"$REP"); [[ -n $l && $l != *"not installed"* ]] && _ok || _no "ble.sh (a file in your home, not a program) not found: $l"
 lacks "$(sed -n '/^── 9\. the session.s programs · RES-04/,/^── /p' <<<"$REP" | grep -E '^T')" "bash" "the shell probe left a stopped bash behind"   # (zombies: the test machine's own, its PID 1 reaps none)
 
 case_ "every program, run: a broken one FAILs with its output, a missing optional one WARNs"

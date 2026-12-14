@@ -6,7 +6,7 @@
 #   the label   the first tile on the right: what plays — a television with its antenna for a
 #               video, the cassette for sound —, the title, a dash, the artist or the channel,
 #               quieter (design-system §8, §13). The picture is one drawing, still: it never
-#               steps, and there is no meter (the bar has no wings, no cava runs)
+#               steps, and there is no meter (the bar has no wings)
 #   paused      the same picture; the title muted. No player → hidden
 # A video or sound: mpv says by its file's name; a browser (Firefox: Chromium's MPRIS gives no
 # address, its picture a PNG of its own) by the picture's shape — a video's frame is wide, a

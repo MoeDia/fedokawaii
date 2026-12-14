@@ -2,7 +2,7 @@
 """/usr/local/bin/kawa-greet USER — the login screen. greetd runs it in cage (a kiosk
 compositor: one full-screen window) on tty1, as its own user (greetd).
 
-It is the lock screen — the first lock of the day (his card, S239, S241.1; tools/build-lock4.py, the same pictures
+It is the lock screen — the first lock of the day (his card, S239, S241.1; tools/build-lock.py, the same pictures
 kawa-lockmod draws): the desk's one colour, his card face down at 4 px an art pixel, its top at y 230, the box 32 px
 under it, an accent dot for every key typed, 16 px apart, the row centred, never more than 14 shown, then the caret.
 A wrong password: the card shakes sideways (-10 10 -8 8 -5 5 -2 0 px, 40 ms a step), then the dots clear; it stays face

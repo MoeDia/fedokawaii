@@ -25,11 +25,11 @@ for l in "undo last update:n" update:u learn:l typing:t chess:c; do has "$(<"$RE
 
 case_ "a broken lesson is caught: a check that already passes, a need not taught yet, a day too long, an example that prints otherwise"
 W=$TMP/course; mkdir -p "$W"; cp "$F"/*.md "$W/"
-sed -i 's/^needs: .*/needs: [triad]/' "$W/variables.md"
+sed -i 's/^needs: .*/needs: [nothing-here]/' "$W/variables.md"
 sed -i 's/^minutes: .*/minutes: 25/' "$W/numbers.md"
 sed -i 's/^I am learning Python$/I am learning C/' "$W/first-print.md"
 out=$(python3 -B -I "$C/lessons_course.py" "$W" "$REPO/docs/lessons/syllabus.tsv" "$REPO" 2>&1)
-has "$out" "variables needs triad" "no complaint about the need"
+has "$out" "variables needs nothing-here" "no complaint about the need"
 has "$out" "minutes, a day is" "no complaint about the day"
 has "$out" "FAIL day 1 first-print: example prints its output: printed" "no complaint about the example"
 done_

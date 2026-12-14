@@ -1,6 +1,6 @@
 /*
  * kawa-lockmod — the lock screen's own part of gtklock (a gtklock 4 module; kawa-lock loads it
- * with -m ~/.local/lib/fedokawaii/kawa-lockmod.so). His card (S239, S241.1, 10 Dec 2026; tools/build-lock4.py):
+ * with -m ~/.local/lib/fedokawaii/kawa-lockmod.so). His card (S239, S241.1, 10 Dec 2026; tools/build-lock.py):
  *
  *  The scene. KAWA_LOCK_ART/lock-ground.png (the desk, 1920 x 1080), lock-card-back.png and lock-card-face.png (his
  *  drawing, 71 and 70 x 101 art px, drawn 4 screen px each, centred, its top at y 230; its own border, no frame round

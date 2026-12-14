@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# tools/lock-tanuki-proof.sh MOOD [DIR] — the lock (LOCK4) in the real gtklock and the real module, in a headless
+# tools/lock-proof.sh MOOD [DIR] — the card lock in the real gtklock and the real module, in a headless
 # dwl fenced off the session (own runtime dir and home, no D-Bus, its own Wayland): types, deletes, a wrong try, the
 # right one. Test-only and nowhere in the install: a PAM stand-in (fake words, no real password is ever near it) and
 # a second module for Enter and BackSpace (wtype's never reach GTK 3's key bindings). DIR: a whole art folder
-# (build-lock4.py --out), the shipped configs/home/.local/share/fedokawaii/MOOD when left out. Its frames: sheet.png
-# (6 moments) to look at (LOCK4: ground, box, squares, caret), and states/ (O30: the sheets' lock rows, full size):
-# lock.png at rest, lock-typed.png, lock-wrong.png (the shake's widest step), lock-unroll.png (the rod nearest the
-# screen's middle, the desk's solid colour under it: swaybg with the theme's C_DESK, as the session has it). (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
-#   bash tools/lock-tanuki-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
-#   bash tools/lock-tanuki-proof.sh light /dev/shm/lock4/light
+# (build-lock.py --out), the shipped configs/home/.local/share/fedokawaii/MOOD when left out. Its frames: sheet.png
+# (6 moments) to look at (the ground, his card, the box of dots, the caret), and states/ (O30: the sheets' lock rows,
+# full size): lock.png at rest, lock-typed.png, lock-wrong.png (the shake's widest step), lock-unroll.png (the unlock's
+# edge nearest the screen's middle, the desk's solid colour under it: swaybg with the theme's C_DESK, as the session
+# has it).
+#   bash tools/lock-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
+#   bash tools/lock-proof.sh light /dev/shm/lock4/light
 #   DWL=PATH: that dwl binary (a tree's: tools/kit-tree.sh), not the installed one
-#   MEASURE=1 bash tools/lock-tanuki-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
+#   MEASURE=1 bash tools/lock-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
 #     tools/framestat.py) and cpu: gtklock's CPU ms over 5 s untouched and over the typing (r28 s79d)
 set -eu
 mood=$1

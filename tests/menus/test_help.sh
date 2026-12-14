@@ -104,8 +104,8 @@ done
 for t in "~/dojo/fedokawaii" "btop2" "Yazi"; do
   keys_setup; focus footclient "$t"; answer esc; kawa-help; eq "$(parts | cut -d' ' -f1)" launch "titled $t"
 done
-case_ "one of ours by its app id: Git lazygit, Disk usage gdu, Tables visidata, Torrents its own, zathura, mpv; Helium: the desktop's first"
-for t in kawa-git:lazygit kawa-disk:gdu kawa-tables:visidata kawa-torrents:torrents org.pwmt.zathura:zathura mpv:mpv helium:launch; do
+case_ "one of ours by its app id: Git lazygit, Disk usage gdu, Tables visidata, Torrents its own, zathura, mpv; Firefox: the desktop's first"
+for t in kawa-git:lazygit kawa-disk:gdu kawa-tables:visidata kawa-torrents:torrents org.pwmt.zathura:zathura mpv:mpv firefox:launch; do
   keys_setup; focus "${t%%:*}" "a title"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "${t#*:}" "app id ${t%%:*}"
 done

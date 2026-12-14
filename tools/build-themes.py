@@ -70,18 +70,18 @@ def colors_sh(m, p):
              "# shellcheck shell=bash disable=SC2034",
              f"THEME={m}"]
     lines += [f"C_{k.upper()}={p[k]}" for k in keys]
-    lines.append(f"C_GOLD={GOLD[m]}   # the lanterns' gold: the sun (S100)")
+    lines.append(f"C_GOLD={GOLD[m]}   # the sun's gold (S100)")
     lines.append(f"C_DESK={DESK[m]}   # the desk's solid colour: the wallpaper's default, the lock, the saver, the login (S206.1)")
     lines.append(f'C_ANSI="{" ".join(ansi(p))}"   # the 16 terminal colours (theme.sh: console palette)')
     return "\n".join(lines) + "\n"
 
 
-# GOLD: the lanterns' gold (the sun, S100)
+# GOLD: the sun's gold (S100)
 GOLD = {"dark": "e2b540", "light": "986f2d"}
 # DESK: the desk's one solid colour, under everything (S206.1, his numbers, Mon 23 Nov 2026: "a solid colour for both
 # themes that matches our theme DNA"): the wallpaper's default, the lock's, the screensaver's and the login's ground —
 # dark (16, 14, 13), the lock's warm black, a step under the windows' ground; light (241, 235, 215), the cream, a step
-# lighter than the windows. tools/build-lock4.py draws from it, kawa-wallpaper reads C_DESK
+# lighter than the windows. tools/build-lock.py draws from it, kawa-wallpaper reads C_DESK
 DESK = {"dark": "100e0d", "light": "f1ebd7"}
 
 

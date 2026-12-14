@@ -281,12 +281,10 @@ def palette():
     ink, umber = W["Black"], mix("Vandyke Brown", "Black", 0.45)
     kami = {
         "dark": dict(hair=rgba(P["dark"]["text"], 128), shadow=(rgba(ink, 170), rgba(ink, 80)), rule=P["dark"]["edge"],
-                     red=P["dark"]["accent"], gold=P["dark"]["gold"], rod=mix("Vandyke Brown", "Black", 0.1),
-                     rod_hi=mix("Pale Raw Umber", "Isabella Color", 0.3), rod_dk=mix("Black", "Vandyke Brown", 0.2),
+                     red=P["dark"]["accent"], gold=P["dark"]["gold"],
                      fibre_t=0.06, fibre_to="ffffff"),
         "light": dict(hair=rgba(P["light"]["strong"], 215), shadow=(rgba(umber, 110), rgba(umber, 48)), rule=P["light"]["edge"],
-                      red=P["light"]["accent"], gold=P["light"]["gold"], rod=mix("Vandyke Brown", "Pale Raw Umber", 0.2),
-                      rod_hi=mix("Pale Raw Umber", "Isabella Color", 0.45), rod_dk=mix("Vandyke Brown", "Black", 0.4),
+                      red=P["light"]["accent"], gold=P["light"]["gold"],
                       fibre_t=0.6, fibre_to="ffffff"),
     }
     tile = {"dark": mix(P["dark"]["ground"], "Pale Raw Umber", 0.16), "light": mix("Sulpher Yellow", "White", 0.45)}

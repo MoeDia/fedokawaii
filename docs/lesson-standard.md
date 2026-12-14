@@ -35,7 +35,7 @@ So: easy to follow, hard to answer. Every step is spelled out; the thinking is t
   one line, "a private folder of Python packages for one project" (100 columns at most). A word has
   one meaning in the whole course: the glossary (`load()["glossary"]`) is collected from the boxes,
   and a second, different definition is refused.
-- **Keys are keycaps:** written `[[Super+R]]`, drawn as the keycaps of h2. A bare
+- **Keys are keycaps:** written `[[Super+B]]`, drawn as the keycaps of h2. A bare
   `Super+…`, `Ctrl+…`, `Alt+…`, `Shift+…` in prose is refused.
 - **Real, relatable examples:** his folders, his notes, his books, his desktop.
 - **Puzzles that make him think:** predict the output before running it, find the bug, fill in the

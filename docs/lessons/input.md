@@ -22,10 +22,10 @@ name = input("name? ")
 years = int(input("years? "))
 print(f"{name} {years + 1}")
 EOF
-printf 'Dia\n11\n' | python3 ask.py
+printf 'Ada\n11\n' | python3 ask.py
 ```
 ```output
-name? years? Dia 12
+name? years? Ada 12
 ```
 
 ## idea
@@ -83,7 +83,7 @@ Typed keys do not go straight to the program. The terminal keeps the line until 
 
 ```picture
 <svg viewBox="0 0 400 90" role="img" aria-label="a pipe: printf's two lines flow through the | sign into ask.py's input, which reads them in turn">
-<g data-step="1"><rect class="line" x="8" y="8" width="96" height="40" rx="2"/><text class="ink" x="56" y="33" text-anchor="middle">printf</text><text class="soft" x="56" y="74" text-anchor="middle">Dia, 11</text></g>
+<g data-step="1"><rect class="line" x="8" y="8" width="96" height="40" rx="2"/><text class="ink" x="56" y="33" text-anchor="middle">printf</text><text class="soft" x="56" y="74" text-anchor="middle">Ada, 11</text></g>
 <g data-step="2"><line class="line" x1="108" y1="28" x2="186" y2="28"/><text class="mark" x="199" y="34" text-anchor="middle">|</text><line class="line" x1="212" y1="28" x2="290" y2="28"/></g>
 <g data-step="3"><rect class="mark" x="294" y="8" width="98" height="40" rx="2"/><text class="mark" x="343" y="33" text-anchor="middle">ask.py</text><text class="soft" x="343" y="74" text-anchor="middle">input, input</text></g>
 </svg>

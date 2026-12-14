@@ -17,14 +17,14 @@ a: what is this, how do I run it, how do I know it works
 The start of a licence file, and its three first lines read back:
 
 ```bash
-printf 'MIT License\n\nCopyright (c) 2026 Dia\n\nPermission is hereby granted, free of charge\n' > LICENSE
+printf 'MIT License\n\nCopyright (c) 2026 Ada\n\nPermission is hereby granted, free of charge\n' > LICENSE
 head -n 3 LICENSE
 grep -c 'free of charge' LICENSE
 ```
 ```output
 MIT License
 
-Copyright (c) 2026 Dia
+Copyright (c) 2026 Ada
 1
 ```
 
@@ -98,8 +98,8 @@ Four commits; the licence is the MIT text, whole, with one line filled in.
 ```do
 mkdir -p site
 git -C site init -q -b main
-git -C site config user.name "Dia"
-git -C site config user.email "dia@example.org"
+git -C site config user.name "Ada"
+git -C site config user.email "ada@example.org"
 ```
 ```file site/test_site.py
 page = open("index.html").read()

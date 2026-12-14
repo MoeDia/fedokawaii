@@ -167,9 +167,9 @@ ripgrep                         a command: rg
 fd-find                         a command: fd
 fzf                             the shell's and the windows' fuzzy lists
 file                            a command
-7zip                            a command: archives (Files opens them; Books' comic covers and pages)
+7zip                            a command: archives (Files opens them)
 zstd                            a command: .tar.zst archives (File tools)
-unrar                           a command: RAR archives (File tools; Books' .cbr comics)
+unrar                           a command: RAR archives (File tools)
 eza                             a command: ls
 zoxide                          the shell's z
 tldr                            a command: examples

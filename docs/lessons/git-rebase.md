@@ -19,8 +19,8 @@ main moved on while idea was being written. The branch is replayed on top of mai
 ```bash
 git init -q -b main proj
 cd proj
-git config user.name "Dia"
-git config user.email "dia@example.org"
+git config user.name "Ada"
+git config user.email "ada@example.org"
 echo one > a.txt
 git add a.txt
 git commit -q -m "one"

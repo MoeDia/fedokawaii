@@ -20,7 +20,7 @@ A player with a name, lives that change, and a speed:
 
 ```rust
 fn main() {
-    let name = "Dia";
+    let name = "Ada";
     let mut lives = 3;
     lives = lives - 1;
     let speed: f64 = 1.5;
@@ -28,7 +28,7 @@ fn main() {
 }
 ```
 ```output
-Dia has 2 lives at speed 1.5
+Ada has 2 lives at speed 1.5
 ```
 
 ## idea
@@ -47,7 +47,7 @@ Rust's usual whole number: 4 bytes, from about minus 2.1 billion to 2.1 billion
 a number with a decimal point, in 8 bytes, such as 1.5
 ```
 ```term &str
-a piece of text that is only looked at, such as "Dia" in quotes; it cannot grow
+a piece of text that is only looked at, such as "Ada" in quotes; it cannot grow
 ```
 
 You write the type yourself when you want another one, after a colon: let level: u8 = 7.
@@ -78,7 +78,7 @@ fn main() {
 
 Press [[Esc]], type :wq and press [[Enter]]. Type rustc warm.rs and press [[Enter]]. You see error[E0384]: cannot assign twice to immutable variable `lives`. Under help: rustc shows let mut lives = 3; with +++ under mut. Add it: type nvim warm.rs and press [[Enter]]. Type gg, press j, then w twice: the cursor is on lives. Press i, type mut and a space, press [[Esc]], type :wq and press [[Enter]]. Type rustc warm.rs && ./warm and press [[Enter]]: 2.
 
-Real: Type nvim vars.rs and press [[Enter]], then i. In main make a mutable lives at 3 and a name "Dia". Subtract 1 from lives. Print Dia has 2 lives with two holes. Then make level a u8 of 7 and print level 7. Save: [[Esc]], :wq, [[Enter]]. Type rustc vars.rs && ./vars and press [[Enter]]. You see both lines.
+Real: Type nvim vars.rs and press [[Enter]], then i. In main make a mutable lives at 3 and a name "Ada". Subtract 1 from lives. Print Ada has 2 lives with two holes. Then make level a u8 of 7 and print level 7. Save: [[Esc]], :wq, [[Enter]]. Type rustc vars.rs && ./vars and press [[Enter]]. You see both lines.
 
 Stretch: Lives never go below zero, so lives: u8 seems right. In warm.rs, make it let mut lives: u8 = 0; and keep lives = lives - 1. Predict: does rustc build it, and what does ./warm print? Try it. Then explain it back: type nvim ~/notes/explain-rust-variables.md and press [[Enter]], then i. In your own words: what differs between Python's types and Rust's? Save, then read the second hint.
 
@@ -95,7 +95,7 @@ Your words should say: Python is dynamic, Rust static; a Python name may change 
 ```check
 run: rustc vars.rs && ./vars
 in: rs
-expect: Dia has 2 lives
+expect: Ada has 2 lives
 expect: level 7
 ```
 
@@ -105,7 +105,7 @@ lives is mut because it changes; name and level never do.
 ```file vars.rs
 fn main() {
     let mut lives = 3;
-    let name = "Dia";
+    let name = "Ada";
     lives = lives - 1;
     println!("{} has {} lives", name, lives);
     let level: u8 = 7;

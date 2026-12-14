@@ -8,7 +8,7 @@
 # console logged. Its files live in ~/VM/harness/NAME/; the finished install becomes
 # base.qcow2 (never written again) and every run uses an overlay over it (tools/vm-snap.sh).
 #   bash tools/vm-create.sh NAME [--release 45] [--port 2222] [--ram 8192] [--cpus 6] [--disk 60]
-# The guest: user dia with no password at all (locked: the harness key, ~/VM/harness/id_ed25519,
+# The guest: user fkuser with no password at all (locked: the harness key, ~/VM/harness/id_ed25519,
 # and sudo without one); nothing of the owner's (his password, keys) ever goes in.
 # Exit 0 ready (ssh answers) · 1 the install failed (the serial log says why) · 2 misuse.
 set -u
@@ -62,8 +62,8 @@ keyboard us
 timezone Asia/Dubai --utc
 network --bootproto=dhcp --hostname=fk-$name --activate
 rootpw --lock
-user --name=dia --groups=wheel --lock
-sshkey --username=dia "$(cat "$H/id_ed25519.pub")"
+user --name=fkuser --groups=wheel --lock
+sshkey --username=fkuser "$(cat "$H/id_ed25519.pub")"
 url --url=$tree
 ${updates:+repo --name=updates --baseurl=$updates}
 firstboot --disable
@@ -82,7 +82,7 @@ services --enabled=sshd
 openssh-server
 %end
 %post
-echo 'dia ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/90-harness
+echo 'fkuser ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/90-harness
 chmod 440 /etc/sudoers.d/90-harness
 %end
 poweroff
@@ -110,7 +110,7 @@ echo "$port" >"$D/port"
 virsh -c qemu:///session start "fk-$name" >/dev/null || exit 1
 for _ in $(seq 120); do
   ssh -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=3 \
-    -i "$H/id_ed25519" -p "$port" dia@127.0.0.1 true 2>/dev/null && { echo "vm-create: fk-$name ready (ssh -p $port)"; exit 0; }
+    -i "$H/id_ed25519" -p "$port" fkuser@127.0.0.1 true 2>/dev/null && { echo "vm-create: fk-$name ready (ssh -p $port)"; exit 0; }
   sleep 5
 done
 echo "vm-create: fk-$name booted but ssh never answered — $D/serial.log" >&2

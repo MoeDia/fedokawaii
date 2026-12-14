@@ -191,7 +191,7 @@ def main(argv):
         if not mid:
             sys.exit("shots: no middle group on that row")
         # (the group is the ink around 960 with no gap over 40 px: a long title's tile reaching into
-        # the middle third, 128 px or more away from the clock's rods, is not the clock)
+        # the middle third, 128 px or more away from the clock, is not the clock)
         k = min(range(len(mid)), key=lambda j: abs(mid[j] - 960))
         a = b = k
         while a > 0 and mid[a] - mid[a - 1] <= 40:

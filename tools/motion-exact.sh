@@ -4,8 +4,7 @@
 # (tools/hl-dwl.sh: nothing of the session touched), the clock stepped 1/60 s a frame and each frame taken by screencopy
 # (tools/motion-exact.py frames), then every frame's edge compared with §11's formula (tools/motion-exact.py edge).
 #   bash tools/motion-exact.sh SET [OUT] [THEME]   → OUT (default /dev/shm/r29/motion-exact/SET): the frames, edge.txt
-# SET: roll   the login's last picture rolling up off the desktop on the lock's rod (nagare, 600: KAWA_LOGIN_PICTURE)
-#      slide  a workspace move, Super+2 and back (de, 260): a window's right edge carried a screen's width
+# SET: slide  a workspace move, Super+2 and back (de, 260): a window's right edge carried a screen's width
 #      unroll a tiled window opening and closing (de, 180 and 140): its foot travelling from closed (its two stairs one
 #             on the other, 12 px, S221) to its rest and back (THEME dark or light: the theme's dwl.colors, a home
 #             of its own; default the session's)
@@ -13,14 +12,13 @@
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 repo=${here%/*}
-st=${1:?set: roll or slide}; out=${2:-/dev/shm/r29/motion-exact/$st}
+st=${1:?set: slide or unroll}; out=${2:-/dev/shm/r29/motion-exact/$st}
 W=/dev/shm/r29/motion-exact/build exact=$here/motion-exact.py
 cfgms() { sed -n "s/^static const unsigned int $1 *= *\([0-9]*\);.*/\1/p" "$repo/src/dwl/config.h"; }
 case $st in
-  roll) kind=rod curve=nagare ms=$(cfgms anim_unlock_ms) ;;
   slide) kind=right curve=de ms=$(cfgms anim_tag_ms) ;;
   unroll) kind=foot curve=de ms=$(cfgms anim_open_ms) ms2=$(cfgms anim_close_ms); [[ $ms2 ]] && ms=$ms/$ms2 ;;
-  *) echo "motion-exact: no set $st (roll, slide, unroll)" >&2; exit 2 ;;
+  *) echo "motion-exact: no set $st (slide, unroll)" >&2; exit 2 ;;
 esac
 [[ $ms ]] || { echo "motion-exact: no duration in config.h for $st" >&2; exit 2; }
 
@@ -48,13 +46,6 @@ build || exit 2
 ex() { python3 -B "$EX" "$@"; }
 PLAY
   case $st in
-    roll) cat <<'PLAY'
-sleep 1; ex freeze
-waybar -c "$OUT/bar.json" -s "$OUT/bar.css" >/dev/null 2>&1 &
-sleep 1.5; ex frames "$OUT/01-up" "$N"
-kill $!
-PLAY
-      ;;
     unroll) cat <<'PLAY'
 sleep 1; ex freeze
 foot -o colors.background=c33a2c sh -c 'sleep 60' &
@@ -72,18 +63,6 @@ PLAY
   esac
 } >"$W/play.sh"
 pre=()
-if [[ $st == roll ]]; then
-  # a picture of strong stripes, the bar a plain one: the rod's row is all that is measured
-  python3 -I - "$W/login.raw" <<'PY' || exit 2
-import sys
-w, h = 1920, 1080
-row = b"".join(bytes((200, 80, 40, 0)) if (x // 64) % 2 else bytes((40, 80, 200, 0)) for x in range(w))
-open(sys.argv[1], "wb").write(b"kawa-login %d %d\n" % (w, h) + row * h)
-PY
-  printf '{ "layer": "top", "position": "top", "height": 31, "modules-left": ["clock"] }\n' >"$out/bar.json"
-  printf 'window#waybar { background: #00ff00; }\n' >"$out/bar.css"
-  pre=(env KAWA_LOGIN_PICTURE="$W/login.raw")
-fi
 if [[ $st == unroll && -n ${3:-} ]]; then
   # (the theme's frame inks: a home of its own whose current theme is THEME)
   [[ -d $repo/configs/home/.config/fedokawaii/themes/$3 ]] || { echo "motion-exact: no theme $3" >&2; exit 2; }

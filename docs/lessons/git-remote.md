@@ -19,8 +19,8 @@ A second copy of the repository, in a folder next to it. After the push, main fo
 ```bash
 git init -q -b main proj
 cd proj
-git config user.name "Dia"
-git config user.email "dia@example.org"
+git config user.name "Ada"
+git config user.email "ada@example.org"
 echo 'print("HELLO")' > hello.py
 git add hello.py
 git commit -q -m "shout"

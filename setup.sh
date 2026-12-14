@@ -1353,7 +1353,7 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
   local t d
   install -m 0755 "$REPO_DIR/configs/setup/kawa-greet" "$REPO_DIR/bin/kawa-sun" /usr/local/bin/
   rm -f /usr/local/bin/kawa-greeter                      # (the text login before it)
-  # its look, both themes (the greeter's own user reads them): the lock's pictures (tools/build-lock4.py),
+  # its look, both themes (the greeter's own user reads them): the lock's pictures (tools/build-lock.py),
   # gtklock.css and its corners' stair for a login without them, the words' face — the old look's padlock and
   # seals and the scenes of before (greet-*, the lock-* copies) gone
   for t in dark light; do

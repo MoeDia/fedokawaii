@@ -9,7 +9,7 @@ software: python 3.15
 ---
 ## remember
 ```quiz
-q: name = "Dia", then name = "Moe". What does print(name) write?
+q: name = "Ada", then name = "Moe". What does print(name) write?
 a: Moe
 ```
 

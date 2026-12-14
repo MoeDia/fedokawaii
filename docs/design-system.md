@@ -23,7 +23,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
 | the desk (S206.1, his numbers, 23 Nov 2026: `DESK` in `tools/build-themes.py`, `C_DESK` in colors.sh) | one solid colour under everything — the wallpaper's default, the lock, the screensaver, the login: `100e0d` (16, 14, 13), the lock's warm black, a step under the windows' ground; nothing on it | `f1ebd7` (241, 235, 215), the cream, a step lighter than the windows |
-| the lock (his card, S239, S241.1; §9; `tools/build-lock4.py`) | the desk's solid colour; his card face down (its red and gold back), the box under it frame A with no fill, a dot a key | the same on the day's desk, the card's rim a 1 px `hair` line there (S245.1) |
+| the lock (his card, S239, S241.1; §9; `tools/build-lock.py`) | the desk's solid colour; his card face down (its red and gold back), the box under it frame A with no fill, a dot a key | the same on the day's desk, the card's rim a 1 px `hair` line there (S245.1) |
 | asleep (the screensaver) | the lock's ground alone, still | the same |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
 | the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `muted` (9.0:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key (the one keycap, §7 Keys: no fill, frame, lip and letter `muted`); no board and no progress page (S234.4: no metric on screen) | the same, untyped `muted` (7.5:1) |
@@ -66,8 +66,8 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the lacquer (漆), one in both moods: no longer a selection (S233: GTK, Qt, Firefox select on the band like every list) — only the words selected in the lock's own field |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
 | `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you |
-| `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a lantern's halo |
-| `gold` | `c5a56e` Isabella Color | `e2b540` Yellow Ocher | metal and leaf in art only (rod caps, a halo, a demon's eyes, the torches' brass) — never words |
+| `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches, a torch's halo |
+| `gold` | `c5a56e` Isabella Color | `e2b540` Yellow Ocher | metal and leaf in art only (a halo, a demon's eyes, the torches' brass) — never words |
 | `lit` | `ead5a8` | `122625` | an inverted chip's fill: the editor's selection, a TUI's marked items |
 | `lit_text` | `181715` | `f8f3d8` | ink on `lit` |
 | `paper_folder` | `fdbf68` Cream Yellow | `fdbf68` Cream Yellow | a finger's colour in the typing game (Wada's combination #300, the same in both moods) |
@@ -220,10 +220,10 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
 **The terminal's cell is 10 × 20** (JetBrains Mono Nerd Font at 16 px, since 17 Nov 2026; 8 × 20 before it):
 a screen drawn in characters lays its columns on 10 px and its rows on 20 px. The panels drawn in pixels are
 on the one face's grid (v9-spec 1.2, S171): 8 px a column — a letter's advance in "Sumi Face" (`art/face.txt`,
-12 px em: capitals 9 tall) — and 24 px a row. What the face lacks (·, —, kana, an accented letter) is drawn in
+12 px em: capitals 9 tall) — and 20 px a row (S250). What the face lacks (·, —, kana, an accented letter) is drawn in
 Sumi UI at its own 14 px, an old icon in Sumi Icons at its 14 px: each run in its own face at its own size.
 **The family** (quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no rule;
-rows 24 apart, the selected one a band 21 tall from x 17 to the box's width less 17 (222 wide: 16 px of paper from
+rows 20 apart, the selected one a band 19 tall from x 17 to the box's width less 17 (222 wide: 16 px of paper from
 the hairline either side, and 16 px above the first row and under the last: the one spacing, S252), the one pointer (5 × 9) centred on x 25, a row's sign (9 × 9 at most, its ink's left edge on x 37: one icon column, S251.1) and its label from x 57, its
 control ending 20 px before the band's right end —,
 a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
@@ -240,9 +240,9 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`). A row's words at 
 
 | name | px | cells | use |
 |---|---|---|---|
-| cell | 8 × 24 | 1 | a column and a row (a panel's; the terminal's cell is 10 × 20) |
-| row | 24 | 1 row | a list row; a line of words in a panel or a notice; a terminal line; the bar's paper |
-| words in a row | — | — | the em on the row's rows 3–16: capitals on 5–14 (5 rows of air above and below), the rule on 10 |
+| cell | 8 × 20 | 1 | a column and a row (a panel's; the terminal's cell is 10 × 20) |
+| row | 20 | 1 row | a list row; a line of words in a panel or a notice; a terminal line; the bar's paper |
+| words in a row | — | — | the capitals (9 tall) centred on the band: 5 rows of air above and below (ROW_TY, S250), the rule on their middle |
 | gap | 8 | 1 | between tiles and keys; an icon's column and its words; between windows; windows from the screen's edges |
 | pad | 16 | — | one spacing (S252, the scale 4 · 8 · 12 · 16 · 24): 16 px of paper from a frame's hairline to a band's or a box's edge at the top and the foot, 16 at the sides to a row's band (a row's words stand 24 in: the band reaches a cell past them) — a panel's, a menu's, a notice's, the level display's; a terminal window: foot's pad 20 |
 | hairline | 1 | — | the one frame, everywhere (§4): square, the stair in its corners, nothing round it |
@@ -251,17 +251,17 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`). A row's words at 
 | emblem | 16 × 16 | — | the bar's workspace stamp (glyphs) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), its ink's left edge on the column's left (S251.1): one column of icons down a panel, the words 8 px after it (a heading's icon in the same column, its name on the rows' names) |
 | right inset | 8 | 1 | a row's value, keycap, switch or dot ends this far inside the cursor's band: as its icon starts (§4) |
-| band | 21 | — | the cursor's: from a cell left of the row to a cell right of it (8 px of paper to the hairline), the one pointer (5 × 9) centred 8 px in it, so the row's picture stands 24 px in and its name 40, as the family's |
+| band | 19 | — | the cursor's: from a cell left of the row to a cell right of it (8 px of paper to the hairline), the one pointer (5 × 9) centred 8 px in it, so the row's picture stands 24 px in and its name 40, as the family's |
 | indent | 8 | 1 | a heading's rows start one cell further in than the heading |
-| heading, GUI | 20 + 8 | — | its row, then 8 px of air; 20 px above it (none at the top of a panel) |
+| heading, GUI | 20 + 12 | — | its row, then 12 px of air; 16 px above it (none at the top of a panel) (S250) |
 | heading, TUI | 1 + 1 lines | — | its line, then a blank line; two blank lines above it (none at the top) |
 | content | 376 | 47 | a panel's inner width: the sound panel, a notice (426 with pad and hairlines: one column under the bar's right end) |
-| key | 24 high | 1 row | a key button: its 1 px frame inside the row |
+| key | 20 high | 1 row | a key button: its 1 px frame inside the row |
 | keycap | 16 + 1 high | — | a key named (§4): rows 2–17 of its row, a lip on 18; 14 wide (a letter, a picture), a word its letters and 4 either side; 2 apart in a chord, 4 between two |
 | switch | 18 × 9 | 1 | a state on or off (§4): 6 rows into the row's band, at the right inset, or against the row's key, 2 px apart |
 | meter | 158 × 9 | 20 | quick settings' pips at length (S229.2): 32 pips 3 × 9, 5 px apart (an instrument's 318: 64); a level lights its share, half up |
 | instrument | 2 rows | 40 cells of meter | a level (§4): its picture 24 × 24 centred in the first 32 columns (x 12–35) and on its two rows (8 px above and below), its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset; two instruments 8 px apart |
-| quick row | 24 high | — | quick settings' rows (more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
+| quick row | 20 high | — | quick settings' rows, as every list's (S250) |
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
 | app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row; one of ours (a character of the icon font) in the row's own ink — `muted` at rest, the select ink under the cursor, as quick settings' rows (S114.9: until 13 Nov 2026 every one was vermilion, the one loud column among the menus) |
 | bar | 26 | — | the border, 7 air, the letters' 10, 7 air, the border; its box on y 8 to 33, the windows' tops on y 42 (§8) |
@@ -290,7 +290,7 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
   pixel in to under the right hairline, the second, lighter, a pixel further right — and one
   column, lighter, right of the right hairline from its second row down. The hairline's ink: dark — `text` at 50 %; light — `strong` at 84 %; the shadow's: dark —
   Black at 67 % then 31 %; light — umber at 43 % then 19 % (`KAMI` in `tools/wada-palette.py`).
-  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). App windows never do (S222): dwl draws the fixed frame's stair on every window, four 6 × 6 scene buffers over the hairline (`stair` from dwl.colors), composed once per theme; the pointer goes through them; a window unrolling or rolling up carries them on its frame, §11. Notices carry no kanagu and no shadow (S232): mako draws the fixed frame — the hairline round the notice with its corner pixels, in a window's unfocused ink (dwl.colors `border`: a notice never holds the keyboard, so never the accent, critical ones too), and dwl's stair in each corner (`stair-color` in the theme's mako file, dwl.colors `stair`; src/mako/mako.patch, the very `stair_art` of dwl.patch, notices at least 8 px tall); the critical bar stands between the two stairs. (The bar's tiles and their 6 px variant, `KANAGU_T`, left with the bar as a window, S172: the bar wears the fixed frame above.)
+  Panels and the level display wear the fixed frame (§4): dwl draws its stair on every window, four 6 × 6 scene buffers over the hairline (`stair` from dwl.colors), composed once per theme; the pointer goes through them; a window unrolling or rolling up carries them on its frame, §11. Notices carry no shadow (S232): mako draws the fixed frame — the hairline round the notice with its corner pixels, in a window's unfocused ink (dwl.colors `border`: a notice never holds the keyboard, so never the accent, critical ones too), and dwl's stair in each corner (`stair-color` in the theme's mako file, dwl.colors `stair`; src/mako/mako.patch, the very `stair_art` of dwl.patch, notices at least 8 px tall); the critical bar stands between the two stairs. (The bar wears the fixed frame above, S172.)
   Never rounded, never a second frame inside (no inner rule, no bevel). On panels the hairline is laid opaque on the ground it frames (`solid_hair` in tools/build-themes.py); a window's and a notice's is opaque too, the thin rules' ink, the bar's own (v9-spec 2, B4 G1-03, 25 Nov 2026: dark `60281e`, light `b07864`): they hang with their right hairline on a window's, and a see-through one let the window's border draw a second line. One border per surface: `tools/border-check.py` fails a picture with a double, or with a tick: a line leaving a corner along a hairline and stopping within 40 px (a window's border cut off just past the corner) — the window's border running on past it is the window, not a tick (tests/static/test_single_border.sh); dwl hangs no rods round anything (S232), so it has no scroll mode. Designed inner lines are not doubles: the critical notice's 3 px bar.
 - **Panel**: `ground` at the terminals' see-through (kawa-glass, the owner's transparency: what
   lies under it — the wallpaper, a window and its words — shows faintly, at 4 %; everything the
@@ -321,7 +321,7 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
   1. **A surface's field** stands on the desk by itself: the lock's and the login's password box alone. It is frame A,
      because it is a surface: 40 px tall, the 1 px `accent` hairline (it holds the keys), the stair in `stair` a pixel in,
      **no fill**, no sign, no rule under it; the keys the lock's dots (8 × 8, round, `accent`, 16 apart), the caret 2 × 16
-     in `accent` 12 px under the top (`build-lock4.py` BOX, `kawa-lockmod`).
+     in `accent` 12 px under the top (`build-lock.py` BOX, `kawa-lockmod`).
   2. **A field inside a surface** is every other input — the launcher and Super+/, the calculator, the password prompt
      (a PDF's, an archive's), torrents' find and paste, yazi's inputs, git's clone, notes' and the clipboard's search:
      **a well**. A frame inside frame A would be the double border §3 forbids ("never a second frame inside"):
@@ -364,7 +364,7 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
   bluetooth, night light, quiet, then more — its second page. Enter, a row's letter or a click switches it in place or opens its own menu.
 - **Instrument** (a level, where it is the point: quick settings, the sound panel, the brightness): two rows, one choice. Its
   picture in the rows' icon column, on its two rows: the level's own sign of the icon set, the one the bar and the
-  notice show (S246.5, 11 Dec 2026: the paper lantern and the fūrin drawn here were pictures in colour, not icons) —
+  notice show (S246.5, 11 Dec 2026) —
   the brightness a ring whose rays come out a step a fifth of the level (`bri-0` to `bri-4`, full: the ring filled), the
   sound the speaker with its waves (`vol-0` to `vol-4`, as kawa-volume steps them; crossed out while muted), in the row's
   ink, still, the level's alone (S225.18; kawa-panel `level_sign`). A click on the picture: the brightness out and back to its last level, the sound muted
@@ -444,9 +444,9 @@ Motion — how any of these changes over time — is §11.
 ## 6. Behaviour
 
 - **One at a time**: opening any menu, panel or popup (the bar's dropdowns, quick settings, the
-  launcher, Super+U/V/W/N/C/R//) closes whichever is open.
-- **Where it opens**: from a bar tile — centred under it, the upper rod on y 42 (the windows'
-  tops), its end caps from y 41 (measured Tue 8 Dec; whether the caps' 7 px under the bar stay: cp4/cp6), kept 8 px inside the screen; the date's own (the calendar, the timer) centred under the
+  launcher, Super+U/V/W/N/C//) closes whichever is open.
+- **Where it opens**: from a bar tile — centred under it, its top on y 42 (the windows'
+  tops), kept 8 px inside the screen; the date's own (the calendar, the timer) centred under the
   bar's middle, a click or a key alike (`kawa-menu --drop --middle`); from a key — at its own
   place: quick settings and the bar's right-hand dropdowns under the right end (their right
   hairline on x 1911); the launcher, Super+U, N, V, W, R and / centred on the screen (the
@@ -782,13 +782,13 @@ accented letter in a song's name) is drawn in Sumi UI.
   x 1911, its top on y 42 — the next one 8 below; solid `surface`; its first row the app's icon
   (12 px, `muted`, a sign at rest; the bell for an app that sends none of ours) and the title in `text`, then the body in `muted` on 20 px lines (v9 §7: name in ink, its line muted; F26),
   aligned with the title; both on a panel heading's columns, inside the panels' pad of 20 above and under and 28 at the sides (S232.2; mako's padding 20,28,20,29: a 29th px on the left, as the icon glyph's ink stands a pixel into its advance; the icon's ink x 31–42 from the hairline, the words x 53); progress: the meter (§4). Its frame
-  the fixed one (§4, S232): the hairline a window's unfocused `border`, its corner pixels drawn, the stair in each corner, no shadow, no kanagu. Critical — it stays until dismissed: the same frame, a 3 px bar
+  the fixed one (§4, S232): the hairline a window's unfocused `border`, its corner pixels drawn, the stair in each corner, no shadow. Critical — it stays until dismissed: the same frame, a 3 px bar
   of `accent` inside the left hairline between the two stairs (rows 7 to the 8th from the foot: a pixel of ground clear of each), the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
   left out), the title `text`, and a last line with the key that takes it away: the one keycap (S232.2), the text screens' tile in `muted` — Sumi Icons Term's cells U+FF001 · U+FF000 + each letter · U+FF002 at its own 16 px, a pixel lowered (rise) to keep the 20 px row, the chord one tile as the text screens write it (`super+shift+n`: the tile font has cells for ASCII only, no Super or Shift sign) —, then ` close` `muted`
   (`src/mako/mako.patch`: stair-color, left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon (`muted`, as a notice's), the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
-- **Lock** (gtklock + kawa-lockmod; his card, S239, S241.1, 10 Dec 2026: `tools/card/gem.py`, `tools/build-lock4.py`).
+- **Lock** (gtklock + kawa-lockmod; his card, S239, S241.1, 10 Dec 2026: `tools/card/gem.py`, `tools/build-lock.py`).
   The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is the desk's one solid colour (§1, S206.1); no
   clock, no date. **His card** — his own drawing, face and back (the deep red and gold back he picked), resampled on its
   own pixel grid (70 × 101 the face, 71 × 101 the back) and mapped to our inks, nothing redrawn — face down, 4 screen px
@@ -808,14 +808,14 @@ accented letter in a song's name) is drawn in Sumi UI.
   its own sampled nearest, then widened to the face in 6 more — the face holds 1.2 s, and the desktop is there at once
   (§11). Nothing fades. What PAM says is one line of words under the box (`words`), in the desktop's face, 12 px,
   `strong`, no halo. 5 s with nothing happening and the screens go off.
-- **Login** (greetd + kawa-greet): the lock itself, its own pictures (`tools/build-lock4.py`'s, copied for the
+- **Login** (greetd + kawa-greet): the lock itself, its own pictures (`tools/build-lock.py`'s, copied for the
   greeter by setup) and its numbers: the desk's colour, his card, the box, a dot a key, the caret, the shake of a wrong try, the turn of the right one, the line of words
   32 px under the box in Sumi Face 12; no pointer. Typed frames of the two are the same 1920 × 1080 pixels
   (`tools/greet-proof.sh` against the lock's proof, both moods, 0 px, lg1). The right password: the card turns and its face
   holds (greetd's yes first); that last picture lies over the desktop from its first frame and is gone at once when
   the bar is drawn (§11). Boot to login to desktop is one ground.
 - **Screensaver** (kawa-saver): the lock's ground alone (the desk's solid colour) (`saver-wall.png`, `saver-scene.txt`: a `plain` scene,
-  `tools/build-lock4.py`), the box hidden. Away (`--idle`) the lock comes up under it once it covers the screen; the
+  `tools/build-lock.py`), the box hidden. Away (`--idle`) the lock comes up under it once it covers the screen; the
   first key or move ends it — that key reaches nothing — and the lock is there. The screens dark: no step, no frame, no CPU.
 - **Boot**: GRUB's menu and the boot splash (plymouth) in Sumi UI ×2 on the mood's ground, the
   vermilion seal and the same frame; the installer's screens likewise.
@@ -879,7 +879,7 @@ takes the keyboard) and screens off show it at rest and wake for nothing; the id
 
 **A menu appears whole and goes whole** (S225.18; S232, 10 Dec 2026: "one frame everywhere"): a panel's menu
 (kawa-panel) and the desktop's own floating windows (app-id `float`, kawa-term --float: Super+W, V, N …: popups, menus
-in kind) are there or gone in one frame, never unrolled; dwl hangs nothing round them (no rods, no silk): the frame
+in kind) are there or gone in one frame, never unrolled; dwl hangs nothing round them (no ornament): the frame
 each wears is its own.
 
 **A theme switch or a new ground is instant**: the screen as it was is held (kawa-wash: dwl lays a still picture of it
@@ -942,7 +942,7 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
 - Each thing its own picture: no two icons alike (the weather's sun is not brightness's).
 - The now-playing tile does not move (S225.18): the television with its antenna (a video) and the
   cassette (sound) are one still drawing each, whether it plays or is paused, and no meter is
-  drawn for the sound (the clock has no wings beside it, no cava runs).
+  drawn for the sound (the clock has no wings beside it).
 - No icon moves (S225.18): the downloads arrow, recording's red dot (one dot while it
   records, no blink), the hourglass of a job that runs or of chess's opponent thinking
   (`hg-0`, its one frame) and the sun and the speaker of the levels are each one still
@@ -1007,7 +1007,7 @@ What an exacting art director checks on every surface, in both moods, before it 
 3. Icons: 12 px beside words on one axis down a list, 14 alone, 16 the emblems; no kanji outside §13's three
    places; no two icons alike.
 4. Inks: tokens only (§1); vermilion only where §1 gives it a role; contrast as measured.
-5. Frame: one hairline (a window's and a notice's square with its stair, no shadow; what floats of ours its shadow and kanagu, §4); no double frame, no inner rule, no rounded corner.
+5. Frame: one hairline (a window's and a notice's square with its stair, no shadow; what floats of ours its shadow, §4); no double frame, no inner rule, no rounded corner.
 6. States: hover, cursor, chosen, absent, busy drawn; one light at a time; opens clean.
 7. Motion, frame by frame at 144 Hz: the timing of §11 within a frame, eased, whole pixels, no
    stray pixel, no hard edge sweeping, input never held.

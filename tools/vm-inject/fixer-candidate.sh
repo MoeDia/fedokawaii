@@ -94,7 +94,7 @@ ok "the program takes it"                             'run "foot --check-config"
 ok "the candidate and the home's copy are gone"       '[[ $(run "sudo btrfs subvolume list / | grep -cE \"root.cand|home.cand\"") == 0 ]]'
 run 'sudo bash /usr/local/lib/fedokawaii/fedokawaii.sh theme' >>"$log" 2>&1
 ok "a theme run does not undo it"                     'run "grep -q ^selection-target=primary ~/.config/foot/foot.ini"'
-ok "and still says in sync"                           'run "sudo bash ~/fedokawaii/theme.sh --user dia --check"'
+ok "and still says in sync"                           'run "sudo bash ~/fedokawaii/theme.sh --user fkuser --check"'
 
 # the second: the same breakage, the stand-in refuses — held and told, nothing kept
 inj_from inject

@@ -8,8 +8,8 @@ set -euo pipefail
 DIR=${1:?usage: render/grub-theme.sh DIR}
 REPO_DIR=$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)
 ink() { ( . "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh" && for v; do printf '%s ' "${!v}"; done ); }
-IFS=' ' read -r INK_GROUND INK_SURFACE INK_EDGE INK_EDGE2 INK_FAINT INK_TEXT INK_STRONG INK_ACCENT \
-  <<<"$(ink C_GROUND C_SURFACE C_EDGE C_EDGE2 C_FAINT C_TEXT C_STRONG C_ACCENT)"
+IFS=' ' read -r INK_DESK INK_GROUND INK_SURFACE INK_EDGE INK_EDGE2 INK_FAINT INK_TEXT INK_STRONG INK_ACCENT \
+  <<<"$(ink C_DESK C_GROUND C_SURFACE C_EDGE C_EDGE2 C_FAINT C_TEXT C_STRONG C_ACCENT)"
 [[ -n ${INK_ACCENT:-} ]] || { echo "render/grub-theme.sh: the dark colors.sh is incomplete" >&2; exit 1; }
 MODE=1920x1080; MH=${MODE#*x}
 eval "$(sed -n '/^  GS=\$((MH \/ 720))/,/^  } >"\$GT\/theme.txt"/p' "$REPO_DIR/theme.sh")"

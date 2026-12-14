@@ -74,7 +74,7 @@ v=$(cat "$out/python-version"); n=$(sed -n 1p "$out/python.txt")
 if ((prc == 0)); then say ok "python: $v — $n, compiled with -W error, imported with DeprecationWarning an error"
 else say red "python: $v — $(sed -n 2p "$out/python.txt") ($out/python.txt)"; fi
 
-# fonts — as dia, after the theme put them in
+# fonts — as fkuser, after the theme put them in
 run 'for q in "Sumi UI" "Sumi Icons" "Sumi Icons Term" "Sumi Term" monospace sans-serif; do printf "%s\t%s\n" "$q" "$(fc-match -f "%{family[0]}" "$q")"; done; printf "aa\t%s\n" "$(fc-match -f "%{antialias}" "Sumi UI:pixelsize=14")"' >"$out/fonts.txt" 2>&1
 want=$'Sumi UI\tSumi UI\nSumi Icons\tSumi Icons\nSumi Icons Term\tSumi Icons Term\nSumi Term\tJetBrainsMono Nerd Font\nmonospace\tJetBrainsMono Nerd Font\nsans-serif\tNoto Sans\naa\tFalse'
 if [[ $(cat "$out/fonts.txt") == "$want" ]]; then say ok "fonts: every family as ours say (Sumi UI unsmoothed)"

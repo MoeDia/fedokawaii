@@ -4,7 +4,7 @@ Fields: "make sure overall all the boxes are consistent and intentional in desig
 
     python3 tools/field-box.py [--term] LOCKBOX.png [lock:]SHOT.png…
 
-LOCKBOX is build-lock4.py's lock-box.png of the shots' mood (284 x 40: frame A round the desk, the stair a pixel in); the
+LOCKBOX is build-lock.py's lock-box.png of the shots' mood (284 x 40: frame A round the desk, the stair a pixel in); the
 mood's inks (edge2, the accent, the band) are read from configs/home/.config/fedokawaii/themes/MOOD/panel.conf, MOOD the one
 whose stair the lock box has. A shot named lock:SHOT is the lock's or the login's: its box is a surface's field, frame A,
 held to LOCKBOX — 40 tall, the hairline whole in its ink, the stair's 4 x 10 pixels in the stair's ink and none round them,

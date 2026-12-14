@@ -109,7 +109,7 @@ Between two PCs the bytes cross a network. This is what happens when you open a 
 Your browser has a name, and asks DNS for its address. It opens a TCP connection to port 443 there. Then TLS: the server proves its name, and both agree on a secret key. Inside, HTTP: a GET, and the answer, 200 and the page. HTTP inside TLS is HTTPS.
 
 ```term IP address
-the number of one machine on a network, such as 192.168.1.20
+the number of one machine on a network, such as 192.0.2.20
 ```
 ```term DNS
 the internet's phone book: it answers a name, such as kernel.org, with IP addresses

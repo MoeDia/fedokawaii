@@ -114,8 +114,8 @@ The README's own commands run, and the second one proves the code.
 ```do
 mkdir -p bookshelf
 git -C bookshelf init -q -b main
-git -C bookshelf config user.name "Dia"
-git -C bookshelf config user.email "dia@example.org"
+git -C bookshelf config user.name "Ada"
+git -C bookshelf config user.email "ada@example.org"
 ```
 ```file bookshelf/test_shelf.py
 from shelf import pages

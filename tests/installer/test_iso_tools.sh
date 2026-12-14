@@ -136,7 +136,7 @@ elif case == "names":
            ("password", ""), ("again", "y"), ("host", "-x"), ("host", "a_b"), ("host", "A")]
     for key, v in bad:
         assert q.validate(F(key=key, value=v), fields), (key, v)
-    good = [("name", "dia"), ("name", "_x"), ("password", "x"), ("again", "x"), ("host", "fedokawaii"), ("host", "a-1")]
+    good = [("name", "fkuser"), ("name", "_x"), ("password", "x"), ("again", "x"), ("host", "fedokawaii"), ("host", "a-1")]
     for key, v in good:
         assert not q.validate(F(key=key, value=v), fields), (key, v)
 elif case == "clear":
@@ -192,7 +192,7 @@ elif case == "answers":
         rows, cols, head = 38, 137, 11
     f = q.Form(S(), q.disks(), {"time_zone": "Asia/Dubai", "city": "O'Fallon", "latitude": 1.5, "longitude": 2})
     f.disk = "nvme0n1"
-    f.fields["name"].value, f.fields["password"].value, f.fields["again"].value = "dia", "secret word", "secret word"
+    f.fields["name"].value, f.fields["password"].value, f.fields["again"].value = "fkuser", "secret word", "secret word"
     real = q.open if hasattr(q, "open") else open
     os_open, tmpdir = os.open, sys.argv[4]
     q.os = types.SimpleNamespace(**{k: getattr(os, k) for k in dir(os) if not k.startswith("__")})
@@ -213,12 +213,12 @@ case_ "what the kickstart reads: the hash and no password, this disk alone clear
 mkdir "$TMP/t"
 if python3 -I -B "$TMP/q.py" "$A" "$REPO" answers "$TMP/t" 2>"$TMP/err"; then
   a=$(cat "$TMP/t/answers.ks")
-  has "$a" 'user --name=dia --groups=wheel --iscrypted --password=$y$'
+  has "$a" 'user --name=fkuser --groups=wheel --iscrypted --password=$y$'
   lacks "$a" "secret word"
   has "$a" "ignoredisk --only-use=nvme0n1"
   has "$a" "clearpart --all --initlabel --disklabel=gpt --drives=nvme0n1"
   eq "$(stat -c %a "$TMP/t/answers.ks")" 600
-  e=$(cat "$TMP/t/answers.env"); has "$e" "FK_USER='dia'"; has "$e" "FK_CITY='O'\\''Fallon'"
+  e=$(cat "$TMP/t/answers.env"); has "$e" "FK_USER='fkuser'"; has "$e" "FK_CITY='O'\\''Fallon'"
 else _no "the answers: $(tail -n3 "$TMP/err")"; fi
 
 case_ "the base system's progress: Anaconda's own lines, as they came in a real run, make the meter"
@@ -271,7 +271,7 @@ lacks "$(cat "$REPO/iso/ks.cfg")" 'rawhide'
 
 case_ "the kickstart: strictly parsed by pykickstart as this release's handler, the answers in"
 if python3 -c 'import pykickstart' 2>/dev/null; then
-  sed -e 's/@RELEASE@/45/g' -e "s|^%include /tmp/answers.ks|keyboard --vckeymap=us --xlayouts=us\ntimezone Asia/Dubai --utc\nnetwork --bootproto=dhcp --device=link --activate --hostname=fedokawaii\nuser --name=dia --groups=wheel --iscrypted --password=\$y\$x\nignoredisk --only-use=vda\nclearpart --all --initlabel --disklabel=gpt --drives=vda\nbootloader --boot-drive=vda --timeout=0|" "$REPO/iso/ks.cfg" >"$TMP/ks.cfg"
+  sed -e 's/@RELEASE@/45/g' -e "s|^%include /tmp/answers.ks|keyboard --vckeymap=us --xlayouts=us\ntimezone Asia/Dubai --utc\nnetwork --bootproto=dhcp --device=link --activate --hostname=fedokawaii\nuser --name=fkuser --groups=wheel --iscrypted --password=\$y\$x\nignoredisk --only-use=vda\nclearpart --all --initlabel --disklabel=gpt --drives=vda\nbootloader --boot-drive=vda --timeout=0|" "$REPO/iso/ks.cfg" >"$TMP/ks.cfg"
   python3 - "$TMP/ks.cfg" <<'PY' && _ok || _no "the kickstart does not parse"
 import sys
 from pykickstart.parser import KickstartParser

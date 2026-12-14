@@ -238,7 +238,7 @@ firefox             manifest  firefox           # (Fedora's own package)
 claude              manifest  claude-code       # (Anthropic's own repo; herdr's Ctrl+B a)
 7z                  manifest  7zip              # f45: /usr/bin/7z only (no 7zz)
 zstd                manifest  zstd              # f45: /usr/bin/zstd (.tar.zst: kawa-file)
-unrar               manifest  unrar             # RPM Fusion nonfree f45: /usr/bin/unrar (RAR: kawa-file, kawa-books)
+unrar               manifest  unrar             # RPM Fusion nonfree f45: /usr/bin/unrar (RAR: kawa-file)
 ffmpeg              manifest  ffmpeg
 ffprobe             manifest  ffmpeg
 rg                  manifest  ripgrep

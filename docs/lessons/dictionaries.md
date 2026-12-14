@@ -52,12 +52,12 @@ Asking for a key that is not there stops the program with a KeyError. .get(key, 
 ## exercise
 Warm-up: Predict first. What does python3 -c 'd = {"a": 1}; d["a"] = 2; print(d)' print, one pair or two? Run it and press [[Enter]].
 
-Real: In ~/dojo/py, type nvim ages.py and press [[Enter]], then i. Make a dictionary ages with Dia, 11, and Moe, 30. On the next line, add Ken, 7, by assigning. Print Dia's age by key. Loop over ages.items() and print each as Dia is 11, with an f-string. Last, print ages.get("Nobody", 0). Press [[Esc]], type :wq and press [[Enter]]. Run python3 ages.py.
+Real: In ~/dojo/py, type nvim ages.py and press [[Enter]], then i. Make a dictionary ages with Ada, 11, and Moe, 30. On the next line, add Ken, 7, by assigning. Print Ada's age by key. Loop over ages.items() and print each as Ada is 11, with an f-string. Last, print ages.get("Nobody", 0). Press [[Esc]], type :wq and press [[Enter]]. Run python3 ages.py.
 
 Stretch: Find the bug. Add print(ages["Nobody"]) as the last line and run it. Read the last line of the error: which word names the problem? Then remove the line.
 
 ```hint
-ages = {"Dia": 11, "Moe": 30}, then ages["Ken"] = 7. The loop: for name, age in ages.items():
+ages = {"Ada": 11, "Moe": 30}, then ages["Ken"] = 7. The loop: for name, age in ages.items():
 ```
 ```hint
 The warm-up prints one pair, {'a': 2}: the new value replaced the old. Inside the loop: print(f"{name} is {age}"). The stretch ends in KeyError: 'Nobody', the key that is missing.
@@ -68,7 +68,7 @@ The warm-up prints one pair, {'a': 2}: the new value replaced the old. Inside th
 run: python3 ages.py
 in: py
 expect: 11
-expect: Dia is 11
+expect: Ada is 11
 expect: Moe is 30
 expect: Ken is 7
 expect: 0
@@ -78,9 +78,9 @@ expect: 0
 Three pairs in the order they were added, then the safe lookup of a name that is missing.
 
 ```file ages.py
-ages = {"Dia": 11, "Moe": 30}
+ages = {"Ada": 11, "Moe": 30}
 ages["Ken"] = 7
-print(ages["Dia"])
+print(ages["Ada"])
 for name, age in ages.items():
     print(f"{name} is {age}")
 print(ages.get("Nobody", 0))

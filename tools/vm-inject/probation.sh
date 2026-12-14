@@ -26,7 +26,7 @@ for c in "${cases[@]}"; do
   # (applied as the PC is before a press: the toolkit, the theme, our builds — the desktop check green)
   { run --apply "$src"
     # (the desktop at every start, as him: greetd's initial session, left in place for the whole case)
-    run 'printf "\n[initial_session]\ncommand = \"/usr/local/bin/start-dwl\"\nuser = \"dia\"\n" | sudo tee -a /etc/greetd/fedokawaii.toml >/dev/null'
+    run 'printf "\n[initial_session]\ncommand = \"/usr/local/bin/start-dwl\"\nuser = \"fkuser\"\n" | sudo tee -a /etc/greetd/fedokawaii.toml >/dev/null'
   } >>"$log" 2>&1 || { echo "probation: the toolkit could not go in" >&2; exit 2; }
   old=$(run 'uname -r')
   run 'sudo bash /usr/local/lib/fedokawaii/setup.sh --update >/tmp/update.log 2>&1; echo "rc=$?"; sed "s/\x1b\[[0-9;]*m//g" /tmp/update.log | tail -n 25' >>"$log" 2>&1

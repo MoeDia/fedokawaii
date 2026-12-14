@@ -11,7 +11,7 @@ case ${1:-} in
     $'43\t안녕하세요, 세계' \
     $'42\tjournalctl --user -b -u pipewire --no-pager | tail -50' \
     $'41\t#d0583a' \
-    $'40\tssh admin@192.168.1.20' \
+    $'40\tssh admin@192.0.2.20' \
     $'39\tThe quick brown fox jumps over the lazy dog' \
     $'38\t~/Pictures/Screenshots/2026-10-15_09-41-27.png' ;;
   decode) read -r id _ || id=${2:-}

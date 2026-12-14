@@ -19,7 +19,7 @@ a: It keeps the name private to its file or block
 Join text, measure it, and fill a template:
 
 ```lua
-local name = "Dia"
+local name = "Ada"
 local greeting = "hello, " .. name
 print(greeting)
 print(#greeting)
@@ -28,9 +28,9 @@ print(string.format("%.1f", 2 / 3))
 print(10 / 2, 10 // 3)
 ```
 ```output
-hello, Dia
+hello, Ada
 10
-Dia has 3 lives
+Ada has 3 lives
 0.7
 5.0	3
 ```
@@ -56,10 +56,10 @@ a number with a decimal point, such as 3.5
 5.1 / 5.5: Neovim's Lua has one number type and no two slashes. There, 10 / 2 prints 5.
 
 ## exercise
-Warm-up: Predict first. What does print(#"Dia") show? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type these lines:
+Warm-up: Predict first. What does print(#"Ada") show? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type these lines:
 
 ```lua
-print(#"Dia")
+print(#"Ada")
 print("a" .. 1 .. 2)
 print(7 // 2, 7 / 2)
 ```
@@ -99,8 +99,8 @@ print(#book)
 A string is a row of bytes. The hash counts bytes, so a letter that takes two bytes counts twice.
 
 ```picture
-<svg viewBox="0 0 520 112" role="img" aria-label="the string Dia as three byte cells, and the letter e with acute as two cells">
-<g data-step="1"><text class="ink" x="8" y="32">Dia</text><path class="line" d="M72 14H168V42H72ZM104 14V42M136 14V42"/><text class="soft" x="200" y="32">3 bytes</text></g>
+<svg viewBox="0 0 520 112" role="img" aria-label="the string Ada as three byte cells, and the letter e with acute as two cells">
+<g data-step="1"><text class="ink" x="8" y="32">Ada</text><path class="line" d="M72 14H168V42H72ZM104 14V42M136 14V42"/><text class="soft" x="200" y="32">3 bytes</text></g>
 <g data-step="2"><text class="ink" x="8" y="88">é</text><path class="line" d="M72 70H136V98H72ZM104 70V98"/><text class="soft" x="200" y="88">2 bytes</text></g>
 </svg>
 ```

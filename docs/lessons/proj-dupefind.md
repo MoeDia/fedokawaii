@@ -118,8 +118,8 @@ The number stands in the README with its date and its command.
 ```do
 mkdir -p dupefind
 git -C dupefind init -q -b main
-git -C dupefind config user.name "Dia"
-git -C dupefind config user.email "dia@example.org"
+git -C dupefind config user.name "Ada"
+git -C dupefind config user.email "ada@example.org"
 printf 'dupefind\n*.bin\n' > dupefind/.gitignore
 git -C dupefind add .gitignore
 git -C dupefind commit -q -m "add .gitignore"

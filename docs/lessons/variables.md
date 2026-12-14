@@ -48,7 +48,7 @@ After that, the name stands for its value. Without quotes, book means the variab
 Warm-up: Predict first. Read these three lines. Write down the two lines you expect them to print.
 
 ```python
-name = "Dia"
+name = "Ada"
 print("name")
 print(name)
 ```
@@ -56,10 +56,10 @@ print(name)
 Then check. Open a terminal with [[Super+Return]], type cd ~/dojo/py and press [[Enter]]. Then type this line exactly, single quotes too, and press [[Enter]]. It runs the three lines as one, joined by semicolons.
 
 ```bash
-python3 -c 'name = "Dia"; print("name"); print(name)'
+python3 -c 'name = "Ada"; print("name"); print(name)'
 ```
 
-Real: In ~/dojo/py, type nvim vars.py and press [[Enter]]. Press i to type. Give a variable called name the value "Dia", and print it. Below, give name the value "Moe", and print it again. Press [[Esc]], type :wq and press [[Enter]]. Run python3 vars.py: Dia comes first, then Moe.
+Real: In ~/dojo/py, type nvim vars.py and press [[Enter]]. Press i to type. Give a variable called name the value "Ada", and print it. Below, give name the value "Moe", and print it again. Press [[Esc]], type :wq and press [[Enter]]. Run python3 vars.py: Ada comes first, then Moe.
 
 Stretch: Find the bug without running it. This file stops with an error. Which line, and why?
 
@@ -72,14 +72,14 @@ print(City)
 Four lines: give a value, print, give a new value, print.
 ```
 ```hint
-The first two lines are name = "Dia" and print(name). The Stretch bug: City with a capital C is a name never given a value, so line 2 fails.
+The first two lines are name = "Ada" and print(name). The Stretch bug: City with a capital C is a name never given a value, so line 2 fails.
 ```
 
 ## check
 ```check
 run: python3 vars.py
 in: py
-expect: Dia
+expect: Ada
 expect: Moe
 ```
 
@@ -87,7 +87,7 @@ expect: Moe
 The program gives the name a value, prints, gives it another, and prints again.
 
 ```file vars.py
-name = "Dia"
+name = "Ada"
 print(name)
 name = "Moe"
 print(name)

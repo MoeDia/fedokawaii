@@ -19,7 +19,7 @@ a: It worked
 Lua is the language Neovim runs for its settings and plugins. A name, three values, and a name with nothing:
 
 ```lua
-local name = "Dia"
+local name = "Ada"
 local lives = 3
 local boss
 print(type(name))
@@ -67,7 +67,7 @@ end
 
 Press [[Esc]], type :wq and press [[Enter]]. Type lua warm.lua and press [[Enter]]. Compare with your prediction.
 
-Real: Type nvim vals.lua and press [[Enter]], then i. Make local name = "Dia" and local lives = 3. Print name. Print type(lives). Make local boss with no value and print type(boss). Save: [[Esc]], :wq, [[Enter]]. Type lua vals.lua and press [[Enter]]. You see three lines.
+Real: Type nvim vals.lua and press [[Enter]], then i. Make local name = "Ada" and local lives = 3. Print name. Print type(lives). Make local boss with no value and print type(boss). Save: [[Esc]], :wq, [[Enter]]. Type lua vals.lua and press [[Enter]]. You see three lines.
 
 Stretch: Add if boss then print("a boss waits") else print("no boss") end. Predict, run, then change the first line of that to local boss = false. Does the output change? Explain why. Then put vals.lua back as in the Real step.
 
@@ -82,7 +82,7 @@ In warm.lua the list has a nil in the middle. items[3] is nil, so line 3 prints 
 ```check
 run: lua vals.lua
 in: lua
-expect: Dia
+expect: Ada
 expect: number
 expect: nil
 ```
@@ -91,7 +91,7 @@ expect: nil
 Three values, and a name that was never given one.
 
 ```file vals.lua
-local name = "Dia"
+local name = "Ada"
 local lives = 3
 print(name)
 print(type(lives))

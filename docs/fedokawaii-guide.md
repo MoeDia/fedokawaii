@@ -865,7 +865,7 @@ door:
 ```text
 $ ip -br addr
 lo               UNKNOWN        127.0.0.1/8 ::1/128
-enp5s0           UP             192.168.1.23/24 fe80::…/64
+enp5s0           UP             192.0.2.23/24 fe80::…/64
 $ ping -c 3 fedoraproject.org
 PING fedoraproject.org (…) 56(84) bytes of data.
 64 bytes from …: icmp_seq=1 ttl=50 time=182 ms
@@ -2381,7 +2381,7 @@ bar at the left.
 | critical — the vermilion bar at its left | until you click it |
 
 The desktop's own notices are titled in lower case, as its menus are — *backup*, *upkeep*,
-*workspaces* — with a name kept as it is spelt (*Brave*, *Bluetooth*). When a key
+*workspaces* — with a name kept as it is spelt (*Firefox*, *Bluetooth*). When a key
 needs a program that is not there, its notice names it and says how to mend it: *zathura is
 missing — fedokawaii repair puts it back* (§35.1).
 
@@ -4384,7 +4384,7 @@ remember it.
 5. Press **Super+Space** again and look before you type: **Files** has moved up the list.
    **Esc** closes the launcher.
 
-* It matches a program's **name, what it is, and its keywords**: *brave* and *browser* both
+* It matches a program's **name, what it is, and its keywords**: *firefox* and *browser* both
   find Firefox, *wifi* finds Network, *task manager* finds System monitor. Only the
   name is shown.
 * Best matches first: a name that starts with what you typed, then a word of the name that
@@ -4427,7 +4427,7 @@ remember it.
 
   | icon | entry | icon | entry | icon | entry |
   |---|---|---|---|---|---|
-  | terminal | Terminal | book | Books | globe | Network |
+  | terminal | Terminal | mortarboard | Lessons | globe | Network |
   | code | Editor | picture | Wallpaper | bluetooth | Bluetooth |
   | folder | Files | archive | Backup | tools | File tools |
   | agents | Agents | calc | Calculator | download | Torrents |
@@ -4514,7 +4514,7 @@ changes in Firefox, and what to look at once.
   the site you are on — the first thing to try when a site misbehaves; its dashboard holds the
   filter lists.
 * **about:preferences#search**: the engine the address bar asks. Type **@** in the address bar
-  for the search shortcuts: `@wikipedia tanuki` searches Wikipedia straight away.
+  for the search shortcuts: `@wikipedia heron` searches Wikipedia straight away.
 
 | Keys | Does |
 |---|---|
@@ -4816,7 +4816,7 @@ pause and skip it (§15.5).
 
 There is no music meter: the bar's *now playing* tile is a still cassette (or television) with
 the title, and nothing listens to the sound to draw it — no program runs for it, so the bar costs
-nothing while a song plays. (`cava`, which drew the meter, is no longer installed.)
+nothing while a song plays.
 
 **Try this.** Play a song, and watch it.
 
@@ -6573,7 +6573,7 @@ a few marks narrow the search:
 
 | You type | Finds |
 |---|---|
-| `ssh 192` | lines holding both, in any order — `ssh admin@192.168.1.20` |
+| `ssh 192` | lines holding both, in any order — `ssh admin@192.0.2.20` |
 | `'word` | *word* exactly, its letters side by side |
 | `^git` · `.md$` | lines that start with `git` · that end in `.md` |
 | `!test` | everything that does **not** contain `test` |
@@ -10642,7 +10642,7 @@ Fedora's installer does.
 
 ## 29.3 The boot menu
 
-<!-- fig:grub | The boot menu at 1080p: sumi ink, a hem of seigaiha waves fading upwards in a dither, the chosen entry filled vermilion, Sumi UI at twice its grid. -->
+<!-- fig:grub | The boot menu at 1080p: the desk colour, a hem of seigaiha waves fading upwards in a dither, the chosen entry filled vermilion, Sumi UI at twice its grid. -->
 
 The **boot menu** is a GRUB theme in the same language, at your monitor's native resolution:
 plain sumi ink with a hem of seigaiha waves along the bottom edge, fading upwards in an ordered
@@ -10658,7 +10658,7 @@ apply the theme again (**Super+U** → *theme, applied again*) so it matches the
 After the menu comes the **boot splash**: Plymouth, the program that draws the screen while
 the system starts (the `rhgb` argument below asks for it), with this desktop's own theme,
 **sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with **fedokawaii**
-alone in the dark (there is no logo and no mascot anywhere), and a slim line under it: red as far as the boot has come,
+alone in the dark, and a slim line under it: red as far as the boot has come,
 a coal running on along the rest. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
 driver is in the boot image — and stays on it, so the screen changes mode only once (starting
 it first on the firmware's screen and moving it to amdgpu after was one change more: a black
@@ -11788,7 +11788,7 @@ order, then turns them into a checklist for the day the internet seems to be dow
 out DNS settings. `nmcli` is its command-line face (and `nmtui`, in quick settings, a menu).
 
 > **Word — IP address.** The number a machine is reached at on a network, like a street
-> address for letters: `192.168.1.23` at home, `127.0.0.1` for the machine itself. The `/24`
+> address for letters: `192.0.2.23` at home, `127.0.0.1` for the machine itself. The `/24`
 > after it says how much of it names the local network.
 
 **Try this.** List each network card, with its addresses.
@@ -11796,7 +11796,7 @@ out DNS settings. `nmcli` is its command-line face (and `nmtui`, in quick settin
 ```text
 $ ip -br addr
 lo               UNKNOWN        127.0.0.1/8 ::1/128
-enp5s0           UP             192.168.1.23/24 fe80::…/64
+enp5s0           UP             192.0.2.23/24 fe80::…/64
 ```
 
 *(for example)* `lo` is the machine talking to itself; `enp5s0` is the wired card, named after
@@ -11837,7 +11837,7 @@ Global
 …
 Link 2 (enp5s0)
 …
-       DNS Servers: 192.168.1.1
+       DNS Servers: 192.0.2.1
 …
 ```
 
@@ -11926,7 +11926,7 @@ fails is the one to fix. Each check only reads.
 ```text
 $ ip -br addr
 lo               UNKNOWN        127.0.0.1/8 ::1/128
-enp5s0           UP             192.168.1.23/24 fe80::…/64
+enp5s0           UP             192.0.2.23/24 fe80::…/64
 ```
 
 *(for example)* Healthy: `UP`, with an address that is not `127.…`.
@@ -15158,7 +15158,7 @@ For the desktop itself, look the part up here. Every path is inside your working
 | drives | `configs/home/.config/udiskie/config.yml` (what opens by itself, the hook); `bin/kawa-drives` (the notices, the mark, the menu, eject); `configs/home/.config/yazi/plugins/drives.yazi/main.lua` (M in yazi) | YAML · bash · Lua | `kawa-drives` at once; udiskie's file at the next login; M the next time yazi starts | drives |
 | autostart, idle and lock times | `configs/home/.config/dwl/autostart.sh` (the `swayidle` line: seconds) | POSIX sh | next login | autostart |
 | the lock screen | `bin/kawa-lock`; its layout: `configs/home/.config/fedokawaii/lock.ui`; its colours: `configs/home/.config/fedokawaii/themes/{dark,light}/gtklock.css` | bash · GTK UI XML · CSS | the next lock | — |
-| the lock's and login's pictures, the boot splash | `tools/build-lock4.py` draws the lock and its sleep (the desk's colour, the box, a key's square; nothing fetched); the login draws the same pictures; `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
+| the lock's and login's pictures, the boot splash | `tools/build-lock.py` draws the lock and its sleep (the desk's colour, the box, a dot a key; nothing fetched); the login draws the same pictures; `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
 | icons | `art/icons.txt` — `#` is a pixel. The menu draws them into the font with `tools/build-icons.py`, fetching fontTools once | text grids | next login | icons |
 | pointers | `art/cursors.txt`, then `python3 tools/build-cursors.py` in the copy | text grids | at the next theme switch (dwl loads them again), else the next login | — |
 | packages | `lib/manifest.sh`, and a row in `PACKAGES.md` | bash lists | apply installs them (repair) | packages |
@@ -15312,7 +15312,7 @@ lists the areas:
 | `menus` | quick settings, the sound panel and the brightness slider (`kawa-panel`, `kawa-quick`), the power menu, the calendar, Super+/, Super+Shift+U |
 | `look` | the theme switch, the wallpapers, the lock, screenshots |
 | `session` | the autostart, the workspaces in the bar, the floating windows, what each key means |
-| `content` | the clipboard, backups, books, notes, `kawa-shrink`, the shell's prompt |
+| `content` | the clipboard, backups, notes, `kawa-shrink`, the shell's prompt |
 | `yazi` | yazi, mpv and `kawa-play`, Syncplay |
 | `engine` | `fedokawaii`: the menu, `status`, `copy`, `keep`, `diff`; the login screen, Prowlarr, Torrents |
 | `installer` | setup, theme, verify, update and repair, against a stand-in machine |
@@ -16669,7 +16669,7 @@ The rest are called by the bar, the keys and other programs, not by you; each st
 | `kawa-panel` | the session, hidden until asked · `--sound` (Super+A, the bar's volume) · `--brightness` (the bar's brightness) | draws quick settings, the sound panel and the brightness slider, one at a time; `kawa-quick` knows the machine behind them |
 | `kawa-pick` | the file chooser portal | the file dialog: yazi in a window (§10.4) |
 | `kawa-share` | xdg-desktop-portal-wlr, when an app shares the screen | asks what to share (§14.4) |
-| `kawa-sixel` | the books, clipboard and wallpaper windows | a picture as a sixel, drawn exactly, in the terminal |
+| `kawa-sixel` | the clipboard and wallpaper windows | a picture as a sixel, drawn exactly, in the terminal |
 | `kawa-browser` (in `~/.local/bin`) | Super+B, the launcher and every link you open | Firefox, started on Wayland (`MOZ_ENABLE_WAYLAND=1`); `--is-open` tells the weekly tidy whether it runs |
 | `kawa-greet` · `start-dwl` | greetd | the login screen (§6.1) · the session it starts: dwl and its autostart (§29.9) |
 | `kawa-snap` | DNF, around every transaction | the *pre* and *post* snapshots (§37.2) |
@@ -16783,7 +16783,7 @@ commands themselves are in appendix D.
 | inode | a file's record: type, permissions, owner, size, times and where its data lies — all but its name (§23.6) |
 | install reason | why dnf has a package: *User*, *Dependency*, *Weak Dependency* or *Group* (§27.4) |
 | ioctl | a special call on a device file, beyond reading and writing: how Mesa drives the GPU (§23.1) |
-| IP address | the number a machine is reached at on a network: `192.168.1.23`; `127.0.0.1` is itself (§33.1) |
+| IP address | the number a machine is reached at on a network: `192.0.2.23`; `127.0.0.1` is itself (§33.1) |
 | job | a command the shell started and still tracks, numbered `%1`, `%2`… in each terminal (§26.3) |
 | journal | systemd's one log of the whole machine, read with `journalctl` (§28.5) |
 | kdump | memory set aside at every boot to record a kernel crash for later study (§4.2) |

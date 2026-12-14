@@ -7,7 +7,7 @@
 
 case_ "no tracked file is a logo, a crest or a penguin"
 tree_files
-hits=$(grep -iE '(^|/)(logo|crest|penguin|tanuki)[^/]*\.(png|svg|xpm|txt|py)$|(^|/)build-logo' <<<"$FILES" | grep -vE '^(art/lockmap\.txt|tools/lock-tanuki-proof\.sh)$' || true)
+hits=$(grep -iE '(^|/)(logo|crest|penguin|tanuki)[^/]*\.(png|svg|xpm|txt|py)$|(^|/)build-logo' <<<"$FILES" | grep -vE '^art/lockmap\.txt$' || true)
 [[ -z $hits ]] && _ok || _no "still in the tree: ${hits//$'\n'/ }"
 
 case_ "the boot menu, the splash and the installer draw none; the README opens with its title"

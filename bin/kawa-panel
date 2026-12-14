@@ -130,7 +130,7 @@ DROP_POKE = {"kawa-calendar": "19", "kawa-drives": "13", "kawa-weather": "18",
              "kawa-quick": "12"}      # (do not disturb's dropdown: the bar's quiet bell)
 
 # ── the grid (pixels): docs/design-system.md §3–§4 — every column on 8 px, every row 24 (v9-spec 1.2, S171) ──
-CELL, ROW = 8, 24                    # the cell: a letter's advance in the one face, and a row
+CELL, ROW = 8, 20                    # the cell: a letter's advance in the one face, and a row (S250: rows 20 apart)
 HAIR = 1                             # the frame's hairline
 PAD_X, PAD_Y = 24, 16                # the paper from it to the content (S252, the scale: bands 16 clear of the hairline at the sides, 16 above and under):
                                      # content's box all round — at the sides a row's band reaches BAND_OUT past its words
@@ -158,7 +158,8 @@ SIGNS = range(0xFEF00, 0xFF000)      # the face's own signs (art/icons-bar.txt's
 # four sides (x 21 to 235, 214 wide); rows 24
 # apart, the selected one a band 21 tall; the one pointer centred 8 px in the band, a row's sign 20 px in (its
 # 9 px ink), its label 40 in, its control ending 20 px before the band's right end — the sign's mirror; groups 8 apart
-FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 17, 16, 21, 8
+FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 17, 16, 19, 8
+ROW_TY = (FAM_H - 9) // 2              # a row's words: their capitals (9 tall) centred on the band (S250)
 FAM_TOP, FAM_FOOT = HAIR + FAM_PAD, FAM_PAD + HAIR       # the first band's y; the foot below the last band
 FAM_BAND_W = FAM_W - 2 * FAM_X       # 214: from x 21 to 235, the same air (20 beyond the hairline) either side
 FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = FAM_X + 8, FAM_X + 24, FAM_X + 40, FAM_X + FAM_BAND_W - 20
@@ -169,26 +170,26 @@ METER_H, METER_GAP = ROW, 0          # a row, and the rows' air between them: no
 GLYPH_COL = 2 * CELL                 # the icon column: 16 px, an icon centred in it (2 px either side)
 GLYPH_X, NAME_X = CELL, 4 * CELL     # a row's icon column (cell 1: the icon on x 10–21) · its name (cell 4)
 HEAD_X = GLYPH_X                     # a keycap column's left (a menu of keys: S251.1, the icon column the headings' icons stand in)
-HEAD_H = ROW + GAP                   # a heading: its row, then 8 px of air
+HEAD_H = ROW + 12                    # a heading: its row, then 12 px of air (S250)
 BEAD = 20                            # … its rule's beads apart: a text screen's two columns (S229.4)
 QUICK_VALUE = 20 * CELL              # … a state's words at most this wide
 QUICK_MARKS = 46                     # … its marks' column: a chord of three keys (14 + 2 + 14 + 2 + 14)
 ABSENT = ("none", "offline", "not set up", "never", "not offered")   # … a state that is nothing there (§5: faint)
-SECTION = ROW                        # the air above a heading (none at a panel's top)
+SECTION = 16                         # the air above a heading (none at a panel's top; S250)
 KEY_H = ROW                          # a key: one row high, its 1 px frame inside the row
 FIELD_H, FIELD_IN, FIELD_AIR = 32, 10, 12   # where you type in a surface (S249, §4 Fields): a well — a 1 px edge2 line, its
                                      # corners drawn, no stair, no fill, no rule: 32 high (a 20 px text row, 6 above and under), the
                                      # words FIELD_IN from its left line, the caret the lock's 2 × 16 on the text row; FIELD_AIR under
                                      # it before what follows. Frame A at 40 is the lock's and the login's box alone: a surface
 KEY_DOT, KEY_PITCH = ("..####..", ".######.", "########", "########", "########", "########", ".######.", "..####.."), 16
-                                     # a password's key in it: the lock's dot (build-lock4.py DOT), 8 × 8 in the accent, 16 apart
+                                     # a password's key in it: the lock's dot (build-lock.py DOT), 8 × 8 in the accent, 16 apart
 SEGS, SEG_W, SEG_H = 20, 6, 10       # a meter: 20 segments 6 × 10 px, one a cell (2 px of air) — 5 % each
 SPAN = SEGS * CELL                   # 160: the segments' run
 BIG_SEGS = 40                        # an instrument's meter (§4): the same segments, 40 of them: 2.5 % each
 BIG_H = 2 * ROW                      # an instrument: its name and number, then its meter
 PIC_W = 32                           # an instrument's picture: 32 wide (x0 + 8 to x0 + 40)
 WORD_X = NAME_X                      # … its words, on the rows' name column (S251.1); its meter's run ends on the right inset
-QUICK_ROW = ROW + 4                  # quick settings (S87: more air): a row 24 high, its contents on its middle
+QUICK_ROW = ROW                      # quick settings: a row like every list's (S250: rows 20 apart)
 QUICK_AIR, QUICK_UNDER = 2 * CELL, 4  # … 16 px of air above a section's label, 4 under it
 BAND_OUT = CELL                      # the cursor's band (v9-spec 4: the family's, everywhere): a cell past the row either
                                      # side, so its pointer, sign and label stand 8, 24 and 40 px in it, as the family's
@@ -3181,7 +3182,7 @@ def main(argv):
                 ix, iy, iw, ih = box_
                 pic(cr, ref[1:], x - ix, y + (ROW - ih) // 2 - iy, ink)
         elif ref:
-            glyph(cr, x, y + (ROW - LINE) // 2, ref, ink, left=True)
+            glyph(cr, x, y + ROW_TY, ref, ink, left=True)
 
     def cap(cr, x, y, what, w, ink):
         """One keycap (§4; S225.15: one keycap, the text screens' tile, screen.sh screen_tile), on the row
@@ -3208,7 +3209,7 @@ def main(argv):
             if part[0] == "cap":
                 cap(cr, xx + air, y, part[1], w - air, ink)
             elif part[0] == "word":
-                text(cr, xx + air, y + (ROW - LINE) // 2, part[1], "muted")
+                text(cr, xx + air, y + ROW_TY, part[1], "muted")
             xx += w
         return xx - x
 
@@ -3216,11 +3217,11 @@ def main(argv):
         """The one switch (§4, S232: the family's, everywhere): an 18 × 9 outline ending on x right, 6 rows into the
         row's band at y; on, its 5 × 5 knob filled at the right in `text`; off, hollow at the left in quiet. Its x."""
         sx, ink = right - SWITCH_W, "text" if on else quiet
-        frame(cr, sx, y + 6, SWITCH_W, SWITCH_H, ink)
+        frame(cr, sx, y + ROW_TY, SWITCH_W, SWITCH_H, ink)
         if on:
-            box(cr, sx + SWITCH_W - 2 - KNOB, y + 8, KNOB, KNOB, ink)
+            box(cr, sx + SWITCH_W - 2 - KNOB, y + ROW_TY + 2, KNOB, KNOB, ink)
         else:
-            frame(cr, sx + 2, y + 8, KNOB, KNOB, ink)
+            frame(cr, sx + 2, y + ROW_TY + 2, KNOB, KNOB, ink)
         return sx
 
     def named(cr, x, ty, name, ink, width=None):
@@ -3249,7 +3250,7 @@ def main(argv):
         the content's first cell, its name strong from cell 3, 8 px, then the rule — waku, on
         the row's row 10 — to the content's right edge (or 8 px before a value at its end, muted)."""
         right = panel.size[0] - PAD_X - BORDER - RIGHT_IN     # (S251.2: the right column the rows' values, keycaps and dots end on)
-        ty = y + (ROW - LINE) // 2
+        ty = y + ROW_TY
         row_icon(cr, x + GLYPH_X, y, ic.get(icon, icon), "muted")
         w = text(cr, x + NAME_X, ty, name, "strong")
         if value:
@@ -3260,7 +3261,7 @@ def main(argv):
                 right -= text(cr, right, ty, value, "muted", right=True) + GAP
         sx = x + NAME_X + w + GAP
         if right > sx:
-            waku(cr, sx, y + 10, right - sx)
+            waku(cr, sx, y + ROW_TY + 4, right - sx)
 
     def mark_(cr, m):
         """What a menu draws but does not offer: its title, a row not to be chosen, a month's
@@ -3268,18 +3269,18 @@ def main(argv):
         k = m[0]
         if k == "note":
             _, x, y, w, t = m
-            ty, (mark, words) = y + (ROW - LINE) // 2, title_parts(t)
+            ty, (mark, words) = y + ROW_TY, title_parts(t)
             if mark:
                 glyph(cr, x + GLYPH_X, ty, mark, "accent_text", left=True)
             text(cr, x + NAME_X, ty, words, "text" if mark else "muted", width=w - NAME_X)
         elif k == "lead":
             _, x, y, w, t = m
-            text(cr, x, y + (ROW - LINE) // 2, t, "muted", width=w)
+            text(cr, x, y + ROW_TY, t, "muted", width=w)
         elif k in SHOWN_KINDS:            # (a row not to choose: off faint, info in a row's inks)
             _, x, y, w, g, name, detail, value = m
             off = k == "off"
             dx = detail_x[0]
-            ty = y + (ROW - LINE) // 2
+            ty = y + ROW_TY
             row_icon(cr, x + GLYPH_X, y, g, "faint" if off else "muted")
             vr = min(value_r[0], x + w - RIGHT_IN) if value_r[0] else x + w - RIGHT_IN
             right = vr - ((text(cr, vr, ty, value, "faint" if off else "muted", right=True) + 2 * CELL) if value else 0)
@@ -3318,38 +3319,38 @@ def main(argv):
         elif k == "fline":                        # (the family's line: centred on the band)
             _, x, y, w, t, ink = m
             lw = text_layout(cr, t).get_pixel_extents()[0]
-            text(cr, x + (w - lw.width) // 2 - lw.x, y + 6, t, ink, width=w)
+            text(cr, x + (w - lw.width) // 2 - lw.x, y + ROW_TY, t, ink, width=w)
         elif k == "none":
             _, x, y = m
-            text(cr, x + NAME_X, y + (ROW - LINE) // 2, "none", "faint")
+            text(cr, x + NAME_X, y + ROW_TY, "none", "faint")
         elif k == "answer":
             calc_answer(cr, *m[1:])
         elif k == "hint":
             _, x, y, icon, words = m
             row_icon(cr, x + GLYPH_X, y, ic[icon], "faint")
-            text(cr, x + NAME_X, y + (ROW - LINE) // 2, words, "faint")
+            text(cr, x + NAME_X, y + ROW_TY, words, "faint")
         elif k == "keys":
             _, x, y, w, keys = m
             for key, words in keys:
                 x += caps(cr, x, y, key) + GAP
-                x += text(cr, x, y + (ROW - LINE) // 2, words, "muted") + 2 * CELL
+                x += text(cr, x, y + ROW_TY, words, "muted") + 2 * CELL
 
         elif k == "label":                        # (a section's label, the rule after it: a heading's beads, S229.4)
             _, x, y, w, t = m
-            lw = text(cr, x, y + (ROW - LINE) // 2, t, "muted")
-            waku(cr, x + lw + GAP, y + 10, w - lw - GAP)
+            lw = text(cr, x, y + ROW_TY, t, "muted")
+            waku(cr, x + lw + GAP, y + ROW_TY + 4, w - lw - GAP)
         elif k == "sand":                         # (a running timer: the sand bar, the time left)
             _, x, y, w, end, total = m
             left = max(0, int(end) - int(time.time())) if digits(end) else 0
             tot = max(1, int(total)) if digits(total) else 1
-            ty = y + (ROW - LINE) // 2
+            ty = y + ROW_TY
             right = x + w - RIGHT_IN
             tw = text(cr, right, ty, clock_words(left), "strong", right=True)
             w_bar = right - tw - 2 * CELL - (x + CELL) + (CELL - SEG_W)
-            meter_px(cr, False, x + CELL, y + (ROW - LINE) // 2, w_bar, -(-pips_of(w_bar) * left // tot))
+            meter_px(cr, False, x + CELL, y + ROW_TY, w_bar, -(-pips_of(w_bar) * left // tot))
         elif k == "watch":                        # (a running stopwatch: its time, ticking)
             _, x, y, w, start = m
-            ty = y + (ROW - LINE) // 2
+            ty = y + ROW_TY
             row_icon(cr, x + GLYPH_X, y, "@stopwatch", "accent_text")
             text(cr, x + NAME_X, ty, "stopwatch", "text")
             text(cr, x + w - RIGHT_IN, ty, clock_words(max(0, int(time.time()) - int(start))) if digits(start) else "", "strong", right=True)
@@ -3374,11 +3375,11 @@ def main(argv):
             hw = text_layout(cr, hint).get_pixel_extents()[1].width
             ty = y + (h - ROW) // 2
             if copied:
-                text(cr, x + w, ty + (ROW - LINE) // 2, hint, "strong", right=True)
+                text(cr, x + w, ty + ROW_TY, hint, "strong", right=True)
                 room -= hw + 2 * CELL
             else:
                 tw = chord_w("enter")
-                text(cr, x + w, ty + (ROW - LINE) // 2, hint, "muted", right=True)
+                text(cr, x + w, ty + ROW_TY, hint, "muted", right=True)
                 caps(cr, x + w - hw - GAP - tw, ty, "enter")
                 room -= hw + GAP + tw + 2 * CELL
         parts = re.findall(r"[-+]?[0-9][0-9.,]*(?:[eE][-+]?[0-9]+)?|0x[0-9A-Fa-f]+|[^0-9]+", ans) if ans else ["0"]
@@ -3521,9 +3522,9 @@ def main(argv):
         box(cr, HAIR, HAIR, W - 2 * HAIR, H - 2 * HAIR, "surface")
         cr.set_operator(cairo.OPERATOR_OVER)
         x0, y0 = HAIR + PAD_X, HAIR + PAD_Y
-        ty = y0 + (ROW - LINE) // 2
+        ty = y0 + ROW_TY
         glyph(cr, x0, ty, lvl["icon"], "muted", left=True)
-        segments(cr, lvl["off"], x0 + LEVEL_SEG_X, y0 + (ROW - LINE) // 2, lvl["pct"])
+        segments(cr, lvl["off"], x0 + LEVEL_SEG_X, y0 + ROW_TY, lvl["pct"])
         text(cr, x0 + LEVEL_CONTENT, ty, "off" if lvl["off"] else f"{lvl['pct']}%",
              "faint" if lvl["off"] else "muted", right=True)
         cr.set_operator(cairo.OPERATOR_SOURCE)
@@ -3594,7 +3595,7 @@ def main(argv):
                 box(cr, it.x, it.y, it.w, it.h, lk["fill"])
             if lk["frame"]:
                 frame(cr, it.x, it.y, it.w, it.h, lk["frame"])
-        ty = it.y + (ROW - LINE) // 2
+        ty = it.y + ROW_TY
         if it.kind == "hint":
             w = caps(cr, it.x, it.y, it.accel.split("|")[0], lk["glyph"])
             text(cr, it.x + w + GAP, ty, it.name, lk["label"])
@@ -3619,7 +3620,7 @@ def main(argv):
             if pct is None:
                 text(cr, it.x + it.w - RIGHT_IN, ty, it.value, lk["value"], right=True)
                 return
-            segments(cr, it.muted, Panel.slider_x(it), it.y + (ROW - LINE) // 2, pct)   # (its top the words', as the family's)
+            segments(cr, it.muted, Panel.slider_x(it), it.y + ROW_TY, pct)   # (its top the words', as the family's)
         elif it.kind == "app":                   # (the launcher's: its icon, its name, the answer's "copy")
             ix, iy = it.x + GLYPH_X, it.y + (it.h - APP_ICON) // 2
             pic_ = ic["calc"] if it.app is None else it.app.pic
@@ -3695,7 +3696,7 @@ def main(argv):
         twelve pips, a switch, the way on (a small arrow) — and before a switch its words, quiet."""
         if focused:
             cursor(cr, it.x, it.y, it.w, it.h, FAM_POINTER)
-        ty = it.y + 6
+        ty = it.y + (FAM_H - 9) // 2    # (the capitals, 9 tall, centred on the band)
         ink = lk["label"] if focused else "faint" if it.absent and it.kind != "meter" else "text"
         # (its sign: icons.sh's by name — quick settings' — or the character itself, a menu's)
         sign = (ic.get(it.glyph) or (it.glyph if len(it.glyph) == 1 else "")) if it.glyph else ""

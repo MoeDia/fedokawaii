@@ -86,9 +86,9 @@ run 'systemctl is-system-running --wait >/dev/null; true' >/dev/null 2>&1
 note "setup done, its last start up, in $(( (SECONDS - t0) / 60 )) min"
 run 'sudo cat /var/log/fedokawaii.log' >"$out/setup.log" 2>&1
 # the desktop: greetd's initial session, as on the PC (CLAUDE.md START §4), never a password
-run 'f=/etc/greetd/fedokawaii.toml; sudo cp -a $f /root/fk.bak && printf "\n[initial_session]\ncommand = \"/usr/local/bin/start-dwl\"\nuser = \"dia\"\n" | sudo tee -a $f >/dev/null && sudo rm -f /run/greetd.run && sudo systemctl restart greetd; sleep 20; sudo cp -a /root/fk.bak $f' \
+run 'f=/etc/greetd/fedokawaii.toml; sudo cp -a $f /root/fk.bak && printf "\n[initial_session]\ncommand = \"/usr/local/bin/start-dwl\"\nuser = \"fkuser\"\n" | sudo tee -a $f >/dev/null && sudo rm -f /run/greetd.run && sudo systemctl restart greetd; sleep 20; sudo cp -a /root/fk.bak $f' \
   || finish red "the session could not be started"
-procs=$(run 'for p in dwl waybar mako; do pgrep -u dia -x $p >/dev/null && printf "%s " $p; done')
+procs=$(run 'for p in dwl waybar mako; do pgrep -u fkuser -x $p >/dev/null && printf "%s " $p; done')
 note "running: ${procs:-nothing}"
 # (the first report waits for that session: two reports at once, or a verify beside it, would only
 # time each other; 10 min at most, as its checks are bounded)
@@ -109,7 +109,7 @@ run 'sudo journalctl -b 0 -p warning --no-pager; sudo dmesg --level=emerg,alert,
 python3 -I -B "$here/boot-messages.py" --doc "$here/../docs/known-messages.md" "$out/messages.log" >"$out/messages.txt" 2>&1
 mrc=$?
 note "messages: $(tail -n 1 "$out/messages.txt") (the lines: grep unknown $out/messages.txt)"
-run 'eval "$(tr "\0" "\n" </proc/$(pgrep -u dia -xo waybar)/environ | grep -E "^(WAYLAND_DISPLAY|XDG_RUNTIME_DIR)=" | sed "s/^/export /")"; grim /tmp/smoke.png' \
+run 'eval "$(tr "\0" "\n" </proc/$(pgrep -u fkuser -xo waybar)/environ | grep -E "^(WAYLAND_DISPLAY|XDG_RUNTIME_DIR)=" | sed "s/^/export /")"; grim /tmp/smoke.png' \
   && run --get /tmp/smoke.png "$out/desktop.png"
 shot=bad
 if [[ -s $out/desktop.png ]]; then

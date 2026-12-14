@@ -61,11 +61,11 @@ m = re.search(r"^\s*left = (.+);", src, re.M)
 mp = re.search(r"^\s*marks\[i\]\.SetPosition\((.+), (.+), \d+\);", src, re.M)
 if not m or not mp: bad.append("the ◆: their placing is not found")
 else:
-    dia = 'P("diamond.png")'
+    pic = 'P("diamond.png")'
     bw, bh = pic("box.png").size
     a, t, b, u = ink("diamond.png")
     for shown in range(1, 11):
-        env = {"diamond": dia, "vars": {"shown": shown}}
+        env = {"diamond": pic, "vars": {"shown": shown}}
         left = expr(m[1], env)
         xs = [expr(mp[1], {**env, "vars": {"shown": shown, "left": left, "i": i}}) for i in range(shown)]
         y = expr(mp[2], {**env, "vars": {"shown": shown, "left": left, "i": 0}})

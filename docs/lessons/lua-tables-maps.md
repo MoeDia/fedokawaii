@@ -19,7 +19,7 @@ a: It adds the item at the end of the list
 The same table, now with names for keys:
 
 ```lua
-local player = { name = "Dia", lives = 3 }
+local player = { name = "Ada", lives = 3 }
 player.lives = player.lives - 1
 player.level = 7
 print(player.name, player.lives)
@@ -28,14 +28,14 @@ for key, value in pairs({ a = 1 }) do
   print(key, value)
 end
 print(player.level)
-local game = { hero = { name = "Dia" } }
+local game = { hero = { name = "Ada" } }
 print(game.hero.name)
 ```
 ```output
-Dia	2
+Ada	2
 a	1
 nil
-Dia
+Ada
 ```
 
 ## idea
@@ -59,7 +59,7 @@ A value can be a table. Then dots chain: game.hero.name. Chain through a missing
 Warm-up: Predict first. What does player.age print when player has no age? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type these lines:
 
 ```lua
-local player = { name = "Dia" }
+local player = { name = "Ada" }
 print(player.age)
 print(player.pet.name)
 ```
@@ -103,7 +103,7 @@ A map stores each key with its value in a hash: a number worked out from the key
 
 ```picture
 <svg viewBox="0 0 520 112" role="img" aria-label="keys name and lives each point to a value in a table">
-<g data-step="1"><path class="line" d="M24 14H280V98H24ZM24 56H280M152 14V98"/><text class="ink" x="40" y="40">name</text><text class="ink" x="168" y="40">"Dia"</text></g>
+<g data-step="1"><path class="line" d="M24 14H280V98H24ZM24 56H280M152 14V98"/><text class="ink" x="40" y="40">name</text><text class="ink" x="168" y="40">"Ada"</text></g>
 <g data-step="2"><text class="ink" x="40" y="82">lives</text><text class="ink" x="168" y="82">2</text></g>
 </svg>
 ```

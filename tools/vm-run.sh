@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/vm-run.sh — a command in a test VM (tools/vm-create.sh) over ssh, its exit status back;
 # or files in and out.
-#   bash tools/vm-run.sh NAME CMD…           run CMD (a shell line) as dia in the VM
+#   bash tools/vm-run.sh NAME CMD…           run CMD (a shell line) as fkuser in the VM
 #   bash tools/vm-run.sh NAME --repo [DIR]   this repository's tracked files (as they are in the
 #                                            working tree) into ~/fedokawaii in the VM (DIR: another)
 #   bash tools/vm-run.sh NAME --apply [DIR]  the same, then `fedokawaii apply` from it, as on the PC
@@ -17,7 +17,7 @@ name=${1:-}
 shift
 port=$(cat "$H/$name/port" 2>/dev/null) || { echo "vm-run: $name has no port (not created by vm-create.sh?)" >&2; exit 2; }
 SSH=(ssh -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5
-     -o ServerAliveInterval=15 -i "$H/id_ed25519" -p "$port" dia@127.0.0.1)
+     -o ServerAliveInterval=15 -i "$H/id_ed25519" -p "$port" fkuser@127.0.0.1)
 case $1 in
   --apply)
     bash "$0" "$name" --repo "${2:-}" || exit 1

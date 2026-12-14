@@ -40,7 +40,7 @@ review in `docs/lesson-standard.md`.
 | 11 | The exercise fades the help: Warm-up, Real, Stretch, two hints before the answer | Renkl & Atkinson 2003 | `lib/lessons.py` LEVELS, hints |
 | 12 | Recall, not re-reading: a quiz at the end, a warm-up of the lesson before at the start | Roediger & Karpicke 2006; Cepeda et al. 2006 | `lib/lessons.py` ## quiz, ## remember |
 | 13 | Little to read, much to do: reading is a third of the minutes at most, each section has a word cap | Mayer (coherence, segmenting) | `lib/lessons.py` WORDS2, READ_PER_MINUTE |
-| 14 | Keys drawn as keys ([[Super+R]]), never typed as text | the design system | `lib/lessons.py` KEYCAP |
+| 14 | Keys drawn as keys ([[Super+B]]), never typed as text | the design system | `lib/lessons.py` KEYCAP |
 
 ## The first run (10 Nov)
 

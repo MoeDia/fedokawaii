@@ -19,8 +19,8 @@ An idea tried on its own branch, then brought into main. The last line is the fi
 ```bash
 git init -q -b main proj
 cd proj
-git config user.name "Dia"
-git config user.email "dia@example.org"
+git config user.name "Ada"
+git config user.email "ada@example.org"
 echo 'print("hello")' > hello.py
 git add hello.py
 git commit -q -m "say hello"

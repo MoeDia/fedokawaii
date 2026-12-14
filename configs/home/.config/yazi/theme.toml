@@ -204,7 +204,7 @@ exts = [
 	{ name = "tgz", text = "\U000FE03E " },
 	{ name = "tar", text = "\U000FE03E " },
 	{ name = "iso", text = "\U000FE03E " },
-	# books
+	# documents
 	{ name = "pdf", text = "\U000FE03B " },
 	{ name = "epub", text = "\U000FE03B " },
 	{ name = "mobi", text = "\U000FE03B " },

@@ -145,8 +145,8 @@ One command, a unit test and an integration test.
 ```do
 mkdir -p snake
 git -C snake init -q -b main
-git -C snake config user.name "Dia"
-git -C snake config user.email "dia@example.org"
+git -C snake config user.name "Ada"
+git -C snake config user.email "ada@example.org"
 printf 'snake\ntest-run\n' > snake/.gitignore
 git -C snake add .gitignore
 git -C snake commit -q -m "add .gitignore"

@@ -61,7 +61,7 @@ for mood in ("dark", "light"):
     diff = (op != d).any(axis=2)
     diff[:40] = False
     ys, xs = np.nonzero(diff)
-    # (a hanging scroll, sa16: its rods and their caps either side, the same past each end, over the shadow — the window's
+    # (the window's
     # every edge drawn, so what differs is the frame's box with the same air either side)
     left, right, top, foot = int(xs.min()), 1919 - int(xs.max()), int(ys.min()), 1079 - int(ys.max())
     if left != right or top != foot:

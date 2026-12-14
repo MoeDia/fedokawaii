@@ -19,8 +19,8 @@ One line of hello.py changes. git diff shows the change before it is saved; afte
 ```bash
 git init -q -b main proj
 cd proj
-git config user.name "Dia"
-git config user.email "dia@example.org"
+git config user.name "Ada"
+git config user.email "ada@example.org"
 echo 'print("hi")' > hello.py
 git add hello.py
 git commit -q -m "add hello"
@@ -63,7 +63,7 @@ git log --oneline lists the commits, newest first, one line each. Both open in a
 Read the diff before every git add. After it, git diff --staged shows what the commit will hold. It is the cheapest review you will get, and it catches the stray print you forgot.
 
 ## exercise
-Warm-up: Predict first. a.txt will hold one line, one, committed. You write two over it. How many lines does git diff mark, and with which signs? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/git/try and press [[Enter]]. try needs a name too: type git config user.name "Dia", [[Enter]], and git config user.email "dia@example.org", [[Enter]]. Type echo one > a.txt, [[Enter]], git add a.txt, [[Enter]], git commit -q -m "add a", [[Enter]]. Type echo two > a.txt, [[Enter]], then git diff, [[Enter]]: was your guess right? Press q to leave.
+Warm-up: Predict first. a.txt will hold one line, one, committed. You write two over it. How many lines does git diff mark, and with which signs? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/git/try and press [[Enter]]. try needs a name too: type git config user.name "Ada", [[Enter]], and git config user.email "ada@example.org", [[Enter]]. Type echo one > a.txt, [[Enter]], git add a.txt, [[Enter]], git commit -q -m "add a", [[Enter]]. Type echo two > a.txt, [[Enter]], then git diff, [[Enter]]: was your guess right? Press q to leave.
 
 Real: Type cd ~/dojo/git/proj and press [[Enter]]. Type nvim hello.py and press [[Enter]]. Press 0: the cursor goes to the p of print. Press w twice: it jumps to (", then to hi. Type cw, then hello, press [[Esc]], type :wq and press [[Enter]]. Type git diff and press [[Enter]]: a minus line with hi, a plus line with hello. Press q. Type git commit -am "say hello in full" and press [[Enter]]. Type git diff and press [[Enter]] again: an empty page, all saved. Press q. Type git log --oneline and press [[Enter]]: two commits, say hello in full on top. Press q.
 

@@ -4,7 +4,7 @@
 # "gi" module: widgets that do nothing; cairo is the real one); what is tested is everything else
 # — the conversation with greetd over its socket (a fake greetd, speaking greetd's real protocol:
 # a 4-byte length in the machine's byte order, then JSON), what it says on a wrong password, which
-# theme it wears, and the scene it draws (the lock's own pictures: LOCK4), drawn for real with cairo.
+# theme it wears, and the scene it draws (the lock's own pictures), drawn for real with cairo.
 . "$(dirname "$0")/lib.sh"
 need_py() { command -v python3 >/dev/null || { echo "test_greeter: skipped — needs python3"; exit 0; }; }
 need_py
@@ -195,7 +195,7 @@ eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" gua
   "awake a: False | empty enter: True | enter with a password: False | asleep enter: True | just woke enter: True | just woke release: True | 2 s later enter: False"
 grep -qF '"PrepareForSleep"' "$REPO/configs/setup/kawa-greet" && _ok || _no "the greeter does not hear of a sleep"
 
-case_ "the lock's own scene (LOCK4: O92): the same pictures, whole pixels, centred, the screen covered at every size — no handheld, no gate, no creature, no words of its own"
+case_ "the lock's own scene (O92): the same pictures, whole pixels, centred, the screen covered at every size — no handheld, no gate, no creature, no words of its own"
 g=$REPO/configs/setup/kawa-greet; D=$TMP/draw; mkdir -p "$D"
 eq "$(python3 -I "$G/drive.py" "$g" "$TMP/theme" draw "$REPO/configs/home/.local/share/fedokawaii" "$D" 2>&1)" \
   "dark (1, 0, 0) (1, -277, -156) (1, -320, -140) (2, -640, -360) (2, 0, 0)

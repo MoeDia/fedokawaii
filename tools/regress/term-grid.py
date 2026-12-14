@@ -19,9 +19,9 @@ from PIL import Image
 CELL_W, CELL_H, PAD = 8, 20, 8
 STAIR = 6        # (dwl's stair in each window corner, from the hairline in: design-system §4's fixed frame, on purpose)
 # screens of ours: the rule "never truncate with …" is theirs to keep; others draw their own
-OURS = {"prompt", "git", "clip", "books", "wallpaper", "system", "yazi", "wide"}
-# each screen's heading, whole wherever it has the room (cut at a word or fit: never "bo" for "books")
-HEADINGS = {"git": "repositories", "clip": "clipboard", "books": "books", "wallpaper": "wallpaper",
+OURS = {"prompt", "git", "clip", "wallpaper", "system", "yazi", "wide"}
+# each screen's heading, whole wherever it has the room (cut at a word or fit: never "wall" for "wallpaper")
+HEADINGS = {"git": "repositories", "clip": "clipboard", "wallpaper": "wallpaper",
             "system": "status"}
 ERRORS = re.compile(r"Traceback|command not found|No such file or directory|syntax error|: line \d+:|Permission denied|unbound variable")
 

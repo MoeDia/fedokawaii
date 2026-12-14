@@ -189,7 +189,7 @@ for c in "$REPO/configs/home/.local/share/themes/Fedokawaii/gtk-3.0/gtk.css" \
   grep -qE '^button\.default:not\(#kawa-square\):not\(#kawa-sq\)[^{]*:not\(:disabled\).*\{ .*background-color: (@accent_bg_color|var\(--accent-bg-color\))' "$c" && _ok || _no "$n: the default button not the accent"
 done
 
-case_ "the GTK themes carry no Chromium-only rules (O35: Firefox is the browser and never reads .chromium; r28 sa20b's parentless label went with Helium)"
+case_ "the GTK themes carry no Chromium-only rules (O35: Firefox is the browser and never reads .chromium)"
 for c in "$REPO/configs/home/.local/share/themes/Fedokawaii/gtk-3.0/gtk.css" \
          "$REPO/configs/home/.local/share/themes/Fedokawaii-dark/gtk-3.0/gtk.css"; do
   css=$(cat "$c"); n=${c#"$REPO/configs/home/"}

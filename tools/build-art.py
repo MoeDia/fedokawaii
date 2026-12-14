@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """tools/build-art.py — draw the boot splash's pictures, and the lock's
-words (the lock's and the login's scene is tools/build-lock4.py's).
+words (the lock's and the login's scene is tools/build-lock.py's).
 
     python3 tools/build-art.py
 

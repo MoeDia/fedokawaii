@@ -108,8 +108,8 @@ git ls-files lists what git tracks: the private file and the cache are not in it
 ```do
 mkdir -p habits
 git -C habits init -q -b main
-git -C habits config user.name "Dia"
-git -C habits config user.email "dia@example.org"
+git -C habits config user.name "Ada"
+git -C habits config user.email "ada@example.org"
 touch habits/habits.json
 printf '__pycache__/\nhabits.json\n' > habits/.gitignore
 git -C habits add .gitignore

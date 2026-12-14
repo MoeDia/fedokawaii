@@ -7,7 +7,7 @@
 #     what holds the keys (the focused window, a panel)
 #   · in each corner, a pixel inside the hairline, the stair: rows of 4, 3, 2 and 1 px in `yellow`, mirrored
 #   · nothing round it: the row under its bottom hairline and the column past its right one are the desk (no shadow,
-#     no rods, no brass) — where it stands on the bare desk
+#     nothing round it) — where it stands on the bare desk
 #   · the corners of every frame the same, pixel for pixel, once the hairline's ink is named: each frame's four 8 × 8
 #     corners read from the shot and compared across the bar, the notice, the level display, the windows and the panel (s232c)
 #   · two tiled windows' outer hairlines on x 8 and 1911 (the bar's), 8 px between them (r27-15, the 1 px off gaps)
